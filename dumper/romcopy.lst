@@ -1,0 +1,86 @@
+SC61860 ASSEMBLER Rev 0.04 - ASSEMBLY LIST OF [romcopy.s]
+00001:0000                   ; romcopy.s -- copy a ROM region of the PC-1403 / PC-1403H into RAM, so that CSAVE M can save it to tape.
+00002:0000                   ;
+00003:0000                   ; Assemble: ../disasm/tools/bin/sc61 romcopy.s /b   (writes romcopy.bin; load address 8400)
+00004:0000                   ;
+00005:0000                   ; Reads every byte with MVWP (opcode 35, a.k.a. DATA), the only instruction that reaches the internal ROM 0000-1FFF;
+00006:0000                   ; the ROM itself reads its constants this way (introm 0779: LIQ 04 / LP 02 / LIJ 01 / MVB / LII n / MVWP).
+00007:0000                   ; For the banked ROM 4000-7FFF it first writes the bank number to the gate-array latch 3C00.
+00008:0000                   ;
+00009:0000                   ; 8400 lies above the BASIC program dumper.bas (which CLOAD puts at 8030), the buffer 8500-C4FF below the variables.
+00010:0000                   ;
+00011:0000                   ; Parameter block at PARAM = 8400 (POKE it before CALL &8406 = CALL 33798):
+00012:0000                   ;   PARAM+0,1  source address, low / high
+00013:0000                   ;   PARAM+2,3  destination address - 1, low / high
+00014:0000                   ;   PARAM+4    number of 256-byte pages (00 = 256 pages)
+00015:0000                   ;   PARAM+5    bank to select (08-0B), or 00 for no bank switch
+00016:0000                   ; Returns with bank 0B selected (BASIC's CALL handler runs in bank 0B and expects it back) and with internal RAM
+00017:0000                   ; K (08) and L (09) restored. Clobbers I, J, A, B, X, Y and internal RAM 10 (BASIC restores X 10-17 itself).
+00018:0000                   
+00019:8400                                ORG     $8400
+00020:8400                   
+00021:8400  0000             PARAM:       DB      $00,$00               ; source
+00022:8402  FF84                          DB      $FF,$84               ; destination - 1  (buffer starts at 8500)
+00023:8404  20                            DB      $20                   ; pages
+00024:8405  00                            DB      $00                   ; bank
+00025:8406                   
+00026:8406  0200      4      START:       LIA     $00                   ; K := 0, old K -> A
+00027:8408  88        2                   LP      $08
+00028:8409  DB        3                   EXAM    
+00029:840A  34        3                   PUSH                          ; save old K
+00030:840B  108404    8                   LIDP    PARAM+4               ; L := pages, old L -> A
+00031:840E  57        3                   LDD     
+00032:840F  89        2                   LP      $09
+00033:8410  DB        3                   EXAM    
+00034:8411  34        3                   PUSH                          ; save old L
+00035:8412  108400    8                   LIDP    PARAM                 ; X := source, Y := destination - 1
+00036:8415  84        2                   LP      $04
+00037:8416  0003      4                   LII     $03
+00038:8418  18        5+4I                MVWD    
+00039:8419  108405    8                   LIDP    PARAM+5               ; bank switch if asked for
+00040:841C  57        3                   LDD     
+00041:841D  6700      4                   CPIA    $00
+00042:841F  3805      7                   JRZP    PAGE
+00043:8421  103C00    8                   LIDP    $3C00
+00044:8424  52        2                   STD     
+00045:8425                   
+00046:8425                   PAGE:        
+00047:8425  1304      4      BYTE:        LIQ     $04                   ; BA := X (as the ROM does it)
+00048:8427  82        2                   LP      $02
+00049:8428  0101      4                   LIJ     $01
+00050:842A  0A        5+2J                MVB     
+00051:842B  90        2                   LP      $10                   ; (10) := (BA), one byte
+00052:842C  0000      4                   LII     $00
+00053:842E  35                            DB      $35                   ; MVWP / DATA
+00054:842F  90        2                   LP      $10                   ; A := (10)
+00055:8430  59        2                   LDM     
+00056:8431  26        7                   IYS                           ; Y := Y + 1, (Y) := A
+00057:8432  04        6                   IX                            ; X := X + 1
+00058:8433  49        4                   DECK    
+00059:8434  2910      7                   JRNZM   BYTE                  ; 256 bytes per page (K runs 00, FF ... 01)
+00060:8436  C9        4                   DECL    
+00061:8437  2913      7                   JRNZM   PAGE
+00062:8439                   
+00063:8439  103C00    8                   LIDP    $3C00                 ; back to bank 0B for BASIC
+00064:843C  020B      4                   LIA     $0B
+00065:843E  52        2                   STD     
+00066:843F  5B        2                   POP                           ; restore L
+00067:8440  89        2                   LP      $09
+00068:8441  DB        3                   EXAM    
+00069:8442  5B        2                   POP                           ; restore K
+00070:8443  88        2                   LP      $08
+00071:8444  DB        3                   EXAM    
+00072:8445  37        4                   RTN     
+00073:8446                   
+
+ASSEMBLY COMPLETE, NO ERRORS FOUND
+
+SC61860 ASSEMBLER Rev 0.04 - MAP LIST OF [romcopy.s]
+ LABEL           : ADDRESS(hex)    LABEL           : ADDRESS(hex)
+------------------------------------------------------------------
+ PARAM           :   8400h         START           :   8406h
+ PAGE            :   8425h         BYTE            :   8425h
+
+ START ADDRESS   = 8400h
+ END ADDRESS     = 8445h
+ EXECUTE ADDRESS = 0000h
