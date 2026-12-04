@@ -6,8 +6,8 @@ here was read from our own machine with nothing but the computer itself and a CE
 program copies one part of the ROM into RAM, `CSAVE M` sends it out as a tape signal, and a decoder on the PC turns the
 recording back into a file.
 
-These are **our own dumps**, so they can be published. The repository stays private until the first release of the
-Calc-U-1403 emulator, which reads its ROMs from here.
+These are **our own dumps**, so they can be published. The Calc-U-1403 emulator reads its ROMs from here.
+[`disasm/`](disasm/README.md) holds an annotated, byte-identical disassembly of every dump.
 
 ## ROM version
 
@@ -34,6 +34,7 @@ PC-1403 set). That settles that the PC-1403H has the PC-1403 ROM; it differs onl
 | `dumps/pc1403h/extrom09.bin` | bank 09 |
 | `dumps/pc1403h/extrom0a.bin` | bank 0A |
 | `dumps/pc1403h/extrom0b.bin` | bank 0B (the bank BASIC normally runs in) |
+| `disasm/pc1403h/*.asm` | annotated, reassemblable disassemblies of the five dumps (SC61 dialect); see [`disasm/README.md`](disasm/README.md) for contents and how to reassemble |
 | `dumper/romcopy.s` | SC61860 assembly source of the copier (SC61 dialect; load address 8400, entry 8406) |
 | `dumper/romcopy.bin`, `.lst` | the assembled copier (70 bytes) and its listing |
 | `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the machine |
