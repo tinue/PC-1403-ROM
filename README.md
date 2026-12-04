@@ -6,18 +6,19 @@ here was read from our own machine with nothing but the computer itself and a CE
 program copies one part of the ROM into RAM, `CSAVE M` sends it out as a tape signal, and a decoder on the PC turns the
 recording back into a file.
 
-These are **our own dumps**, so they can be published. The Calc-U-1403 emulator reads its ROMs from here.
-[`disasm/`](disasm/README.md) holds an annotated, byte-identical disassembly of every dump.
+The ROM was dumped with the dumper in this project. The dump is byte-identical to the PC-1403 ROM set that circulates
+in MAME and PockEmul (MAME runs the PC-1403H on the PC-1403 set). That settles that the PC-1403H has the PC-1403 ROM;
+it differs only in RAM (32 KB at 8000–FFFF against 8 KB at E000–FFFF). No other ROM revision of the PC-1403/1403H is
+known.
+
+The Calc-U-1403 emulator reads its ROMs from here. [`disasm/`](disasm/README.md) holds an annotated, byte-identical
+disassembly of every dump.
 
 ## ROM version
 
 | Model | CPU | Directory | Status |
 |---|---|---|---|
 | **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Complete (all 5 files) |
-
-The dump is byte-identical to the PC-1403 ROM set that circulates in MAME and PockEmul (MAME runs the PC-1403H on the
-PC-1403 set). That settles that the PC-1403H has the PC-1403 ROM; it differs only in RAM (32 KB at 8000–FFFF against
-8 KB at E000–FFFF). No other ROM revision of the PC-1403/1403H is known.
 
 ### Source machine
 
