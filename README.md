@@ -36,6 +36,7 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | PC-1403H | PC-1403H with CE-126P | 87004083 | dumped | 2026-11-28 |
 | PC-1401/1402 | PC-1401 | 47146648 | `romsum`: identical | 2026-12-05 |
 | PC-1401/1402 | PC-1402 | …05829X (sticker barely legible) | `romsum`: identical | 2026-12-05 |
+| PC-1460 (no dump yet) | PC-1460 of Christian Becker | 67009775 | `romsum`: checksums of all five parts, none known before | 2026-12-05 |
 
 ## Contents
 
