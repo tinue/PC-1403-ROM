@@ -15,6 +15,7 @@ The model name is printed on the front of the machine.
 |---|---|---|---|
 | PC-1403H | [`romsum-pc1403h.tap`](romsum-pc1403h.tap) | `IN` (inside the CPU), `08`, `09`, `0A`, `0B` (the four banks of the BASIC ROM) | 1½ minutes |
 | PC-1403 (without H) | [`romsum-pc1403.tap`](romsum-pc1403.tap) | as the PC-1403H: `IN`, `08`, `09`, `0A`, `0B` | 1½ minutes |
+| PC-1460 (with an 8 KB card such as the CE-212M) | [`romsum-pc1460.tap`](romsum-pc1460.tap) | `IN`, `00`, `01`, `02`, `03` (its four banks) | 1½ minutes |
 | PC-1401 or PC-1402 | [`romsum-pc1401.tap`](romsum-pc1401.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
 | PC-1421 | [`romsum-pc1421.tap`](romsum-pc1421.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
 
@@ -64,10 +65,11 @@ The model name is printed on the front of the machine.
 
    That is the part, its checksum and `OK` (same as the known ROM) or `DIFF` (different). Write the line down and
    press ENTER for the next part. Each part takes between 15 and 45 seconds.
-4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421: `BLOCKS 0,8?`).
+4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421: `BLOCKS 0,8?`; PC-1460: `BLOCKS 1-5?`).
    - **Every part said `OK`:** you are done. Press BRK (the ON key).
    - **A part said `DIFF`:** type the number of that part and press ENTER: `0` for `IN`, `8` for `08` or `80`, and
-     on the PC-1403 and PC-1403H `9`, `10`, `11` for `09`, `0A`, `0B`. It shows lines like
+     on the PC-1403 and PC-1403H `9`, `10`, `11` for `09`, `0A`, `0B`; on the PC-1460 the part's place in the list,
+     `1` for `IN` up to `5` for `03`. It shows lines like
      `40 1A2B 44 3C4D 48 5E6F`. Write each line down and press ENTER for the next; it asks again when that part is
      finished. Do this for every `DIFF` part, then press BRK.
 
@@ -80,6 +82,10 @@ The results on our machines, as they appear with the known ROM:
 | PC-1403, PC-1403H | `IN 588C500B OK`, `08 1FA65140 OK`, `09 4A7DA6AB OK`, `0A 9925174F OK`, `0B FA5DF9EC OK` |
 | PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
 | PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
+
+The PC-1460 is different: no image of its ROM is known. Its CPU ROM gave `IN 01E2D18F` on one machine, which the
+PC-1460 program compares against; its banks show their checksum without `OK` or `DIFF`. Every PC-1460 result is
+welcome, the block lines of all five parts included.
 
 ## What to send back
 
@@ -112,6 +118,10 @@ the CPU, and computes:
 - per 1 KB block a **16-bit sum** (s1 := s1 + byte, s2 := s2 + s1, both modulo 256; shown as s2·256 + s1). It only
   shows *where* a part differs from the known ROM.
 
+For a part in a ROM bank (PC-1403, PC-1403H, PC-1460) it writes the bank number to the bank latch at 3C00, reads the
+part, and writes back the value it read from the latch before: BASIC expects its own bank back when the machine code
+returns. That value is 0B on the PC-1403 and 03 on the PC-1460, where writing 0B instead hangs the machine.
+
 The SC61860 has no XOR instruction; the CRC uses x XOR y = (x OR y) − (x AND y) and tables built when the program
 starts. The machine code is part of the BASIC program, which writes it into memory, checks it and calls it once per
 part.
@@ -126,10 +136,14 @@ part.
 | Machine | BASIC program from | Machine code | Tables | Results |
 |---|---|---|---|---|
 | PC-1403H | 8030 | 9000 | 9801–9C03 | 9F00–9FA3 |
-| PC-1403 | E030 | F475 | F601–FA03 | FA04–FAA7 |
+| PC-1403 | E030 | F471 | F601–FA03 | FA04–FAA7 |
+| PC-1460 (8 KB card) | E030 | F471 | F601–FA03 | FA04–FAA7 |
 | PC-1401 (PC-1402) | 3800 (2000) | 3F71 | 4101–4503 | 4504–455B |
 | PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B |
 
-Before they were published, the programs were run in emulators: the PC-1403H and PC-1403 versions on Calc-U-1403,
-the others on MAME (typed in key by key, run, and every line on the display compared with the values computed on a
-computer), and on a real PC-1403H, PC-1401 and PC-1402. The PC-1403 version has not run on a real PC-1403 yet.
+Before they were published, the programs were run on Calc-U-1403: the PC-1403H, PC-1403, PC-1401 and PC-1402 versions
+loaded, run, and every line on the display compared with the values computed on a computer; the PC-1460 version on
+an emulated PC-1403, for its flow (there is no PC-1460 emulator). The PC-1421 version is the PC-1401 one at other
+addresses; no emulator has a PC-1421. The previous version, which restored a fixed bank 0B, ran on a real PC-1403H,
+PC-1401 and PC-1402; the PC-1403 version of it ran the `IN` part on a real PC-1460 and then hung it, which this
+version fixes. This version has not run on real machines yet.

@@ -18,7 +18,7 @@
 ; Parameter block at ORIGIN (POKE it before CALL ORIGIN+7):
 ;   +0,1  start address of the part, low / high
 ;   +2    number of 1 KB blocks (1-255)
-;   +3    PC-1403 bank to select (08-0B), or 00 for no bank switch
+;   +3    bank to write to the latch 3C00 (PC-1403: 08-0B, PC-1460: 00-03), or FF for no bank switch
 ;   +4,5  result address - 1, low / high; the results are
 ;           +0..3   the CRC-32, high byte first
 ;           +4..    per block s2, s1
@@ -28,8 +28,9 @@
 ; up to T3 at TP+3:04-TP+4:03, 1027 bytes in all. From X = TP:i, IXL reads T0[i]; each further "XH := XH + 1, IXL"
 ; reads the next table (see LOOKUP). SAVE takes internal RAM 08-29 (34 bytes), all the code uses.
 ;
-; Returns with internal RAM 08-29 as it was and, if it switched a bank, with bank 0B selected (the PC-1403's CALL
-; handler runs in bank 0B and expects it back). Clobbers I, J, A, B, X, Y.
+; Returns with internal RAM 08-29 as it was and, if it switched a bank, with the latch as it read before (AND 0F,
+; without the ACK bit): BASIC's CALL handler runs in a bank and expects it back. That is 0B on the PC-1403 and 03
+; on the PC-1460, where writing 0B instead hangs the machine [HW:2026-12-05 PC-1460]. Clobbers I, J, A, B, X, Y.
 ;
 ; Internal RAM while running (saved and restored):
 ;   08 K    chunks of 16 bytes left in the block       0A M  buffer pointer (10-1F)
@@ -37,6 +38,7 @@
 ;   10-1F   16 bytes read from the part
 ;   20-23   CRC, low byte first (table build: the value being built)
 ;   24, 25  s1, s2 (table build: 24 = i)
+;   26      the latch value read before the bank switch, written back at the end; FF: no switch
 ;   27      scratch of the XOR
 ;   28, 29  address of the next 16 bytes
 
@@ -49,7 +51,7 @@ PARAM   EQU     ORIGIN
 
         DB      $00,$00         ; start address
         DB      $08             ; blocks
-        DB      $00             ; bank
+        DB      $FF             ; bank (FF: none)
         DB      $00,$00         ; result address - 1
 FLAG:   DB      $00             ; A5: tables built
 
@@ -84,11 +86,18 @@ HAVETAB: LIDP   PARAM           ; (28,29) := start address
         ADB
         LIDP    PARAM+3         ; bank switch if asked for
         LDD
-        CPIA    $00
+        CPIA    $FF
         JRZP    NOBANK
+        EXAB                    ; B := the bank
         LIDP    $3C00
-        STD
-NOBANK: LP      $20             ; CRC := FFFFFFFF
+        LDD                     ; A := the latch as it is (b7 = ACK)
+        ANIA    $0F
+        EXAB                    ; A := the bank, B := the old value
+        STD                     ; switch
+        EXAB                    ; A := the old value
+NOBANK: LP      $26             ; (26) := the old value, or FF
+        EXAM
+        LP      $20             ; CRC := FFFFFFFF
         LII     $03
         LIA     $FF
         FILM
@@ -228,12 +237,11 @@ BYTE:   LP      $0A             ; A := the byte at M
         LP      $20
         CALL    NOTOUT
 
-        LIDP    PARAM+3         ; a bank was switched: back to bank 0B for BASIC
-        LDD
-        CPIA    $00
+        LP      $26             ; a bank was switched: the old latch value back for BASIC
+        LDM
+        CPIA    $FF
         JRZP    RESTORE
         LIDP    $3C00
-        LIA     $0B
         STD
 RESTORE: LIDP   SAVE            ; internal RAM 08-29 back
         LP      $08

@@ -56,14 +56,14 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the machine |
 | `dumper/make_loader.py` | makes `dumper.bas` from `romcopy.bin` |
 | `dumper/sharpdec.py`, `decode.sh` | tape decoder: recording → binary, with every block checksum checked |
-| `romsum/` | the ROM check: programs for the PC-1403, PC-1403H, PC-1401/1402 and PC-1421 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
+| `romsum/` | the ROM check: programs for the PC-1403, PC-1403H, PC-1460, PC-1401/1402 and PC-1421 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
 
 The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h` and `pc1401` drivers.
 MAME has no PC-1421 set; its CPU ROM is named after its mask, its BASIC ROM keeps PockEmul's name.
 
 Want to dump the ROM of your own PC-1403H? Follow [`DUMPING.md`](DUMPING.md).
 
-Only want to know whether your PC-1403H, PC-1401, PC-1402 or PC-1421 has the known ROM? [`romsum/`](romsum/README.md)
+Only want to know whether your PC-1403, PC-1403H, PC-1401, PC-1402 or PC-1421 has the known ROM, or what is in your PC-1460? [`romsum/`](romsum/README.md)
 checks it on the machine in a few minutes, with one program loaded from the computer.
 
 ## Verification
