@@ -7,8 +7,8 @@ record and play audio. The recordings take about 35 minutes in total.
 You will end up with five files: the internal ROM (8 KB) and four ROM banks (16 KB each). The dumps in
 [`dumps/pc1403h/`](dumps/pc1403h) are what you should get.
 
-**Only the PC-1403H works so far.** The dumper needs its 32 KB of RAM; the PC-1403 (8 KB) and the other models of the
-family have too little.
+**The PC-1403H, and the PC-1460 with a 32 KB RAM card.** The dumper needs 32 KB of RAM; the PC-1403 (8 KB) and the
+other models of the family have too little. On the PC-1460 a few steps differ: see [PC-1460](#pc-1460) at the end.
 
 **This replaces the program in the PC-1403H's memory.** Save anything you want to keep first.
 
@@ -89,3 +89,32 @@ identical to dumps/pc1403h/introm.bin (the reference PC-1403H dump)
   the recording, so you can listen to the spot.
 - **All blocks pass but the file differs:** that would be a different ROM version, which is interesting. Record that
   part a second time; if both recordings give the same bytes, please report it.
+
+## PC-1460
+
+No dump of the PC-1460 exists yet; `romsum` showed that its internal ROM and all four banks differ from the PC-1403's.
+The dumper is the same copier, run by its own program [`dumper/dumper-pc1460.bas`](dumper/dumper-pc1460.bas). The
+steps above apply, with these differences:
+
+- **RAM:** a 32 KB card (CE-2H32M or equal). With it, `MEM` after `NEW` should show about 31 thousand bytes; if it
+  shows much less, stop: the program and the buffer would not fit.
+- **First check that `CSAVE M` exists**, which no PC-1460 manual mentions (the PC-1403's does not either). In RUN mode
+  type `CSAVE M 34048,34049` and press ENTER with nothing connected: an ERROR means the PC-1460 has no `CSAVE M`, and
+  the dumper cannot save its parts that way; please report it. Otherwise press BRK to stop the save.
+- **Load:** `CLOAD` on the PC-1460, then on the computer `sde put -d pc1403 dumper/dumper-pc1460.bas` (sde from
+  <https://github.com/tinue/Sharp-Data-Exchange/releases>, as for `romsum`).
+- **Parts:** the program asks `PART 1-5?`: `1` for the internal ROM, `2`, `3`, `4`, `5` for the banks 00, 01, 02,
+  03 (the numbering of `romsum` on the PC-1460). The `CSAVE M` commands it shows are the same as on the PC-1403H.
+- **Decode** with the PC-1460 part names:
+
+  ```sh
+  dumper/decode.sh 1.wav pc1460-introm
+  dumper/decode.sh 2.wav pc1460-bank00
+  dumper/decode.sh 3.wav pc1460-bank01
+  dumper/decode.sh 4.wav pc1460-bank02
+  dumper/decode.sh 5.wav pc1460-bank03
+  ```
+
+  The files go to `dumper/out/pc1460/`. There is no reference dump to compare with; instead each part's CRC-32 is
+  compared with the value `romsum` showed on a PC-1460 (`IN 01E2D18F`, `00 A14FF291`, `01 5DD5597C`,
+  `02 5349BABD`, `03 8A16197B`). All blocks passing and the same CRC-32 means the part is read correctly.

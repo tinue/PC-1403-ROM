@@ -52,16 +52,17 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | `dumps/pc1421/bas-1421.rom` | its BASIC ROM with the financial functions, 8000–FFFF (32 KB) |
 | `disasm/pc1403h/*.asm` | annotated, reassemblable disassemblies of the five dumps (SC61 dialect); see [`disasm/README.md`](disasm/README.md) for contents and how to reassemble |
 | `dumper/romcopy.s` | SC61860 assembly source of the copier (SC61 dialect; load address 8400, entry 8406) |
-| `dumper/romcopy.bin`, `.lst` | the assembled copier (70 bytes) and its listing |
-| `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the machine |
-| `dumper/make_loader.py` | makes `dumper.bas` from `romcopy.bin` |
+| `dumper/romcopy.bin`, `.lst` | the assembled copier (76 bytes) and its listing |
+| `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the PC-1403H |
+| `dumper/dumper-pc1460.bas` | the same for the PC-1460 with a 32 KB card (parts 1–5: internal ROM, banks 00–03) |
+| `dumper/make_loader.py` | makes both programs from `romcopy.bin` |
 | `dumper/sharpdec.py`, `decode.sh` | tape decoder: recording → binary, with every block checksum checked |
 | `romsum/` | the ROM check: programs for the PC-1403, PC-1403H, PC-1460, PC-1401/1402 and PC-1421 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
 
 The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h` and `pc1401` drivers.
 MAME has no PC-1421 set; its CPU ROM is named after its mask, its BASIC ROM keeps PockEmul's name.
 
-Want to dump the ROM of your own PC-1403H? Follow [`DUMPING.md`](DUMPING.md).
+Want to dump the ROM of your own PC-1403H, or of a PC-1460 with a 32 KB card? Follow [`DUMPING.md`](DUMPING.md).
 
 Only want to know whether your PC-1403, PC-1403H, PC-1401, PC-1402 or PC-1421 has the known ROM, or what is in your PC-1460? [`romsum/`](romsum/README.md)
 checks it on the machine in a few minutes, with one program loaded from the computer.
@@ -103,8 +104,9 @@ The user's side, step by step, is in [`DUMPING.md`](DUMPING.md). Here is how it 
 The internal ROM cannot be read with `PEEK` or any normal load; only `MVWP` (opcode 35, also called `DATA`) reaches it.
 The PC-1403's own ROM reads its constants that way (internal ROM 0779), and digihori dumped a PC-1470U with the same
 idea. `romcopy.s` copies one byte at a time with `MVWP` into a RAM buffer. The banked ROM becomes visible after writing
-the bank number (08–0B) to the latch at 3C00; the copier switches back to bank 0B before it returns, as BASIC's `CALL`
-requires.
+the bank number (08–0B; on the PC-1460 00–03) to the latch at 3C00. Before it returns, the copier writes back the
+value it read from the latch at the start, as BASIC's `CALL` requires: 0B on the PC-1403H, 03 on the PC-1460, which
+hangs if 0B is written instead. (The PC-1403H dump was made with an earlier version that wrote a fixed 0B.)
 
 Memory use on the PC-1403H: `CLOAD` puts `dumper.bas` at 8030–8221, the copier sits at 8400 (6-byte parameter block,
 then the code), the buffer at 8500–C4FF (16 KB), below the BASIC variables at the top of RAM. `dumper.bas` contains no
@@ -129,7 +131,9 @@ time in the recording. pcwav (from Pokecom GO Plus) found no header in the real 
 The dumper was tested in MAME's `pc1403h` before it ran on the real machine: `dumper.bas` typed in key by key gives
 the same bytes in RAM as `bas2img`'s image of it (so a `CLOAD` gives the same program), and `RUN` copies all five parts
 byte for byte. The test belongs to the maintainer's ROM analysis work and is kept there, not here. The tape step
-cannot be tested in MAME (no cassette device).
+cannot be tested in MAME (no cassette device). The current version (latch written back as read, and the PC-1460
+program) was tested the same way on Calc-U-1403's PC-1403H: both programs copy all five parts byte for byte and leave
+the latch as BASIC had it; `decode.sh` was checked on a tape WAV made by sde. It has not run on a real machine yet.
 
 ### Hardware notes
 
@@ -138,8 +142,8 @@ cannot be tested in MAME (no cassette device).
 - The tape level was about ±0.2 of full scale, which is plenty. A clean line matters more: the first recording had about
   11 clicks per second at up to ±0.8, which corrupt bits. Likely causes are a TS/TRS plug in a 4-pole headset jack, the
   jack's microphone bias voltage, a loose plug or a ground loop through a charger.
-- **Other models:** the dumper needs the PC-1403H's 32 KB of RAM (buffer 8500–C4FF). The PC-1403 has 8 KB at E000–FFFF
-  and other members of the family less still, so they would need a version that copies and saves in smaller pieces;
+- **Other models:** the dumper needs 32 KB of RAM (buffer 8500–C4FF): the PC-1403H, or the PC-1460 with a 32 KB card.
+  The PC-1403 has 8 KB at E000–FFFF and other members of the family less still, so they would need a version that copies and saves in smaller pieces;
   not written yet.
 
 ## Copyright
