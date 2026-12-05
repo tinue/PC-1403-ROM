@@ -1,0 +1,135 @@
+# romsum: does your pocket computer have the known ROM?
+
+`romsum` is a small program for your Sharp pocket computer. It reads the machine's ROM, computes a checksum of each
+part and compares it with the ROM images known from MAME and PockEmul. You load it once from your computer and read
+the answer off the display: no recording, no decoding, a few minutes in all.
+
+If every part says `OK`, your machine holds exactly the same ROM. If a part says `DIFF`, your machine has a ROM
+version that is not known yet, which is the interesting case.
+
+## Which program
+
+The model name is printed on the front of the machine.
+
+| Your machine | Program | Parts it checks | Takes about |
+|---|---|---|---|
+| PC-1403H | [`romsum-pc1403h.tap`](romsum-pc1403h.tap) | `IN` (inside the CPU), `08`, `09`, `0A`, `0B` (the four banks of the BASIC ROM) | 1½ minutes |
+| PC-1401 or PC-1402 | [`romsum-pc1401.tap`](romsum-pc1401.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
+| PC-1421 | [`romsum-pc1421.tap`](romsum-pc1421.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
+
+The plain PC-1403 (without H) is not supported yet: it has too little memory for this program.
+
+## What you need
+
+- The pocket computer and a **CE-126P** (the printer with the cassette interface).
+- A cable from your computer's **headphone output** to the CE-126P's **EAR** socket (the one that normally goes to
+  the cassette recorder's earphone output).
+- **sde** (Sharp Data Exchange) on your computer: download it for macOS, Windows or Linux from
+  <https://github.com/tinue/Sharp-Data-Exchange/releases> (the latest release; on a Mac the `.pkg` installs it).
+- The program for your machine from the table above (on GitHub: open the file, then "Download raw file").
+
+**Loading the program replaces the program in the pocket computer's memory.** Save anything you want to keep first.
+
+## Load it
+
+1. On your computer, once: run
+
+   ```
+   sde config
+   ```
+
+   It asks a few questions; the one that matters here is the audio output: pick the one the cable is plugged into.
+2. Connect the pocket computer to the CE-126P and switch both on. On the pocket computer type `CLOAD` and press
+   ENTER.
+3. On your computer, run (with the name of your program):
+
+   ```
+   sde put romsum-pc1403h.tap
+   ```
+
+   The program plays as a tape for about a minute. When the pocket computer shows its prompt again, the program is
+   loaded. If nothing happens or it shows an error, turn the computer's volume up (to about the maximum) and start
+   again at step 2.
+
+## Run it
+
+1. Put the pocket computer in RUN mode (the BASIC key switches between RUN and PRO), type `RUN` and press ENTER.
+2. Wait. The PC-1401, PC-1402 and PC-1421 first show `LOADING` for about two minutes while they unpack the program;
+   the left half of the display shows a jumble meanwhile, that is normal. Then each machine shows `PART IN` while it
+   checks the first part.
+3. The first result appears, for example:
+
+   ```
+   IN 588C500B OK
+   ```
+
+   That is the part, its checksum and `OK` (same as the known ROM) or `DIFF` (different). Write the line down and
+   press ENTER for the next part. Each part takes between 15 and 45 seconds.
+4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421: `BLOCKS 0,8?`).
+   - **Every part said `OK`:** you are done. Press BRK (the ON key).
+   - **A part said `DIFF`:** type the number of that part and press ENTER: `0` for `IN`, `8` for `08` or `80`, and
+     on the PC-1403H `9`, `10`, `11` for `09`, `0A`, `0B`. It shows lines like `40 1A2B 44 3C4D 48 5E6F`. Write each
+     line down and press ENTER for the next; it asks again when that part is finished. Do this for every `DIFF`
+     part, then press BRK.
+
+If the program shows `CHECKSUM ERROR`, it did not load correctly: load it again.
+
+The results on our machines, as they appear with the known ROM:
+
+| Machine | Lines |
+|---|---|
+| PC-1403H | `IN 588C500B OK`, `08 1FA65140 OK`, `09 4A7DA6AB OK`, `0A 9925174F OK`, `0B FA5DF9EC OK` |
+| PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
+| PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
+
+## What to send back
+
+Send your result the way you were asked to. Please give:
+
+- the model (e.g. PC-1401),
+- every part line exactly as shown (e.g. `IN 44BEE438 OK`),
+- for every `DIFF` part, the block lines you wrote down,
+- if you are comfortable with it: the serial number from the label on the back of the machine. It helps to tell
+  which machines were built with which ROM. Your result is just as welcome without it.
+
+For example:
+
+```
+PC-1401, serial 47146648
+IN 44BEE438 OK
+80 69B9D587 OK
+```
+
+A `DIFF` on a PC-1401 is especially welcome: an early version of the PC-1401 had a different ROM, of which no copy is
+known.
+
+## How it works
+
+`romsum` reads each part of the ROM 16 bytes at a time with `MVWP`, the only instruction that reaches the ROM inside
+the CPU, and computes:
+
+- per part the **CRC-32** (the zlib/PKZIP CRC, the same value MAME lists for the ROM file). A different ROM gives the
+  same CRC-32 only with a probability of 1 in 4 billion; any one changed byte always changes it.
+- per 1 KB block a **16-bit sum** (s1 := s1 + byte, s2 := s2 + s1, both modulo 256; shown as s2·256 + s1). It only
+  shows *where* a part differs from the known ROM.
+
+The SC61860 has no XOR instruction; the CRC uses x XOR y = (x OR y) − (x AND y) and tables built when the program
+starts. The machine code is part of the BASIC program, which writes it into memory, checks it and calls it once per
+part.
+
+| File | What it is |
+|---|---|
+| `romsum-<model>.tap` | the program as a tape image for `sde put` |
+| `romsum-<model>.bas` | the same program as text. Without a CE-126P it can be typed in: PRO mode, `NEW`, then every line |
+| `romsum.s` | the SC61860 assembly source of the machine code, the same for every machine (SC61 assembler; see [`../disasm/README.md`](../disasm/README.md)) |
+| `romsum-<model>.lst` | the assembly listing of each machine's build: the source with that machine's addresses |
+
+| Machine | BASIC program from | Machine code | Tables | Results |
+|---|---|---|---|---|
+| PC-1403H | 8030 | 9000 | 9801–9C03 | 9F00–9FA3 |
+| PC-1401 (PC-1402) | 3800 (2000) | 3F71 | 4101–4503 | 4504–455B |
+| PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B |
+
+Before they were published, the programs were run in emulators: the PC-1403H version on Calc-U-1403, the others on
+MAME (typed in key by key, run, and every line on the display compared with the values computed on a computer), and
+on a real PC-1403H, PC-1401 and PC-1402.

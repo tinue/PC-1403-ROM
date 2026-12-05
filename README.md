@@ -41,10 +41,14 @@ disassembly of every dump.
 | `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the machine |
 | `dumper/make_loader.py` | makes `dumper.bas` from `romcopy.bin` |
 | `dumper/sharpdec.py`, `decode.sh` | tape decoder: recording → binary, with every block checksum checked |
+| `romsum/` | the ROM check: programs for the PC-1403H, PC-1401/1402 and PC-1421 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
 
 The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h` driver.
 
 Want to dump the ROM of your own PC-1403H? Follow [`DUMPING.md`](DUMPING.md).
+
+Only want to know whether your PC-1403H, PC-1401, PC-1402 or PC-1421 has the known ROM? [`romsum/`](romsum/README.md)
+checks it on the machine in a few minutes, with one program loaded from the computer.
 
 ## Verification
 
@@ -117,5 +121,5 @@ cannot be tested in MAME (no cassette device).
 
 ## Copyright
 
-The ROM contents are Sharp Corporation's firmware; they are here for preservation and for emulation. The dumper and
-decoder are by Martin Erzberger.
+The ROM contents are Sharp Corporation's firmware; they are here for preservation and for emulation. The dumper,
+decoder and ROM check are by Martin Erzberger.
