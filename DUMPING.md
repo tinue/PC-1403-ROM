@@ -26,15 +26,16 @@ line input, and the computer on battery, avoid most of them.
 
 The program is [`dumper/dumper.bas`](dumper/dumper.bas), 13 lines. Either send it by tape or type it in.
 
-**By tape:** turn it into a WAV with PocketTools and play it:
+**By tape:** with **sde** (Sharp Data Exchange: download it for macOS, Windows or Linux from
+<https://github.com/tinue/Sharp-Data-Exchange/releases>; run `sde config` once and pick the audio output the cable is
+plugged into). On the PC-1403H type `CLOAD` and press ENTER, then on the computer:
 
 ```sh
-cd dumper
-bas2img -p 1403 dumper.bas
-bin2wav -p 1403 dumper.img
+sde put -d pc1403 dumper/dumper.bas
 ```
 
-On the PC-1403H type `CLOAD` and press ENTER, then play `dumper.wav` on the computer.
+sde tokenizes the program and plays it as a tape. When the PC-1403H shows its prompt again, the program is loaded; if
+it shows an error, turn the computer's volume up and start again.
 
 **By hand:** switch to PRO mode (BASIC key) and type the 13 lines from `dumper.bas`, each followed by ENTER.
 
@@ -98,11 +99,8 @@ steps above apply, with these differences:
 
 - **RAM:** a 32 KB card (CE-2H32M or equal). With it, `MEM` after `NEW` should show about 31 thousand bytes; if it
   shows much less, stop: the program and the buffer would not fit.
-- **First check that `CSAVE M` exists**, which no PC-1460 manual mentions (the PC-1403's does not either). In RUN mode
-  type `CSAVE M 34048,34049` and press ENTER with nothing connected: an ERROR means the PC-1460 has no `CSAVE M`, and
-  the dumper cannot save its parts that way; please report it. Otherwise press BRK to stop the save.
-- **Load:** `CLOAD` on the PC-1460, then on the computer `sde put -d pc1403 dumper/dumper-pc1460.bas` (sde from
-  <https://github.com/tinue/Sharp-Data-Exchange/releases>, as for `romsum`).
+- **`CSAVE M`:** the PC-1460 has it, though its manual does not mention it (the PC-1403's does not either).
+- **Load:** `CLOAD` on the PC-1460, then on the computer `sde put -d pc1403 dumper/dumper-pc1460.bas`.
 - **Parts:** the program asks `PART 1-5?`: `1` for the internal ROM, `2`, `3`, `4`, `5` for the banks 00, 01, 02,
   03 (the numbering of `romsum` on the PC-1460). The `CSAVE M` commands it shows are the same as on the PC-1403H.
 - **Decode** with the PC-1460 part names:
