@@ -14,10 +14,9 @@ The model name is printed on the front of the machine.
 | Your machine | Program | Parts it checks | Takes about |
 |---|---|---|---|
 | PC-1403H | [`romsum-pc1403h.tap`](romsum-pc1403h.tap) | `IN` (inside the CPU), `08`, `09`, `0A`, `0B` (the four banks of the BASIC ROM) | 1½ minutes |
+| PC-1403 (without H) | [`romsum-pc1403.tap`](romsum-pc1403.tap) | as the PC-1403H: `IN`, `08`, `09`, `0A`, `0B` | 1½ minutes |
 | PC-1401 or PC-1402 | [`romsum-pc1401.tap`](romsum-pc1401.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
 | PC-1421 | [`romsum-pc1421.tap`](romsum-pc1421.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
-
-The plain PC-1403 (without H) is not supported yet: it has too little memory for this program.
 
 ## What you need
 
@@ -68,9 +67,9 @@ The plain PC-1403 (without H) is not supported yet: it has too little memory for
 4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421: `BLOCKS 0,8?`).
    - **Every part said `OK`:** you are done. Press BRK (the ON key).
    - **A part said `DIFF`:** type the number of that part and press ENTER: `0` for `IN`, `8` for `08` or `80`, and
-     on the PC-1403H `9`, `10`, `11` for `09`, `0A`, `0B`. It shows lines like `40 1A2B 44 3C4D 48 5E6F`. Write each
-     line down and press ENTER for the next; it asks again when that part is finished. Do this for every `DIFF`
-     part, then press BRK.
+     on the PC-1403 and PC-1403H `9`, `10`, `11` for `09`, `0A`, `0B`. It shows lines like
+     `40 1A2B 44 3C4D 48 5E6F`. Write each line down and press ENTER for the next; it asks again when that part is
+     finished. Do this for every `DIFF` part, then press BRK.
 
 If the program shows `CHECKSUM ERROR`, it did not load correctly: load it again.
 
@@ -78,7 +77,7 @@ The results on our machines, as they appear with the known ROM:
 
 | Machine | Lines |
 |---|---|
-| PC-1403H | `IN 588C500B OK`, `08 1FA65140 OK`, `09 4A7DA6AB OK`, `0A 9925174F OK`, `0B FA5DF9EC OK` |
+| PC-1403, PC-1403H | `IN 588C500B OK`, `08 1FA65140 OK`, `09 4A7DA6AB OK`, `0A 9925174F OK`, `0B FA5DF9EC OK` |
 | PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
 | PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
 
@@ -127,9 +126,10 @@ part.
 | Machine | BASIC program from | Machine code | Tables | Results |
 |---|---|---|---|---|
 | PC-1403H | 8030 | 9000 | 9801–9C03 | 9F00–9FA3 |
+| PC-1403 | E030 | F475 | F601–FA03 | FA04–FAA7 |
 | PC-1401 (PC-1402) | 3800 (2000) | 3F71 | 4101–4503 | 4504–455B |
 | PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B |
 
-Before they were published, the programs were run in emulators: the PC-1403H version on Calc-U-1403, the others on
-MAME (typed in key by key, run, and every line on the display compared with the values computed on a computer), and
-on a real PC-1403H, PC-1401 and PC-1402.
+Before they were published, the programs were run in emulators: the PC-1403H and PC-1403 versions on Calc-U-1403,
+the others on MAME (typed in key by key, run, and every line on the display compared with the values computed on a
+computer), and on a real PC-1403H, PC-1401 and PC-1402. The PC-1403 version has not run on a real PC-1403 yet.
