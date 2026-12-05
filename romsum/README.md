@@ -83,7 +83,7 @@ The results on our machines, as they appear with the known ROM:
 | PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
 | PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
 
-The PC-1460 is different: its ROM is being dumped (`../dumps/pc1460/`). Christian Becker's PC-1460 (serial
+The PC-1460 is different: its ROM was dumped from one machine (`../dumps/pc1460/`), not yet in MAME or PockEmul. Christian Becker's PC-1460 (serial
 67009775) showed `IN 01E2D18F OK`, `00 A14FF291`, `01 5DD5597C`, `02 5349BABD`, `03 8A16197B`; the program compares
 `IN` with that value and shows the banks without `OK` or `DIFF`. If your PC-1460 shows other values, please send them, with the block lines of the parts that differ.
 

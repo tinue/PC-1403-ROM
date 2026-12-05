@@ -25,7 +25,7 @@ disassembly of every dump.
 | **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Complete (all 5 files), dumped here |
 | **PC-1401, PC-1402** | SC61860A08 | [`dumps/pc1401/`](dumps/pc1401) | Complete (2 files), from PockEmul, identical to MAME's `pc1401`; checked with `romsum` on a PC-1401 and a PC-1402 |
 | **PC-1421** | SC61860A12 | [`dumps/pc1421/`](dumps/pc1421) | Complete (2 files), from PockEmul (not in MAME); its check on a real PC-1421 is pending |
-| **PC-1460** | SC61860 (mask not read) | [`dumps/pc1460/`](dumps/pc1460) | In progress: internal ROM dumped here; the four banks to come. No other copy is known |
+| **PC-1460** | SC61860 (mask not read) | [`dumps/pc1460/`](dumps/pc1460) | Complete (all 5 files), dumped here from Christian Becker's machine. No other copy is known |
 
 The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `FACT`); no dump of the first version
 (`FAC`) is known. The PC-1402 has the PC-1401's ROM and only more RAM, so it has no directory of its own.
@@ -37,7 +37,7 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | PC-1403H | PC-1403H with CE-126P | 87004083 | dumped | 2026-11-28 |
 | PC-1401/1402 | PC-1401 | 47146648 | `romsum`: identical | 2026-12-05 |
 | PC-1401/1402 | PC-1402 | …05829X (sticker barely legible) | `romsum`: identical | 2026-12-05 |
-| PC-1460 | PC-1460 of Christian Becker | 67009775 | `romsum`: checksums of all five parts, none known before; dumped: internal ROM (`dumps/pc1460/`), CRC-32 as romsum's | 2026-12-05 |
+| PC-1460 | PC-1460 of Christian Becker | 67009775 | `romsum`: checksums of all five parts, none known before; dumped: all five parts (`dumps/pc1460/`), each CRC-32 as romsum's | 2026-12-05 |
 
 ## Contents
 
@@ -52,7 +52,8 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | `dumps/pc1401/sc613256.d30` | their BASIC ROM (SC613256), 8000–FFFF (32 KB) |
 | `dumps/pc1421/sc61860.a12` | SC61860A12 internal ROM of the PC-1421, 0000–1FFF (8 KB) |
 | `dumps/pc1421/bas-1421.rom` | its BASIC ROM with the financial functions, 8000–FFFF (32 KB) |
-| `dumps/pc1460/introm.bin` | internal ROM of the PC-1460, 0000–1FFF (8 KB); banks `extrom00.bin` … `extrom03.bin` (latch 3C00 := 00 … 03) to come |
+| `dumps/pc1460/introm.bin` | internal ROM of the PC-1460, 0000–1FFF (8 KB) |
+| `dumps/pc1460/extrom00.bin` … `extrom03.bin` | its BASIC ROM banks 00–03 (latch 3C00 := 00 … 03), 4000–7FFF (16 KB each); BASIC's `CALL` handler runs in 03 |
 | `disasm/pc1403h/*.asm` | annotated, reassemblable disassemblies of the five dumps (SC61 dialect); see [`disasm/README.md`](disasm/README.md) for contents and how to reassemble |
 | `dumper/romcopy.s` | SC61860 assembly source of the copier (SC61 dialect; load address 8400, entry 8406) |
 | `dumper/romcopy.bin`, `.lst` | the assembled copier (76 bytes) and its listing |
