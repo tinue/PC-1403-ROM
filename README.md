@@ -1,10 +1,14 @@
-# Sharp PC-1403H ROM dumps
+# Sharp PC-1403H, PC-1401/1402 and PC-1421 ROM dumps
 
 This repository contains a dump of the complete ROM of the Sharp PC-1403H — the SC61860A31 CPU's internal ROM
 (0000–1FFF, 8 KB) and the four 16 KB banks of the BASIC ROM (4000–7FFF) — plus the tools used to produce it. Everything
-here was read from our own machine with nothing but the computer itself and a CE-126P printer/cassette interface: a BASIC
-program copies one part of the ROM into RAM, `CSAVE M` sends it out as a tape signal, and a decoder on the PC turns the
-recording back into a file.
+of the PC-1403H was read from our own machine with nothing but the computer itself and a CE-126P printer/cassette
+interface: a BASIC program copies one part of the ROM into RAM, `CSAVE M` sends it out as a tape signal, and a decoder on
+the PC turns the recording back into a file.
+
+Next to it are the ROMs of the PC-1401 generation: the PC-1401 (the PC-1402 has the same ROM) and the PC-1421. They
+were not dumped here: the images are PockEmul's, and the ROM check in [`romsum/`](romsum/README.md) compares a real
+machine with them (see [ROM versions](#rom-version)).
 
 The ROM was dumped with the dumper in this project. The dump is byte-identical to the PC-1403 ROM set that circulates
 in MAME and PockEmul (MAME runs the PC-1403H on the PC-1403 set). That settles that the PC-1403H has the PC-1403 ROM;
@@ -18,13 +22,20 @@ disassembly of every dump.
 
 | Model | CPU | Directory | Status |
 |---|---|---|---|
-| **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Complete (all 5 files) |
+| **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Complete (all 5 files), dumped here |
+| **PC-1401, PC-1402** | SC61860A08 | [`dumps/pc1401/`](dumps/pc1401) | Complete (2 files), from PockEmul, identical to MAME's `pc1401`; checked with `romsum` on a PC-1401 and a PC-1402 |
+| **PC-1421** | SC61860A12 | [`dumps/pc1421/`](dumps/pc1421) | Complete (2 files), from PockEmul (not in MAME); its check on a real PC-1421 is pending |
+
+The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `FACT`); no dump of the first version
+(`FAC`) is known. The PC-1402 has the PC-1401's ROM and only more RAM, so it has no directory of its own.
 
 ### Source machine
 
-| ROM | Machine | Serial | Dumped |
-|---|---|---|---|
-| PC-1403H | PC-1403H with CE-126P | 87004083 | 2026-11-28 |
+| ROM | Machine | Serial | How | Date |
+|---|---|---|---|---|
+| PC-1403H | PC-1403H with CE-126P | 87004083 | dumped | 2026-11-28 |
+| PC-1401/1402 | PC-1401 | 47146648 | `romsum`: identical | 2026-12-05 |
+| PC-1401/1402 | PC-1402 | …05829X (sticker barely legible) | `romsum`: identical | 2026-12-05 |
 
 ## Contents
 
@@ -35,6 +46,10 @@ disassembly of every dump.
 | `dumps/pc1403h/extrom09.bin` | bank 09 |
 | `dumps/pc1403h/extrom0a.bin` | bank 0A |
 | `dumps/pc1403h/extrom0b.bin` | bank 0B (the bank BASIC normally runs in) |
+| `dumps/pc1401/sc61860.a08` | SC61860A08 internal ROM of the PC-1401 and PC-1402, 0000–1FFF (8 KB) |
+| `dumps/pc1401/sc613256.d30` | their BASIC ROM (SC613256), 8000–FFFF (32 KB) |
+| `dumps/pc1421/sc61860.a12` | SC61860A12 internal ROM of the PC-1421, 0000–1FFF (8 KB) |
+| `dumps/pc1421/bas-1421.rom` | its BASIC ROM with the financial functions, 8000–FFFF (32 KB) |
 | `disasm/pc1403h/*.asm` | annotated, reassemblable disassemblies of the five dumps (SC61 dialect); see [`disasm/README.md`](disasm/README.md) for contents and how to reassemble |
 | `dumper/romcopy.s` | SC61860 assembly source of the copier (SC61 dialect; load address 8400, entry 8406) |
 | `dumper/romcopy.bin`, `.lst` | the assembled copier (70 bytes) and its listing |
@@ -43,7 +58,8 @@ disassembly of every dump.
 | `dumper/sharpdec.py`, `decode.sh` | tape decoder: recording → binary, with every block checksum checked |
 | `romsum/` | the ROM check: programs for the PC-1403H, PC-1401/1402 and PC-1421 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
 
-The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h` driver.
+The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h` and `pc1401` drivers.
+MAME has no PC-1421 set; its CPU ROM is named after its mask, its BASIC ROM keeps PockEmul's name.
 
 Want to dump the ROM of your own PC-1403H? Follow [`DUMPING.md`](DUMPING.md).
 
@@ -61,8 +77,15 @@ Hashes of the dumps:
 | `extrom09.bin` | 16384 | `4a7da6ab` | `a0f6db4f046ee08f1d2d98b60b6d0d79` | `b50fe8a4ca821244c119147b3ff04cee0fd6ad5c` |
 | `extrom0a.bin` | 16384 | `9925174f` | `c159568f047dfb8db9c7c3ce34dc6c79` | `793a79142cd170ed7ac3f7ecb1b6e6f92c8fa4e0` |
 | `extrom0b.bin` | 16384 | `fa5df9ec` | `2cdb5ac63c5acb01b57b750ad4a9bd25` | `6ff62c215f510a3a652d61823f54cd4018d6a771` |
+| `pc1401/sc61860.a08` | 8192 | `44bee438` | `7c90426e332cdd788b90eb9e34f51769` | `c5106bc8d848be1b49494ace30a26eeb1cc5e504` |
+| `pc1401/sc613256.d30` | 32768 | `69b9d587` | `2ab81b0c528eac2edcb74ae1265b06e2` | `fa0602e7dfee548546f801fb4cca7d73da2d8f18` |
+| `pc1421/sc61860.a12` | 8192 | `1dd08b74` | `7e64deec6ce068a516cb88b6d883b19a` | `2a39e940129a24833c47e9729906222bccb7fda4` |
+| `pc1421/bas-1421.rom` | 32768 | `07db697e` | `bc32962825e4fce882eeeefdf3d5bced` | `60189cec0fafff032b3dc34dce33c435bdce2992` |
 
-The checks made during the dump:
+The PC-1401 and PC-1421 images come from the PockEmul resources (GitHub mirror `matsumo/PockEmul`, `resources/pc1401/`
+and `resources/pc1421/`); PockEmul's author reported dumping the PC-1421 himself.
+
+The checks made during the PC-1403H dump:
 
 - Every part passed all tape checksums: name, header and one checksum per 120 data bytes (69 blocks for the internal
   ROM, 137 per bank).
@@ -71,7 +94,7 @@ The checks made during the dump:
   PockEmul, which was read from other machines by other people.
 - Before it ran on the real machine, the dumper was tested in MAME (see below): it copies all five parts byte for byte.
 
-## How the dump was made
+## How the PC-1403H dump was made
 
 The user's side, step by step, is in [`DUMPING.md`](DUMPING.md). Here is how it works.
 
