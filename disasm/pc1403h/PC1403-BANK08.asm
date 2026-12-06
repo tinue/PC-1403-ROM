@@ -2,276 +2,276 @@
 ; Image: dumps/pc1403h/extrom08.bin  (16384 bytes at 4000), MD5 6d5a89e8c84af6db69266bee8ce7d66f
 ; Assembler: SC61 cross assembler (disasm/tools/build-sc61.sh): sc61 <file> /b
 
-X010C            EQU $010C
-X010F            EQU $010F
-X011B            EQU $011B
-X011E            EQU $011E
-X012F            EQU $012F
-X0143            EQU $0143
+MANT_SHR_W       EQU $010C   ; in PC1403-INTROM
+MANT_SHR_X       EQU $010F   ; in PC1403-INTROM
+MANT_SHL_W       EQU $011B   ; in PC1403-INTROM
+MANT_SHL_X       EQU $011E   ; in PC1403-INTROM
+MANT_ZERO_X      EQU $012F   ; in PC1403-INTROM
+CLR_Y            EQU $0143   ; in PC1403-INTROM
 X0146            EQU $0146
-X014F            EQU $014F
+CLR_X            EQU $014F   ; in PC1403-INTROM
 X0152            EQU $0152
-X0159            EQU $0159
-X015F            EQU $015F
-X0169            EQU $0169
+CLRMANT_Y        EQU $0159   ; in PC1403-INTROM
+CLRMANT_X        EQU $015F   ; in PC1403-INTROM
+ONE_Y            EQU $0169   ; in PC1403-INTROM
 X016C            EQU $016C
-X0176            EQU $0176
-X017E            EQU $017E
-X0181            EQU $0181
-X0188            EQU $0188
-X018B            EQU $018B
-X01B0            EQU $01B0
-X01BC            EQU $01BC
-X01CA            EQU $01CA
-X01D8            EQU $01D8
+EXP_INC_X        EQU $0176   ; in PC1403-INTROM
+EXP_DEC_Y        EQU $017E   ; in PC1403-INTROM
+EXP_DEC_X        EQU $0181   ; in PC1403-INTROM
+EXP_CLR_Y        EQU $0188   ; in PC1403-INTROM
+EXP_CLR_X        EQU $018B   ; in PC1403-INTROM
+MV_Y_TO_W        EQU $01B0   ; in PC1403-INTROM
+MV_W_TO_Y        EQU $01BC   ; in PC1403-INTROM
+MV_Y_TO_X        EQU $01CA   ; in PC1403-INTROM
+MV_W_TO_X        EQU $01D8   ; in PC1403-INTROM
 X01E1            EQU $01E1
-X01E6            EQU $01E6
-X01F2            EQU $01F2
-X0203            EQU $0203
-X020F            EQU $020F
+MV_X_TO_Y        EQU $01E6   ; in PC1403-INTROM
+MV_Z_TO_X        EQU $01F2   ; in PC1403-INTROM
+MV_X_TO_Z        EQU $0203   ; in PC1403-INTROM
+MV_X_TO_W        EQU $020F   ; in PC1403-INTROM
 X0218            EQU $0218
-X021F            EQU $021F
-X0239            EQU $0239
-X0246            EQU $0246
-X0254            EQU $0254
-X025E            EQU $025E
-X0268            EQU $0268
-X0272            EQU $0272
-X0286            EQU $0286
-X0297            EQU $0297
-X02AA            EQU $02AA
-X02BC            EQU $02BC
-X02CE            EQU $02CE
-X02DD            EQU $02DD
-X02F5            EQU $02F5
-X0300            EQU $0300
-X0323            EQU $0323
-X033C            EQU $033C
-X0355            EQU $0355
-X0379            EQU $0379
-X0398            EQU $0398
-X03A2            EQU $03A2
-X03A6            EQU $03A6
-X03AA            EQU $03AA
-X03AE            EQU $03AE
-X0400            EQU $0400
-X0405            EQU $0405
-X0414            EQU $0414
-X0419            EQU $0419
-X0438            EQU $0438
-X043D            EQU $043D
-X0442            EQU $0442
-X0447            EQU $0447
-X044C            EQU $044C
-X04B4            EQU $04B4
-X04B8            EQU $04B8
-X04BA            EQU $04BA
-X04F5            EQU $04F5
-X05C1            EQU $05C1
-X05C5            EQU $05C5
-X0605            EQU $0605
-X060C            EQU $060C
-X061A            EQU $061A
-X0624            EQU $0624
-X065C            EQU $065C
-X0662            EQU $0662
-X069D            EQU $069D
-X06BB            EQU $06BB
-X06DD            EQU $06DD
-X06EF            EQU $06EF
-X06F7            EQU $06F7
-X06FC            EQU $06FC
-X074A            EQU $074A
-X0754            EQU $0754
-X077E            EQU $077E
-X0790            EQU $0790
-X082A            EQU $082A
-X082E            EQU $082E
-X0832            EQU $0832
-X083A            EQU $083A
-X083E            EQU $083E
-X0844            EQU $0844
-X0848            EQU $0848
-X084E            EQU $084E
-X0854            EQU $0854
-X085E            EQU $085E
-X0864            EQU $0864
-X086C            EQU $086C
-X0870            EQU $0870
-X0874            EQU $0874
-X087D            EQU $087D
-X0893            EQU $0893
-X0897            EQU $0897
-X089D            EQU $089D
-X08A1            EQU $08A1
-X08A7            EQU $08A7
-X08B3            EQU $08B3
-X08B7            EQU $08B7
-X08C3            EQU $08C3
-X08E0            EQU $08E0
-X0922            EQU $0922
-X0933            EQU $0933
-X0938            EQU $0938
-X0984            EQU $0984
-X0989            EQU $0989
-X098D            EQU $098D
-X09BF            EQU $09BF
-X09C4            EQU $09C4
-X09CA            EQU $09CA
-X0AD3            EQU $0AD3
-X0AE0            EQU $0AE0
-X0B28            EQU $0B28
-X0B31            EQU $0B31
-X0B5B            EQU $0B5B
-X0B7A            EQU $0B7A
-X0B7C            EQU $0B7C
-X0B89            EQU $0B89
-X0B94            EQU $0B94
-X0BA3            EQU $0BA3
-X0BD4            EQU $0BD4
-X0BE3            EQU $0BE3
-X0BEE            EQU $0BEE
-X0C0F            EQU $0C0F
-X0C2B            EQU $0C2B
-X0C38            EQU $0C38
-X0C49            EQU $0C49
-X0D4A            EQU $0D4A
-X0D4F            EQU $0D4F
-X0D60            EQU $0D60
-X0D77            EQU $0D77
-X0D7B            EQU $0D7B
-X0D7F            EQU $0D7F
-X0D83            EQU $0D83
-X0D87            EQU $0D87
-X0D93            EQU $0D93
-X0DB4            EQU $0DB4
-X0DB9            EQU $0DB9
-X0DBE            EQU $0DBE
-X0DC3            EQU $0DC3
-X0DC7            EQU $0DC7
-X0DD0            EQU $0DD0
-X0DD7            EQU $0DD7
-X0DDE            EQU $0DDE
-X0DF6            EQU $0DF6
-X0E01            EQU $0E01
-X0E0F            EQU $0E0F
-X0E22            EQU $0E22
-X0E4C            EQU $0E4C
-X0E50            EQU $0E50
-X0E68            EQU $0E68
-X0ECB            EQU $0ECB
-X0ED2            EQU $0ED2
-X0ED7            EQU $0ED7
-X0EE3            EQU $0EE3
-X0EE8            EQU $0EE8
-X0EED            EQU $0EED
-X0EF3            EQU $0EF3
-X0EF8            EQU $0EF8
-X0EFE            EQU $0EFE
-X0F03            EQU $0F03
-X0F59            EQU $0F59
-X0F5E            EQU $0F5E
-X0F63            EQU $0F63
-X0F7D            EQU $0F7D
-X0F96            EQU $0F96
-X0F9B            EQU $0F9B
-X0FA0            EQU $0FA0
-X0FA9            EQU $0FA9
-X0FB3            EQU $0FB3
-X0FBF            EQU $0FBF
-X0FCB            EQU $0FCB
-X0FD1            EQU $0FD1
-X0FD9            EQU $0FD9
-X0FE0            EQU $0FE0
-X0FE2            EQU $0FE2
-X1046            EQU $1046
-X1048            EQU $1048
-X107E            EQU $107E
-X1080            EQU $1080
-X10BE            EQU $10BE
-X10C2            EQU $10C2
-X10D3            EQU $10D3
-X10DF            EQU $10DF
-X10E8            EQU $10E8
-X10F8            EQU $10F8
-X1111            EQU $1111
-X113C            EQU $113C
-X11E0            EQU $11E0
-X11FB            EQU $11FB
-X1207            EQU $1207
-X123D            EQU $123D
-X124C            EQU $124C
-X125A            EQU $125A
+EXP_X_TO_W       EQU $021F   ; in PC1403-INTROM
+EXP_X_TO_Y       EQU $0239   ; in PC1403-INTROM
+MANT_X_TO_Y      EQU $0246   ; in PC1403-INTROM
+MANT_Y_TO_X      EQU $0254   ; in PC1403-INTROM
+MANT_Y_TO_Z      EQU $025E   ; in PC1403-INTROM
+MANT_X_TO_Z      EQU $0268   ; in PC1403-INTROM
+EX_X_Y_SGN       EQU $0272   ; in PC1403-INTROM
+SGN_SWAP_XZ      EQU $0286   ; in PC1403-INTROM
+EXP_NEG_Y        EQU $0297   ; in PC1403-INTROM
+EXPLO_SAVE       EQU $02AA   ; in PC1403-INTROM
+EXPLO_REST       EQU $02BC   ; in PC1403-INTROM
+ARITH_PRE        EQU $02CE   ; in PC1403-INTROM
+ARITH_PRE1       EQU $02DD   ; in PC1403-INTROM
+ARITH_POST       EQU $02F5   ; in PC1403-INTROM
+ARITH_POST1      EQU $0300   ; in PC1403-INTROM
+MANT_ADD_XY      EQU $0323   ; in PC1403-INTROM
+ROUND_X          EQU $033C   ; in PC1403-INTROM
+SGN_NEG_X        EQU $0355   ; in PC1403-INTROM
+SNAP_X           EQU $0379   ; in PC1403-INTROM
+LD_Y_BA          EQU $0398   ; in PC1403-INTROM
+LD_X_FEAF        EQU $03A2   ; in PC1403-INTROM
+LD_X_BA1         EQU $03A6   ; in PC1403-INTROM
+LD_Y_FEAF        EQU $03AA   ; in PC1403-INTROM
+LD_Y_BA1         EQU $03AE   ; in PC1403-INTROM
+FX_TO_3088       EQU $0400   ; in PC1403-INTROM
+FX_FROM_3088     EQU $0405   ; in PC1403-INTROM
+FX_TO_3080       EQU $0414   ; in PC1403-INTROM
+FX_FROM_3080     EQU $0419   ; in PC1403-INTROM
+FY_TO_3088       EQU $0438   ; in PC1403-INTROM
+FY_FROM_3088     EQU $043D   ; in PC1403-INTROM
+FY_TO_3080       EQU $0442   ; in PC1403-INTROM
+FY_FROM_3080     EQU $0447   ; in PC1403-INTROM
+FY_TO_ANS        EQU $044C   ; in PC1403-INTROM
+LCD_OFF          EQU $04B4   ; in PC1403-INTROM
+LCD_ON           EQU $04B8   ; in PC1403-INTROM
+SET_CTRL         EQU $04BA   ; in PC1403-INTROM
+FX_SHR_AB        EQU $04F5   ; in PC1403-INTROM
+FX_NORM          EQU $05C1   ; in PC1403-INTROM
+FX_NORM_NZ       EQU $05C5   ; in PC1403-INTROM
+RND_SEED_SET     EQU $0605   ; in PC1403-INTROM
+RND_SEED_GET     EQU $060C   ; in PC1403-INTROM
+RND_KEYCNT       EQU $061A   ; in PC1403-INTROM
+LD_06_Y          EQU $0624   ; in PC1403-INTROM
+SPLIT_INT        EQU $065C   ; in PC1403-INTROM
+SPLIT_0_01       EQU $0662   ; in PC1403-INTROM
+ANGLE_FACT       EQU $069D   ; in PC1403-INTROM
+YEXP_LOG         EQU $06BB   ; in PC1403-INTROM
+YEXP_ATN         EQU $06DD   ; in PC1403-INTROM
+CLR_YW_MANT      EQU $06EF   ; in PC1403-INTROM
+Y_ADD_ZSHR       EQU $06F7   ; in PC1403-INTROM
+Y_SUB_ZSHR       EQU $06FC   ; in PC1403-INTROM
+ATN_CONST        EQU $074A   ; in PC1403-INTROM
+LOG_CONST        EQU $0754   ; in PC1403-INTROM
+LD_LOGE_Y        EQU $077E   ; in PC1403-INTROM
+LD_PI_Y          EQU $0790   ; in PC1403-INTROM
+DP_BAS_END       EQU $082A   ; in PC1403-INTROM
+DP_KEYFLAGS      EQU $082E   ; in PC1403-INTROM
+DP_FF12          EQU $0832   ; in PC1403-INTROM
+DP_FF14          EQU $083A   ; in PC1403-INTROM
+TST_PASS         EQU $083E   ; in PC1403-INTROM
+DP_FF55          EQU $0844   ; in PC1403-INTROM
+CLR_FF55         EQU $0848   ; in PC1403-INTROM
+TST_FF55_B5      EQU $084E   ; in PC1403-INTROM
+DP_FF16          EQU $0854   ; in PC1403-INTROM
+TST_TEXT         EQU $085E   ; in PC1403-INTROM
+DP_FF53          EQU $0864   ; in PC1403-INTROM
+DP_FF56          EQU $086C   ; in PC1403-INTROM
+DP_FF3F          EQU $0870   ; in PC1403-INTROM
+DP_FF57          EQU $0874   ; in PC1403-INTROM
+DP_FF6B          EQU $087D   ; in PC1403-INTROM
+DP_STAT3C        EQU $0893   ; in PC1403-INTROM
+SMALL_OFF        EQU $0897   ; in PC1403-INTROM
+DP_STAT3D        EQU $089D   ; in PC1403-INTROM
+TST_RUN          EQU $08A1   ; in PC1403-INTROM
+TST_PRO          EQU $08A7   ; in PC1403-INTROM
+DP_STAT7C        EQU $08B3   ; in PC1403-INTROM
+TST_PRINT        EQU $08B7   ; in PC1403-INTROM
+TST_BRK          EQU $08C3   ; in PC1403-INTROM
+FX_TO_W0E        EQU $08E0   ; in PC1403-INTROM
+BUF_TERM         EQU $0922   ; in PC1403-INTROM
+BUF_TERM2        EQU $0933   ; in PC1403-INTROM
+CLR_10_27        EQU $0938   ; in PC1403-INTROM
+RUN_INIT         EQU $0984   ; in PC1403-INTROM
+RUN_INIT2        EQU $0989   ; in PC1403-INTROM
+CLR_FLAGS        EQU $098D   ; in PC1403-INTROM
+RESTORE_PTR      EQU $09BF   ; in PC1403-INTROM
+XCH_READPTR      EQU $09C4   ; in PC1403-INTROM
+TO_KEYLOOP       EQU $09CA   ; in PC1403-INTROM
+SAVE_X           EQU $0AD3   ; in PC1403-INTROM
+REST_X           EQU $0AE0   ; in PC1403-INTROM
+EVAL_EXPR        EQU $0B28   ; in PC1403-INTROM
+EVAL_EXPR2       EQU $0B31   ; in PC1403-INTROM
+FN_MEM           EQU $0B5B   ; in PC1403-INTROM
+PUSH_OP          EQU $0B7A   ; in PC1403-INTROM
+PUSH_OPM         EQU $0B7C   ; in PC1403-INTROM
+PUSH_OPY         EQU $0B89   ; in PC1403-INTROM
+FN_PI            EQU $0B94   ; in PC1403-INTROM
+EV_VAR           EQU $0BA3   ; in PC1403-INTROM
+EV_NUM           EQU $0BD4   ; in PC1403-INTROM
+EV_PAREN         EQU $0BE3   ; in PC1403-INTROM
+POP_BYTE         EQU $0BEE   ; in PC1403-INTROM
+EV_STRING        EQU $0C0F   ; in PC1403-INTROM
+EV_STR_END       EQU $0C2B   ; in PC1403-INTROM
+EV_HEX_INIT      EQU $0C38   ; in PC1403-INTROM
+READ_NUM         EQU $0C49   ; in PC1403-INTROM
+EX_X_R38         EQU $0D4A   ; in PC1403-INTROM
+CHK_FF13B4       EQU $0D4F   ; in PC1403-INTROM
+ERR_CALC         EQU $0D60   ; in PC1403-INTROM
+ERR_1            EQU $0D77   ; in PC1403-INTROM
+ERR_3            EQU $0D7B   ; in PC1403-INTROM
+ERR_4            EQU $0D7F   ; in PC1403-INTROM
+ERR_5            EQU $0D83   ; in PC1403-INTROM
+ERR_6            EQU $0D87   ; in PC1403-INTROM
+ERR_9            EQU $0D93   ; in PC1403-INTROM
+EV_STATE01       EQU $0DB4   ; in PC1403-INTROM
+EV_STATE02       EQU $0DB9   ; in PC1403-INTROM
+EV_STATE08       EQU $0DBE   ; in PC1403-INTROM
+EV_STATE_CLR     EQU $0DC3   ; in PC1403-INTROM
+VSTK_EMPTY       EQU $0DC7   ; in PC1403-INTROM
+OPSTK_EMPTY      EQU $0DD0   ; in PC1403-INTROM
+OPSTK_SET_Y      EQU $0DD7   ; in PC1403-INTROM
+VPOP_CHKTYPE     EQU $0DDE   ; in PC1403-INTROM
+PUSH_X           EQU $0DF6   ; in PC1403-INTROM
+POP_X            EQU $0E01   ; in PC1403-INTROM
+COPY_XY_B        EQU $0E0F   ; in PC1403-INTROM
+SHOW_PROMPT      EQU $0E22   ; in PC1403-INTROM
+LDX_STRY         EQU $0E4C   ; in PC1403-INTROM
+LDX_STRX         EQU $0E50   ; in PC1403-INTROM
+KEY_SCAN         EQU $0E68   ; in PC1403-INTROM
+X_MINUS_BA       EQU $0ECB   ; in PC1403-INTROM
+LD_BA_X          EQU $0ED2   ; in PC1403-INTROM
+CMP_X_DISPEND    EQU $0ED7   ; in PC1403-INTROM
+X_TO_R3A         EQU $0EE3   ; in PC1403-INTROM
+R3A_TO_X         EQU $0EE8   ; in PC1403-INTROM
+SET_FF14B3       EQU $0EED   ; in PC1403-INTROM
+XL_TO_FF3F       EQU $0EF3   ; in PC1403-INTROM
+KEY_NOREPEAT     EQU $0EF8   ; in PC1403-INTROM
+K_SET_10         EQU $0EFE   ; in PC1403-INTROM
+STATE_RESET      EQU $0F03   ; in PC1403-INTROM
+EDIT_RESET       EQU $0F59   ; in PC1403-INTROM
+EDIT_RESET2      EQU $0F5E   ; in PC1403-INTROM
+EDIT_RESET3      EQU $0F63   ; in PC1403-INTROM
+COPY_FFC0_Y      EQU $0F7D   ; in PC1403-INTROM
+LDA_INPOS        EQU $0F96   ; in PC1403-INTROM
+INBUF_RESET      EQU $0F9B   ; in PC1403-INTROM
+INBUF_CR         EQU $0FA0   ; in PC1403-INTROM
+IS_UPPER         EQU $0FA9   ; in PC1403-INTROM
+LDX_INPOS        EQU $0FB3   ; in PC1403-INTROM
+LDY_INPOS        EQU $0FBF   ; in PC1403-INTROM
+LDX_FF34         EQU $0FCB   ; in PC1403-INTROM
+LDX_FF70         EQU $0FD1   ; in PC1403-INTROM
+BCD_ROUND        EQU $0FD9   ; in PC1403-INTROM
+SUB_CORE         EQU $0FE0   ; in PC1403-INTROM
+ADD_CORE         EQU $0FE2   ; in PC1403-INTROM
+SQUARE_CORE      EQU $1046   ; in PC1403-INTROM
+MUL_CORE         EQU $1048   ; in PC1403-INTROM
+RECIP_CORE       EQU $107E   ; in PC1403-INTROM
+DIV_CORE         EQU $1080   ; in PC1403-INTROM
+OP_ADD           EQU $10BE   ; in PC1403-INTROM
+BCD_ADD          EQU $10C2   ; in PC1403-INTROM
+OP_SUB           EQU $10D3   ; in PC1403-INTROM
+OP_MUL           EQU $10DF   ; in PC1403-INTROM
+OP_DIV           EQU $10E8   ; in PC1403-INTROM
+BUF_INS_GAP      EQU $10F8   ; in PC1403-INTROM
+BUF_DEL_CHAR     EQU $1111   ; in PC1403-INTROM
+VARS_RESET       EQU $113C   ; in PC1403-INTROM
+SYSRAM_SAVE      EQU $11E0   ; in PC1403-INTROM
+LDX_BASEND       EQU $11FB   ; in PC1403-INTROM
+EX_Y_BASEND      EQU $1207   ; in PC1403-INTROM
+COPY_UP_NEG      EQU $123D   ; in PC1403-INTROM
+SKIP_BLOCK       EQU $124C   ; in PC1403-INTROM
+NEXT_BLOCK       EQU $125A   ; in PC1403-INTROM
 X125C            EQU $125C
-X1277            EQU $1277
-X1281            EQU $1281
-X128A            EQU $128A
-X12C2            EQU $12C2
-X12CB            EQU $12CB
-X12D0            EQU $12D0
-X12D6            EQU $12D6
-X1300            EQU $1300
+MK_CALL_JP       EQU $1277   ; in PC1403-INTROM
+LDY_FORTOP       EQU $1281   ; in PC1403-INTROM
+STACKS_RESET     EQU $128A   ; in PC1403-INTROM
+CMP_17_18        EQU $12C2   ; in PC1403-INTROM
+SAVE_R38         EQU $12CB   ; in PC1403-INTROM
+LOAD_R38         EQU $12D0   ; in PC1403-INTROM
+INPUT_RESET      EQU $12D6   ; in PC1403-INTROM
+CURS_IF_XL       EQU $1300   ; in PC1403-INTROM
 X1321            EQU $1321
-X132E            EQU $132E
-X1345            EQU $1345
-X135C            EQU $135C
-X1364            EQU $1364
-X136D            EQU $136D
-X1373            EQU $1373
-X1379            EQU $1379
-X137E            EQU $137E
-X13CF            EQU $13CF
-X13D5            EQU $13D5
-X13DA            EQU $13DA
-X13E0            EQU $13E0
-X144D            EQU $144D
-X149A            EQU $149A
-X157B            EQU $157B
-X1580            EQU $1580
-X1585            EQU $1585
-X1589            EQU $1589
-X158E            EQU $158E
-X1593            EQU $1593
-X1598            EQU $1598
-X159E            EQU $159E
-X15A3            EQU $15A3
-X15A5            EQU $15A5
-X15AB            EQU $15AB
-X15B7            EQU $15B7
-X15BD            EQU $15BD
-X15C9            EQU $15C9
-X15D3            EQU $15D3
-X15DD            EQU $15DD
-X15E8            EQU $15E8
-X15EE            EQU $15EE
-X15F2            EQU $15F2
-X15FA            EQU $15FA
-X15FE            EQU $15FE
-X1602            EQU $1602
-X160F            EQU $160F
-X1710            EQU $1710
-X1712            EQU $1712
-X1738            EQU $1738
-X174F            EQU $174F
-X178C            EQU $178C
-X187B            EQU $187B
-X19DE            EQU $19DE
-X1AF7            EQU $1AF7
-X1B1D            EQU $1B1D
-X1B22            EQU $1B22
-X1B2F            EQU $1B2F
-X1B3C            EQU $1B3C
-X1B4C            EQU $1B4C
-X1B58            EQU $1B58
-X1B5A            EQU $1B5A
-X1B67            EQU $1B67
-X1B80            EQU $1B80
-X1B81            EQU $1B81
-X1B88            EQU $1B88
-X1D5E            EQU $1D5E
-X1D6E            EQU $1D6E
-X1D7A            EQU $1D7A
-X1E05            EQU $1E05
+STR_DESC_FE      EQU $132E   ; in PC1403-INTROM
+VPOP_TO_Y        EQU $1345   ; in PC1403-INTROM
+VPOP_TO_X        EQU $135C   ; in PC1403-INTROM
+CHK_37_22        EQU $1364   ; in PC1403-INTROM
+CHK_37_26        EQU $136D   ; in PC1403-INTROM
+CHK_37_1D        EQU $1373   ; in PC1403-INTROM
+X_TO_R0C         EQU $1379   ; in PC1403-INTROM
+Y_TO_R0C         EQU $137E   ; in PC1403-INTROM
+ST_YL_FF34       EQU $13CF   ; in PC1403-INTROM
+ST_X_FF2A        EQU $13D5   ; in PC1403-INTROM
+LD_X_FF2A        EQU $13DA   ; in PC1403-INTROM
+KEY_SET07        EQU $13E0   ; in PC1403-INTROM
+INT_TO_BCD       EQU $144D   ; in PC1403-INTROM
+KEY_WAIT         EQU $149A   ; in PC1403-INTROM
+LD_X_FF65        EQU $157B   ; in PC1403-INTROM
+LD_X_R38         EQU $1580   ; in PC1403-INTROM
+IS_STRING        EQU $1585   ; in PC1403-INTROM
+CP_X_TO_Y        EQU $1589   ; in PC1403-INTROM
+CP_Y_TO_X        EQU $158E   ; in PC1403-INTROM
+ST_X_R38         EQU $1593   ; in PC1403-INTROM
+SKIP_SPACES      EQU $1598   ; in PC1403-INTROM
+EX_X_R0C         EQU $159E   ; in PC1403-INTROM
+LDX_MERGEPTR     EQU $15A3   ; in PC1403-INTROM
+LDX_PROGSTART    EQU $15A5   ; in PC1403-INTROM
+LDX_BASSTART     EQU $15AB   ; in PC1403-INTROM
+LDBA_BASEND      EQU $15B7   ; in PC1403-INTROM
+LDBA_BASSTART    EQU $15BD   ; in PC1403-INTROM
+SET_MERGE_BAS    EQU $15C9   ; in PC1403-INTROM
+SET_CUR_BAS      EQU $15D3   ; in PC1403-INTROM
+SET_CUR_MERGE    EQU $15DD   ; in PC1403-INTROM
+STAT_E_OFF       EQU $15E8   ; in PC1403-INTROM
+BCD_TO_W06       EQU $15EE   ; in PC1403-INTROM
+BCD_TO_W0E       EQU $15F2   ; in PC1403-INTROM
+BCD_TO_W0C       EQU $15FA   ; in PC1403-INTROM
+BCD_TO_W0A       EQU $15FE   ; in PC1403-INTROM
+BCD_TO_LINENO    EQU $1602   ; in PC1403-INTROM
+BCD_TO_WMODE     EQU $160F   ; in PC1403-INTROM
+KEY_REPEAT_INIT  EQU $1710   ; in PC1403-INTROM
+KEY_REPEAT_SET   EQU $1712   ; in PC1403-INTROM
+TST_126P_RDY     EQU $1738   ; in PC1403-INTROM
+BCD_TO_BYTE      EQU $174F   ; in PC1403-INTROM
+ARRAY_ELEM       EQU $178C   ; in PC1403-INTROM
+FIXARR_ADDR      EQU $187B   ; in PC1403-INTROM
+VAR_ADDR_Y       EQU $19DE   ; in PC1403-INTROM
+STORE_ANSWER     EQU $1AF7   ; in PC1403-INTROM
+EX_X_LASTCALC    EQU $1B1D   ; in PC1403-INTROM
+FMT_PLAIN        EQU $1B22   ; in PC1403-INTROM
+USING_RESTORE    EQU $1B2F   ; in PC1403-INTROM
+USING_SAVE       EQU $1B3C   ; in PC1403-INTROM
+BACK_TO_PREFIX   EQU $1B4C   ; in PC1403-INTROM
+RESET_STATE_X    EQU $1B58   ; in PC1403-INTROM
+X_FROM_R3A       EQU $1B5A   ; in PC1403-INTROM
+RESET_FLAGS2     EQU $1B67   ; in PC1403-INTROM
+NEXT_IS_PREFIX   EQU $1B80   ; in PC1403-INTROM
+IS_PREFIX        EQU $1B81   ; in PC1403-INTROM
+BUF_INS_SPACE    EQU $1B88   ; in PC1403-INTROM
+FARCALL_09       EQU $1D5E   ; in PC1403-INTROM
+FARCALL_0A       EQU $1D6E   ; in PC1403-INTROM
+FARCALL_0B       EQU $1D7A   ; in PC1403-INTROM
+FARJUMP_0A       EQU $1E05   ; in PC1403-INTROM
 LCD_RAM          EQU $3000   ; display LSI RAM 3000-30BF (mirrored at 31xx)
 LCD_STAT_3C      EQU $303C   ; status: b0 kana b1 small b2 SML b3 STAT b4 MATRIX b5/b6 bars (see PC-1403-Ref/PC-140x/PC-140x-Display.md)
 LCD_STAT_3D      EQU $303D   ; status: b0 BUSY b1 DEF b2 SHIFT b3 HYP b4 PRO b5 RUN b6 CAL
@@ -329,149 +329,149 @@ ANSWER           EQU $FFF8
 ;------------------------------------------------------------------------------
 ; $4000 - Bank 08 jump vectors V08_00-V08_41
 ; Other code reaches bank 08 with J = the low byte of the vector
-; address and a far call through ROM:1D48 (FARCALL_08): the internal ROM
-; stubs FAR08_00-FAR08_25 (1D36-1D46) and the entry-table slots JT08_xx
-; (1E90, 1EB4-1F0C); the stubs B09:40A0-40C2 (CALL08_xx), B0A:40A0-40CA
-; (FAR08_xx) and B0B:4090-40DC (V08_07, V08_0D-V08_1F, the function cores,
+; address and a far call through ROM:FARCALL_08: the internal ROM
+; stubs FAR_FN_POWER-FAR_LINE_CLEAR (1D36-1D46) and the entry-table slots JT_xx
+; (1E90, 1EB4-1F0C); the stubs B09:40A0-40C2, B0A:40A0-40CA
+; and B0B:4090-40DC (V08_07, V08_0D-V08_1F, the function cores,
 ; probably for CAL mode). ROM:TO_KEYLOOP (09D5) jumps straight to 4003
 ; with 3C00 = 08. V08_00 is called by B0B:459B (the CAL-mode operator)
-; through FAR08_00. V08_2A-V08_40 lead to the evaluator's operator and
+; through FAR_FN_POWER. V08_2A-V08_40 lead to the evaluator's operator and
 ; function entries; only the ROM slots 1E90 and 1EB4-1F0C point at them,
 ; and no ROM code calls those slots. No caller was found for V08_03
-; (KW_CLEAR) and V08_0B (only the unreferenced stub B09:40AC).
+; (KW_CLEAR) and V08_0B (only the unreferenced stub B09:FAR_TOKNAME_N).
 ;------------------------------------------------------------------------------
 V08_00:
-	JP    FN_POWER                ; 4000  795466     power core 5466 (^, ROT); B0B:459B (FAR08_00)
+	JP    FN_POWER                ; 4000  795466     power core 5466 (^, ROT); B0B:459B (FAR_FN_POWER)
 V08_01:
 	JP    KEY_GETCHAR             ; 4003  794F56     KEY_GETCHAR; ROM:TO_KEYLOOP jumps here
 V08_02:
-	JP    EVAL_LOOP               ; 4006  795BF3     EVAL_LOOP; ROM:FAR08_02 (EVAL_EXPR)
+	JP    EVAL_LOOP               ; 4006  795BF3     EVAL_LOOP; ROM:FAR_EVAL_LOOP (EVAL_EXPR)
 V08_03:
 	JP    KW_CLEAR                ; 4009  7941D6     KW_CLEAR; no caller found
 V08_04:
-	JP    DO_DECI                 ; 400C  794AB6     DO_DECI; ROM:FAR08_04 (CHK_FF13B4)
+	JP    DO_DECI                 ; 400C  794AB6     DO_DECI; ROM:FAR_DO_DECI (CHK_FF13B4)
 V08_05:
-	JP    FN_INT                  ; 400F  795154     INT core 5154; B0A:FAR08_05, ROM:JT08_05
+	JP    FN_INT                  ; 400F  795154     INT core 5154; B0A:FAR_FN_INT, ROM:JT_FN_INT
 V08_06:
-	JP    DETOK_CR                ; 4012  796AF6     6AF6 expand X+1 to CR; B09:CALL08_06
+	JP    DETOK_CR                ; 4012  796AF6     6AF6 expand X+1 to CR; B09:FAR_DETOK_CR
 V08_07:
-	JP    FN_FACT                 ; 4015  795330     FACT core 5330; B0B:4090
+	JP    FN_FACT                 ; 4015  795330     FACT core 5330; B0B:FAR_FN_FACT
 V08_08:
-	JP    DETOK_NEXT              ; 4018  796AFA     6AFA expand the next item; B09:CALL08_08
+	JP    DETOK_NEXT              ; 4018  796AFA     6AFA expand the next item; B09:FAR_DETOK_NEXT
 V08_09:
-	JP    DETOK_DISPEND           ; 401B  796AF0     6AF0 expand to FF6C; B09:CALL08_09
+	JP    DETOK_DISPEND           ; 401B  796AF0     6AF0 expand to FF6C; B09:FAR_DETOK_DEND
 V08_0A:
-	JP    DECI_PLAIN              ; 401E  794AAF     DECI_PLAIN; ROM:FAR08_0A (1B0C)
+	JP    DECI_PLAIN              ; 401E  794AAF     DECI_PLAIN; ROM:FAR_DECI_PLAIN (1B0C)
 V08_0B:
 	JP    TOKNAME_N               ; 4021  795A09     5A09 keyword of the token in (0B)
 V08_0C:
 	JP    TOKNAME_EF              ; 4024  7959FA     59FA keyword of EF token; B09/B0A
 V08_0D:
-	JP    FN_DECI                 ; 4027  795227     DECI core 5227; B0B:4094
+	JP    FN_DECI                 ; 4027  795227     DECI core 5227; B0B:FAR_FN_DECI
 V08_0E:
-	JP    FN_LN                   ; 402A  795764     LN core 5764; B0B:4098
+	JP    FN_LN                   ; 402A  795764     LN core 5764; B0B:FAR_FN_LN
 V08_0F:
-	JP    FN_LOG                  ; 402D  795768     LOG core 5768; B0B:409C
+	JP    FN_LOG                  ; 402D  795768     LOG core 5768; B0B:FAR_FN_LOG
 V08_10:
-	JP    FN_SQR                  ; 4030  79517C     SQR core 517C; B0B:40A0
+	JP    FN_SQR                  ; 4030  79517C     SQR core 517C; B0B:FAR_FN_SQR
 V08_11:
-	JP    FN_EXP                  ; 4033  795715     EXP core 5715; B0B:40A4
+	JP    FN_EXP                  ; 4033  795715     EXP core 5715; B0B:FAR_FN_EXP
 V08_12:
-	JP    FN_TEN                  ; 4036  795719     TEN core 5719; B0B:40A8
+	JP    FN_TEN                  ; 4036  795719     TEN core 5719; B0B:FAR_FN_TEN
 V08_13:
-	JP    FN_CUR                  ; 4039  7954E4     CUR core 54E4; B0B:40AC
+	JP    FN_CUR                  ; 4039  7954E4     CUR core 54E4; B0B:FAR_FN_CUR
 V08_14:
-	JP    FN_POL                  ; 403C  79539D     POL core 539D; B0B:40B0
+	JP    FN_POL                  ; 403C  79539D     POL core 539D; B0B:FAR_FN_POL
 V08_15:
-	JP    FN_SIN                  ; 403F  795634     SIN core 5634; B0B:40B4
+	JP    FN_SIN                  ; 403F  795634     SIN core 5634; B0B:FAR_FN_SIN
 V08_16:
-	JP    FN_COS                  ; 4042  79563A     COS core 563A; B0B:40B8
+	JP    FN_COS                  ; 4042  79563A     COS core 563A; B0B:FAR_FN_COS
 V08_17:
-	JP    FN_TAN                  ; 4045  795630     TAN core 5630; B0B:40BC
+	JP    FN_TAN                  ; 4045  795630     TAN core 5630; B0B:FAR_FN_TAN
 V08_18:
-	JP    FN_ASN                  ; 4048  7957E6     ASN core 57E6; B0B:40C0
+	JP    FN_ASN                  ; 4048  7957E6     ASN core 57E6; B0B:FAR_FN_ASN
 V08_19:
-	JP    FN_ACS                  ; 404B  7957E2     ACS core 57E2; B0B:40C4
+	JP    FN_ACS                  ; 404B  7957E2     ACS core 57E2; B0B:FAR_FN_ACS
 V08_1A:
-	JP    FN_ATN                  ; 404E  7957DE     ATN core 57DE; B0B:40C8
+	JP    FN_ATN                  ; 404E  7957DE     ATN core 57DE; B0B:FAR_FN_ATN
 V08_1B:
-	JP    DMS_TO_DEG              ; 4051  79560E     DEG core 560E; B0B:40CC
+	JP    DMS_TO_DEG              ; 4051  79560E     DEG core 560E; B0B:FAR_DMS_TO_DEG
 V08_1C:
-	JP    DEG_TO_DMS              ; 4054  7955EC     DMS core 55EC; B0B:40D0
+	JP    DEG_TO_DMS              ; 4054  7955EC     DMS core 55EC; B0B:FAR_DEG_TO_DMS
 V08_1D:
-	JP    FN_REC                  ; 4057  79543B     REC core 543B; B0B:40D4
+	JP    FN_REC                  ; 4057  79543B     REC core 543B; B0B:FAR_FN_REC
 V08_1E:
-	JP    FN_HEX                  ; 405A  7952AD     HEX core 52AD; B0B:40D8
+	JP    FN_HEX                  ; 405A  7952AD     HEX core 52AD; B0B:FAR_FN_HEX
 V08_1F:
-	JP    FN_HYP                  ; 405D  795515     hyperbolic core 5515 (A = 8A-8F); B0B:40DC
+	JP    FN_HYP                  ; 405D  795515     hyperbolic core 5515 (A = 8A-8F); B0B:FAR_FN_HYP
 V08_20:
-	JP    FIND_LINE_BLK           ; 4060  796FC3     6FC3 find the line (18-19); B0A:FAR08_20
+	JP    FIND_LINE_BLK           ; 4060  796FC3     6FC3 find the line (18-19); B0A:FAR_FINDLINEBLK
 V08_21:
-	JP    FIND_LABEL              ; 4063  797014     7014 find the label; B0A:FAR08_21
+	JP    FIND_LABEL              ; 4063  797014     7014 find the label; B0A:FAR_FIND_LABEL
 V08_22:
-	JP    FIND_LINE               ; 4066  796FB6     FIND_LINE; B09:CALL08_22
+	JP    FIND_LINE               ; 4066  796FB6     FIND_LINE; B09:FAR_FIND_LINE
 V08_23:
-	JP    KW_AREAD_DATA           ; 4069  7972F3     KW_AREAD_DATA; B09:CALL08_23, B0A:FAR08_23
+	JP    KW_AREAD_DATA           ; 4069  7972F3     KW_AREAD_DATA; B09:FAR_AREAD_DATA, B0A:FAR_AREAD_DATA
 V08_24:
 	JP    TOKNAME                 ; 406C  795A0B     5A0B keyword of token 80-EE; B09, B0A
 V08_25:
-	JP    LINE_CLEAR              ; 406F  795A4E     5A4E; ROM:FAR08_25 (155F)
+	JP    LINE_CLEAR              ; 406F  795A4E     5A4E; ROM:FAR_LINE_CLEAR (155F)
 V08_26:
-	JP    STR_CHARCNT             ; 4072  794E6A     4E6A; B09:CALL08_26
+	JP    STR_CHARCNT             ; 4072  794E6A     4E6A; B09:FAR_STR_CHARCNT
 V08_27:
-	JP    TOKENIZE                ; 4075  796E1D     tokenizer 6E1D; B0A:FAR08_27
+	JP    TOKENIZE                ; 4075  796E1D     tokenizer 6E1D; B0A:FAR_TOKENIZE
 V08_28:
-	JP    FIND_LINE2              ; 4078  7975CF     FIND_LINE2; B0A:FAR08_28
+	JP    FIND_LINE2              ; 4078  7975CF     FIND_LINE2; B0A:FAR_FIND_LINE2
 V08_29:
-	JP    JUMP_SET                ; 407B  79731A     731A; B0A:FAR08_29
+	JP    JUMP_SET                ; 407B  79731A     731A; B0A:FAR_JUMP_SET
 V08_2A:
-	JP    OP_AND                  ; 407E  794CD6     OP_AND; ROM:JT08_2A only (no caller)
+	JP    OP_AND                  ; 407E  794CD6     OP_AND; ROM:JT_OP_AND only (no caller)
 V08_2B:
-	JP    OP_OR                   ; 4081  794CD1     OP_OR; ROM:JT08_2B only
+	JP    OP_OR                   ; 4081  794CD1     OP_OR; ROM:JT_OP_OR only
 V08_2C:
-	JP    DO_NOT                  ; 4084  794CBF     DO_NOT; ROM:JT08_2C only
+	JP    DO_NOT                  ; 4084  794CBF     DO_NOT; ROM:JT_DO_NOT only
 V08_2D:
-	JP    DO_EXP                  ; 4087  794A70     DO_EXP; ROM:JT08_2D only
+	JP    DO_EXP                  ; 4087  794A70     DO_EXP; ROM:JT_DO_EXP only
 V08_2E:
-	JP    DO_SIN                  ; 408A  794A7E     DO_SIN; ROM:JT08_2E only
+	JP    DO_SIN                  ; 408A  794A7E     DO_SIN; ROM:JT_DO_SIN only
 V08_2F:
-	JP    DO_COS                  ; 408D  794A85     DO_COS; ROM:JT08_2F only
+	JP    DO_COS                  ; 408D  794A85     DO_COS; ROM:JT_DO_COS only
 V08_30:
-	JP    DO_TAN                  ; 4090  794A8C     DO_TAN; ROM:JT08_30 only
+	JP    DO_TAN                  ; 4090  794A8C     DO_TAN; ROM:JT_DO_TAN only
 V08_31:
-	JP    DO_ASN                  ; 4093  794A93     DO_ASN; ROM:JT08_31 only
+	JP    DO_ASN                  ; 4093  794A93     DO_ASN; ROM:JT_DO_ASN only
 V08_32:
-	JP    DO_ACS                  ; 4096  794A9A     DO_ACS; ROM:JT08_32 only
+	JP    DO_ACS                  ; 4096  794A9A     DO_ACS; ROM:JT_DO_ACS only
 V08_33:
-	JP    DO_ATN                  ; 4099  794AA1     DO_ATN; ROM:JT08_33 only
+	JP    DO_ATN                  ; 4099  794AA1     DO_ATN; ROM:JT_DO_ATN only
 V08_34:
-	JP    KW_DEG                  ; 409C  794AF9     KW_DEG (function DEG); ROM:JT08_34 only
+	JP    KW_DEG                  ; 409C  794AF9     KW_DEG (function DEG); ROM:JT_KW_DEG only
 V08_35:
-	JP    KW_DMS                  ; 409F  794B00     KW_DMS (function DMS); ROM:JT08_35 only
+	JP    KW_DMS                  ; 409F  794B00     KW_DMS (function DMS); ROM:JT_KW_DMS only
 V08_36:
-	JP    FN_ABS                  ; 40A2  795177     ABS 5177; ROM:JT08_36 only
+	JP    FN_ABS                  ; 40A2  795177     ABS 5177; ROM:JT_FN_ABS only
 V08_37:
-	JP    DO_SGN                  ; 40A5  794B9D     DO_SGN; ROM:JT08_37 only
+	JP    DO_SGN                  ; 40A5  794B9D     DO_SGN; ROM:JT_DO_SGN only
 V08_38:
-	JP    DO_RND                  ; 40A8  794B07     DO_RND; ROM:JT08_38 only
+	JP    DO_RND                  ; 40A8  794B07     DO_RND; ROM:JT_DO_RND only
 V08_39:
-	JP    DO_SQR                  ; 40AB  794A77     DO_SQR; ROM:JT08_39 only
+	JP    DO_SQR                  ; 40AB  794A77     DO_SQR; ROM:JT_DO_SQR only
 V08_3A:
-	JP    DO_LOG                  ; 40AE  794A69     DO_LOG; ROM:JT08_3A only
+	JP    DO_LOG                  ; 40AE  794A69     DO_LOG; ROM:JT_DO_LOG only
 V08_3B:
-	JP    DO_LN                   ; 40B1  794A5A     DO_LN; ROM:JT08_3B only
+	JP    DO_LN                   ; 40B1  794A5A     DO_LN; ROM:JT_DO_LN only
 V08_3C:
-	JP    FN_ASC                  ; 40B4  794D4E     ASC 4D4E; ROM:JT08_3C only
+	JP    FN_ASC                  ; 40B4  794D4E     ASC 4D4E; ROM:JT_FN_ASC only
 V08_3D:
-	JP    FN_CHRS                 ; 40B7  794D73     CHR$ 4D73; ROM:JT08_3D only
+	JP    FN_CHRS                 ; 40B7  794D73     CHR$ 4D73; ROM:JT_FN_CHRS only
 V08_3E:
-	JP    FN_STRS                 ; 40BA  794DCC     STR$ 4DCC; ROM:JT08_3E only
+	JP    FN_STRS                 ; 40BA  794DCC     STR$ 4DCC; ROM:JT_FN_STRS only
 V08_3F:
-	JP    FN_VAL                  ; 40BD  794E1C     VAL 4E1C; ROM:JT08_3F only
+	JP    FN_VAL                  ; 40BD  794E1C     VAL 4E1C; ROM:JT_FN_VAL only
 V08_40:
-	JP    DO_POWER                ; 40C0  794A52     DO_POWER; ROM:JT08_40 only
+	JP    DO_POWER                ; 40C0  794A52     DO_POWER; ROM:JT_DO_POWER only
 V08_41:
-	JP    DROP_LASTBLK            ; 40C3  796D88     6D88; B0A:FAR08_41 (6418)
+	JP    DROP_LASTBLK            ; 40C3  796D88     6D88; B0A:FAR_DROP_LASTBLK (6418)
 
 ; Unused (FF up to 40DF).
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 40C6  ........ unused (FF)
@@ -482,36 +482,36 @@ V08_41:
 
 
 ;------------------------------------------------------------------------------
-; $40E0 - Far jump to B0A:V0A_02 (WARM_RESTART): CAL mode
-; J := 06, then ROM:1E05 (FARJUMP_0A). Does not return. Jumped to from
+; $40E0 - Far jump to B0A:WARM_RESTART (V0A_02) (WARM_RESTART): CAL mode
+; J := 06, then ROM:FARJUMP_0A. Does not return. Jumped to from
 ; 60ED when the CAL key is pressed in BASIC; WARM_RESTART sets 303D b6
 ; (CAL), keeps the angle unit, empties the CPU stack and closes the
 ; serial port.
 ;------------------------------------------------------------------------------
-FJMP0A_02:
+FARJP_WARMSTART:
 	LIJ   $06                     ; 40E0  0106       J := 06: V0A_02
-	JP    X1E05                   ; 40E2  791E05     ROM:FARJUMP_0A, no return
+	JP    FARJUMP_0A              ; 40E2  791E05     ROM:FARJUMP_0A, no return
 
 
 
 ;------------------------------------------------------------------------------
 ; $40E5 - Far-call stubs into bank 09 (40E5-416B)
-; J := low byte of the vector address, then 416B: ROM:1D5E (FARCALL_09).
+; J := low byte of the vector address, then 416B: ROM:FARCALL_09.
 ; The far call saves the bank, selects bank 09 through 3C00, calls 40(J)
 ; there and comes back to bank 08. The keyword stubs 40ED-4109 are the
 ; statement handlers of BEEP ... WAIT in the keyword table (446E).
 ;------------------------------------------------------------------------------
-CALL09_01:
-	LIJ   $03                     ; 40E5  0103       B09:V09_01 SHOW_BUF_X; from 5B6B
+FAR_SHOW_BUF_X:
+	LIJ   $03                     ; 40E5  0103       B09:SHOW_BUF_X (V09_01) SHOW_BUF_X; from 5B6B
 	JRP   L416B                   ; 40E7  2C83
 
 
 
 ;------------------------------------------------------------------------------
-; $40E9 - B09:V09_27, LCD_TEXT10
+; $40E9 - Far call B09:LCD_TEXT10 (V09_27)
 ;------------------------------------------------------------------------------
-CALL09_27:
-	LIJ   $75                     ; 40E9  0175       B09:V09_27 LCD_TEXT10; from 5B2D, 6802
+FAR_LCD_TEXT10:
+	LIJ   $75                     ; 40E9  0175       B09:LCD_TEXT10 (V09_27) LCD_TEXT10; from 5B2D, 6802
 	JRP   L416B                   ; 40EB  2C7F
 
 
@@ -589,128 +589,216 @@ KW_WAIT:
 
 
 ;------------------------------------------------------------------------------
-; $410D - B09:V09_0B, FMT_VALUE
+; $410D - Far call B09:FMT_VALUE (V09_0B)
 ;------------------------------------------------------------------------------
-CALL09_0B:
-	LIJ   $21                     ; 410D  0121       B09:V09_0B FMT_VALUE; 4DE0, 7731, 7746
+FAR_FMT_VALUE:
+	LIJ   $21                     ; 410D  0121       B09:FMT_VALUE (V09_0B) FMT_VALUE; 4DE0, 7731, 7746
 	JRP   L416B                   ; 410F  2C5B
 
-; Twelve unreferenced stubs LIJ 24 ... LIJ 45 / JRP 416B (4111-4140):
-; B09:V09_0C-V09_17, the RC/RTN leftovers of the PC-1425 plotter
+
+
+;------------------------------------------------------------------------------
+; $4111 - Twelve unreferenced stubs LIJ 24 ... LIJ 45 / JRP 416B (4111-4140):
+; B09:6009 (V09_0C)-V09_17, the RC/RTN leftovers of the PC-1425 plotter
 ; keywords. Nothing jumps here and no keyword uses them.
-	DB    $01,$24,$2C,$57,$01,$27,$2C,$53     ; 4111  .$,W.',S unreferenced: J 24-45 -> V09_0C-V09_17
-	DB    $01,$2A,$2C,$4F,$01,$2D,$2C,$4B     ; 4119  .*,O.-,K
-	DB    $01,$30,$2C,$47,$01,$33,$2C,$43     ; 4121  .0,G.3,C
-	DB    $01,$36,$2C,$3F,$01,$39,$2C,$3B     ; 4129  .6,?.9,;
-	DB    $01,$3C,$2C,$37,$01,$3F,$2C,$33     ; 4131  .<,7.?,3
-	DB    $01,$42,$2C,$2F,$01,$45,$2C,$2B     ; 4139  .B,/.E,+
+;------------------------------------------------------------------------------
+FAR09_0C:
+	DB    $01,$24,$2C,$57                     ; 4111  .$,W unreferenced: J 24-45 -> V09_0C-V09_17
 
 
 
 ;------------------------------------------------------------------------------
-; $4141 - B09:V09_18, LINENO_ASCII
+; $4115 - Far call B09:600C (V09_0D)
 ;------------------------------------------------------------------------------
-CALL09_18:
-	LIJ   $48                     ; 4141  0148       B09:V09_18 LINENO_ASCII; 5AF6, 5B7A
+FAR09_0D:
+	DB    $01,$27,$2C,$53                     ; 4115  .',S
+
+
+
+;------------------------------------------------------------------------------
+; $4119 - Far call B09:601E (V09_0E)
+;------------------------------------------------------------------------------
+FAR09_0E:
+	DB    $01,$2A,$2C,$4F                     ; 4119  .*,O
+
+
+
+;------------------------------------------------------------------------------
+; $411D - Far call B09:6003 (V09_0F)
+;------------------------------------------------------------------------------
+FAR09_0F:
+	DB    $01,$2D,$2C,$4B                     ; 411D  .-,K
+
+
+
+;------------------------------------------------------------------------------
+; $4121 - Far call B09:6015 (V09_10)
+;------------------------------------------------------------------------------
+FAR09_10:
+	DB    $01,$30,$2C,$47                     ; 4121  .0,G
+
+
+
+;------------------------------------------------------------------------------
+; $4125 - Far call B09:6000 (V09_11)
+;------------------------------------------------------------------------------
+FAR09_11:
+	DB    $01,$33,$2C,$43                     ; 4125  .3,C
+
+
+
+;------------------------------------------------------------------------------
+; $4129 - Far call B09:6006 (V09_12)
+;------------------------------------------------------------------------------
+FAR09_12:
+	DB    $01,$36,$2C,$3F                     ; 4129  .6,?
+
+
+
+;------------------------------------------------------------------------------
+; $412D - Far call B09:600F (V09_13)
+;------------------------------------------------------------------------------
+FAR09_13:
+	DB    $01,$39,$2C,$3B                     ; 412D  .9,;
+
+
+
+;------------------------------------------------------------------------------
+; $4131 - Far call B09:6021 (V09_14)
+;------------------------------------------------------------------------------
+FAR09_14:
+	DB    $01,$3C,$2C,$37                     ; 4131  .<,7
+
+
+
+;------------------------------------------------------------------------------
+; $4135 - Far call B09:6012 (V09_15)
+;------------------------------------------------------------------------------
+FAR09_15:
+	DB    $01,$3F,$2C,$33                     ; 4135  .?,3
+
+
+
+;------------------------------------------------------------------------------
+; $4139 - Far call B09:601B (V09_16)
+;------------------------------------------------------------------------------
+FAR09_16:
+	DB    $01,$42,$2C,$2F                     ; 4139  .B,/
+
+
+
+;------------------------------------------------------------------------------
+; $413D - Far call B09:6018 (V09_17)
+;------------------------------------------------------------------------------
+FAR09_17:
+	DB    $01,$45,$2C,$2B                     ; 413D  .E,+
+
+
+
+;------------------------------------------------------------------------------
+; $4141 - Far call B09:LINENO_ASCII (V09_18)
+;------------------------------------------------------------------------------
+FAR_LINENO_ASCII:
+	LIJ   $48                     ; 4141  0148       B09:LINENO_ASCII (V09_18) LINENO_ASCII; 5AF6, 5B7A
 	JRP   L416B                   ; 4143  2C27
 
 
 
 ;------------------------------------------------------------------------------
-; $4145 - B09:V09_19, SHOW_INBUF_TXT
+; $4145 - Far call B09:SHOW_INBUF_TXT (V09_19)
 ;------------------------------------------------------------------------------
-CALL09_19:
-	LIJ   $4B                     ; 4145  014B       B09:V09_19 SHOW_INBUF_TXT
+FAR_INBUF_TXT:
+	LIJ   $4B                     ; 4145  014B       B09:SHOW_INBUF_TXT (V09_19) SHOW_INBUF_TXT
 	JRP   L416B                   ; 4147  2C23
 
 
 
 ;------------------------------------------------------------------------------
-; $4149 - B09:V09_1A, RESULT_OUT
+; $4149 - Far call B09:RESULT_OUT (V09_1A)
 ;------------------------------------------------------------------------------
-CALL09_1A:
-	LIJ   $4E                     ; 4149  014E       B09:V09_1A RESULT_OUT; 614A, 6910, 692D
+FAR_RESULT_OUT:
+	LIJ   $4E                     ; 4149  014E       B09:RESULT_OUT (V09_1A) RESULT_OUT; 614A, 6910, 692D
 	JRP   L416B                   ; 414B  2C1F
 
 
 
 ;------------------------------------------------------------------------------
-; $414D - B09:V09_1B, SHOW_PRGLINE
+; $414D - Far call B09:SHOW_PRGLINE (V09_1B)
 ;------------------------------------------------------------------------------
-CALL09_1B:
-	LIJ   $51                     ; 414D  0151       B09:V09_1B SHOW_PRGLINE; 6D5E 7591 77B7
+FAR_SHOW_PRGLINE:
+	LIJ   $51                     ; 414D  0151       B09:SHOW_PRGLINE (V09_1B) SHOW_PRGLINE; 6D5E 7591 77B7
 	JRP   L416B                   ; 414F  2C1B
 
 
 
 ;------------------------------------------------------------------------------
-; $4151 - B09:V09_1C, SHOW_INBUF
+; $4151 - Far call B09:SHOW_INBUF (V09_1C)
 ;------------------------------------------------------------------------------
-CALL09_1C:
-	LIJ   $54                     ; 4151  0154       B09:V09_1C SHOW_INBUF; from 7616
+FAR_SHOW_INBUF:
+	LIJ   $54                     ; 4151  0154       B09:SHOW_INBUF (V09_1C) SHOW_INBUF; from 7616
 	JRP   L416B                   ; 4153  2C17
 
 
 
 ;------------------------------------------------------------------------------
-; $4155 - B09:V09_1D, LINE_TO_BUF
+; $4155 - Far call B09:LINE_TO_BUF (V09_1D)
 ;------------------------------------------------------------------------------
-CALL09_1D:
-	LIJ   $57                     ; 4155  0157       B09:V09_1D LINE_TO_BUF; from 5BB3
+FAR_LINE_TO_BUF:
+	LIJ   $57                     ; 4155  0157       B09:LINE_TO_BUF (V09_1D) LINE_TO_BUF; from 5BB3
 	JRP   L416B                   ; 4157  2C13
 
 
 
 ;------------------------------------------------------------------------------
-; $4159 - B09:V09_1E, LINENO_IOBUF
+; $4159 - Far call B09:LINENO_IOBUF (V09_1E)
 ;------------------------------------------------------------------------------
-CALL09_1E:
-	LIJ   $5A                     ; 4159  015A       B09:V09_1E LINENO_IOBUF; from 5B9D
+FAR_LINENO_IOBUF:
+	LIJ   $5A                     ; 4159  015A       B09:LINENO_IOBUF (V09_1E) LINENO_IOBUF; from 5B9D
 	JRP   L416B                   ; 415B  2C0F
 
 
 
 ;------------------------------------------------------------------------------
-; $415D - B09:V09_1F, PRT_OR_SIO
+; $415D - Far call B09:PRT_OR_SIO (V09_1F)
 ;------------------------------------------------------------------------------
-CALL09_1F:
-	LIJ   $5D                     ; 415D  015D       B09:V09_1F PRT_OR_SIO; 685B, 68CF
+FAR_PRT_OR_SIO:
+	LIJ   $5D                     ; 415D  015D       B09:PRT_OR_SIO (V09_1F) PRT_OR_SIO; 685B, 68CF
 	JRP   L416B                   ; 415F  2C0B
 
 
 
 ;------------------------------------------------------------------------------
-; $4161 - B09:V09_20, EXP_TO_BIN
+; $4161 - Far call B09:EXP_TO_BIN (V09_20)
 ;------------------------------------------------------------------------------
-CALL09_20:
-	LIJ   $60                     ; 4161  0160       B09:V09_20 EXP_TO_BIN; from 5072
+FAR_EXP_TO_BIN:
+	LIJ   $60                     ; 4161  0160       B09:EXP_TO_BIN (V09_20) EXP_TO_BIN; from 5072
 	JRP   L416B                   ; 4163  2C07
 
 
 
 ;------------------------------------------------------------------------------
-; $4165 - B09:V09_21, PRT_INIT
+; $4165 - Far call B09:PRT_INIT (V09_21)
 ;------------------------------------------------------------------------------
-CALL09_21:
-	LIJ   $63                     ; 4165  0163       B09:V09_21 PRT_INIT; 5A32, 63B9, 6842 ...
+FAR_PRT_INIT:
+	LIJ   $63                     ; 4165  0163       B09:PRT_INIT (V09_21) PRT_INIT; 5A32, 63B9, 6842 ...
 	JRP   L416B                   ; 4167  2C03
 
 
 
 ;------------------------------------------------------------------------------
-; $4169 - B09:V09_22, SIO_PROBE
+; $4169 - Far call B09:SIO_PROBE (V09_22)
 ;------------------------------------------------------------------------------
-CALL09_22:
-	LIJ   $66                     ; 4169  0166       B09:V09_22 SIO_PROBE; 5A35, 63BC, 6845 ...
+FAR_SIO_PROBE:
+	LIJ   $66                     ; 4169  0166       B09:SIO_PROBE (V09_22) SIO_PROBE; 5A35, 63BC, 6845 ...
 L416B:
-	JP    X1D5E                   ; 416B  791D5E     FARCALL_09: bank 09, vector 40(J)
+	JP    FARCALL_09              ; 416B  791D5E     FARCALL_09: bank 09, vector 40(J)
 
 
 
 ;------------------------------------------------------------------------------
 ; $416E - Basic command OPEN: B0A:V0A_03 (OPEN)
 ; The stubs 416E-41E0 far-call bank 0A: J := low byte of the vector
-; address, then 41E0: ROM:1D6E (FARCALL_0A).
+; address, then 41E0: ROM:FARCALL_0A.
 ;------------------------------------------------------------------------------
 KW_OPEN:
 	LIJ   $09                     ; 416E  0109       B0A:V0A_03 OPEN
@@ -719,11 +807,18 @@ KW_OPEN:
 
 
 ;------------------------------------------------------------------------------
-; $4172 - B0A:V0A_04, close the serial port
+; $4172 - Far call B0A:SIO_CLOSE (V0A_04), close the serial port
 ;------------------------------------------------------------------------------
-CALL0A_04:
-	LIJ   $0C                     ; 4172  010C       B0A:V0A_04 close the serial port (6623)
+FAR_SIO_CLOSE:
+	LIJ   $0C                     ; 4172  010C       B0A:SIO_CLOSE (V0A_04) close the serial port (6623)
 	JRP   L41E0                   ; 4174  2C6B
+
+
+
+;------------------------------------------------------------------------------
+; $4176 - Far call B0A:SIO_CONSOLE (V0A_06)
+;------------------------------------------------------------------------------
+FAR_SIO_CONSOLE:
 	DB    $01,$12,$2C,$67                     ; 4176  ..,g unreferenced: J 12 -> V0A_06 (CONSOLE)
 
 
@@ -747,10 +842,10 @@ KW_SAVE:
 
 
 ;------------------------------------------------------------------------------
-; $4182 - B0A:V0A_09, OPEN$ (operator code EE)
+; $4182 - Far call B0A:SIO_OPENSTR (V0A_09), OPEN$ (operator code EE)
 ;------------------------------------------------------------------------------
-CALL0A_09:
-	LIJ   $1B                     ; 4182  011B       B0A:V0A_09 OPEN$; function case EE
+FAR_SIO_OPENSTR:
+	LIJ   $1B                     ; 4182  011B       B0A:SIO_OPENSTR (V0A_09) OPEN$; function case EE
 	JRP   L41E0                   ; 4184  2C5B
 
 
@@ -788,15 +883,22 @@ KW_CHAIN:
 KW_MERGE:
 	LIJ   $27                     ; 4192  0127       B0A:V0A_0D MERGE
 	JRP   L41E0                   ; 4194  2C4B
+
+
+
+;------------------------------------------------------------------------------
+; $4196 - Far call B0A:MEM_PACK_OFF (V0A_0E)
+;------------------------------------------------------------------------------
+FAR_MEM_PACK_OFF:
 	DB    $01,$2A,$2C,$47                     ; 4196  .*,G unreferenced: J 2A -> V0A_0E (pack, off)
 
 
 
 ;------------------------------------------------------------------------------
-; $419A - B0A:V0A_0F, function LOF (code 02)
+; $419A - Far call B0A:FN_LOF (V0A_0F), function LOF (code 02)
 ;------------------------------------------------------------------------------
-CALL0A_0F:
-	LIJ   $2D                     ; 419A  012D       B0A:V0A_0F LOF; function case 02
+FAR_FN_LOF:
+	LIJ   $2D                     ; 419A  012D       B0A:FN_LOF (V0A_0F) LOF; function case 02
 	JRP   L41E0                   ; 419C  2C43
 
 
@@ -878,48 +980,48 @@ KW_SET:
 
 
 ;------------------------------------------------------------------------------
-; $41BE - B0A:V0A_19, INPUT#
+; $41BE - Far call B0A:INPUT_TAPE (V0A_19), INPUT#
 ;------------------------------------------------------------------------------
-CALL0A_19:
-	LIJ   $4B                     ; 41BE  014B       B0A:V0A_19 INPUT#; from KW_INPUT (74AE)
+FAR_INPUT_TAPE:
+	LIJ   $4B                     ; 41BE  014B       B0A:INPUT_TAPE (V0A_19) INPUT#; from KW_INPUT (74AE)
 	JRP   L41E0                   ; 41C0  2C1F
 
 
 
 ;------------------------------------------------------------------------------
-; $41C2 - B0A:V0A_1A, TAPE_FOUND: clears the LCD, shows '*', BUSY on
+; $41C2 - B0A:TAPE_FOUND (V0A_1A), TAPE_FOUND: clears the LCD, shows '*', BUSY on
 ; Called from RENUM (7A60) and the unreached PC-1425 commands (698D,
 ; 6A12).
 ;------------------------------------------------------------------------------
-CALL0A_1A:
-	LIJ   $4E                     ; 41C2  014E       B0A:V0A_1A TAPE_FOUND; 698D 6A12 7A60
+FAR_TAPE_FOUND:
+	LIJ   $4E                     ; 41C2  014E       B0A:TAPE_FOUND (V0A_1A) TAPE_FOUND; 698D 6A12 7A60
 	JRP   L41E0                   ; 41C4  2C1B
 
 
 
 ;------------------------------------------------------------------------------
-; $41C6 - B0A:V0A_22, function EOF (code 00)
+; $41C6 - Far call B0A:FN_EOF (V0A_22), function EOF (code 00)
 ;------------------------------------------------------------------------------
-CALL0A_22:
-	LIJ   $66                     ; 41C6  0166       B0A:V0A_22 EOF; function case 00
+FAR_FN_EOF:
+	LIJ   $66                     ; 41C6  0166       B0A:FN_EOF (V0A_22) EOF; function case 00
 	JRP   L41E0                   ; 41C8  2C17
 
 
 
 ;------------------------------------------------------------------------------
-; $41CA - B0A:V0A_23, function LOC (code 03)
+; $41CA - Far call B0A:FN_LOC (V0A_23), function LOC (code 03)
 ;------------------------------------------------------------------------------
-CALL0A_23:
-	LIJ   $69                     ; 41CA  0169       B0A:V0A_23 LOC; function case 03
+FAR_FN_LOC:
+	LIJ   $69                     ; 41CA  0169       B0A:FN_LOC (V0A_23) LOC; function case 03
 	JRP   L41E0                   ; 41CC  2C13
 
 
 
 ;------------------------------------------------------------------------------
-; $41CE - B0A:V0A_24, function DSKF (code 01)
+; $41CE - Far call B0A:FN_DSKF (V0A_24), function DSKF (code 01)
 ;------------------------------------------------------------------------------
-CALL0A_24:
-	LIJ   $6C                     ; 41CE  016C       B0A:V0A_24 DSKF; function case 01
+FAR_FN_DSKF:
+	LIJ   $6C                     ; 41CE  016C       B0A:FN_DSKF (V0A_24) DSKF; function case 01
 	JRP   L41E0                   ; 41D0  2C0F
 
 
@@ -959,61 +1061,61 @@ KW_RUN:
 KW_END:
 	LIJ   $7E                     ; 41DE  017E       B0A:V0A_2A END
 L41E0:
-	JP    X1D6E                   ; 41E0  791D6E     FARCALL_0A: bank 0A, vector 40(J)
+	JP    FARCALL_0A              ; 41E0  791D6E     FARCALL_0A: bank 0A, vector 40(J)
 
 
 
 ;------------------------------------------------------------------------------
 ; $41E3 - Far-call stubs into bank 0B (41E3-4209)
-; J := low byte of the vector address, then 4209: ROM:1D7A (FARCALL_0B).
+; J := low byte of the vector address, then 4209: ROM:FARCALL_0B.
 ;------------------------------------------------------------------------------
-CALL0B_01:
-	LIJ   $03                     ; 41E3  0103       B0B:V0B_01 (55B5); from 61CE, 62F7
+FAR_KANA_SIGN:
+	LIJ   $03                     ; 41E3  0103       B0B:KANA_SIGN (V0B_01) (55B5); from 61CE, 62F7
 	JRP   L4209                   ; 41E5  2C23
 
 
 
 ;------------------------------------------------------------------------------
-; $41E7 - B0B:V0B_02 (5660)
+; $41E7 - Far call B0B:ROMA_VOWEL (V0B_02), (5660)
 ;------------------------------------------------------------------------------
-CALL0B_02:
-	LIJ   $06                     ; 41E7  0106       B0B:V0B_02 (5660); from 61E4, 6304
+FAR_ROMA_VOWEL:
+	LIJ   $06                     ; 41E7  0106       B0B:ROMA_VOWEL (V0B_02) (5660); from 61E4, 6304
 	JRP   L4209                   ; 41E9  2C1F
 
 
 
 ;------------------------------------------------------------------------------
-; $41EB - B0B:V0B_03 (56C8)
+; $41EB - Far call B0B:ROMA_PAIR (V0B_03), (56C8)
 ;------------------------------------------------------------------------------
-CALL0B_03:
-	LIJ   $09                     ; 41EB  0109       B0B:V0B_03 (56C8); from 61EB, 6315
+FAR_ROMA_PAIR:
+	LIJ   $09                     ; 41EB  0109       B0B:ROMA_PAIR (V0B_03) (56C8); from 61EB, 6315
 	JRP   L4209                   ; 41ED  2C1B
 
 
 
 ;------------------------------------------------------------------------------
-; $41EF - B0B:V0B_04 (5671)
+; $41EF - Far call B0B:ROMA_ADD (V0B_04), (5671)
 ;------------------------------------------------------------------------------
-CALL0B_04:
-	LIJ   $0C                     ; 41EF  010C       B0B:V0B_04 (5671); from 61F6, 631E
+FAR_ROMA_ADD:
+	LIJ   $0C                     ; 41EF  010C       B0B:ROMA_ADD (V0B_04) (5671); from 61F6, 631E
 	JRP   L4209                   ; 41F1  2C17
 
 
 
 ;------------------------------------------------------------------------------
-; $41F3 - B0B:V0B_05 (5761)
+; $41F3 - Far call B0B:ROMA_TO_KANA (V0B_05), (5761)
 ;------------------------------------------------------------------------------
-CALL0B_05:
-	LIJ   $0F                     ; 41F3  010F       B0B:V0B_05 (5761); from 624F, 6309
+FAR_ROMA_TO_KANA:
+	LIJ   $0F                     ; 41F3  010F       B0B:ROMA_TO_KANA (V0B_05) (5761); from 624F, 6309
 	JRP   L4209                   ; 41F5  2C13
 
 
 
 ;------------------------------------------------------------------------------
-; $41F7 - B0B:V0B_07 (49D7)
+; $41F7 - Far call B0B:RND_FF9A (V0B_07), (49D7)
 ;------------------------------------------------------------------------------
-CALL0B_07:
-	LIJ   $15                     ; 41F7  0115       B0B:V0B_07 (49D7); from 50D2
+FAR_RND_FF9A:
+	LIJ   $15                     ; 41F7  0115       B0B:RND_FF9A (V0B_07) (49D7); from 50D2
 	JRP   L4209                   ; 41F9  2C0F
 
 
@@ -1051,7 +1153,7 @@ KW_POKE:
 KW_DIM:
 	LIJ   $87                     ; 4207  0187       B0B:V0B_2D DIM
 L4209:
-	JP    X1D7A                   ; 4209  791D7A     FARCALL_0B: bank 0B, vector 40(J)
+	JP    FARCALL_0B              ; 4209  791D7A     FARCALL_0B: bank 0B, vector 40(J)
 
 ; Unused (FF up to 423F).
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 420C  ........ unused (FF)
@@ -1461,13 +1563,13 @@ KW2_TABLE:
 ;                     9 (wrong operand type), 2 or 3 from the routines
 ;------------------------------------------------------------------------------
 APPLY_OP:
-	CAL   X0DD7                   ; 48E6  EDD7       FF38 := Y low: pop the slot
-	CAL   X0D4F                   ; 48E8  ED4F       HEX result pending? convert it back
+	CAL   OPSTK_SET_Y             ; 48E6  EDD7       FF38 := Y low: pop the slot
+	CAL   CHK_FF13B4              ; 48E8  ED4F       HEX result pending? convert it back
 	JRCP  L4904                   ; 48EA  3A19       error: return C
 	LIDP  $FF38                   ; 48EC  10FF38     Y := the popped slot 30xx
 	LDD                           ; 48EF  57
 	LIB   $30                     ; 48F0  0330
-	CAL   X03AE                   ; 48F2  E3AE
+	CAL   LD_Y_BA1                ; 48F2  E3AE
 	IY                            ; 48F4  06
 	LDD                           ; 48F5  57         A = operator code
 	CPIA  $66                     ; 48F6  6766       below 66: + - comparisons, * / ^ ...
@@ -1477,7 +1579,7 @@ APPLY_OP:
 	CPIA  $EE                     ; 48FE  67EE       EE: OPEN$ (no PC-1403 keyword)
 	JRZP  L49A0                   ; 4900  389F
 L4902:
-	CAL   X0D77                   ; 4902  ED77       other codes: ERROR 1
+	CAL   ERR_1                   ; 4902  ED77       other codes: ERROR 1
 L4904:
 	RTN                           ; 4904  37
 
@@ -1485,7 +1587,7 @@ L4904:
 L4905:
 	CPIA  $A7                     ; 4905  67A7       A4-A6?
 	JRCP  L491B                   ; 4907  3A13
-	CAL   X1585                   ; 4909  F585       string? ERROR 9
+	CAL   IS_STRING               ; 4909  F585       string? ERROR 9
 	JRNCP L4A06                   ; 490B  2AFA
 	CASE1 2,L491A                 ; 490D  7A02491A   A7 PEEK 5141, A8 CHR$, else (A9) STR$
 	CASE2                         ; 4911  69
@@ -1499,7 +1601,7 @@ L491A:
 L491B:
 	CPIA  $A4                     ; 491B  67A4       below A4: other functions, ROT, AND, OR
 	JRCP  L498A                   ; 491D  3A6C
-	CAL   X1585                   ; 491F  F585       number? ERROR 9
+	CAL   IS_STRING               ; 491F  F585       number? ERROR 9
 	JRCP  L4A06                   ; 4921  3AE4
 	CASE1 2,L4930                 ; 4923  7A024930   A4 ASC, A5 VAL, else (A6) LEN 4D6C
 	CASE2                         ; 4927  69
@@ -1517,7 +1619,7 @@ L4931:
 	JRCP  L4953                   ; 4937  3A1B
 
 ; 64 unary +, 65 unary -: the sign of floatX, zero stays +0.
-	CAL   X1585                   ; 4939  F585       string? ERROR 9
+	CAL   IS_STRING               ; 4939  F585       string? ERROR 9
 	JRNCP L4A06                   ; 493B  2ACA
 	LP    $12                     ; 493D  92         mantissa 0?
 	TSIM  $FF                     ; 493E  62FF
@@ -1534,7 +1636,7 @@ L494D:
 	RC                            ; 494D  D1         NC: done
 	RTN                           ; 494E  37
 L494F:
-	CAL   X014F                   ; 494F  E14F       -0 -> 0
+	CAL   CLR_X                   ; 494F  E14F       -0 -> 0
 	RC                            ; 4951  D1
 	RTN                           ; 4952  37
 
@@ -1557,8 +1659,8 @@ L4953:
 	JRZM  L4902                   ; 496B  396A       yes: ERROR 1
 	CASE1 7,L4989                 ; 496D  7A074989   + OP_ADD, - OP_SUB, comparisons
 	CASE2                         ; 4971  69
-	DL    $2B,X10BE
-	DL    $2D,X10D3
+	DL    $2B,OP_ADD
+	DL    $2D,OP_SUB
 	DL    $3C,OP_LT
 	DL    $3D,OP_EQ
 	DL    $3E,OP_GT
@@ -1583,7 +1685,7 @@ L498A:
 
 ; Functions of a number: the case of the code.
 L499C:
-	CAL   X1585                   ; 499C  F585       string? ERROR 9
+	CAL   IS_STRING               ; 499C  F585       string? ERROR 9
 	JRNCP L4A06                   ; 499E  2A67
 L49A0:
 	LP    $0A                     ; 49A0  8A         (0A) := code
@@ -1617,18 +1719,18 @@ L49A0:
 	DL    $87,DO_RCP
 	DL    $88,DO_SQU
 	DL    $89,DO_CUR
-	DL    $EE,CALL0A_09
-	DL    $00,CALL0A_22
-	DL    $01,CALL0A_24
-	DL    $02,CALL0A_0F
-	DL    $03,CALL0A_23
+	DL    $EE,FAR_SIO_OPENSTR
+	DL    $00,FAR_FN_EOF
+	DL    $01,FAR_FN_DSKF
+	DL    $02,FAR_FN_LOF
+	DL    $03,FAR_FN_LOC
 	DW    DO_HYP          ; default
 L4A05:
 	RTN                           ; 4A05  37
 
 ; Shared exit: ERROR 9 (wrong operand type).
 L4A06:
-	CAL   X0D93                   ; 4A06  ED93       ERROR 9
+	CAL   ERR_9                   ; 4A06  ED93       ERROR 9
 	RTN                           ; 4A08  37
 
 
@@ -1674,8 +1776,8 @@ OP_NUMERIC:
 	STD                           ; 4A2F  52
 	CASE1 5,L4A46                 ; 4A30  7A054A46   * OP_MUL, / OP_DIV, AND, OR, XOR
 	CASE2                         ; 4A34  69         else ^ and ROT: OP_POWER
-	DL    $2A,X10DF
-	DL    $2F,X10E8
+	DL    $2A,OP_MUL
+	DL    $2F,OP_DIV
 	DL    $A1,OP_AND
 	DL    $A2,OP_OR
 	DL    $21,OP_XOR
@@ -1708,7 +1810,7 @@ DO_HEX:
 ; into DO_POWER. The same sequence as the unreferenced ROM:10F0.
 ;------------------------------------------------------------------------------
 OP_POWER:
-	CAL   X1345                   ; 4A50  F345       floatY := left operand
+	CAL   VPOP_TO_Y               ; 4A50  F345       floatY := left operand
 
 
 
@@ -1716,16 +1818,16 @@ OP_POWER:
 ; $4A52 - Computes floatY ^ floatX (ROT: root) with the sign handling
 ; ARITH_PRE, the power core 5466 (V08_00: 307F b0 set takes 1/floatX
 ; first, so ROT is the floatX-th root), ARITH_POST. Also V08_40 (ROM:
-; JT08_40, no caller).
+; JT_DO_POWER, no caller).
 ;
 ;   Entry parameters: floatY = base, floatX = exponent, 307F = code
 ; Modified registers: floatX = result; floatY, (30), (31), FF46
 ;   Error conditions: C and (34) = 2 through ERR_CALC (FF46)
 ;------------------------------------------------------------------------------
 DO_POWER:
-	CAL   X02CE                   ; 4A52  E2CE       signs to (31), FF46 for ERR_CALC
+	CAL   ARITH_PRE               ; 4A52  E2CE       signs to (31), FF46 for ERR_CALC
 	CALL  FN_POWER                ; 4A54  785466     power core 5466
-	CAL   X02F5                   ; 4A57  E2F5       signs back, NC
+	CAL   ARITH_POST              ; 4A57  E2F5       signs back, NC
 	RTN                           ; 4A59  37
 
 
@@ -1744,12 +1846,12 @@ DO_POWER:
 ;   Error conditions: C and (34) = 2 (ERR_CALC returns from this frame)
 ;------------------------------------------------------------------------------
 DO_LN:
-	CAL   X02DD                   ; 4A5A  E2DD       floatX sign to (31) b0
+	CAL   ARITH_PRE1              ; 4A5A  E2DD       floatX sign to (31) b0
 	CALL  FN_LN                   ; 4A5C  785764     LN core 5764
 
 ; Shared exit of the one-operand functions: sign back, NC, J = 1.
 L4A5F:
-	CAL   X0300                   ; 4A5F  E300       floatX sign back; NC
+	CAL   ARITH_POST1             ; 4A5F  E300       floatX sign back; NC
 	RTN                           ; 4A61  37
 
 
@@ -1758,7 +1860,7 @@ L4A5F:
 ; $4A62 - Function MDF: case 80, core 5060
 ;------------------------------------------------------------------------------
 DO_MDF:
-	CAL   X02DD                   ; 4A62  E2DD
+	CAL   ARITH_PRE1              ; 4A62  E2DD
 	CALL  FN_MDF                  ; 4A64  785060     MDF core 5060
 	JRM   L4A5F                   ; 4A67  2D09
 
@@ -1768,7 +1870,7 @@ DO_MDF:
 ; $4A69 - Function LOG: case 92 and V08_3A, core 5768
 ;------------------------------------------------------------------------------
 DO_LOG:
-	CAL   X02DD                   ; 4A69  E2DD
+	CAL   ARITH_PRE1              ; 4A69  E2DD
 	CALL  FN_LOG                  ; 4A6B  785768     LOG core 5768
 	JRM   L4A5F                   ; 4A6E  2D10
 
@@ -1778,7 +1880,7 @@ DO_LOG:
 ; $4A70 - Function EXP: case 93 and V08_2D, core 5715
 ;------------------------------------------------------------------------------
 DO_EXP:
-	CAL   X02DD                   ; 4A70  E2DD
+	CAL   ARITH_PRE1              ; 4A70  E2DD
 	CALL  FN_EXP                  ; 4A72  785715     EXP core 5715
 	JRM   L4A5F                   ; 4A75  2D17
 
@@ -1788,7 +1890,7 @@ DO_EXP:
 ; $4A77 - Function SQR (square root): case 94 and V08_39, core 517C
 ;------------------------------------------------------------------------------
 DO_SQR:
-	CAL   X02DD                   ; 4A77  E2DD
+	CAL   ARITH_PRE1              ; 4A77  E2DD
 	CALL  FN_SQR                  ; 4A79  78517C     SQR core 517C
 	JRM   L4A5F                   ; 4A7C  2D1E
 
@@ -1798,7 +1900,7 @@ DO_SQR:
 ; $4A7E - Function SIN: case 95 and V08_2E, core 5634
 ;------------------------------------------------------------------------------
 DO_SIN:
-	CAL   X02DD                   ; 4A7E  E2DD
+	CAL   ARITH_PRE1              ; 4A7E  E2DD
 	CALL  FN_SIN                  ; 4A80  785634     SIN core 5634
 	JRM   L4A5F                   ; 4A83  2D25
 
@@ -1808,7 +1910,7 @@ DO_SIN:
 ; $4A85 - Function COS: case 96 and V08_2F, core 563A
 ;------------------------------------------------------------------------------
 DO_COS:
-	CAL   X02DD                   ; 4A85  E2DD
+	CAL   ARITH_PRE1              ; 4A85  E2DD
 	CALL  FN_COS                  ; 4A87  78563A     COS core 563A
 	JRM   L4A5F                   ; 4A8A  2D2C
 
@@ -1818,7 +1920,7 @@ DO_COS:
 ; $4A8C - Function TAN: case 97 and V08_30, core 5630
 ;------------------------------------------------------------------------------
 DO_TAN:
-	CAL   X02DD                   ; 4A8C  E2DD
+	CAL   ARITH_PRE1              ; 4A8C  E2DD
 	CALL  FN_TAN                  ; 4A8E  785630     TAN core 5630
 	JRM   L4A5F                   ; 4A91  2D33
 
@@ -1828,7 +1930,7 @@ DO_TAN:
 ; $4A93 - Function ASN: case 9D and V08_31, core 57E6
 ;------------------------------------------------------------------------------
 DO_ASN:
-	CAL   X02DD                   ; 4A93  E2DD
+	CAL   ARITH_PRE1              ; 4A93  E2DD
 	CALL  FN_ASN                  ; 4A95  7857E6     ASN core 57E6
 	JRM   L4A5F                   ; 4A98  2D3A
 
@@ -1838,7 +1940,7 @@ DO_ASN:
 ; $4A9A - Function ACS: case 9E and V08_32, core 57E2
 ;------------------------------------------------------------------------------
 DO_ACS:
-	CAL   X02DD                   ; 4A9A  E2DD
+	CAL   ARITH_PRE1              ; 4A9A  E2DD
 	CALL  FN_ACS                  ; 4A9C  7857E2     ACS core 57E2
 	JRM   L4A5F                   ; 4A9F  2D41
 
@@ -1848,7 +1950,7 @@ DO_ACS:
 ; $4AA1 - Function ATN: case 9F and V08_33, core 57DE
 ;------------------------------------------------------------------------------
 DO_ATN:
-	CAL   X02DD                   ; 4AA1  E2DD
+	CAL   ARITH_PRE1              ; 4AA1  E2DD
 	CALL  FN_ATN                  ; 4AA3  7857DE     ATN core 57DE
 	JRM   L4A5F                   ; 4AA6  2D48
 
@@ -1858,7 +1960,7 @@ DO_ATN:
 ; $4AA8 - Function FACT: case 90, core 5330
 ;------------------------------------------------------------------------------
 DO_FACT:
-	CAL   X02DD                   ; 4AA8  E2DD
+	CAL   ARITH_PRE1              ; 4AA8  E2DD
 	CALL  FN_FACT                 ; 4AAA  785330     FACT core 5330
 	JRM   L4A5F                   ; 4AAD  2D4F
 
@@ -1871,7 +1973,7 @@ DO_FACT:
 ; decimal value.
 ;------------------------------------------------------------------------------
 DECI_PLAIN:
-	CAL   X02DD                   ; 4AAF  E2DD
+	CAL   ARITH_PRE1              ; 4AAF  E2DD
 	CALL  FN_DECI                 ; 4AB1  785227     DECI core 5227
 	JRM   L4A5F                   ; 4AB4  2D56
 
@@ -1883,7 +1985,7 @@ DECI_PLAIN:
 ; result). DECI core 5227 under ARITH_PRE1, then the text step at 4AC2.
 ;------------------------------------------------------------------------------
 DO_DECI:
-	CAL   X02DD                   ; 4AB6  E2DD
+	CAL   ARITH_PRE1              ; 4AB6  E2DD
 	CALL  FN_DECI                 ; 4AB8  785227     DECI core 5227
 	JRP   L4AC2                   ; 4ABB  2C06
 
@@ -1895,7 +1997,7 @@ DO_DECI:
 ; text step.
 ;------------------------------------------------------------------------------
 HEX_CONV:
-	CAL   X02DD                   ; 4ABD  E2DD
+	CAL   ARITH_PRE1              ; 4ABD  E2DD
 	CALL  FN_HEX                  ; 4ABF  7852AD     HEX core 52AD
 
 ; Text step of DECI and HEX: when the core returns NC and the character
@@ -1903,7 +2005,7 @@ HEX_CONV:
 ; over (meaning not traced?).
 L4AC2:
 	JRCM  L4A5F                   ; 4AC2  3B64       C from the core: done
-	CAL   X0D4A                   ; 4AC4  ED4A       X <-> (38-39)
+	CAL   EX_X_R38                ; 4AC4  ED4A       X <-> (38-39)
 	DX                            ; 4AC6  05         A = the character at X
 	IXL                           ; 4AC7  24
 	CPIA  $2E                     ; 4AC8  672E       '.'?
@@ -1913,7 +2015,7 @@ L4ACC:
 	CPIA  $30                     ; 4ACD  6730
 	JRZM  L4ACC                   ; 4ACF  3904
 L4AD1:
-	CAL   X0D4A                   ; 4AD1  ED4A       X <-> (38-39) back
+	CAL   EX_X_R38                ; 4AD1  ED4A       X <-> (38-39) back
 	RC                            ; 4AD3  D1
 	JRM   L4A5F                   ; 4AD4  2D76
 
@@ -1923,7 +2025,7 @@ L4AD1:
 ; $4AD6 - Function TEN (10^x): case 86, core 5719
 ;------------------------------------------------------------------------------
 DO_TEN:
-	CAL   X02DD                   ; 4AD6  E2DD
+	CAL   ARITH_PRE1              ; 4AD6  E2DD
 	CALL  FN_TEN                  ; 4AD8  785719     TEN core 5719
 	JRM   L4A5F                   ; 4ADB  2D7D
 
@@ -1933,8 +2035,8 @@ DO_TEN:
 ; $4ADD - Function RCP (1/x): case 87, ROM:RECIP_CORE
 ;------------------------------------------------------------------------------
 DO_RCP:
-	CAL   X02DD                   ; 4ADD  E2DD
-	CAL   X107E                   ; 4ADF  F07E       floatX := 1 / floatX
+	CAL   ARITH_PRE1              ; 4ADD  E2DD
+	CAL   RECIP_CORE              ; 4ADF  F07E       floatX := 1 / floatX
 	JRM   L4A5F                   ; 4AE1  2D83
 
 
@@ -1943,8 +2045,8 @@ DO_RCP:
 ; $4AE3 - Function SQU (x^2): case 88, ROM:SQUARE_CORE
 ;------------------------------------------------------------------------------
 DO_SQU:
-	CAL   X02DD                   ; 4AE3  E2DD
-	CAL   X1046                   ; 4AE5  F046       floatX := floatX * floatX
+	CAL   ARITH_PRE1              ; 4AE3  E2DD
+	CAL   SQUARE_CORE             ; 4AE5  F046       floatX := floatX * floatX
 	JRM   L4A5F                   ; 4AE7  2D89
 
 
@@ -1953,7 +2055,7 @@ DO_SQU:
 ; $4AE9 - Function CUR (cube root): case 89, core 54E4
 ;------------------------------------------------------------------------------
 DO_CUR:
-	CAL   X02DD                   ; 4AE9  E2DD
+	CAL   ARITH_PRE1              ; 4AE9  E2DD
 	CALL  FN_CUR                  ; 4AEB  7854E4     CUR core 54E4
 	JRM   L4A5F                   ; 4AEE  2D90
 
@@ -1965,7 +2067,7 @@ DO_CUR:
 ; hyperbolic core 5515 with A = the token, which it keeps in 307F.
 ;------------------------------------------------------------------------------
 DO_HYP:
-	CAL   X02DD                   ; 4AF0  E2DD
+	CAL   ARITH_PRE1              ; 4AF0  E2DD
 	LP    $0A                     ; 4AF2  8A         A = token 8A-8F
 	LDM                           ; 4AF3  59
 	CALL  FN_HYP                  ; 4AF4  785515     hyperbolic core 5515
@@ -1977,7 +2079,7 @@ DO_HYP:
 ; $4AF9 - Function DEG: case 9B and V08_34, core 560E
 ;------------------------------------------------------------------------------
 KW_DEG:
-	CAL   X02DD                   ; 4AF9  E2DD
+	CAL   ARITH_PRE1              ; 4AF9  E2DD
 	CALL  DMS_TO_DEG              ; 4AFB  78560E     DEG core 560E
 	JRM   L4A5F                   ; 4AFE  2DA0
 
@@ -1987,7 +2089,7 @@ KW_DEG:
 ; $4B00 - Function DMS: case 9C and V08_35, core 55EC
 ;------------------------------------------------------------------------------
 KW_DMS:
-	CAL   X02DD                   ; 4B00  E2DD
+	CAL   ARITH_PRE1              ; 4B00  E2DD
 	CALL  DEG_TO_DMS              ; 4B02  7855EC     DMS core 55EC
 	JRM   L4A5F                   ; 4B05  2DA7
 
@@ -1997,7 +2099,7 @@ KW_DMS:
 ; $4B07 - Function RND: case A0 and V08_38, core 50F5
 ;------------------------------------------------------------------------------
 DO_RND:
-	CAL   X02DD                   ; 4B07  E2DD
+	CAL   ARITH_PRE1              ; 4B07  E2DD
 	CALL  FN_RND                  ; 4B09  7850F5     RND core 50F5
 	JRM   L4A5F                   ; 4B0C  2DAE
 
@@ -2022,9 +2124,9 @@ DO_REC:
 	LDD                           ; 4B11  57
 	CPIA  $02                     ; 4B12  6702       not 2? ERROR 9
 	JRNZP L4B43                   ; 4B14  282E
-	CAL   X0DDE                   ; 4B16  EDDE       floatY := first argument
+	CAL   VPOP_CHKTYPE            ; 4B16  EDDE       floatY := first argument
 	JRCP  L4B43                   ; 4B18  3A2A       strings (mixed: ERROR 9 already)
-	CAL   X02CE                   ; 4B1A  E2CE       signs to (31)
+	CAL   ARITH_PRE               ; 4B1A  E2CE       signs to (31)
 	CALL  FN_REC                  ; 4B1C  78543B     REC core 543B
 	JRP   L4B32                   ; 4B1F  2C12
 
@@ -2039,14 +2141,14 @@ DO_POL:
 	LDD                           ; 4B24  57
 	CPIA  $02                     ; 4B25  6702       not 2? ERROR 9
 	JRNZP L4B43                   ; 4B27  281B
-	CAL   X0DDE                   ; 4B29  EDDE       floatY := first argument
+	CAL   VPOP_CHKTYPE            ; 4B29  EDDE       floatY := first argument
 	JRCP  L4B43                   ; 4B2B  3A17       strings: ERROR 9
-	CAL   X02CE                   ; 4B2D  E2CE       signs to (31)
+	CAL   ARITH_PRE               ; 4B2D  E2CE       signs to (31)
 	CALL  FN_POL                  ; 4B2F  78539D     POL core 539D
 
 ; Results: floatX -> Y and back, floatY -> Z.
 L4B32:
-	CAL   X02F5                   ; 4B32  E2F5       signs back
+	CAL   ARITH_POST              ; 4B32  E2F5       signs back
 	LII   $07                     ; 4B34  0007
 	LP    $10                     ; 4B36  90
 	LIDP  $FB18                   ; 4B37  10FB18     floatX <-> Y (FB18-FB1F)
@@ -2058,7 +2160,7 @@ L4B32:
 	EXWD                          ; 4B41  19
 	RTN                           ; 4B42  37
 L4B43:
-	CAL   X0D93                   ; 4B43  ED93       ERROR 9
+	CAL   ERR_9                   ; 4B43  ED93       ERROR 9
 	RTN                           ; 4B45  37
 
 
@@ -2078,10 +2180,10 @@ L4B43:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 NUM_COMPARE:
-	CAL   X033C                   ; 4B46  E33C       round both to 10 digits
-	CAL   X0272                   ; 4B48  E272
-	CAL   X033C                   ; 4B4A  E33C
-	CAL   X0272                   ; 4B4C  E272
+	CAL   ROUND_X                 ; 4B46  E33C       round both to 10 digits
+	CAL   EX_X_Y_SGN              ; 4B48  E272
+	CAL   ROUND_X                 ; 4B4A  E33C
+	CAL   EX_X_Y_SGN              ; 4B4C  E272
 	LP    $30                     ; 4B4E  B0         (30) b0 := 0
 	ANIM  $FE                     ; 4B4F  60FE
 	LP    $31                     ; 4B51  B1         right negative?
@@ -2116,7 +2218,7 @@ L4B71:
 L4B73:
 	TSIM  $02                     ; 4B73  6202       both negative?
 	JRZP  L4B95                   ; 4B75  381F       right < 0 <= left: left > right
-	CAL   X0272                   ; 4B77  E272       both: swap, compare the magnitudes
+	CAL   EX_X_Y_SGN              ; 4B77  E272       both: swap, compare the magnitudes
 	JRM   L4B5A                   ; 4B79  2D20
 L4B7B:
 	TSIM  $F0                     ; 4B7B  62F0       both exponents negative: compare
@@ -2140,7 +2242,7 @@ L4B95:
 	SC                            ; 4B95  D0         C: left > right
 	RTN                           ; 4B96  37
 L4B97:
-	CAL   X012F                   ; 4B97  E12F       difference zero?
+	CAL   MANT_ZERO_X             ; 4B97  E12F       difference zero?
 	JRCM  L4B71                   ; 4B99  3B29       yes: equal, NC, b0 = 0
 	JRM   L4B6E                   ; 4B9B  2D2E       no: X larger
 
@@ -2152,15 +2254,15 @@ L4B97:
 ; through the shared exits 4C86 / 4C88 / 4C92, without ARITH_POST1.
 ;------------------------------------------------------------------------------
 DO_SGN:
-	CAL   X02DD                   ; 4B9D  E2DD       floatX sign to (31) b0
-	CAL   X012F                   ; 4B9F  E12F       zero?
+	CAL   ARITH_PRE1              ; 4B9D  E2DD       floatX sign to (31) b0
+	CAL   MANT_ZERO_X             ; 4B9F  E12F       zero?
 	JRCP  L4C92                   ; 4BA1  3AF0       yes: 0
 	LP    $31                     ; 4BA3  B1         negative?
 	TSIM  $01                     ; 4BA4  6201
 	JRNZP L4BAA                   ; 4BA6  2803
 	JRP   L4C86                   ; 4BA8  2CDD       positive: 1
 L4BAA:
-	CAL   X014F                   ; 4BAA  E14F       floatX := 0
+	CAL   CLR_X                   ; 4BAA  E14F       floatX := 0
 	LP    $11                     ; 4BAC  91
 	ORIM  $08                     ; 4BAD  6108       sign: -1
 	JRP   L4C88                   ; 4BAF  2CD8
@@ -2179,9 +2281,9 @@ L4BAA:
 ;   Error conditions: C and (34) = 9 for mixed types
 ;------------------------------------------------------------------------------
 OP_LE:
-	CAL   X0DDE                   ; 4BB1  EDDE       floatY := left; strings?
+	CAL   VPOP_CHKTYPE            ; 4BB1  EDDE       floatY := left; strings?
 	JRNCP L4BBC                   ; 4BB3  2A08
-	CAL   X0272                   ; 4BB5  E272       strings: swap, so right >= left
+	CAL   EX_X_Y_SGN              ; 4BB5  E272       strings: swap, so right >= left
 
 ; Strings: true if Y > X or equal ((30) b1 = 1).
 L4BB7:
@@ -2189,7 +2291,7 @@ L4BB7:
 	ORIM  $02                     ; 4BB8  6102
 	JRP   STR_ORDER               ; 4BBA  2C25
 L4BBC:
-	CAL   X02CE                   ; 4BBC  E2CE       numbers
+	CAL   ARITH_PRE               ; 4BBC  E2CE       numbers
 	CALL  NUM_COMPARE             ; 4BBE  784B46
 	JRCP  L4CB9                   ; 4BC1  3AF7       left > right: false
 	JRP   L4C30                   ; 4BC3  2C6C       else true
@@ -2200,9 +2302,9 @@ L4BBC:
 ; $4BC5 - Operator >= (code 61)
 ;------------------------------------------------------------------------------
 OP_GE:
-	CAL   X0DDE                   ; 4BC5  EDDE       floatY := left; strings?
+	CAL   VPOP_CHKTYPE            ; 4BC5  EDDE       floatY := left; strings?
 	JRCM  L4BB7                   ; 4BC7  3B11       strings: left >= right
-	CAL   X02CE                   ; 4BC9  E2CE       numbers
+	CAL   ARITH_PRE               ; 4BC9  E2CE       numbers
 	CALL  NUM_COMPARE             ; 4BCB  784B46
 	JRCP  L4C30                   ; 4BCE  3A61       left > right: true
 	LP    $30                     ; 4BD0  B0         equal?
@@ -2216,9 +2318,9 @@ OP_GE:
 ; $4BD7 - Operator < (code 3C)
 ;------------------------------------------------------------------------------
 OP_LT:
-	CAL   X0DDE                   ; 4BD7  EDDE       floatY := left; strings?
+	CAL   VPOP_CHKTYPE            ; 4BD7  EDDE       floatY := left; strings?
 	JRNCP L4C24                   ; 4BD9  2A4A
-	CAL   X0272                   ; 4BDB  E272       strings: swap, so right > left
+	CAL   EX_X_Y_SGN              ; 4BDB  E272       strings: swap, so right > left
 
 ; Strings: true only if Y > X ((30) b1 = 0).
 L4BDD:
@@ -2258,12 +2360,12 @@ STR_ORDER:
 	DECK                          ; 4BF0  49         K, L := length - 1
 	DECL                          ; 4BF1  C9
 L4BF2:
-	CAL   X0E50                   ; 4BF2  EE50       X -> X string - 1
+	CAL   LDX_STRX                ; 4BF2  EE50       X -> X string - 1
 	LP    $15                     ; 4BF4  95         next X character
 	ADIM  $01                     ; 4BF5  7001
 	CALL  STR_NEXTCH              ; 4BF7  784C38     A = it
 	PUSH                          ; 4BFA  34
-	CAL   X0E4C                   ; 4BFB  EE4C       X -> Y string - 1
+	CAL   LDX_STRY                ; 4BFB  EE4C       X -> Y string - 1
 	LP    $1D                     ; 4BFD  9D         next Y character
 	ADIM  $01                     ; 4BFE  7001
 	CALL  STR_NEXTCH              ; 4C00  784C38     A = it
@@ -2296,7 +2398,7 @@ L4C1D:
 
 ; Operator <, numbers.
 L4C24:
-	CAL   X02CE                   ; 4C24  E2CE
+	CAL   ARITH_PRE               ; 4C24  E2CE
 	CALL  NUM_COMPARE             ; 4C26  784B46     compare
 	JRCP  L4CB9                   ; 4C29  3A8F       left > right: false
 	LP    $30                     ; 4C2B  B0         equal?
@@ -2305,10 +2407,10 @@ L4C24:
 
 ; Shared exit, numbers: true. floatX := 1, signs back, NC.
 L4C30:
-	CAL   X014F                   ; 4C30  E14F       floatX := 1
+	CAL   CLR_X                   ; 4C30  E14F       floatX := 1
 	LP    $12                     ; 4C32  92
 	ORIM  $10                     ; 4C33  6110
-	CAL   X02F5                   ; 4C35  E2F5       signs back, NC
+	CAL   ARITH_POST              ; 4C35  E2F5       signs back, NC
 	RTN                           ; 4C37  37
 
 
@@ -2325,7 +2427,7 @@ L4C30:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 STR_NEXTCH:
-	CAL   X1B80                   ; 4C38  FB80       A := byte at ++X; prefix?
+	CAL   NEXT_IS_PREFIX          ; 4C38  FB80       A := byte at ++X; prefix?
 	JRNZP L4C45                   ; 4C3A  280A
 	LDP                           ; 4C3C  20         P = 15: floatX's string?
 	CPIA  $15                     ; 4C3D  6715
@@ -2346,9 +2448,9 @@ L4C46:
 ; $4C49 - Operator > (code 3E)
 ;------------------------------------------------------------------------------
 OP_GT:
-	CAL   X0DDE                   ; 4C49  EDDE       floatY := left; strings?
+	CAL   VPOP_CHKTYPE            ; 4C49  EDDE       floatY := left; strings?
 	JRCM  L4BDD                   ; 4C4B  3B6F       strings: left > right
-	CAL   X02CE                   ; 4C4D  E2CE       numbers
+	CAL   ARITH_PRE               ; 4C4D  E2CE       numbers
 	CALL  NUM_COMPARE             ; 4C4F  784B46
 	JRCM  L4C30                   ; 4C52  3B23       left > right: true
 	JRP   L4CB9                   ; 4C54  2C64       else false
@@ -2359,7 +2461,7 @@ OP_GT:
 ; $4C56 - Operator = (code 3D)
 ;------------------------------------------------------------------------------
 OP_EQ:
-	CAL   X0DDE                   ; 4C56  EDDE       floatY := left; strings?
+	CAL   VPOP_CHKTYPE            ; 4C56  EDDE       floatY := left; strings?
 	JRNCP L4C96                   ; 4C58  2A3D
 	LP    $30                     ; 4C5A  B0         strings: (30) b1 := 1, equal is true
 	ORIM  $02                     ; 4C5B  6102
@@ -2389,7 +2491,7 @@ STR_EQUAL:
 	LP    $06                     ; 4C6A  86
 	MVB                           ; 4C6B  0A
 	DY                            ; 4C6C  07
-	CAL   X0E50                   ; 4C6D  EE50       X -> X string - 1
+	CAL   LDX_STRX                ; 4C6D  EE50       X -> X string - 1
 L4C6F:
 	IXL                           ; 4C6F  24         B := X character
 	EXAB                          ; 4C70  DA
@@ -2415,7 +2517,7 @@ L4C81:
 ; Shared exits of the string compares and SGN: 4C86 true (floatX := 1),
 ; 4C92 false (floatX := 0); both return NC, without ARITH_POST.
 L4C86:
-	CAL   X014F                   ; 4C86  E14F       floatX := 0
+	CAL   CLR_X                   ; 4C86  E14F       floatX := 0
 L4C88:
 	LP    $12                     ; 4C88  92         mantissa 1: floatX := 1 (or -1)
 	ORIM  $10                     ; 4C89  6110
@@ -2427,14 +2529,14 @@ L4C8D:
 	TSIM  $02                     ; 4C8E  6202
 	JRZM  L4C86                   ; 4C90  390B       no (<>): true
 L4C92:
-	CAL   X014F                   ; 4C92  E14F       floatX := 0: false
+	CAL   CLR_X                   ; 4C92  E14F       floatX := 0: false
 L4C94:
 	RC                            ; 4C94  D1
 	RTN                           ; 4C95  37
 
 ; Operator =, numbers.
 L4C96:
-	CAL   X02CE                   ; 4C96  E2CE       compare
+	CAL   ARITH_PRE               ; 4C96  E2CE       compare
 	CALL  NUM_COMPARE             ; 4C98  784B46
 	JRCP  L4CB9                   ; 4C9B  3A1D       left > right: false
 	LP    $30                     ; 4C9D  B0         left < right?
@@ -2448,13 +2550,13 @@ L4C96:
 ; $4CA4 - Operator <> (code 63, and any other code 1C-63 not listed)
 ;------------------------------------------------------------------------------
 OP_NE:
-	CAL   X0DDE                   ; 4CA4  EDDE       floatY := left; strings?
+	CAL   VPOP_CHKTYPE            ; 4CA4  EDDE       floatY := left; strings?
 	JRNCP L4CAD                   ; 4CA6  2A06
 	LP    $30                     ; 4CA8  B0         strings: (30) b1 := 0, equal is false
 	ANIM  $FD                     ; 4CA9  60FD
 	JRM   STR_EQUAL               ; 4CAB  2D4F
 L4CAD:
-	CAL   X02CE                   ; 4CAD  E2CE       numbers
+	CAL   ARITH_PRE               ; 4CAD  E2CE       numbers
 	CALL  NUM_COMPARE             ; 4CAF  784B46
 	JRCM  L4C30                   ; 4CB2  3B83       left > right: true
 	LP    $30                     ; 4CB4  B0         left < right?
@@ -2463,8 +2565,8 @@ L4CAD:
 
 ; Shared exit, numbers: false. floatX := 0, signs back, NC.
 L4CB9:
-	CAL   X014F                   ; 4CB9  E14F       floatX := 0
-	CAL   X02F5                   ; 4CBB  E2F5       signs back
+	CAL   CLR_X                   ; 4CB9  E14F       floatX := 0
+	CAL   ARITH_POST              ; 4CBB  E2F5       signs back
 	RC                            ; 4CBD  D1
 	RTN                           ; 4CBE  37
 
@@ -2481,7 +2583,7 @@ L4CB9:
 ;   Error conditions: C and (34) = 3 (range) from BCD_TO_W0A
 ;------------------------------------------------------------------------------
 DO_NOT:
-	CAL   X15FE                   ; 4CBF  F5FE       (18-19) := floatX, mode 0A
+	CAL   BCD_TO_W0A              ; 4CBF  F5FE       (18-19) := floatX, mode 0A
 	JRCP  L4CD0                   ; 4CC1  3A0E       out of range: C
 	LIA   $FF                     ; 4CC3  02FF       (19) := FF, A = old (19)
 	LP    $19                     ; 4CC5  99
@@ -2491,7 +2593,7 @@ DO_NOT:
 	LP    $18                     ; 4CCA  98
 	EXAM                          ; 4CCB  DB
 	SBB                           ; 4CCC  15         (18-19) := FFFF - value
-	CAL   X144D                   ; 4CCD  F44D       floatX := the 16-bit result
+	CAL   INT_TO_BCD              ; 4CCD  F44D       floatX := the 16-bit result
 	RC                            ; 4CCF  D1
 L4CD0:
 	RTN                           ; 4CD0  37
@@ -2544,11 +2646,11 @@ OP_XOR:
 ; The common part of OP_OR, OP_AND and OP_XOR; (31) b7/b6 select.
 ;------------------------------------------------------------------------------
 LOGIC_OP:
-	CAL   X15FE                   ; 4CE3  F5FE       (18-19) := right, mode 0A
+	CAL   BCD_TO_W0A              ; 4CE3  F5FE       (18-19) := right, mode 0A
 	JRCP  L4D1D                   ; 4CE5  3A37       out of range: C
-	CAL   X01B0                   ; 4CE7  E1B0       (28-29) := right (floatY -> floatW)
-	CAL   X135C                   ; 4CE9  F35C       floatX := left operand
-	CAL   X160F                   ; 4CEB  F60F       (18-19) := left, mode 0A
+	CAL   MV_Y_TO_W               ; 4CE7  E1B0       (28-29) := right (floatY -> floatW)
+	CAL   VPOP_TO_X               ; 4CE9  F35C       floatX := left operand
+	CAL   BCD_TO_WMODE            ; 4CEB  F60F       (18-19) := left, mode 0A
 	JRCP  L4D1D                   ; 4CED  3A2F
 	LP    $28                     ; 4CEF  A8         A = right low byte
 	LDM                           ; 4CF0  59
@@ -2563,7 +2665,7 @@ LOGIC_OP:
 	LIB   $19                     ; 4CFE  0319       (19) := (19) XOR right high
 	EXAB                          ; 4D00  DA
 	CALL  XOR_BYTE                ; 4D01  784D1E
-	CAL   X144D                   ; 4D04  F44D       floatX := the result
+	CAL   INT_TO_BCD              ; 4D04  F44D       floatX := the result
 	RC                            ; 4D06  D1
 	RTN                           ; 4D07  37
 
@@ -2586,7 +2688,7 @@ L4D15:
 	LP    $19                     ; 4D18  99
 	ORMA                          ; 4D19  47         (19) |= (29)
 L4D1A:
-	CAL   X144D                   ; 4D1A  F44D       floatX := the signed 16-bit result
+	CAL   INT_TO_BCD              ; 4D1A  F44D       floatX := the signed 16-bit result
 	RC                            ; 4D1C  D1         NC: done
 L4D1D:
 	RTN                           ; 4D1D  37
@@ -2649,7 +2751,7 @@ L4D4A:
 ;------------------------------------------------------------------------------
 ; $4D4E - Function ASC
 ; Reached from the function dispatch (4927 table, code A4, after the string test at 491F)
-; and through V08_3C (ROM:JT08_3C). ASC s$ = the code of the first character of s$, 0 for
+; and through V08_3C (ROM:JT_FN_ASC). ASC s$ = the code of the first character of s$, 0 for
 ; an empty string; for a two-byte character (prefix EF or FE) the second byte. The string
 ; is given back to the buffer: FF39 := its address low byte.
 ;
@@ -2664,8 +2766,8 @@ FN_ASC:
 	LIA   $00                     ; 4D53  0200       yes: code 0
 	JRP   L4D5E                   ; 4D55  2C08
 L4D57:
-	CAL   X0E50                   ; 4D57  EE50       X := string address - 1
-	CAL   X1B80                   ; 4D59  FB80       first byte; prefix EF/FE?
+	CAL   LDX_STRX                ; 4D57  EE50       X := string address - 1
+	CAL   NEXT_IS_PREFIX          ; 4D59  FB80       first byte; prefix EF/FE?
 	JRNZP L4D5E                   ; 4D5B  2802       no: A = the code
 	IXL                           ; 4D5D  24         yes: the byte after the prefix
 
@@ -2678,7 +2780,7 @@ L4D5E:
 	LP    $15                     ; 4D63  95         FF39 := string address low: freed
 	LIDP  $FF39                   ; 4D64  10FF39
 	MVDM                          ; 4D67  53
-	CAL   X144D                   ; 4D68  F44D       floatX := (18-19)
+	CAL   INT_TO_BCD              ; 4D68  F44D       floatX := (18-19)
 	RC                            ; 4D6A  D1
 	RTN                           ; 4D6B  37
 
@@ -2706,7 +2808,7 @@ FN_LEN:
 ;------------------------------------------------------------------------------
 ; $4D73 - Function CHR$
 ; Reached from the function dispatch (4911, code A8, after the number test at 4909) and
-; through V08_3D (ROM:JT08_3D). CHR$ n puts the character into the string buffer at
+; through V08_3D (ROM:JT_FN_CHRS). CHR$ n puts the character into the string buffer at
 ; FE(FF39) and returns its descriptor: n = 0 gives an empty string, 01-7F one byte,
 ; 80-FF the two bytes FE n.
 ;
@@ -2717,12 +2819,12 @@ FN_LEN:
 ;                     BCD_TO_W0C); 5: string buffer full
 ;------------------------------------------------------------------------------
 FN_CHRS:
-	CAL   X15FA                   ; 4D73  F5FA       (18) := n, range 0-255
-	JPC   X0D93                   ; 4D75  7F0D93     out of range: ERROR 9
+	CAL   BCD_TO_W0C              ; 4D73  F5FA       (18) := n, range 0-255
+	JPC   ERR_9                   ; 4D75  7F0D93     out of range: ERROR 9
 	LP    $18                     ; 4D78  98         n = 0?
 	CPIM  $00                     ; 4D79  6300
 	JRNZP L4D8A                   ; 4D7B  280E
-	CAL   X014F                   ; 4D7D  E14F       yes: floatX := 0, length (17) = 0
+	CAL   CLR_X                   ; 4D7D  E14F       yes: floatX := 0, length (17) = 0
 
 
 
@@ -2756,7 +2858,7 @@ L4D8A:
 	STD                           ; 4D95  52         FF39 := FF39 + 1
 	DECA                          ; 4D96  43         Y := FE(old FF39) - 1
 	LIB   $FE                     ; 4D97  03FE
-	CAL   X03AE                   ; 4D99  E3AE
+	CAL   LD_Y_BA1                ; 4D99  E3AE
 	POP                           ; 4D9B  5B         n
 	CPIA  $80                     ; 4D9C  6780       80-FF: two bytes FE n (4DB6)
 	JRNCP L4DB6                   ; 4D9E  2A17
@@ -2766,7 +2868,7 @@ L4D8A:
 ; Make floatX the descriptor of the bytes just stored (A = length).
 L4DA3:
 	PUSH                          ; 4DA3  34         length kept
-	CAL   X014F                   ; 4DA4  E14F       floatX := 0
+	CAL   CLR_X                   ; 4DA4  E14F       floatX := 0
 	LP    $15                     ; 4DA6  95         (15-16) := Y: the string address
 	LIQ   $06                     ; 4DA7  1306
 	MVB                           ; 4DA9  0A
@@ -2783,7 +2885,7 @@ L4DB2:
 
 ; String buffer full: ERROR 5.
 L4DB3:
-	CAL   X0D83                   ; 4DB3  ED83       C, (34) := 5
+	CAL   ERR_5                   ; 4DB3  ED83       C, (34) := 5
 	RTN                           ; 4DB5  37
 
 ; n = 80-FF: stored as FE n, two bytes.
@@ -2809,7 +2911,7 @@ L4DB6:
 ;------------------------------------------------------------------------------
 ; $4DCC - Function STR$
 ; Reached from the function dispatch (4911 default, code A9) and through V08_3E
-; (ROM:JT08_3E). The number is formatted without USING by B09:FMT_VALUE into the scratch
+; (ROM:JT_FN_STRS). The number is formatted without USING by B09:FMT_VALUE into the scratch
 ; 3080 (end marker FF) and copied into the string buffer at FE(FF39); a '.' just before
 ; the end is dropped. The USING format and (38-39) are kept around the call.
 ;
@@ -2824,24 +2926,24 @@ FN_STRS:
 	LII   $17                     ; 4DCF  0017
 	LIA   $FF                     ; 4DD1  02FF
 	FILD                          ; 4DD3  1F
-	CAL   X1B3C                   ; 4DD4  FB3C       FF4B-FF4E := USING format, FF40-FF43 := 0
-	CAL   X0864                   ; 4DD6  E864       FF53 := 0: text at column 0
+	CAL   USING_SAVE              ; 4DD4  FB3C       FF4B-FF4E := USING format, FF40-FF43 := 0
+	CAL   DP_FF53                 ; 4DD6  E864       FF53 := 0: text at column 0
 	ANID  $00                     ; 4DD8  D400
 	LP    $33                     ; 4DDA  B3         (33) := 82: b7 text to 3080
 	LIA   $82                     ; 4DDB  0282
 	EXAM                          ; 4DDD  DB
-	CAL   X12CB                   ; 4DDE  F2CB       FF5C-FF5D := (38-39)
-	CALL  CALL09_0B               ; 4DE0  78410D     B09:FMT_VALUE: number -> text at 3080
-	CAL   X12D0                   ; 4DE3  F2D0       (38-39) back
-	CAL   X1B2F                   ; 4DE5  FB2F       USING format back into FF40-FF43
-	CAL   X014F                   ; 4DE7  E14F       floatX := 0, length (17) = 0
+	CAL   SAVE_R38                ; 4DDE  F2CB       FF5C-FF5D := (38-39)
+	CALL  FAR_FMT_VALUE           ; 4DE0  78410D     B09:FMT_VALUE: number -> text at 3080
+	CAL   LOAD_R38                ; 4DE3  F2D0       (38-39) back
+	CAL   USING_RESTORE           ; 4DE5  FB2F       USING format back into FF40-FF43
+	CAL   CLR_X                   ; 4DE7  E14F       floatX := 0, length (17) = 0
 	LIDP  $FF39                   ; 4DE9  10FF39     Y := FE(FF39) - 1
 	LDD                           ; 4DEC  57
 	LIB   $FE                     ; 4DED  03FE
-	CAL   X03AE                   ; 4DEF  E3AE
+	CAL   LD_Y_BA1                ; 4DEF  E3AE
 	LIA   $80                     ; 4DF1  0280       X := 3080 - 1
 	LIB   $30                     ; 4DF3  0330
-	CAL   X03A6                   ; 4DF5  E3A6
+	CAL   LD_X_BA1                ; 4DF5  E3A6
 
 ; Copy the text up to the FF end marker; a '.' followed by FF is left out.
 L4DF7:
@@ -2858,7 +2960,7 @@ L4DF7:
 L4E08:
 	LP    $06                     ; 4E08  86         Y at FEAF: buffer full?
 	CPIM  $AF                     ; 4E09  63AF
-	JPZ   X0D83                   ; 4E0B  7E0D83     yes: ERROR 5
+	JPZ   ERR_5                   ; 4E0B  7E0D83     yes: ERROR 5
 	IYS                           ; 4E0E  26         store it
 	LP    $17                     ; 4E0F  97         length + 1
 	ADIM  $01                     ; 4E10  7001
@@ -2875,7 +2977,7 @@ L4E14:
 
 ;------------------------------------------------------------------------------
 ; $4E1C - Function VAL
-; Reached from the function dispatch (4927, code A5) and through V08_3F (ROM:JT08_3F).
+; Reached from the function dispatch (4927, code A5) and through V08_3F (ROM:JT_FN_VAL).
 ; VAL s$ reads the number at the start of s$ with READ_NUM: a CR is put after the
 ; string for the time of the reading and the byte there restored. Blanks, '+' and '-' are
 ; skipped before it in any order; each '-' adds 2 to (31), so an odd count makes the
@@ -2888,7 +2990,7 @@ L4E14:
 ;   Error conditions: C and (34) = 9 from READ_NUM (exponent 100 or more)
 ;------------------------------------------------------------------------------
 FN_VAL:
-	CAL   X0E50                   ; 4E1C  EE50       X := string address - 1
+	CAL   LDX_STRX                ; 4E1C  EE50       X := string address - 1
 	LP    $15                     ; 4E1E  95         FF39 := string address low: freed
 	LIDP  $FF39                   ; 4E1F  10FF39
 	MVDM                          ; 4E22  53
@@ -2904,7 +3006,7 @@ FN_VAL:
 	PUSH                          ; 4E2E  34
 	LIA   $0D                     ; 4E2F  020D       CR after the string: READ_NUM stops there
 	IYS                           ; 4E31  26
-	CAL   X0E50                   ; 4E32  EE50       X := string address - 1
+	CAL   LDX_STRX                ; 4E32  EE50       X := string address - 1
 	LP    $31                     ; 4E34  B1         (31) b1 := 0: positive
 	ANIM  $FD                     ; 4E35  60FD
 L4E37:
@@ -2922,14 +3024,14 @@ L4E49:
 	DX                            ; 4E49  05         back before the first other character
 	LP    $33                     ; 4E4A  B3         (33) b1 := 0: '.' and 'E' allowed
 	ANIM  $FD                     ; 4E4B  60FD
-	CAL   X12CB                   ; 4E4D  F2CB       FF5C-FF5D := (38-39)
-	CAL   X0C49                   ; 4E4F  EC49       floatX := the number at X
-	CAL   X12D0                   ; 4E51  F2D0       (38-39) back
+	CAL   SAVE_R38                ; 4E4D  F2CB       FF5C-FF5D := (38-39)
+	CAL   READ_NUM                ; 4E4F  EC49       floatX := the number at X
+	CAL   LOAD_R38                ; 4E51  F2D0       (38-39) back
 	POP                           ; 4E53  5B         restore the byte after the string
 	DY                            ; 4E54  07
 	IYS                           ; 4E55  26
 	JRCP  L4E65                   ; 4E56  3A0E       READ_NUM error: return C
-	CAL   X012F                   ; 4E58  E12F       mantissa 0?
+	CAL   MANT_ZERO_X             ; 4E58  E12F       mantissa 0?
 	JRCP  L4E66                   ; 4E5A  3A0B       yes: floatX := 0 (4E66)
 	LP    $31                     ; 4E5C  B1         odd number of '-'?
 	TSIM  $02                     ; 4E5D  6202
@@ -2941,7 +3043,7 @@ L4E64:
 L4E65:
 	RTN                           ; 4E65  37
 L4E66:
-	CAL   X014F                   ; 4E66  E14F       0, sign cleared
+	CAL   CLR_X                   ; 4E66  E14F       0, sign cleared
 	RC                            ; 4E68  D1
 	RTN                           ; 4E69  37
 
@@ -2951,7 +3053,7 @@ L4E66:
 ; $4E6A - Counts the characters of the string in floatX into (17)
 ; Walks the (17) bytes of the string: a two-byte character (prefix EF or FE) counts once,
 ; a 00 byte ends the count early. Called by LEN (4D6C), LEFT$, MID$, RIGHT$ (4EB8, 4EF6,
-; 4F39) and through V08_26 by B09:CALL08_26 (from B09:5040).
+; 4F39) and through V08_26 by B09:FAR_STR_CHARCNT (from B09:5040).
 ;
 ;   Entry parameters: floatX = string descriptor ((15-16) address, (17) length in bytes)
 ; Modified registers: (17) = number of characters; M, X -> the last byte read, A, I = 0,
@@ -2966,7 +3068,7 @@ STR_CHARCNT:
 	LP    $0A                     ; 4E71  8A
 	LIQ   $17                     ; 4E72  1317
 	EXW                           ; 4E74  09
-	CAL   X0E50                   ; 4E75  EE50       X := string address - 1
+	CAL   LDX_STRX                ; 4E75  EE50       X := string address - 1
 	LP    $17                     ; 4E77  97         (17) := 0: the count
 	ANIM  $00                     ; 4E78  6000
 L4E7A:
@@ -2974,7 +3076,7 @@ L4E7A:
 	CPIA  $00                     ; 4E7B  6700
 	JRZP  L4E8C                   ; 4E7D  380E
 	ADIM  $01                     ; 4E7F  7001       one character more
-	CAL   X1B81                   ; 4E81  FB81       prefix EF/FE?
+	CAL   IS_PREFIX               ; 4E81  FB81       prefix EF/FE?
 	JRNZP L4E89                   ; 4E83  2805
 	IX                            ; 4E85  04         yes: skip its second byte
 	DECM                          ; 4E86  4B         one byte less to go; none left?
@@ -3010,7 +3112,7 @@ L4E8E:
 	LP    $0A                     ; 4E95  8A         M := count
 	EXAM                          ; 4E96  DB
 L4E97:
-	CAL   X1B80                   ; 4E97  FB80       next byte; prefix EF/FE?
+	CAL   NEXT_IS_PREFIX          ; 4E97  FB80       next byte; prefix EF/FE?
 	JRNZP L4E9D                   ; 4E99  2803
 	INCL                          ; 4E9B  C8         yes: one byte more, skip it
 	IX                            ; 4E9C  04
@@ -3024,7 +3126,7 @@ L4EA2:
 
 ; ERROR 9 exit of LEFT$, MID$, RIGHT$: wrong argument count or no string.
 L4EA3:
-	CAL   X0D93                   ; 4EA3  ED93       C, (34) := 9
+	CAL   ERR_9                   ; 4EA3  ED93       C, (34) := 9
 	RTN                           ; 4EA5  37
 
 
@@ -3046,13 +3148,13 @@ FN_LEFTS:
 	LDD                           ; 4EA9  57
 	CPIA  $02                     ; 4EAA  6702       2?
 	JRNZM L4EA3                   ; 4EAC  290A       no: ERROR 9
-	CAL   X15F2                   ; 4EAE  F5F2       (18) := n, range 0-80
+	CAL   BCD_TO_W0E              ; 4EAE  F5F2       (18) := n, range 0-80
 	JRCP  L4ED7                   ; 4EB0  3A26       out of range: C (ERROR 3)
-	CAL   X135C                   ; 4EB2  F35C       floatX := s$ from the value stack
-	CAL   X1585                   ; 4EB4  F585       a string?
+	CAL   VPOP_TO_X               ; 4EB2  F35C       floatX := s$ from the value stack
+	CAL   IS_STRING               ; 4EB4  F585       a string?
 	JRNZM L4EA3                   ; 4EB6  2914       no: ERROR 9
 	CALL  STR_CHARCNT             ; 4EB8  784E6A     (17) := number of characters
-	CAL   X12C2                   ; 4EBB  F2C2       fewer than n (K := (17))?
+	CAL   CMP_17_18               ; 4EBB  F2C2       fewer than n (K := (17))?
 	JRCP  L4EC1                   ; 4EBD  3A03       yes: the whole string
 	LP    $17                     ; 4EBF  97         else (17) := n
 	EXAM                          ; 4EC0  DB
@@ -3060,7 +3162,7 @@ FN_LEFTS:
 ; Common end of LEFT$, MID$ and RIGHT$: the result starts at (15-16) and has (17)
 ; characters; (17) := its length in bytes, FF39 := address low + length.
 L4EC1:
-	CAL   X0E50                   ; 4EC1  EE50       X := string address - 1
+	CAL   LDX_STRX                ; 4EC1  EE50       X := string address - 1
 	LP    $17                     ; 4EC3  97         skip (17) characters
 	CALL  STR_SKIP_P              ; 4EC4  784E8D
 	LP    $17                     ; 4EC7  97         (17) := their length in bytes
@@ -3101,20 +3203,20 @@ FN_MIDS:
 	LDD                           ; 4EDB  57
 	CPIA  $03                     ; 4EDC  6703       3?
 	JRNZM L4EA3                   ; 4EDE  293C       no: ERROR 9
-	CAL   X15F2                   ; 4EE0  F5F2       (18) := m, range 0-80
+	CAL   BCD_TO_W0E              ; 4EE0  F5F2       (18) := m, range 0-80
 	JRCM  L4ED7                   ; 4EE2  3B0C       out of range: C (ERROR 3)
 	LP    $18                     ; 4EE4  98         FF44 := m
 	LDM                           ; 4EE5  59
 	LIDP  $FF44                   ; 4EE6  10FF44
 	STD                           ; 4EE9  52
-	CAL   X135C                   ; 4EEA  F35C       floatX := n
-	CAL   X15EE                   ; 4EEC  F5EE       (18) := n, range 1-80
+	CAL   VPOP_TO_X               ; 4EEA  F35C       floatX := n
+	CAL   BCD_TO_W06              ; 4EEC  F5EE       (18) := n, range 1-80
 	JRCM  L4ED7                   ; 4EEE  3B18
-	CAL   X135C                   ; 4EF0  F35C       floatX := s$
-	CAL   X1585                   ; 4EF2  F585       a string?
+	CAL   VPOP_TO_X               ; 4EF0  F35C       floatX := s$
+	CAL   IS_STRING               ; 4EF2  F585       a string?
 	JRNZM L4EA3                   ; 4EF4  2952       no: ERROR 9
 	CALL  STR_CHARCNT             ; 4EF6  784E6A     (17) := number of characters
-	CAL   X12C2                   ; 4EF9  F2C2       K := length; length >= n?
+	CAL   CMP_17_18               ; 4EF9  F2C2       K := length; length >= n?
 	JRNCP L4F02                   ; 4EFB  2A06       yes: 4F02
 	LP    $17                     ; 4EFD  97         no: empty result
 	ANIM  $00                     ; 4EFE  6000
@@ -3122,10 +3224,10 @@ FN_MIDS:
 L4F02:
 	DECA                          ; 4F02  43         K := length - (n - 1): characters from n on
 	SBM                           ; 4F03  45
-	CAL   X0E50                   ; 4F04  EE50       X := Y := string address - 1
-	CAL   X1589                   ; 4F06  F589
+	CAL   LDX_STRX                ; 4F04  EE50       X := Y := string address - 1
+	CAL   CP_X_TO_Y               ; 4F06  F589
 	CALL  L4E8E                   ; 4F08  784E8E     skip n - 1 characters: A = their bytes
-	CAL   X158E                   ; 4F0B  F58E       X := string address - 1
+	CAL   CP_Y_TO_X               ; 4F0B  F58E       X := string address - 1
 	LP    $04                     ; 4F0D  84         X low += bytes: X -> before character n
 	ADM                           ; 4F0E  44
 	LIDP  $FF44                   ; 4F0F  10FF44     m
@@ -3144,7 +3246,7 @@ L4F1A:
 L4F1B:
 	DECK                          ; 4F1B  49         all copied?
 	JRCM  L4EC1                   ; 4F1C  3B5C       yes: common end
-	CAL   X1B80                   ; 4F1E  FB80       next byte; prefix EF/FE?
+	CAL   NEXT_IS_PREFIX          ; 4F1E  FB80       next byte; prefix EF/FE?
 	JRNZP L4F24                   ; 4F20  2803
 	IYS                           ; 4F22  26         yes: store it, take its second byte
 	IXL                           ; 4F23  24
@@ -3172,23 +3274,23 @@ FN_RIGHTS:
 	LDD                           ; 4F2A  57
 	CPIA  $02                     ; 4F2B  6702       2?
 	JRNZM L4EA3                   ; 4F2D  298B       no: ERROR 9
-	CAL   X15F2                   ; 4F2F  F5F2       (18) := n, range 0-80
+	CAL   BCD_TO_W0E              ; 4F2F  F5F2       (18) := n, range 0-80
 	JRCM  L4ED7                   ; 4F31  3B5B       out of range: C (ERROR 3)
-	CAL   X135C                   ; 4F33  F35C       floatX := s$
-	CAL   X1585                   ; 4F35  F585       a string?
+	CAL   VPOP_TO_X               ; 4F33  F35C       floatX := s$
+	CAL   IS_STRING               ; 4F35  F585       a string?
 	JRNZM L4EA3                   ; 4F37  2995       no: ERROR 9
 	CALL  STR_CHARCNT             ; 4F39  784E6A     (17) := number of characters
-	CAL   X12C2                   ; 4F3C  F2C2       K := length; length = n?
+	CAL   CMP_17_18               ; 4F3C  F2C2       K := length; length = n?
 	JRZM  L4EC1                   ; 4F3E  397E       yes: the whole string
 	JRCM  L4EC1                   ; 4F40  3B80       shorter: the whole string
 	SBM                           ; 4F42  45         K := length - n: characters to skip
 	LP    $17                     ; 4F43  97         (17) := n
 	EXAM                          ; 4F44  DB
-	CAL   X0E50                   ; 4F45  EE50       X := Y := string address - 1
-	CAL   X1589                   ; 4F47  F589
+	CAL   LDX_STRX                ; 4F45  EE50       X := Y := string address - 1
+	CAL   CP_X_TO_Y               ; 4F47  F589
 	LP    $08                     ; 4F49  88         skip K characters: A = their bytes
 	CALL  STR_SKIP_P              ; 4F4A  784E8D
-	CAL   X158E                   ; 4F4D  F58E       X := string address - 1
+	CAL   CP_Y_TO_X               ; 4F4D  F58E       X := string address - 1
 	LP    $04                     ; 4F4F  84         X low += bytes: X -> before the last n
 	ADM                           ; 4F50  44
 	LP    $17                     ; 4F51  97         copy n characters (K := n)
@@ -3200,7 +3302,7 @@ FN_RIGHTS:
 
 ;------------------------------------------------------------------------------
 ; $4F56 - Waits for a key and turns it into a character, a token or a mode change
-; The BASIC key loop: TO_KEYLOOP (ROM:09CA) enters it through V08_01, and it comes back
+; The BASIC key loop: TO_KEYLOOP enters it through V08_01, and it comes back
 ; here after every mode key. KEY_WAIT gives the matrix code; the byte from KEYTAB_SHIFT
 ; (SHIFT, 303D b2), KEYTAB_SML (SML, 303C b2) or KEYTAB_NORMAL is then acted on:
 ;   00-01 ignored; 02-0F to the key handler at 6043; 10 SHIFT on/off; 11 HYP on/off;
@@ -3220,11 +3322,11 @@ FN_RIGHTS:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 KEY_GETCHAR:
-	CAL   X149A                   ; 4F56  F49A       A := matrix code of a new key
-	CAL   X089D                   ; 4F58  E89D       303D: SHIFT lit?
+	CAL   KEY_WAIT                ; 4F56  F49A       A := matrix code of a new key
+	CAL   DP_STAT3D               ; 4F58  E89D       303D: SHIFT lit?
 	TSID  $04                     ; 4F5A  D604
 	JRNZP L4F95                   ; 4F5C  2838       yes: shifted table (4F95)
-	CAL   X0893                   ; 4F5E  E893       303C: SML lit?
+	CAL   DP_STAT3C               ; 4F5E  E893       303C: SML lit?
 	TSID  $04                     ; 4F60  D604       yes: lower-case table (4F8F)
 	JRNZP L4F8F                   ; 4F62  282C
 	ADIA  $40                     ; 4F64  7440       BA := 4240 + code: KEYTAB_NORMAL
@@ -3233,7 +3335,7 @@ L4F68:
 	JRNCP L4F6B                   ; 4F68  2A02       carry into the high byte
 	INCB                          ; 4F6A  C2
 L4F6B:
-	CAL   X03A6                   ; 4F6B  E3A6       X := table entry - 1
+	CAL   LD_X_BA1                ; 4F6B  E3A6       X := table entry - 1
 	IXL                           ; 4F6D  24         A := the table byte
 	CPIA  $02                     ; 4F6E  6702       00, 01: no function
 	JRCM  KEY_GETCHAR             ; 4F70  3B1B
@@ -3245,7 +3347,7 @@ L4F6B:
 	JRCP  L504D                   ; 4F7C  3AD0
 
 ; Codes 10-13: SHIFT, HYP, DEF, DRG.
-	CAL   X089D                   ; 4F7E  E89D       303D; 10 SHIFT? (flags from CPIA 10)
+	CAL   DP_STAT3D               ; 4F7E  E89D       303D; 10 SHIFT? (flags from CPIA 10)
 	JRNZP L4FBB                   ; 4F80  283A
 	TSID  $04                     ; 4F82  D604       SHIFT lit?
 	JRZP  L5014                   ; 4F84  388F       no: SHIFT on (5014)
@@ -3269,11 +3371,11 @@ L4F95:
 L4F9B:
 	CPIA  $1E                     ; 4F9B  671E       14-1D?
 	JRNCP L4FA5                   ; 4F9D  2A07
-	CAL   X0844                   ; 4F9F  E844       FF55 b1 set?
+	CAL   DP_FF55                 ; 4F9F  E844       FF55 b1 set?
 	TSID  $02                     ; 4FA1  D602
 	JRNZM KEY_GETCHAR             ; 4FA3  294E       yes: key ignored
 L4FA5:
-	CAL   X089D                   ; 4FA5  E89D       303D
+	CAL   DP_STAT3D               ; 4FA5  E89D       303D
 	CPIA  $20                     ; 4FA7  6720       SPACE?
 	JRZP  L4FAF                   ; 4FA9  3805
 	CPIA  $2C                     ; 4FAB  672C       ','?
@@ -3327,7 +3429,7 @@ DRG_CYCLE:
 L4FEC:
 	LIDP  $FF8B                   ; 4FEC  10FF8B     SHIFT lock (FF8B b0)?
 	TSID  $01                     ; 4FEF  D601
-	CAL   X089D                   ; 4FF1  E89D       303D (flags kept)
+	CAL   DP_STAT3D               ; 4FF1  E89D       303D (flags kept)
 	JRNZP L5018                   ; 4FF3  2824       locked: SHIFT stays
 	ANID  $FB                     ; 4FF5  D4FB       SHIFT off
 	JRP   L5018                   ; 4FF7  2C20
@@ -3345,13 +3447,13 @@ L5005:
 
 ; Code 16: SHIFT lock. With SHIFT lit both go off, else both on.
 L5009:
-	CAL   X089D                   ; 5009  E89D       SHIFT lit?
+	CAL   DP_STAT3D               ; 5009  E89D       SHIFT lit?
 	TSID  $04                     ; 500B  D604
 	JRNZM L4F86                   ; 500D  2988       yes: both off (unused: no 16 when shifted)
 	LIDP  $FF8B                   ; 500F  10FF8B     FF8B b0 := 1: lock on
 	ORID  $01                     ; 5012  D501
 L5014:
-	CAL   X089D                   ; 5014  E89D       SHIFT on
+	CAL   DP_STAT3D               ; 5014  E89D       SHIFT on
 	ORID  $04                     ; 5016  D504
 L5018:
 	ANID  $FD                     ; 5018  D4FD       DEF off; next key
@@ -3373,7 +3475,7 @@ L501C:
 	JRNCP L5035                   ; 5032  2A02
 	INCB                          ; 5034  C2
 L5035:
-	CAL   X03A6                   ; 5035  E3A6       X := table entry - 1
+	CAL   LD_X_BA1                ; 5035  E3A6       X := table entry - 1
 	IXL                           ; 5037  24         A := its byte
 	TSIA  $80                     ; 5038  6680       b7 clear: no DEF key, A = the letter
 	JRZP  L504D                   ; 503A  3812
@@ -3406,7 +3508,7 @@ L5050:
 ; Reached through DO_MDF (4A62; function dispatch 49AB, code 80) between ARITH_PRE1 and
 ; ARITH_POST1. MDF x rounds |x| half up to the decimals of the current USING format
 ; (FF42 - 1) and cuts the digits after them, in fixed form or, with '^' (FF40 b3), in E
-; form; without USING (FF41 = FF42 = 0) x is kept. The rounding itself is B0B:49D7 (V0B_07,
+; form; without USING (FF41 = FF42 = 0) x is kept. The rounding itself is B0B:RND_FF9A (V0B_07,
 ; decimals in FF9A). A carry into a new leading digit (9.99 -> 10.0) runs the whole check
 ; again. A format without a point (FF42 = 0) does not round: x is kept, except that the
 ; alignment shifts cut 0 < |x| < 1 to 10 decimals.
@@ -3435,7 +3537,7 @@ FN_MDF:
 
 ; Exponent of x; the integer digits must fit before the point.
 L5072:
-	CALL  CALL09_20               ; 5072  784161     B09:EXP_TO_BIN: A = |exponent|, (19) b6
+	CALL  FAR_EXP_TO_BIN          ; 5072  784161     B09:EXP_TO_BIN: A = |exponent|, (19) b6
 	LP    $24                     ; 5075  A4         '^' in the format (E form)?
 	TSIM  $08                     ; 5076  6208
 	JRNZP L5086                   ; 5078  280D       yes: 5086
@@ -3445,15 +3547,15 @@ L5072:
 	CPIA  $0A                     ; 507F  670A       |exponent| < 10?
 	JRCP  L508A                   ; 5081  3A08
 L5083:
-	JP    X0D60                   ; 5083  790D60     x >= 1E10 fixed; shared ERROR 2 exit
+	JP    ERR_CALC                ; 5083  790D60     x >= 1E10 fixed; shared ERROR 2 exit
 L5086:
-	CAL   X04F5                   ; 5086  E4F5       E form: mantissa >> 1 digit, (20) := AB
+	CAL   FX_SHR_AB               ; 5086  E4F5       E form: mantissa >> 1 digit, (20) := AB
 	JRP   L50AA                   ; 5088  2C21
 L508A:
 	LP    $25                     ; 508A  A5         only the sign column?
 	CPIM  $01                     ; 508B  6301
 	JRZM  L5083                   ; 508D  390B       yes: ERROR 2
-	CAL   X04F5                   ; 508F  E4F5       mantissa >> 1 digit (spare top), (20) := AB
+	CAL   FX_SHR_AB               ; 508F  E4F5       mantissa >> 1 digit (spare top), (20) := AB
 	LP    $10                     ; 5091  90         exponent 0-9 ((10) = 00)?
 	TSIM  $FF                     ; 5092  62FF
 	JRZP  L50A6                   ; 5094  3811
@@ -3509,18 +3611,18 @@ L50BA:
 	DECA                          ; 50CD  43
 	LIDP  $FF9A                   ; 50CE  10FF9A
 	STD                           ; 50D1  52
-	CALL  CALL0B_07               ; 50D2  7841F7     B0B 49D7: round at the decimal, cut
+	CALL  FAR_RND_FF9A            ; 50D2  7841F7     B0B 49D7: round at the decimal, cut
 	LP    $12                     ; 50D5  92         carry into the spare top digit?
 	TSIM  $F0                     ; 50D6  62F0
 	JRZP  L50E0                   ; 50D8  3807
-	CAL   X011E                   ; 50DA  E11E       yes: undo the shift, normalise
-	CAL   X05C1                   ; 50DC  E5C1
+	CAL   MANT_SHL_X              ; 50DA  E11E       yes: undo the shift, normalise
+	CAL   FX_NORM                 ; 50DC  E5C1
 	JRM   L5072                   ; 50DE  2D6D       and check again with the new exponent
 
 ; Undo the spare-digit shift and normalise.
 L50E0:
-	CAL   X011E                   ; 50E0  E11E       mantissa << 1 digit
-	CAL   X05C1                   ; 50E2  E5C1       normalise
+	CAL   MANT_SHL_X              ; 50E0  E11E       mantissa << 1 digit
+	CAL   FX_NORM                 ; 50E2  E5C1       normalise
 	RTN                           ; 50E4  37
 
 
@@ -3536,14 +3638,14 @@ L50E0:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 RANDOM_SEED:
-	CAL   X061A                   ; 50E5  E61A       floatX := 0.CCCC (key counter)
-	CAL   X05C1                   ; 50E7  E5C1
-	CAL   X0169                   ; 50E9  E169       floatY := 1
-	CAL   X012F                   ; 50EB  E12F       counter 0?
+	CAL   RND_KEYCNT              ; 50E5  E61A       floatX := 0.CCCC (key counter)
+	CAL   FX_NORM                 ; 50E7  E5C1
+	CAL   ONE_Y                   ; 50E9  E169       floatY := 1
+	CAL   MANT_ZERO_X             ; 50EB  E12F       counter 0?
 	JRCP  L50F1                   ; 50ED  3A03       yes: multiply by 1
-	CAL   X01E6                   ; 50EF  E1E6       floatY := 0.CCCC
+	CAL   MV_X_TO_Y               ; 50EF  E1E6       floatY := 0.CCCC
 L50F1:
-	CAL   X060C                   ; 50F1  E60C       floatX := seed as 0.mantissa (I = 07)
+	CAL   RND_SEED_GET            ; 50F1  E60C       floatX := seed as 0.mantissa (I = 07)
 	JRP   L50FC                   ; 50F3  2C08
 
 
@@ -3568,39 +3670,39 @@ FN_RND:
 	LP    $31                     ; 50F5  B1         n negative?
 	TSIM  $01                     ; 50F6  6201
 	JRZP  L5103                   ; 50F8  380A       no: 5103
-	CAL   X077E                   ; 50FA  E77E       floatY := log10(e)
+	CAL   LD_LOGE_Y               ; 50FA  E77E       floatY := log10(e)
 L50FC:
-	CAL   X1048                   ; 50FC  F048       floatX := floatX * floatY
+	CAL   MUL_CORE                ; 50FC  F048       floatX := floatX * floatY
 	LP    $31                     ; 50FE  B1         positive
 	ANIM  $FE                     ; 50FF  60FE
-	CAL   X0605                   ; 5101  E605       seed := it, floatX := 0.mantissa of it
+	CAL   RND_SEED_SET            ; 5101  E605       seed := it, floatX := 0.mantissa of it
 
 ; The generator step: seed * 23, the integer digits dropped, + 1 in the 12th digit.
 L5103:
-	CAL   X020F                   ; 5103  E20F       floatW := n (or the new seed)
-	CAL   X060C                   ; 5105  E60C       floatX := seed as 0.mantissa
-	CAL   X0143                   ; 5107  E143       floatY := 0
+	CAL   MV_X_TO_W               ; 5103  E20F       floatW := n (or the new seed)
+	CAL   RND_SEED_GET            ; 5105  E60C       floatX := seed as 0.mantissa
+	CAL   CLR_Y                   ; 5107  E143       floatY := 0
 	LP    $1A                     ; 5109  9A         mantissa 2.3
 	ORIM  $23                     ; 510A  6123
 	LP    $19                     ; 510C  99         exponent 1: floatY = 23
 	ORIM  $10                     ; 510D  6110
-	CAL   X1048                   ; 510F  F048       floatX := seed * 23
+	CAL   MUL_CORE                ; 510F  F048       floatX := seed * 23
 	LP    $10                     ; 5111  90         exponent negative (product < 1)?
 	TSIM  $F0                     ; 5112  62F0
 	JRNZP L511C                   ; 5114  2807       yes: nothing to drop
 
 ; Shift the integer digits out of the mantissa until the exponent is -1.
 L5116:
-	CAL   X011E                   ; 5116  E11E       mantissa << 1 digit: top digit lost
-	CAL   X0181                   ; 5118  E181       exponent - 1; was 0?
+	CAL   MANT_SHL_X              ; 5116  E11E       mantissa << 1 digit: top digit lost
+	CAL   EXP_DEC_X               ; 5118  E181       exponent - 1; was 0?
 	JRNCM L5116                   ; 511A  2B05
 L511C:
-	CAL   X0143                   ; 511C  E143       floatY := 0
+	CAL   CLR_Y                   ; 511C  E143       floatY := 0
 	LP    $1F                     ; 511E  9F
 	ORIM  $01                     ; 511F  6101       + 1 in the last guard digit
-	CAL   X0323                   ; 5121  E323       mantissas added, exponents ignored
-	CAL   X0605                   ; 5123  E605       seed := it, floatX := r = 0.mantissa
-	CAL   X05C1                   ; 5125  E5C1       normalise r
+	CAL   MANT_ADD_XY             ; 5121  E323       mantissas added, exponents ignored
+	CAL   RND_SEED_SET            ; 5123  E605       seed := it, floatX := r = 0.mantissa
+	CAL   FX_NORM                 ; 5125  E5C1       normalise r
 
 ; Scale by n when n >= 1.
 	LP    $28                     ; 5127  A8         n below 1 (exponent negative)?
@@ -3609,13 +3711,13 @@ L511C:
 	LP    $2A                     ; 512C  AA         n = 0?
 	TSIM  $FF                     ; 512D  62FF
 	JRZP  L517A                   ; 512F  384A       yes: r
-	CAL   X01BC                   ; 5131  E1BC       floatY := n
-	CAL   X1048                   ; 5133  F048       floatX := r * n
-	CAL   X0300                   ; 5135  E300
+	CAL   MV_W_TO_Y               ; 5131  E1BC       floatY := n
+	CAL   MUL_CORE                ; 5133  F048       floatX := r * n
+	CAL   ARITH_POST1             ; 5135  E300
 	CALL  FN_INT                  ; 5137  785154     INT
-	CAL   X02DD                   ; 513A  E2DD       sign of X only
-	CAL   X0169                   ; 513C  E169       floatY := 1
-	CAL   X0FE2                   ; 513E  EFE2       floatX := INT(r * n) + 1
+	CAL   ARITH_PRE1              ; 513A  E2DD       sign of X only
+	CAL   ONE_Y                   ; 513C  E169       floatY := 1
+	CAL   ADD_CORE                ; 513E  EFE2       floatX := INT(r * n) + 1
 	RTN                           ; 5140  37
 
 
@@ -3631,7 +3733,7 @@ L511C:
 ;   Error conditions: C and (34) = 3 from BCD_TO_W16 (a out of range)
 ;------------------------------------------------------------------------------
 FN_PEEK:
-	CAL   X08E0                   ; 5141  E8E0       (0E-0F) := a, 0-65535
+	CAL   FX_TO_W0E               ; 5141  E8E0       (0E-0F) := a, 0-65535
 	JRCP  L5153                   ; 5143  3A0F       out of range: C
 	LIQ   $0E                     ; 5145  130E       X := a
 	LP    $04                     ; 5147  84
@@ -3642,7 +3744,7 @@ FN_PEEK:
 	EXAM                          ; 514C  DB
 	LP    $19                     ; 514D  99         (19) := 0
 	ANIM  $00                     ; 514E  6000
-	CAL   X144D                   ; 5150  F44D       floatX := the byte
+	CAL   INT_TO_BCD              ; 5150  F44D       floatX := the byte
 	RC                            ; 5152  D1
 L5153:
 	RTN                           ; 5153  37
@@ -3652,7 +3754,7 @@ L5153:
 ;------------------------------------------------------------------------------
 ; $5154 - Function INT
 ; Reached from the function dispatch (49AB, code 98), from RND (5137), through V08_05
-; (B0A:FAR08_05, ROM:JT08_05). INT x is the largest integer not above x: x is first rounded
+; (B0A:FAR_FN_INT, ROM:JT_FN_INT). INT x is the largest integer not above x: x is first rounded
 ; to 10 digits, then split; a negative x with a fraction gives the integer part - 1.
 ;
 ;   Entry parameters: floatX = x
@@ -3660,33 +3762,33 @@ L5153:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 FN_INT:
-	CAL   X02DD                   ; 5154  E2DD       sign of x to (31) b0, FF46
-	CAL   X033C                   ; 5156  E33C       round x to 10 digits
-	CAL   X065C                   ; 5158  E65C       Y := integer part, X := fraction
+	CAL   ARITH_PRE1              ; 5154  E2DD       sign of x to (31) b0, FF46
+	CAL   ROUND_X                 ; 5156  E33C       round x to 10 digits
+	CAL   SPLIT_INT               ; 5158  E65C       Y := integer part, X := fraction
 	LP    $31                     ; 515A  B1         x negative?
 	TSIM  $01                     ; 515B  6201
 	JRZP  L5171                   ; 515D  3813       no: the integer part
-	CAL   X012F                   ; 515F  E12F       fraction 0?
+	CAL   MANT_ZERO_X             ; 515F  E12F       fraction 0?
 	JRCP  L5171                   ; 5161  3A0F       yes: the integer part
-	CAL   X01CA                   ; 5163  E1CA       floatX := integer part
-	CAL   X05C1                   ; 5165  E5C1
-	CAL   X0169                   ; 5167  E169       floatY := 1
-	CAL   X0272                   ; 5169  E272       X := 1, Y := integer part
-	CAL   X0FE0                   ; 516B  EFE0       floatX := integer part - 1
+	CAL   MV_Y_TO_X               ; 5163  E1CA       floatX := integer part
+	CAL   FX_NORM                 ; 5165  E5C1
+	CAL   ONE_Y                   ; 5167  E169       floatY := 1
+	CAL   EX_X_Y_SGN              ; 5169  E272       X := 1, Y := integer part
+	CAL   SUB_CORE                ; 516B  EFE0       floatX := integer part - 1
 L516D:
-	CAL   X0300                   ; 516D  E300       sign back into floatX
+	CAL   ARITH_POST1             ; 516D  E300       sign back into floatX
 	RC                            ; 516F  D1         NC: done
 	RTN                           ; 5170  37
 L5171:
-	CAL   X01CA                   ; 5171  E1CA       floatX := integer part
-	CAL   X05C1                   ; 5173  E5C1
+	CAL   MV_Y_TO_X               ; 5171  E1CA       floatX := integer part
+	CAL   FX_NORM                 ; 5173  E5C1
 	JRM   L516D                   ; 5175  2D09
 
 
 
 ;------------------------------------------------------------------------------
 ; $5177 - Function ABS
-; Reached from the function dispatch (49AB, code 99) and through V08_36 (ROM:JT08_36).
+; Reached from the function dispatch (49AB, code 99) and through V08_36 (ROM:JT_FN_ABS).
 ; Clears the sign bit of floatX. 517A is also the NC exit of RND.
 ;
 ;   Entry parameters: floatX = x
@@ -3724,7 +3826,7 @@ L517A:
 FN_SQR:
 	LP    $31                     ; 517C  B1         x negative?
 	TSIM  $01                     ; 517D  6201
-	JPNZ  X0D60                   ; 517F  7C0D60     yes: ERROR 2
+	JPNZ  ERR_CALC                ; 517F  7C0D60     yes: ERROR 2
 	LIA   $19                     ; 5182  0219       (18-19) := (10-11): Y exponent := X's
 	LII   $01                     ; 5184  0001
 	LIQ   $10                     ; 5186  1310
@@ -3751,13 +3853,13 @@ L519D:
 	LP    $11                     ; 519D  91         odd exponent?
 	TSIM  $0F                     ; 519E  620F
 	JRZP  L51A4                   ; 51A0  3803
-	CAL   X011E                   ; 51A2  E11E       yes: mantissa x10 (one digit left)
+	CAL   MANT_SHL_X              ; 51A2  E11E       yes: mantissa x10 (one digit left)
 L51A4:
-	CAL   X0159                   ; 51A4  E159       Y mantissa := 0
+	CAL   CLRMANT_Y               ; 51A4  E159       Y mantissa := 0
 	LP    $1A                     ; 51A6  9A
 	ORIM  $10                     ; 51A7  6110       first odd term 1 at 1A high
-	CAL   X0181                   ; 51A9  E181       exponent - 1 (5·root comes out x10)
-	CAL   X02AA                   ; 51AB  E2AA       exponent digits into M, 11/19 high := 0
+	CAL   EXP_DEC_X               ; 51A9  E181       exponent - 1 (5·root comes out x10)
+	CAL   EXPLO_SAVE              ; 51AB  E2AA       exponent digits into M, 11/19 high := 0
 	LP    $31                     ; 51AD  B1         b4 := 0 high nibble, b5 := 0 no spare 1
 	ANIM  $CF                     ; 51AE  60CF
 	LP    $08                     ; 51B0  88         K := 1A: Y digit being found
@@ -3820,7 +3922,7 @@ L51DD:
 	LP    $08                     ; 51F1  88         K = 20: all 12 digits found?
 	CPIM  $20                     ; 51F2  6320
 	JRNZP L5218                   ; 51F4  2823
-	CAL   X0254                   ; 51F6  E254       yes: X mantissa := 2·root
+	CAL   MANT_Y_TO_X             ; 51F6  E254       yes: X mantissa := 2·root
 	LIA   $1F                     ; 51F8  021F       4 x X += Y: X := 5 · 2·root
 	LP    $17                     ; 51FA  97
 	STQ                           ; 51FB  31
@@ -3840,7 +3942,7 @@ L51DD:
 	LP    $11                     ; 520A  91
 	ANIM  $0F                     ; 520B  600F
 	ORMA                          ; 520D  47
-	CAL   X05C1                   ; 520E  E5C1       X normalised (carry digit -> exponent + 1)
+	CAL   FX_NORM                 ; 520E  E5C1       X normalised (carry digit -> exponent + 1)
 	RTN                           ; 5210  37
 
 ; Digit in the high nibble: 2·digit+1 -> 2·digit, 1 in the low nibble.
@@ -3893,15 +3995,15 @@ FN_DECI:
 	LP    $13                     ; 522F  93         top hex digit F: negative?
 	CPIM  $F0                     ; 5230  63F0
 	JRNCP L523E                   ; 5232  2A0B
-	CAL   X0246                   ; 5234  E246       no: Y mantissa := the hex digits
+	CAL   MANT_X_TO_Y             ; 5234  E246       no: Y mantissa := the hex digits
 L5236:
-	CAL   X015F                   ; 5236  E15F       X := 0: the result builds up here
+	CAL   CLRMANT_X               ; 5236  E15F       X := 0: the result builds up here
 	LIA   $1B                     ; 5238  021B       K := 1B: first byte of the hex digits
 	LP    $08                     ; 523A  88
 	EXAM                          ; 523B  DB
 	JRP   L5258                   ; 523C  2C1B
 L523E:
-	CAL   X0159                   ; 523E  E159       negative: Y mantissa := 0
+	CAL   CLRMANT_Y               ; 523E  E159       negative: Y mantissa := 0
 	CALL  SUB40_YX                ; 5240  785312     Y(1B-1F) := 0 - X: the magnitude
 	LP    $31                     ; 5243  B1         result negative
 	ORIM  $01                     ; 5244  6101
@@ -3964,7 +4066,7 @@ L527C:
 	ORMA                          ; 5285  47
 	JRM   L5277                   ; 5286  2D10       and X + 1
 L5288:
-	CAL   X05C1                   ; 5288  E5C1       normalise the result
+	CAL   FX_NORM                 ; 5288  E5C1       normalise the result
 	RTN                           ; 528A  37
 
 
@@ -3985,17 +4087,17 @@ L5288:
 ;                     (ERROR 2) through FN_ERR2
 ;------------------------------------------------------------------------------
 INT_ALIGN:
-	CAL   X065C                   ; 528B  E65C       Y := integer part, X := fraction
+	CAL   SPLIT_INT               ; 528B  E65C       Y := integer part, X := fraction
 	LP    $12                     ; 528D  92         fraction not 0?
 	TSIM  $F0                     ; 528E  62F0
 	JRNZP FN_ERR2                 ; 5290  2819       yes: ERROR 2
-	CAL   X01CA                   ; 5292  E1CA       X := the integer part
+	CAL   MV_Y_TO_X               ; 5292  E1CA       X := the integer part
 	LP    $10                     ; 5294  90         exponent tens digit (10 low) not 0?
 	TSIM  $0F                     ; 5295  620F
 	JRNZP FN_ERR2                 ; 5297  2812       yes: 10^10 or more: ERROR 2
 L5299:
-	CAL   X0176                   ; 5299  E176       X exponent + 1, mantissa one digit right
-	CAL   X010F                   ; 529B  E10F
+	CAL   EXP_INC_X               ; 5299  E176       X exponent + 1, mantissa one digit right
+	CAL   MANT_SHR_X              ; 529B  E10F
 	LP    $19                     ; 529D  99         Y exponent digit + 1 (binary): count
 	ADIM  $10                     ; 529E  7010
 	CPIM  $B0                     ; 52A0  63B0       until B0: 11 - E shifts
@@ -4013,7 +4115,7 @@ L5299:
 ; C and (34) = 2 past the stub that ran ARITH_PRE1 (R from FF46).
 ;------------------------------------------------------------------------------
 FN_ERR2:
-	JP    X0D60                   ; 52AA  790D60
+	JP    ERR_CALC                ; 52AA  790D60
 
 
 
@@ -4103,13 +4205,13 @@ L52E7:
 	TSIM  $01                     ; 52F3  6201
 	JRZP  L5300                   ; 52F5  380A
 	ANIM  $FE                     ; 52F7  60FE       yes: sign +
-	CAL   X0143                   ; 52F9  E143       Y := 0
+	CAL   CLR_Y                   ; 52F9  E143       Y := 0
 	CALL  SUB40_YX                ; 52FB  785312     Y(1B-1F) := 0 - X: two's complement
-	CAL   X0254                   ; 52FE  E254       X mantissa := it
+	CAL   MANT_Y_TO_X             ; 52FE  E254       X mantissa := it
 L5300:
-	CAL   X0874                   ; 5300  E874       FF57 b0 := 1: next ROUND_X cuts
+	CAL   DP_FF57                 ; 5300  E874       FF57 b0 := 1: next ROUND_X cuts
 	ORID  $01                     ; 5302  D501
-	CAL   X05C1                   ; 5304  E5C1       normalise (leading 0 digits out)
+	CAL   FX_NORM                 ; 5304  E5C1       normalise (leading 0 digits out)
 	RTN                           ; 5306  37
 
 ; Even L: the low nibble of byte 17 - L/2.
@@ -4178,8 +4280,8 @@ L5329:
 ;                     ERR_CALC (ERROR 2)
 ;------------------------------------------------------------------------------
 FN_FACT:
-	CAL   X033C                   ; 5330  E33C       round to 10 digits
-	CAL   X065C                   ; 5332  E65C       Y := integer part, X := fraction
+	CAL   ROUND_X                 ; 5330  E33C       round to 10 digits
+	CAL   SPLIT_INT               ; 5332  E65C       Y := integer part, X := fraction
 	LP    $31                     ; 5334  B1         negative?
 	TSIM  $02                     ; 5335  6202
 	JRNZM FN_ERR2                 ; 5337  298E       yes: ERROR 2
@@ -4193,7 +4295,7 @@ FN_FACT:
 	JRNCM FN_ERR2                 ; 5344  2B9B       yes (n >= 100): ERROR 2
 	LP    $19                     ; 5346  99         exponent back
 	ADN                           ; 5347  0C
-	CAL   X01CA                   ; 5348  E1CA       X := n
+	CAL   MV_Y_TO_X               ; 5348  E1CA       X := n
 	LP    $12                     ; 534A  92         n = 0?
 	TSIM  $F0                     ; 534B  62F0
 	JRZP  L535C                   ; 534D  380E
@@ -4205,13 +4307,13 @@ FN_FACT:
 L5356:
 	LP    $08                     ; 5356  88         K := n
 	EXAM                          ; 5357  DB
-	CAL   X0188                   ; 5358  E188       Y := n · 10^-E (exponent 0)
+	CAL   EXP_CLR_Y               ; 5358  E188       Y := n · 10^-E (exponent 0)
 	JRP   L536B                   ; 535A  2C10
 
 ; 0! = 1.
 L535C:
-	CAL   X0169                   ; 535C  E169       Y := 1
-	CAL   X0272                   ; 535E  E272       X := 1
+	CAL   ONE_Y                   ; 535C  E169       Y := 1
+	CAL   EX_X_Y_SGN              ; 535E  E272       X := 1
 L5360:
 	RTN                           ; 5360  37
 
@@ -4220,7 +4322,7 @@ L5360:
 L5361:
 	POP                           ; 5361  5B         A := saved (11)
 	ORMA                          ; 5362  47         exponent digit back
-	CAL   X05C5                   ; 5363  E5C5       normalise (X not 0)
+	CAL   FX_NORM_NZ              ; 5363  E5C5       normalise (X not 0)
 	LIQ   $12                     ; 5365  1312       Y(1A-1F) := X(12-17)
 	LP    $1A                     ; 5367  9A
 	LII   $05                     ; 5368  0005
@@ -4301,18 +4403,18 @@ FN_POL:
 	JRZP  L53B3                   ; 53AF  3803
 	ORID  $08                     ; 53B1  D508       yes: sign in the FBE0 copy
 L53B3:
-	CAL   X01B0                   ; 53B3  E1B0       W := x
-	CAL   X1046                   ; 53B5  F046       X := y^2
-	CAL   X0414                   ; 53B7  E414       3080 := y^2
-	CAL   X01D8                   ; 53B9  E1D8       X := x
-	CAL   X1046                   ; 53BB  F046       X := x^2
-	CAL   X0447                   ; 53BD  E447       Y := y^2
-	CAL   X0FE2                   ; 53BF  EFE2       X := x^2 + y^2
+	CAL   MV_Y_TO_W               ; 53B3  E1B0       W := x
+	CAL   SQUARE_CORE             ; 53B5  F046       X := y^2
+	CAL   FX_TO_3080              ; 53B7  E414       3080 := y^2
+	CAL   MV_W_TO_X               ; 53B9  E1D8       X := x
+	CAL   SQUARE_CORE             ; 53BB  F046       X := x^2
+	CAL   FY_FROM_3080            ; 53BD  E447       Y := y^2
+	CAL   ADD_CORE                ; 53BF  EFE2       X := x^2 + y^2
 	CALL  FN_SQR                  ; 53C1  78517C     X := r
-	CAL   X0414                   ; 53C4  E414       3080 := r
-	CAL   X012F                   ; 53C6  E12F       r = 0?
-	JPC   X0D60                   ; 53C8  7F0D60     yes: ERROR 2
-	CAL   X01D8                   ; 53CB  E1D8       X := x
+	CAL   FX_TO_3080              ; 53C4  E414       3080 := r
+	CAL   MANT_ZERO_X             ; 53C6  E12F       r = 0?
+	JPC   ERR_CALC                ; 53C8  7F0D60     yes: ERROR 2
+	CAL   MV_W_TO_X               ; 53CB  E1D8       X := x
 	LP    $18                     ; 53CD  98         Y := y (FBE0)
 	LIDP  $FBE0                   ; 53CE  10FBE0
 	LII   $07                     ; 53D1  0007
@@ -4326,11 +4428,11 @@ L53B3:
 	LP    $31                     ; 53DE  B1
 	ORIM  $02                     ; 53DF  6102
 L53E1:
-	CAL   X012F                   ; 53E1  E12F       x = 0?
+	CAL   MANT_ZERO_X             ; 53E1  E12F       x = 0?
 	JRNCP L53F5                   ; 53E3  2A11
 
 ; x = 0: X := 1, Y := 9E99 with y's sign, so atn gives +-90 deg.
-	CAL   X014F                   ; 53E5  E14F       X := 0
+	CAL   CLR_X                   ; 53E5  E14F       X := 0
 	LP    $12                     ; 53E7  92         X := 1
 	ORIM  $10                     ; 53E8  6110
 	CAL   X0146                   ; 53EA  E146       Y := 0, y sign flag kept
@@ -4349,15 +4451,15 @@ L53F5:
 	LDM                           ; 53FA  59         307F := (31): keeps the y sign
 	LIDP  $307F                   ; 53FB  10307F
 	STD                           ; 53FE  52
-	CAL   X1080                   ; 53FF  F080       X := y / x
+	CAL   DIV_CORE                ; 53FF  F080       X := y / x
 	CALL  FN_ATN                  ; 5401  7857DE     X := atn(y / x)
-	CAL   X0143                   ; 5404  E143       Y := 0
+	CAL   CLR_Y                   ; 5404  E143       Y := 0
 	LIDP  LCD_STAT_7C             ; 5406  10307C     DE mark (307C b5): DEG?
 	TSID  $20                     ; 5409  D620
 	JRNZP L5415                   ; 540B  2809
 	TSID  $10                     ; 540D  D610       G mark (b4): GRAD?
 	JRNZP L541A                   ; 540F  280A
-	CAL   X0790                   ; 5411  E790       RAD: Y := pi
+	CAL   LD_PI_Y                 ; 5411  E790       RAD: Y := pi
 	JRP   L5420                   ; 5413  2C0C
 L5415:
 	LP    $1A                     ; 5415  9A         DEG: Y := 180
@@ -4377,16 +4479,16 @@ L5420:
 	JRZP  L542C                   ; 5428  3803
 	ORIM  $02                     ; 542A  6102
 L542C:
-	CAL   X0FE2                   ; 542C  EFE2       X := atn(y / x) +- 180
+	CAL   ADD_CORE                ; 542C  EFE2       X := atn(y / x) +- 180
 	JRP   L5435                   ; 542E  2C06
 
 ; x > 0 (or 0): theta = atn(y / x).
 L5430:
-	CAL   X1080                   ; 5430  F080       X := y / x
+	CAL   DIV_CORE                ; 5430  F080       X := y / x
 	CALL  FN_ATN                  ; 5432  7857DE     X := atn(y / x)
 L5435:
-	CAL   X01E6                   ; 5435  E1E6       Y := theta
-	CAL   X0419                   ; 5437  E419       X := r
+	CAL   MV_X_TO_Y               ; 5435  E1E6       Y := theta
+	CAL   FX_FROM_3080            ; 5437  E419       X := r
 	RC                            ; 5439  D1
 	RTN                           ; 543A  37
 
@@ -4409,24 +4511,24 @@ L5435:
 FN_REC:
 	LP    $31                     ; 543B  B1         r negative?
 	TSIM  $02                     ; 543C  6202
-	JPNZ  X0D60                   ; 543E  7C0D60     yes: ERROR 2
-	CAL   X0442                   ; 5441  E442       3080 := r
-	CAL   X0400                   ; 5443  E400       3088 := theta
+	JPNZ  ERR_CALC                ; 543E  7C0D60     yes: ERROR 2
+	CAL   FY_TO_3080              ; 5441  E442       3080 := r
+	CAL   FX_TO_3088              ; 5443  E400       3088 := theta
 	CALL  FN_COS                  ; 5445  78563A     X := cos(theta)
-	CAL   X043D                   ; 5448  E43D       Y := theta
-	CAL   X0400                   ; 544A  E400       3088 := cos(theta)
-	CAL   X01CA                   ; 544C  E1CA       X := theta
+	CAL   FY_FROM_3088            ; 5448  E43D       Y := theta
+	CAL   FX_TO_3088              ; 544A  E400       3088 := cos(theta)
+	CAL   MV_Y_TO_X               ; 544C  E1CA       X := theta
 	CALL  FN_SIN                  ; 544E  785634     X := sin(theta)
-	CAL   X0447                   ; 5451  E447       Y := r
-	CAL   X1048                   ; 5453  F048       X := r sin(theta)
-	CAL   X033C                   ; 5455  E33C       round to 10 digits
-	CAL   X020F                   ; 5457  E20F       W := y
-	CAL   X0405                   ; 5459  E405       X := cos(theta)
-	CAL   X0447                   ; 545B  E447       Y := r
-	CAL   X1048                   ; 545D  F048       X := r cos(theta)
-	CAL   X033C                   ; 545F  E33C       round to 10 digits
-	CAL   X01BC                   ; 5461  E1BC       Y := y
-	CAL   X044C                   ; 5463  E44C       ANSWER (FFF8) := y
+	CAL   FY_FROM_3080            ; 5451  E447       Y := r
+	CAL   MUL_CORE                ; 5453  F048       X := r sin(theta)
+	CAL   ROUND_X                 ; 5455  E33C       round to 10 digits
+	CAL   MV_X_TO_W               ; 5457  E20F       W := y
+	CAL   FX_FROM_3088            ; 5459  E405       X := cos(theta)
+	CAL   FY_FROM_3080            ; 545B  E447       Y := r
+	CAL   MUL_CORE                ; 545D  F048       X := r cos(theta)
+	CAL   ROUND_X                 ; 545F  E33C       round to 10 digits
+	CAL   MV_W_TO_Y               ; 5461  E1BC       Y := y
+	CAL   FY_TO_ANS               ; 5463  E44C       ANSWER (FFF8) := y
 	RTN                           ; 5465  37
 
 
@@ -4452,14 +4554,14 @@ FN_REC:
 ;                     overflow
 ;------------------------------------------------------------------------------
 FN_POWER:
-	CAL   X01B0                   ; 5466  E1B0       W := base, (31) b3 = its sign
+	CAL   MV_Y_TO_W               ; 5466  E1B0       W := base, (31) b3 = its sign
 	LIDP  $307F                   ; 5468  10307F     307F b0: root?
 	TSID  $01                     ; 546B  D601
 	JRZP  L5473                   ; 546D  3805
-	CAL   X107E                   ; 546F  F07E       yes: X := 1 / x
-	CAL   X0379                   ; 5471  E379       cleaned up
+	CAL   RECIP_CORE              ; 546F  F07E       yes: X := 1 / x
+	CAL   SNAP_X                  ; 5471  E379       cleaned up
 L5473:
-	CAL   X0203                   ; 5473  E203       Z := exponent
+	CAL   MV_X_TO_Z               ; 5473  E203       Z := exponent
 	LP    $31                     ; 5475  B1         base negative?
 	LIA   $00                     ; 5476  0200
 	TSIM  $08                     ; 5478  6208
@@ -4467,24 +4569,24 @@ L5473:
 	LP    $12                     ; 547C  92         exponent 0?
 	TSIM  $F0                     ; 547D  62F0
 	JRNZP L54A3                   ; 547F  2823
-	CAL   X0169                   ; 5481  E169       negative ^ 0: X := 1
-	CAL   X01CA                   ; 5483  E1CA
+	CAL   ONE_Y                   ; 5481  E169       negative ^ 0: X := 1
+	CAL   MV_Y_TO_X               ; 5483  E1CA
 	RTN                           ; 5485  37
 
 ; Negative base, exponent not an integer: 1/x must be an odd integer.
 L5486:
-	CAL   X01F2                   ; 5486  E1F2       X := exponent
-	CAL   X107E                   ; 5488  F07E       X := 1 / exponent
-	CAL   X0379                   ; 548A  E379
-	CAL   X0203                   ; 548C  E203       Z := 1 / exponent
+	CAL   MV_Z_TO_X               ; 5486  E1F2       X := exponent
+	CAL   RECIP_CORE              ; 5488  F07E       X := 1 / exponent
+	CAL   SNAP_X                  ; 548A  E379
+	CAL   MV_X_TO_Z               ; 548C  E203       Z := 1 / exponent
 	CALL  INT_ODD_TEST            ; 548E  785503     an integer?
-	JPNC  X0D60                   ; 5491  7D0D60     no: ERROR 2
+	JPNC  ERR_CALC                ; 5491  7D0D60     no: ERROR 2
 	TSIM  $10                     ; 5494  6210       odd?
-	JPZ   X0D60                   ; 5496  7E0D60     no (even root of a negative): ERROR 2
-	CAL   X01F2                   ; 5499  E1F2       X := 1 / exponent (Z)
-	CAL   X107E                   ; 549B  F07E       1 / (1 / exponent)
-	CAL   X0379                   ; 549D  E379
-	CAL   X0203                   ; 549F  E203       Z := exponent
+	JPZ   ERR_CALC                ; 5496  7E0D60     no (even root of a negative): ERROR 2
+	CAL   MV_Z_TO_X               ; 5499  E1F2       X := 1 / exponent (Z)
+	CAL   RECIP_CORE              ; 549B  F07E       1 / (1 / exponent)
+	CAL   SNAP_X                  ; 549D  E379
+	CAL   MV_X_TO_Z               ; 549F  E203       Z := exponent
 	JRP   L54AE                   ; 54A1  2C0C       result negative
 
 ; Negative base: integer exponent? Its parity gives the result sign.
@@ -4507,19 +4609,19 @@ L54B0:
 ; Base 0: 0 ^ negative and 0 ^ 0 are ERROR 2, else 0.
 	LP    $31                     ; 54B9  B1         exponent negative?
 	TSIM  $01                     ; 54BA  6201
-	JPNZ  X0D60                   ; 54BC  7C0D60     yes: ERROR 2
+	JPNZ  ERR_CALC                ; 54BC  7C0D60     yes: ERROR 2
 	LP    $12                     ; 54BF  92         exponent 0?
 	TSIM  $F0                     ; 54C0  62F0
-	JPZ   X0D60                   ; 54C2  7E0D60     yes: 0 ^ 0: ERROR 2
-	CAL   X014F                   ; 54C5  E14F       X := 0
+	JPZ   ERR_CALC                ; 54C2  7E0D60     yes: 0 ^ 0: ERROR 2
+	CAL   CLR_X                   ; 54C5  E14F       X := 0
 	RTN                           ; 54C7  37
 
 ; b ^ x = 10 ^ (x log10 |b|).
 L54C8:
-	CAL   X01F2                   ; 54C8  E1F2       X := exponent
-	CAL   X01E6                   ; 54CA  E1E6       Y := exponent
-	CAL   X01D8                   ; 54CC  E1D8       X := |base|
-	CAL   X0438                   ; 54CE  E438       3088 := exponent: the factor for 575B
+	CAL   MV_Z_TO_X               ; 54C8  E1F2       X := exponent
+	CAL   MV_X_TO_Y               ; 54CA  E1E6       Y := exponent
+	CAL   MV_W_TO_X               ; 54CC  E1D8       X := |base|
+	CAL   FY_TO_3088              ; 54CE  E438       3088 := exponent: the factor for 575B
 	CALL  LOG_FOR_POW             ; 54D0  78575B     X := x log10 |b|
 	CALL  FN_TEN                  ; 54D3  785719     X := 10 ^ it
 	LP    $31                     ; 54D6  B1         sign := b5
@@ -4528,8 +4630,8 @@ L54C8:
 	JRNZP L54DF                   ; 54DB  2803
 	ANIM  $FE                     ; 54DD  60FE
 L54DF:
-	CAL   X05C1                   ; 54DF  E5C1       normalise
-	CAL   X0379                   ; 54E1  E379       cleaned up
+	CAL   FX_NORM                 ; 54DF  E5C1       normalise
+	CAL   SNAP_X                  ; 54E1  E379       cleaned up
 	RTN                           ; 54E3  37
 
 
@@ -4546,22 +4648,22 @@ L54DF:
 ;   Error conditions: overflow in the BCD operations (ERROR 2)
 ;------------------------------------------------------------------------------
 FN_CUR:
-	CAL   X012F                   ; 54E4  E12F       x = 0?
+	CAL   MANT_ZERO_X             ; 54E4  E12F       x = 0?
 	JRCP  L54FE                   ; 54E6  3A17       yes: result 0
 	LP    $31                     ; 54E8  B1         Z sign flag := 0
 	ANIM  $FB                     ; 54E9  60FB
-	CAL   X0286                   ; 54EB  E286       keep x's sign in b2, X := |x|
+	CAL   SGN_SWAP_XZ             ; 54EB  E286       keep x's sign in b2, X := |x|
 	CALL  FN_LOG                  ; 54ED  785768     X := log10 |x|
-	CAL   X01E6                   ; 54F0  E1E6       Y := log10 |x|
-	CAL   X014F                   ; 54F2  E14F       X := 3
+	CAL   MV_X_TO_Y               ; 54F0  E1E6       Y := log10 |x|
+	CAL   CLR_X                   ; 54F2  E14F       X := 3
 	LP    $12                     ; 54F4  92
 	ORIM  $30                     ; 54F5  6130
-	CAL   X1080                   ; 54F7  F080       X := log10 |x| / 3
+	CAL   DIV_CORE                ; 54F7  F080       X := log10 |x| / 3
 	CALL  FN_TEN                  ; 54F9  785719     X := 10 ^ it
-	CAL   X0286                   ; 54FC  E286       sign of x back
+	CAL   SGN_SWAP_XZ             ; 54FC  E286       sign of x back
 L54FE:
-	CAL   X05C1                   ; 54FE  E5C1       normalise
-	CAL   X0379                   ; 5500  E379       cleaned up
+	CAL   FX_NORM                 ; 54FE  E5C1       normalise
+	CAL   SNAP_X                  ; 5500  E379       cleaned up
 	RTN                           ; 5502  37
 
 
@@ -4578,13 +4680,13 @@ L54FE:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 INT_ODD_TEST:
-	CAL   X065C                   ; 5503  E65C       Y := integer part, X := fraction
+	CAL   SPLIT_INT               ; 5503  E65C       Y := integer part, X := fraction
 	LP    $12                     ; 5505  92         fraction not 0?
 	TSIM  $F0                     ; 5506  62F0
 	JRNZP L5513                   ; 5508  280A       yes: NC
-	CAL   X01CA                   ; 550A  E1CA       X := n
-	CAL   X0181                   ; 550C  E181       X := n / 10
-	CAL   X065C                   ; 550E  E65C       units digit of n -> fraction (12 high)
+	CAL   MV_Y_TO_X               ; 550A  E1CA       X := n
+	CAL   EXP_DEC_X               ; 550C  E181       X := n / 10
+	CAL   SPLIT_INT               ; 550E  E65C       units digit of n -> fraction (12 high)
 	LP    $12                     ; 5510  92
 	SC                            ; 5511  D0         C: integer, P = 12
 	RTN                           ; 5512  37
@@ -4656,31 +4758,31 @@ L5542:
 ;   Error conditions: None in practice
 ;------------------------------------------------------------------------------
 HYP_SMALL:
-	CAL   X020F                   ; 5546  E20F       W := x
-	CAL   X1046                   ; 5548  F046       X := x^2
-	CAL   X01E6                   ; 554A  E1E6       Y := x^2
-	CAL   X014F                   ; 554C  E14F       X := 3
+	CAL   MV_X_TO_W               ; 5546  E20F       W := x
+	CAL   SQUARE_CORE             ; 5548  F046       X := x^2
+	CAL   MV_X_TO_Y               ; 554A  E1E6       Y := x^2
+	CAL   CLR_X                   ; 554C  E14F       X := 3
 	LP    $12                     ; 554E  92
 	ORIM  $30                     ; 554F  6130
 	LIDP  $307F                   ; 5551  10307F     token
 	LDD                           ; 5554  57
 	CPIA  $8D                     ; 5555  678D       HSN or HTN?
 	JRNCP L555B                   ; 5557  2A03
-	CAL   X0355                   ; 5559  E355       yes: -3
+	CAL   SGN_NEG_X               ; 5559  E355       yes: -3
 L555B:
 	CPIA  $8C                     ; 555B  678C       HTN?
 	JRZP  L5568                   ; 555D  380A
 	CPIA  $8F                     ; 555F  678F       AHT?
 	JRZP  L5568                   ; 5561  3806
-	CAL   X0355                   ; 5563  E355       HSN: +3 again, AHS: -3
+	CAL   SGN_NEG_X               ; 5563  E355       HSN: +3 again, AHS: -3
 	LP    $12                     ; 5565  92         *** 3 OR 6 = 7, not 6 (confirmed on HW)
 	ORIM  $60                     ; 5566  6160
 L5568:
-	CAL   X1080                   ; 5568  F080       X := x^2 / c
-	CAL   X0169                   ; 556A  E169       Y := 1
-	CAL   X0FE2                   ; 556C  EFE2       X := 1 + x^2 / c
-	CAL   X01BC                   ; 556E  E1BC       Y := x
-	CAL   X1048                   ; 5570  F048       X := x (1 + x^2 / c)
+	CAL   DIV_CORE                ; 5568  F080       X := x^2 / c
+	CAL   ONE_Y                   ; 556A  E169       Y := 1
+	CAL   ADD_CORE                ; 556C  EFE2       X := 1 + x^2 / c
+	CAL   MV_W_TO_Y               ; 556E  E1BC       Y := x
+	CAL   MUL_CORE                ; 5570  F048       X := x (1 + x^2 / c)
 	RTN                           ; 5572  37
 
 
@@ -4696,29 +4798,29 @@ L5568:
 ;------------------------------------------------------------------------------
 HYP_EXP:
 	CALL  FN_EXP                  ; 5573  785715     X := e^x
-	CAL   X020F                   ; 5576  E20F       W := e^x
-	CAL   X107E                   ; 5578  F07E       X := e^-x
-	CAL   X0203                   ; 557A  E203       Z := e^-x
-	CAL   X01BC                   ; 557C  E1BC       Y := e^x
-	CAL   X0FE0                   ; 557E  EFE0       X := e^x - e^-x
-	CAL   X01BC                   ; 5580  E1BC       Y := e^x
-	CAL   X020F                   ; 5582  E20F       W := e^x - e^-x
-	CAL   X01F2                   ; 5584  E1F2       X := e^-x
-	CAL   X0FE2                   ; 5586  EFE2       X := e^x + e^-x
-	CAL   X01BC                   ; 5588  E1BC       Y := e^x - e^-x
+	CAL   MV_X_TO_W               ; 5576  E20F       W := e^x
+	CAL   RECIP_CORE              ; 5578  F07E       X := e^-x
+	CAL   MV_X_TO_Z               ; 557A  E203       Z := e^-x
+	CAL   MV_W_TO_Y               ; 557C  E1BC       Y := e^x
+	CAL   SUB_CORE                ; 557E  EFE0       X := e^x - e^-x
+	CAL   MV_W_TO_Y               ; 5580  E1BC       Y := e^x
+	CAL   MV_X_TO_W               ; 5582  E20F       W := e^x - e^-x
+	CAL   MV_Z_TO_X               ; 5584  E1F2       X := e^-x
+	CAL   ADD_CORE                ; 5586  EFE2       X := e^x + e^-x
+	CAL   MV_W_TO_Y               ; 5588  E1BC       Y := e^x - e^-x
 	LIDP  $307F                   ; 558A  10307F     token
 	LDD                           ; 558D  57
 	CPIA  $8C                     ; 558E  678C       HTN?
 	JRNZP L5595                   ; 5590  2804
 L5592:
-	CAL   X1080                   ; 5592  F080       X := Y / X
+	CAL   DIV_CORE                ; 5592  F080       X := Y / X
 	RTN                           ; 5594  37
 L5595:
 	CPIA  $8A                     ; 5595  678A       HSN?
 	JRZP  L559B                   ; 5597  3803
-	CAL   X01E6                   ; 5599  E1E6       no (HCS): Y := the sum
+	CAL   MV_X_TO_Y               ; 5599  E1E6       no (HCS): Y := the sum
 L559B:
-	CAL   X014F                   ; 559B  E14F       X := 2
+	CAL   CLR_X                   ; 559B  E14F       X := 2
 	LP    $12                     ; 559D  92
 	ORIM  $20                     ; 559E  6120
 	JRM   L5592                   ; 55A0  2D0F
@@ -4741,41 +4843,41 @@ AHYP_LOG:
 	LDD                           ; 55A5  57
 	CPIA  $8F                     ; 55A6  678F       AHT?
 	JRNZP L55C3                   ; 55A8  281A
-	CAL   X0203                   ; 55AA  E203       Z := x
-	CAL   X0169                   ; 55AC  E169       Y := 1
-	CAL   X0FE2                   ; 55AE  EFE2       X := 1 + x
-	CAL   X020F                   ; 55B0  E20F       W := 1 + x
-	CAL   X01F2                   ; 55B2  E1F2       X := x
-	CAL   X0169                   ; 55B4  E169       Y := 1
-	CAL   X0FE0                   ; 55B6  EFE0       X := 1 - x (0: ERROR 2 in the divide)
-	CAL   X01BC                   ; 55B8  E1BC       Y := 1 + x
-	CAL   X1080                   ; 55BA  F080       X := (1 + x) / (1 - x)
+	CAL   MV_X_TO_Z               ; 55AA  E203       Z := x
+	CAL   ONE_Y                   ; 55AC  E169       Y := 1
+	CAL   ADD_CORE                ; 55AE  EFE2       X := 1 + x
+	CAL   MV_X_TO_W               ; 55B0  E20F       W := 1 + x
+	CAL   MV_Z_TO_X               ; 55B2  E1F2       X := x
+	CAL   ONE_Y                   ; 55B4  E169       Y := 1
+	CAL   SUB_CORE                ; 55B6  EFE0       X := 1 - x (0: ERROR 2 in the divide)
+	CAL   MV_W_TO_Y               ; 55B8  E1BC       Y := 1 + x
+	CAL   DIV_CORE                ; 55BA  F080       X := (1 + x) / (1 - x)
 	CALL  FN_SQR                  ; 55BC  78517C     its square root (negative: ERROR 2)
 	CALL  FN_LN                   ; 55BF  785764     X := ln of it
 	RTN                           ; 55C2  37
 L55C3:
-	CAL   X0286                   ; 55C3  E286       x's sign into b2 (Z flag), b0 = old b2
+	CAL   SGN_SWAP_XZ             ; 55C3  E286       x's sign into b2 (Z flag), b0 = old b2
 	ANIM  $FE                     ; 55C5  60FE       X := |x|
 	LDD                           ; 55C7  57         AHC?
 	CPIA  $8E                     ; 55C8  678E
 	JRNZP L55CE                   ; 55CA  2803
-	CAL   X0286                   ; 55CC  E286       yes: sign back to b0, b2 := 0
+	CAL   SGN_SWAP_XZ             ; 55CC  E286       yes: sign back to b0, b2 := 0
 L55CE:
-	CAL   X020F                   ; 55CE  E20F       W := x
-	CAL   X1046                   ; 55D0  F046       X := x^2
-	CAL   X0169                   ; 55D2  E169       Y := 1
-	CAL   X0272                   ; 55D4  E272       X := 1, Y := x^2
+	CAL   MV_X_TO_W               ; 55CE  E20F       W := x
+	CAL   SQUARE_CORE             ; 55D0  F046       X := x^2
+	CAL   ONE_Y                   ; 55D2  E169       Y := 1
+	CAL   EX_X_Y_SGN              ; 55D4  E272       X := 1, Y := x^2
 	LDD                           ; 55D6  57
 	CPIA  $8E                     ; 55D7  678E       AHC?
 	JRNZP L55DD                   ; 55D9  2803
-	CAL   X0355                   ; 55DB  E355       yes: X := -1
+	CAL   SGN_NEG_X               ; 55DB  E355       yes: X := -1
 L55DD:
-	CAL   X0FE2                   ; 55DD  EFE2       X := x^2 + 1 or x^2 - 1
+	CAL   ADD_CORE                ; 55DD  EFE2       X := x^2 + 1 or x^2 - 1
 	CALL  FN_SQR                  ; 55DF  78517C     X := its square root
-	CAL   X01BC                   ; 55E2  E1BC       Y := x
-	CAL   X0FE2                   ; 55E4  EFE2       X := x + sqrt(...)
+	CAL   MV_W_TO_Y               ; 55E2  E1BC       Y := x
+	CAL   ADD_CORE                ; 55E4  EFE2       X := x + sqrt(...)
 	CALL  FN_LN                   ; 55E6  785764     X := ln of it
-	CAL   X0286                   ; 55E9  E286       sign: AHS that of x, AHC +
+	CAL   SGN_SWAP_XZ             ; 55E9  E286       sign: AHS that of x, AHC +
 	RTN                           ; 55EB  37
 
 
@@ -4786,7 +4888,7 @@ L55DD:
 ; decimals (0.5 -> .30); the rest below 0.01 times 0.6 gives the seconds
 ; and their fraction from the third decimal on. FF57 b0 makes the next
 ; rounding of the result (ROUND_X) a cut, so that 59.99999 seconds do not
-; become 60. Called from KW_DMS (4B02) and through V08_1C (B0B:40D0, CAL mode).
+; become 60. Called from KW_DMS (4B02) and through V08_1C (B0B:FAR_DEG_TO_DMS, CAL mode).
 ;
 ;   Entry parameters: floatX = x, its sign in (31) b0 (ARITH_PRE1 done)
 ; Modified registers: NC, J = 01: floatX = d.mmss, sign in (31) b0;
@@ -4795,24 +4897,24 @@ L55DD:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 DEG_TO_DMS:
-	CAL   X0414                   ; 55EC  E414       3080 := x (not read back here)
-	CAL   X065C                   ; 55EE  E65C       Y := D (integer part), X := fraction
-	CAL   X01B0                   ; 55F0  E1B0
-	CAL   X0624                   ; 55F2  E624       Y := 0.6
-	CAL   X1048                   ; 55F4  F048       fraction * 0.6: 0.mm and the rest
-	CAL   X01BC                   ; 55F6  E1BC
-	CAL   X0FE2                   ; 55F8  EFE2       X := D.mm...
-	CAL   X0662                   ; 55FA  E662       Y := D.mm, X := the part below 0.01
-	CAL   X01B0                   ; 55FC  E1B0
-	CAL   X0624                   ; 55FE  E624
-	CAL   X1048                   ; 5600  F048       rest * 0.6: the seconds as 0.00ss...
-	CAL   X0874                   ; 5602  E874       FF57 b0 := 1: cut the next rounding
+	CAL   FX_TO_3080              ; 55EC  E414       3080 := x (not read back here)
+	CAL   SPLIT_INT               ; 55EE  E65C       Y := D (integer part), X := fraction
+	CAL   MV_Y_TO_W               ; 55F0  E1B0
+	CAL   LD_06_Y                 ; 55F2  E624       Y := 0.6
+	CAL   MUL_CORE                ; 55F4  F048       fraction * 0.6: 0.mm and the rest
+	CAL   MV_W_TO_Y               ; 55F6  E1BC
+	CAL   ADD_CORE                ; 55F8  EFE2       X := D.mm...
+	CAL   SPLIT_0_01              ; 55FA  E662       Y := D.mm, X := the part below 0.01
+	CAL   MV_Y_TO_W               ; 55FC  E1B0
+	CAL   LD_06_Y                 ; 55FE  E624
+	CAL   MUL_CORE                ; 5600  F048       rest * 0.6: the seconds as 0.00ss...
+	CAL   DP_FF57                 ; 5602  E874       FF57 b0 := 1: cut the next rounding
 	ORID  $01                     ; 5604  D501
 
 ; Shared exit of DMS and DEG: X := W + X, NC and J = 01 for the far call.
 L5606:
-	CAL   X01BC                   ; 5606  E1BC
-	CAL   X0FE2                   ; 5608  EFE2       X := W + X
+	CAL   MV_W_TO_Y               ; 5606  E1BC
+	CAL   ADD_CORE                ; 5608  EFE2       X := W + X
 	LIJ   $01                     ; 560A  0101       far-call return: J = 01, NC
 	RC                            ; 560C  D1
 	RTN                           ; 560D  37
@@ -4824,7 +4926,7 @@ L5606:
 ; DEG x: with x = D.MMSSss the result is D + (0.MM + 0.00SSss / 0.6) /
 ; 0.6, in two steps so that the seconds are scaled once more than the
 ; minutes. Minutes or seconds of 60 and more are not checked. Called from
-; KW_DEG (4AFB) and through V08_1B (B0B:40CC, CAL mode).
+; KW_DEG (4AFB) and through V08_1B (B0B:FAR_DMS_TO_DEG, CAL mode).
 ;
 ;   Entry parameters: floatX = x, its sign in (31) b0 (ARITH_PRE1 done)
 ; Modified registers: NC, J = 01: floatX = degrees, sign in (31) b0;
@@ -4832,22 +4934,22 @@ L5606:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 DMS_TO_DEG:
-	CAL   X0662                   ; 560E  E662       Y := D.MM, X := 0.00SSss
-	CAL   X01B0                   ; 5610  E1B0
-	CAL   X0624                   ; 5612  E624       Y := 0.6
-	CAL   X0272                   ; 5614  E272       X := 0.6, Y := 0.00SSss
-	CAL   X1080                   ; 5616  F080       seconds / 0.6
-	CAL   X0203                   ; 5618  E203       Z := it
-	CAL   X01D8                   ; 561A  E1D8       X := D.MM
-	CAL   X065C                   ; 561C  E65C       Y := D, X := 0.MM
-	CAL   X01B0                   ; 561E  E1B0
-	CAL   X01E6                   ; 5620  E1E6       Y := 0.MM
-	CAL   X01F2                   ; 5622  E1F2       X := seconds / 0.6
-	CAL   X0272                   ; 5624  E272       X := 0.MM, Y := seconds / 0.6
-	CAL   X0FE2                   ; 5626  EFE2       0.MM + seconds / 0.6
-	CAL   X0624                   ; 5628  E624
-	CAL   X0272                   ; 562A  E272       X := 0.6, Y := the sum
-	CAL   X1080                   ; 562C  F080       sum / 0.6: the fraction of a degree
+	CAL   SPLIT_0_01              ; 560E  E662       Y := D.MM, X := 0.00SSss
+	CAL   MV_Y_TO_W               ; 5610  E1B0
+	CAL   LD_06_Y                 ; 5612  E624       Y := 0.6
+	CAL   EX_X_Y_SGN              ; 5614  E272       X := 0.6, Y := 0.00SSss
+	CAL   DIV_CORE                ; 5616  F080       seconds / 0.6
+	CAL   MV_X_TO_Z               ; 5618  E203       Z := it
+	CAL   MV_W_TO_X               ; 561A  E1D8       X := D.MM
+	CAL   SPLIT_INT               ; 561C  E65C       Y := D, X := 0.MM
+	CAL   MV_Y_TO_W               ; 561E  E1B0
+	CAL   MV_X_TO_Y               ; 5620  E1E6       Y := 0.MM
+	CAL   MV_Z_TO_X               ; 5622  E1F2       X := seconds / 0.6
+	CAL   EX_X_Y_SGN              ; 5624  E272       X := 0.MM, Y := seconds / 0.6
+	CAL   ADD_CORE                ; 5626  EFE2       0.MM + seconds / 0.6
+	CAL   LD_06_Y                 ; 5628  E624
+	CAL   EX_X_Y_SGN              ; 562A  E272       X := 0.6, Y := the sum
+	CAL   DIV_CORE                ; 562C  F080       sum / 0.6: the fraction of a degree
 	JRM   L5606                   ; 562E  2D29       X := D + fraction
 
 
@@ -4856,7 +4958,7 @@ DMS_TO_DEG:
 ; $5630 - Function TAN
 ; Entry of the common trigonometric code (5641) with (30) b0 := 1 (TAN)
 ; and the COS flag (0F) := 0. Called from the token 97 wrapper (4A8E)
-; and through V08_17 (B0B:40BC, CAL mode).
+; and through V08_17 (B0B:FAR_FN_TAN, CAL mode).
 ;
 ;   Entry parameters: floatX = x in the angle unit, sign in (31) b0
 ; Modified registers: NC: floatX = tan x, sign in (31) b0; floatY,
@@ -4875,7 +4977,7 @@ FN_TAN:
 ; $5634 - Function SIN
 ; Entry of the common trigonometric code with (30) b0 := 0 and (0F) :=
 ; 0. Called from the token 95 wrapper (4A80), B08:544E and through V08_15
-; (B0B:40B4, CAL mode). Interface as FN_TAN.
+; (B0B:FAR_FN_SIN, CAL mode). Interface as FN_TAN.
 ;------------------------------------------------------------------------------
 FN_SIN:
 	LIB   $00                     ; 5634  0300       B := 0: SIN or COS
@@ -4889,7 +4991,7 @@ L5636:
 ; $563A - Function COS
 ; COS x = SIN(|x| + 90): the sign is dropped and the quadrant count
 ; starts at 1. Called from the token 96 wrapper (4A87), B08:5445 and
-; through V08_16 (B0B:40B8, CAL mode). Interface as FN_TAN.
+; through V08_16 (B0B:FAR_FN_COS, CAL mode). Interface as FN_TAN.
 ;------------------------------------------------------------------------------
 FN_COS:
 	LP    $31                     ; 563A  B1
@@ -4906,9 +5008,9 @@ L5641:
 	LP    $30                     ; 5644  B0
 	ANIM  $FE                     ; 5645  60FE
 	ORMA                          ; 5647  47         (30) b0 := 1 for TAN
-	CAL   X069D                   ; 5648  E69D       Y := degrees per unit; NC: DEG
+	CAL   ANGLE_FACT              ; 5648  E69D       Y := degrees per unit; NC: DEG
 	JRNCP L5659                   ; 564A  2A0E       DEG: nothing to convert
-	CAL   X1048                   ; 564C  F048       X := x * 180/pi or x * 0.9
+	CAL   MUL_CORE                ; 564C  F048       X := x * 180/pi or x * 0.9
 
 ; Round the angle in degrees to 11 digits, a 12th digit of 4-9 rounding
 ; up: a bias against the cut of MUL_CORE and of the constant (?).
@@ -4918,7 +5020,7 @@ L5641:
 	ADN                           ; 5653  0C         12th digit + 6: 4-9 carry into the 11th
 	LP    $17                     ; 5654  97
 	ANIM  $F0                     ; 5655  60F0       12th digit := 0: 11 digits left
-	CAL   X05C1                   ; 5657  E5C1       normalise the angle in degrees
+	CAL   FX_NORM                 ; 5657  E5C1       normalise the angle in degrees
 
 ; Reduce |x| modulo 360, then modulo 90, exactly in BCD: the integer
 ; digits enter (10-11) one at a time and are divided by 0036, then by
@@ -4928,7 +5030,7 @@ L5659:
 	LP    $28                     ; 5659  A8         (28-29) := exponent e: digits to bring in
 	LIQ   $10                     ; 565A  1310
 	MVB                           ; 565C  0A         (J = 01 assumed: two bytes)
-	CAL   X0286                   ; 565D  E286       x sign -> (31) b2, saved for the end
+	CAL   SGN_SWAP_XZ             ; 565D  E286       x sign -> (31) b2, saved for the end
 	ANIM  $FE                     ; 565F  60FE       X := |x|
 	LP    $0E                     ; 5661  8E         (0E) := 0: quadrant count
 	ANIM  $00                     ; 5662  6000
@@ -4938,11 +5040,11 @@ L5659:
 	CPIA  $90                     ; 5668  6790       exponent negative: below 1 degree?
 	JRZP  L56CA                   ; 566A  385F       yes: no reduction
 	TSIM  $0F                     ; 566C  620F       e of 10 or more (1E10 degrees)?
-	JPNZ  X0D60                   ; 566E  7C0D60     yes: ERROR 2
-	CAL   X0143                   ; 5671  E143       Y (18-19) := 0036: 360 one digit up
+	JPNZ  ERR_CALC                ; 566E  7C0D60     yes: ERROR 2
+	CAL   CLR_Y                   ; 5671  E143       Y (18-19) := 0036: 360 one digit up
 	LP    $19                     ; 5673  99
 	ORIM  $36                     ; 5674  6136
-	CAL   X018B                   ; 5676  E18B       X exponent := 0: 10-11 hold the digits
+	CAL   EXP_CLR_X               ; 5676  E18B       X exponent := 0: 10-11 hold the digits
 L5678:
 	LII   $01                     ; 5678  0001
 	LIA   $19                     ; 567A  0219       Q := 19: (18-19) is the divisor
@@ -5011,21 +5113,21 @@ L56BB:
 	LP    $0F                     ; 56C5  8F
 	ADIM  $01                     ; 56C6  7001       (0F) + 1: the other function
 L56C8:
-	CAL   X05C1                   ; 56C8  E5C1       normalise the reduced angle
+	CAL   FX_NORM                 ; 56C8  E5C1       normalise the reduced angle
 
 ; tan of the reduced angle r (0-45 degrees) by pseudo-division and
 ; pseudo-multiplication: X and Y return the two vector parts.
 L56CA:
-	CAL   X0181                   ; 56CA  E181       X exponent e - 1
-	CAL   X0239                   ; 56CC  E239
-	CAL   X0297                   ; 56CE  E297       Y exponent := 1 - e: the first ATN step
+	CAL   EXP_DEC_X               ; 56CA  E181       X exponent e - 1
+	CAL   EXP_X_TO_Y              ; 56CC  E239
+	CAL   EXP_NEG_Y               ; 56CE  E297       Y exponent := 1 - e: the first ATN step
 	CALL  TAN_DEG                 ; 56D0  78586A     X, Y := the vector parts, X/Y = tan r
-	CAL   X05C1                   ; 56D3  E5C1
-	CAL   X0272                   ; 56D5  E272       X := the Y part, Y := the X part
-	CAL   X018B                   ; 56D7  E18B       exponent := 0: X = the y part
-	CAL   X05C1                   ; 56D9  E5C1
-	CAL   X1080                   ; 56DB  F080       X := tan r
-	CAL   X0286                   ; 56DD  E286       sign of x back to X
+	CAL   FX_NORM                 ; 56D3  E5C1
+	CAL   EX_X_Y_SGN              ; 56D5  E272       X := the Y part, Y := the X part
+	CAL   EXP_CLR_X               ; 56D7  E18B       exponent := 0: X = the y part
+	CAL   FX_NORM                 ; 56D9  E5C1
+	CAL   DIV_CORE                ; 56DB  F080       X := tan r
+	CAL   SGN_SWAP_XZ             ; 56DD  E286       sign of x back to X
 	LP    $30                     ; 56DF  B0
 	TSIM  $01                     ; 56E0  6201       TAN?
 	JRZP  L56F7                   ; 56E2  3814
@@ -5033,26 +5135,26 @@ L56CA:
 	LP    $0F                     ; 56E6  8F
 	TSIM  $01                     ; 56E7  6201       sine and cosine swapped (odd count)?
 	JRZP  L56ED                   ; 56E9  3803
-	CAL   X107E                   ; 56EB  F07E       yes: cot r = 1 / tan r
+	CAL   RECIP_CORE              ; 56EB  F07E       yes: cot r = 1 / tan r
 L56ED:
 	LP    $0E                     ; 56ED  8E
 	TSIM  $01                     ; 56EE  6201       odd quadrant: negative
 	JRZP  L56F4                   ; 56F0  3803
-	CAL   X0355                   ; 56F2  E355
+	CAL   SGN_NEG_X               ; 56F2  E355
 L56F4:
-	CAL   X05C1                   ; 56F4  E5C1
+	CAL   FX_NORM                 ; 56F4  E5C1
 	RTN                           ; 56F6  37
 
 ; SIN or COS from t = tan r: sin = t / sqrt(1 + t^2), cos = 1 /
 ; sqrt(1 + t^2); the cosine of r when (0F) is odd. Negative in
 ; quadrants 2 and 3 ((0E) b1).
 L56F7:
-	CAL   X020F                   ; 56F7  E20F       W := t, with the sign of x
-	CAL   X1046                   ; 56F9  F046       t^2
-	CAL   X0169                   ; 56FB  E169
-	CAL   X0FE2                   ; 56FD  EFE2       1 + t^2
+	CAL   MV_X_TO_W               ; 56F7  E20F       W := t, with the sign of x
+	CAL   SQUARE_CORE             ; 56F9  F046       t^2
+	CAL   ONE_Y                   ; 56FB  E169
+	CAL   ADD_CORE                ; 56FD  EFE2       1 + t^2
 	CALL  FN_SQR                  ; 56FF  78517C     sqrt(1 + t^2)
-	CAL   X01BC                   ; 5702  E1BC       Y := t
+	CAL   MV_W_TO_Y               ; 5702  E1BC       Y := t
 	LP    $0F                     ; 5704  8F
 	TSIM  $01                     ; 5705  6201       cosine of r wanted?
 	JRZP  L570B                   ; 5707  3803
@@ -5061,9 +5163,9 @@ L570B:
 	LP    $0E                     ; 570B  8E
 	TSIM  $02                     ; 570C  6202       quadrant 2 or 3?
 	JRZP  L5712                   ; 570E  3803
-	CAL   X0355                   ; 5710  E355       yes: negative
+	CAL   SGN_NEG_X               ; 5710  E355       yes: negative
 L5712:
-	CAL   X1080                   ; 5712  F080       X := t or 1 over sqrt(1 + t^2)
+	CAL   DIV_CORE                ; 5712  F080       X := t or 1 over sqrt(1 + t^2)
 	RTN                           ; 5714  37
 
 
@@ -5071,15 +5173,15 @@ L5712:
 ;------------------------------------------------------------------------------
 ; $5715 - Function EXP
 ; EXP x = TEN(x * log10 e). Called from the token 93 wrapper (4A72),
-; B08:5573 and through V08_11 (B0B:40A4, CAL mode).
+; B08:5573 and through V08_11 (B0B:FAR_FN_EXP, CAL mode).
 ;
 ;   Entry parameters: floatX = x, its sign in (31) b0
 ; Modified registers: as FN_TEN
 ;   Error conditions: as FN_TEN (ERROR 2 from x >= 230.2585093)
 ;------------------------------------------------------------------------------
 FN_EXP:
-	CAL   X077E                   ; 5715  E77E       Y := log10 e = 0.434294481903
-	CAL   X1048                   ; 5717  F048       X := x * log10 e, then 10^X
+	CAL   LD_LOGE_Y               ; 5715  E77E       Y := log10 e = 0.434294481903
+	CAL   MUL_CORE                ; 5717  F048       X := x * log10 e, then 10^X
 
 
 
@@ -5090,7 +5192,7 @@ FN_EXP:
 ; its exponent. A negative x takes the reciprocal at the end. |x| >= 100:
 ; ERROR 2 for x > 0 (1 / 0), 0 for x < 0. Called from the token 86
 ; wrapper (4AD8), FN_EXP, B08:54D3 (^), 54F9 (CUR) and through V08_12
-; (B0B:40A8, CAL mode).
+; (B0B:FAR_FN_TEN, CAL mode).
 ;
 ;   Entry parameters: floatX = x, its sign in (31) b0
 ; Modified registers: NC: floatX = 10^x, (31) b0 := 0; floatY, floatZ,
@@ -5103,11 +5205,11 @@ FN_TEN:
 	LP    $10                     ; 5719  90
 	TSIM  $F0                     ; 571A  62F0       |x| < 1 (exponent negative)?
 	JRNZP L573C                   ; 571C  281F
-	CAL   X0181                   ; 571E  E181       e - 1: e was 0 (1 <= |x| < 10)?
+	CAL   EXP_DEC_X               ; 571E  E181       e - 1: e was 0 (1 <= |x| < 10)?
 	JRCP  L5728                   ; 5720  3A07
-	CAL   X0181                   ; 5722  E181       e - 1 again: e of 2 or more?
+	CAL   EXP_DEC_X               ; 5722  E181       e - 1 again: e of 2 or more?
 	JRNCP L574D                   ; 5724  2A28       yes: |x| >= 100
-	CAL   X011E                   ; 5726  E11E       e = 1: tens digit into the carry digit
+	CAL   MANT_SHL_X              ; 5726  E11E       e = 1: tens digit into the carry digit
 
 ; 1 <= |x| < 100: the integer digits move into the exponent field, the
 ; fraction is left in the mantissa (f * 10), first step 0.
@@ -5124,32 +5226,32 @@ L5728:
 	LP    $17                     ; 5734  97
 	LII   $05                     ; 5735  0005
 	SLW                           ; 5737  1D         mantissa := the fraction digits (f * 10)
-	CAL   X0188                   ; 5738  E188       Y exponent := 0: first step k = 0
+	CAL   EXP_CLR_Y               ; 5738  E188       Y exponent := 0: first step k = 0
 	JRP   L5744                   ; 573A  2C09       to the pseudo-division
 
 ; |x| < 1: n = 0, first step k = -e - 1.
 L573C:
-	CAL   X0239                   ; 573C  E239       Y exponent := e
-	CAL   X0297                   ; 573E  E297       -e
-	CAL   X017E                   ; 5740  E17E       k = -e - 1
-	CAL   X018B                   ; 5742  E18B       n := 0
+	CAL   EXP_X_TO_Y              ; 573C  E239       Y exponent := e
+	CAL   EXP_NEG_Y               ; 573E  E297       -e
+	CAL   EXP_DEC_Y               ; 5740  E17E       k = -e - 1
+	CAL   EXP_CLR_X               ; 5742  E18B       n := 0
 L5744:
 	CALL  TEN_FRAC                ; 5744  7858D0     Y := 10^f in the carry digit frame
-	CAL   X0254                   ; 5747  E254       X mantissa := it, exponent n kept
-	CAL   X010F                   ; 5749  E10F       align: X := 10^f * 10^n = 10^|x|
+	CAL   MANT_Y_TO_X             ; 5747  E254       X mantissa := it, exponent n kept
+	CAL   MANT_SHR_X              ; 5749  E10F       align: X := 10^f * 10^n = 10^|x|
 	JRP   L5751                   ; 574B  2C05
 
 ; |x| >= 100: X := 0 with the sign flipped; the reciprocal below then
 ; divides by 0 (ERROR 2) when x was positive.
 L574D:
-	CAL   X0355                   ; 574D  E355       (31) b0 := not b0
+	CAL   SGN_NEG_X               ; 574D  E355       (31) b0 := not b0
 	CAL   X0152                   ; 574F  E152       X := 0, (31) kept
 L5751:
 	LP    $31                     ; 5751  B1
 	TSIM  $01                     ; 5752  6201       x negative (|x| >= 100: positive)?
 	JRZP  L575A                   ; 5754  3805
 	ANIM  $FE                     ; 5756  60FE       (31) b0 := 0
-	CAL   X107E                   ; 5758  F07E       10^-|x| = 1 / 10^|x|; 1/0 = ERROR 2
+	CAL   RECIP_CORE              ; 5758  F07E       10^-|x| = 1 / 10^|x|; 1/0 = ERROR 2
 L575A:
 	RTN                           ; 575A  37
 
@@ -5178,7 +5280,7 @@ LOG_FOR_POW:
 ;------------------------------------------------------------------------------
 ; $5764 - Function LN
 ; LN x = LOG x / log10 e. Called from the token 91 wrapper (4A5C), the
-; hyperbolic code (55BF, 55E6) and through V08_0E (B0B:4098, CAL mode).
+; hyperbolic code (55BF, 55E6) and through V08_0E (B0B:FAR_FN_LN, CAL mode).
 ; Interface as FN_LOG.
 ;------------------------------------------------------------------------------
 FN_LN:
@@ -5193,7 +5295,7 @@ FN_LN:
 ; LOG10_MANT (pseudo-division by 1 + 10^-k). For x < 1 the code works
 ; on 1/x and negates. (31) b6 = LN, b7 = x was below 1; both cleared at
 ; the end. Called from the token 92 wrapper (4A6B), B08:54ED (CUR) and
-; through V08_0F (B0B:409C, CAL mode).
+; through V08_0F (B0B:FAR_FN_LOG, CAL mode).
 ;
 ;   Entry parameters: floatX = x, its sign in (31) b0
 ; Modified registers: NC: floatX = log10 x (LN: ln x), sign in (31) b0;
@@ -5214,29 +5316,29 @@ L576F:
 	ORMA                          ; 5772  47
 	LP    $31                     ; 5773  B1
 	TSIM  $01                     ; 5774  6201       x negative?
-	JPNZ  X0D60                   ; 5776  7C0D60     yes: ERROR 2
+	JPNZ  ERR_CALC                ; 5776  7C0D60     yes: ERROR 2
 	LP    $12                     ; 5779  92
 	TSIM  $F0                     ; 577A  62F0       x = 0?
-	JPZ   X0D60                   ; 577C  7E0D60     yes: ERROR 2
+	JPZ   ERR_CALC                ; 577C  7E0D60     yes: ERROR 2
 	LP    $10                     ; 577F  90
 	TSIM  $F0                     ; 5780  62F0       x < 1 (exponent negative)?
 	JRZP  L5789                   ; 5782  3806
 	LP    $31                     ; 5784  B1
 	ORIM  $80                     ; 5785  6180       yes: (31) b7 := 1, x := 1 / x
-	CAL   X107E                   ; 5787  F07E
+	CAL   RECIP_CORE              ; 5787  F07E
 L5789:
-	CAL   X021F                   ; 5789  E21F       W exponent := E (the integer part)
-	CAL   X018B                   ; 578B  E18B       X := m, 1 <= m < 10
+	CAL   EXP_X_TO_W              ; 5789  E21F       W exponent := E (the integer part)
+	CAL   EXP_CLR_X               ; 578B  E18B       X := m, 1 <= m < 10
 	LP    $12                     ; 578D  92
 	SBIM  $10                     ; 578E  7110       m - 1: first digit - 1
-	CAL   X05C1                   ; 5790  E5C1       normalise m - 1 (m = 1 gives 0)
-	CAL   X0239                   ; 5792  E239
-	CAL   X0297                   ; 5794  E297       Y exponent := -e of m - 1: first step
+	CAL   FX_NORM                 ; 5790  E5C1       normalise m - 1 (m = 1 gives 0)
+	CAL   EXP_X_TO_Y              ; 5792  E239
+	CAL   EXP_NEG_Y               ; 5794  E297       Y exponent := -e of m - 1: first step
 	CALL  LOG10_MANT              ; 5796  785995     X := log10 m in the step frame
-	CAL   X0181                   ; 5799  E181       exponent - 1: X := log10 m
-	CAL   X05C1                   ; 579B  E5C1
-	CAL   X01E6                   ; 579D  E1E6       Y := log10 m
-	CAL   X014F                   ; 579F  E14F       X := 0
+	CAL   EXP_DEC_X               ; 5799  E181       exponent - 1: X := log10 m
+	CAL   FX_NORM                 ; 579B  E5C1
+	CAL   MV_X_TO_Y               ; 579D  E1E6       Y := log10 m
+	CAL   CLR_X                   ; 579F  E14F       X := 0
 	LP    $28                     ; 57A1  A8
 	LIQ   $11                     ; 57A2  1311
 	EXB                           ; 57A4  0B         (11-12) := W's exponent bytes (J = 01)
@@ -5244,34 +5346,34 @@ L5789:
 	ANIM  $0F                     ; 57A6  600F       tens digit as the carry digit
 	LP    $12                     ; 57A8  92
 	ANIM  $F0                     ; 57A9  60F0       units digit as the first digit
-	CAL   X05C1                   ; 57AB  E5C1       X := E
+	CAL   FX_NORM                 ; 57AB  E5C1       X := E
 	LIDP  $FF8B                   ; 57AD  10FF8B
 	TSID  $02                     ; 57B0  D602       power operator (575B)?
 	JRZP  L57C6                   ; 57B2  3813
 
 ; For ^: X := E * p + log10 m * p, both products taken separately.
-	CAL   X01B0                   ; 57B4  E1B0       W := log10 m
-	CAL   X043D                   ; 57B6  E43D       Y := p (3088)
-	CAL   X1048                   ; 57B8  F048       E * p
-	CAL   X01BC                   ; 57BA  E1BC       Y := log10 m
-	CAL   X0272                   ; 57BC  E272       X := log10 m, Y := E * p
-	CAL   X01B0                   ; 57BE  E1B0       W := E * p
-	CAL   X043D                   ; 57C0  E43D       Y := p
-	CAL   X1048                   ; 57C2  F048       log10 m * p
-	CAL   X01BC                   ; 57C4  E1BC       Y := E * p
+	CAL   MV_Y_TO_W               ; 57B4  E1B0       W := log10 m
+	CAL   FY_FROM_3088            ; 57B6  E43D       Y := p (3088)
+	CAL   MUL_CORE                ; 57B8  F048       E * p
+	CAL   MV_W_TO_Y               ; 57BA  E1BC       Y := log10 m
+	CAL   EX_X_Y_SGN              ; 57BC  E272       X := log10 m, Y := E * p
+	CAL   MV_Y_TO_W               ; 57BE  E1B0       W := E * p
+	CAL   FY_FROM_3088            ; 57C0  E43D       Y := p
+	CAL   MUL_CORE                ; 57C2  F048       log10 m * p
+	CAL   MV_W_TO_Y               ; 57C4  E1BC       Y := E * p
 L57C6:
-	CAL   X0FE2                   ; 57C6  EFE2       X := E + log10 m (each times p for ^)
+	CAL   ADD_CORE                ; 57C6  EFE2       X := E + log10 m (each times p for ^)
 	LP    $31                     ; 57C8  B1
 	TSIM  $80                     ; 57C9  6280       x was below 1?
 	JRZP  L57CF                   ; 57CB  3803
-	CAL   X0355                   ; 57CD  E355       yes: log10 x = -log10(1 / x)
+	CAL   SGN_NEG_X               ; 57CD  E355       yes: log10 x = -log10(1 / x)
 L57CF:
 	LP    $31                     ; 57CF  B1
 	TSIM  $40                     ; 57D0  6240       LN?
 	JRZP  L57DA                   ; 57D2  3807
-	CAL   X077E                   ; 57D4  E77E       Y := log10 e
-	CAL   X0272                   ; 57D6  E272       X := log10 e, Y := log10 x
-	CAL   X1080                   ; 57D8  F080       ln x = log10 x / log10 e
+	CAL   LD_LOGE_Y               ; 57D4  E77E       Y := log10 e
+	CAL   EX_X_Y_SGN              ; 57D6  E272       X := log10 e, Y := log10 x
+	CAL   DIV_CORE                ; 57D8  F080       ln x = log10 x / log10 e
 L57DA:
 	LP    $31                     ; 57DA  B1
 	ANIM  $3F                     ; 57DB  603F       (31) b6, b7 := 0
@@ -5283,7 +5385,7 @@ L57DA:
 ; $57DE - Function ATN
 ; Entry of the common arc code (57E8) with (30) b0 := 1. Called from
 ; the token 9F wrapper (4AA3), B08:5401, 5432 and through V08_1A
-; (B0B:40C8, CAL mode). Interface as FN_ASN.
+; (B0B:FAR_FN_ATN, CAL mode). Interface as FN_ASN.
 ;------------------------------------------------------------------------------
 FN_ATN:
 	LIA   $01                     ; 57DE  0201       A := 01: (30) b0, ATN
@@ -5294,7 +5396,7 @@ FN_ATN:
 ;------------------------------------------------------------------------------
 ; $57E2 - Function ACS
 ; Entry of the common arc code with (30) b1 := 1. Called from the token
-; 9E wrapper (4A9C) and through V08_19 (B0B:40C4, CAL mode). Interface
+; 9E wrapper (4A9C) and through V08_19 (B0B:FAR_FN_ACS, CAL mode). Interface
 ; as FN_ASN.
 ;------------------------------------------------------------------------------
 FN_ACS:
@@ -5310,7 +5412,7 @@ FN_ACS:
 ; (180 minus it for x < 0), a zero denominator gives 90. For t > 1 the
 ; code takes 90 - atn(1 / t). The sign of x is applied at the end; the
 ; result is divided into the angle unit (ANGLE_FACT). Called from the
-; token 9D wrapper (4A95) and through V08_18 (B0B:40C0, CAL mode).
+; token 9D wrapper (4A95) and through V08_18 (B0B:FAR_FN_ASN, CAL mode).
 ;
 ;   Entry parameters: floatX = x, its sign in (31) b0
 ; Modified registers: NC: floatX = the angle, sign in (31) b0; floatY,
@@ -5327,27 +5429,27 @@ L57E8:
 	LP    $30                     ; 57E8  B0
 	ANIM  $FC                     ; 57E9  60FC
 	ORMA                          ; 57EB  47         (30) b0-b1 := the function
-	CAL   X05C1                   ; 57EC  E5C1       normalise the argument
-	CAL   X0286                   ; 57EE  E286       x sign -> (31) b2, saved for the end
+	CAL   FX_NORM                 ; 57EC  E5C1       normalise the argument
+	CAL   SGN_SWAP_XZ             ; 57EE  E286       x sign -> (31) b2, saved for the end
 	ANIM  $FE                     ; 57F0  60FE       X := |x|
 	LP    $30                     ; 57F2  B0
 	TSIM  $01                     ; 57F3  6201       ATN: t = |x|
 	JRNZP L5812                   ; 57F5  281C
-	CAL   X020F                   ; 57F7  E20F       W := |x|
-	CAL   X1046                   ; 57F9  F046       x^2
-	CAL   X0169                   ; 57FB  E169
-	CAL   X0FE0                   ; 57FD  EFE0       1 - x^2
+	CAL   MV_X_TO_W               ; 57F7  E20F       W := |x|
+	CAL   SQUARE_CORE             ; 57F9  F046       x^2
+	CAL   ONE_Y                   ; 57FB  E169
+	CAL   SUB_CORE                ; 57FD  EFE0       1 - x^2
 	CALL  FN_SQR                  ; 57FF  78517C     sqrt(1 - x^2); ERROR 2 for |x| > 1
-	CAL   X01BC                   ; 5802  E1BC       Y := |x|
+	CAL   MV_W_TO_Y               ; 5802  E1BC       Y := |x|
 	LP    $30                     ; 5804  B0
 	TSIM  $02                     ; 5805  6202       ACS?
 	JRZP  L580B                   ; 5807  3803
-	CAL   X0272                   ; 5809  E272       yes: X := |x|, Y := sqrt(1 - x^2)
+	CAL   EX_X_Y_SGN              ; 5809  E272       yes: X := |x|, Y := sqrt(1 - x^2)
 L580B:
 	LP    $12                     ; 580B  92
 	TSIM  $F0                     ; 580C  62F0       denominator 0?
 	JRZP  L5840                   ; 580E  3831       yes: the angle is 90
-	CAL   X1080                   ; 5810  F080       t := Y / X
+	CAL   DIV_CORE                ; 5810  F080       t := Y / X
 
 ; t >= 0 in X. t = 0 gives 0; t >= 1 is replaced by 1 / t and the
 ; angle by 90 - it.
@@ -5360,27 +5462,27 @@ L5812:
 	LP    $10                     ; 581A  90
 	TSIM  $F0                     ; 581B  62F0       t >= 1 (exponent not negative)?
 	JRNZP L5824                   ; 581D  2806
-	CAL   X107E                   ; 581F  F07E       yes: t := 1 / t
+	CAL   RECIP_CORE              ; 581F  F07E       yes: t := 1 / t
 	LP    $30                     ; 5821  B0
 	ORIM  $04                     ; 5822  6104       (30) b2 := 1: 90 - the angle
 L5824:
-	CAL   X0239                   ; 5824  E239       Y exponent := e
-	CAL   X0297                   ; 5826  E297       -e: the first ATN step
+	CAL   EXP_X_TO_Y              ; 5824  E239       Y exponent := e
+	CAL   EXP_NEG_Y               ; 5826  E297       -e: the first ATN step
 	CALL  ATN_DEG                 ; 5828  785931     X := atn t in degrees / 10
-	CAL   X0176                   ; 582B  E176       exponent + 1
-	CAL   X05C1                   ; 582D  E5C1       X := atn t in degrees
+	CAL   EXP_INC_X               ; 582B  E176       exponent + 1
+	CAL   FX_NORM                 ; 582D  E5C1       X := atn t in degrees
 	LP    $30                     ; 582F  B0
 	TSIM  $04                     ; 5830  6204       t was replaced by 1 / t?
 	JRZP  L5848                   ; 5832  3815
-	CAL   X0143                   ; 5834  E143
+	CAL   CLR_Y                   ; 5834  E143
 	LP    $1A                     ; 5836  9A
 	ORIM  $90                     ; 5837  6190       mantissa 9
 	DECP                          ; 5839  51
 	ORIM  $10                     ; 583A  6110       exponent 1: Y := 90
-	CAL   X0FE0                   ; 583C  EFE0       X := 90 - X
+	CAL   SUB_CORE                ; 583C  EFE0       X := 90 - X
 	JRP   L5848                   ; 583E  2C09
 L5840:
-	CAL   X014F                   ; 5840  E14F
+	CAL   CLR_X                   ; 5840  E14F
 	LP    $12                     ; 5842  92
 	ORIM  $90                     ; 5843  6190       mantissa 9
 	DECP                          ; 5845  51
@@ -5388,24 +5490,24 @@ L5840:
 
 ; The sign of x; ACS of a negative x is 180 - the angle.
 L5848:
-	CAL   X0286                   ; 5848  E286       x sign back to X
+	CAL   SGN_SWAP_XZ             ; 5848  E286       x sign back to X
 	LP    $30                     ; 584A  B0
 	TSIM  $02                     ; 584B  6202       ACS?
 	JRZP  L585E                   ; 584D  3810
 	LP    $31                     ; 584F  B1
 	TSIM  $01                     ; 5850  6201       of a negative x?
 	JRZP  L585E                   ; 5852  380B
-	CAL   X0143                   ; 5854  E143
+	CAL   CLR_Y                   ; 5854  E143
 	LP    $1A                     ; 5856  9A
 	ORIM  $18                     ; 5857  6118       mantissa 18
 	DECP                          ; 5859  51
 	ORIM  $20                     ; 585A  6120       exponent 2: Y := 180
-	CAL   X0FE2                   ; 585C  EFE2       X := 180 - angle
+	CAL   ADD_CORE                ; 585C  EFE2       X := 180 - angle
 L585E:
-	CAL   X069D                   ; 585E  E69D       Y := degrees per unit; NC: DEG
+	CAL   ANGLE_FACT              ; 585E  E69D       Y := degrees per unit; NC: DEG
 	JRNCP L5866                   ; 5860  2A05       DEG: done
-	CAL   X0272                   ; 5862  E272       X := factor, Y := the angle
-	CAL   X1080                   ; 5864  F080       X := degrees / factor
+	CAL   EX_X_Y_SGN              ; 5862  E272       X := factor, Y := the angle
+	CAL   DIV_CORE                ; 5864  F080       X := degrees / factor
 L5866:
 	LP    $30                     ; 5866  B0
 	ANIM  $00                     ; 5867  6000       (30) := 00
@@ -5433,11 +5535,11 @@ L5866:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 TAN_DEG:
-	CAL   X06EF                   ; 586A  E6EF       (0D) := 0: step count; Y, W mantissa := 0
+	CAL   CLR_YW_MANT             ; 586A  E6EF       (0D) := 0: step count; Y, W mantissa := 0
 L586C:
-	CAL   X06DD                   ; 586C  E6DD       A := k (7 for k > 7)
-	CAL   X074A                   ; 586E  E74A       Y mantissa := atn(10^-k) digits
-	CAL   X02AA                   ; 5870  E2AA       exponent digits aside
+	CAL   YEXP_ATN                ; 586C  E6DD       A := k (7 for k > 7)
+	CAL   ATN_CONST               ; 586E  E74A       Y mantissa := atn(10^-k) digits
+	CAL   EXPLO_SAVE              ; 5870  E2AA       exponent digits aside
 	LIA   $1F                     ; 5872  021F
 	LII   $06                     ; 5874  0006       7 bytes (11-17)
 L5876:
@@ -5454,7 +5556,7 @@ L5880:
 	ADW                           ; 5882  0E         undo the last subtraction
 	LP    $17                     ; 5883  97
 	SLW                           ; 5884  1D         r * 10 for the next step
-	CAL   X02BC                   ; 5885  E2BC       exponent digits back
+	CAL   EXPLO_REST              ; 5885  E2BC       exponent digits back
 	LP    $0D                     ; 5887  8D
 	CPIM  $0C                     ; 5888  630C       12 steps done (13 digits)?
 	JRZP  L5898                   ; 588A  380D
@@ -5469,12 +5571,12 @@ L5880:
 
 ; Pseudo-multiplication: (x, y) := (0, 1), y in the carry digit.
 L5898:
-	CAL   X015F                   ; 5898  E15F       x := 0, the residual dropped
-	CAL   X0159                   ; 589A  E159
+	CAL   CLRMANT_X               ; 5898  E15F       x := 0, the residual dropped
+	CAL   CLRMANT_Y               ; 589A  E159
 	LP    $19                     ; 589C  99
 	ORIM  $01                     ; 589D  6101       y := 1 (carry digit)
 L589F:
-	CAL   X06DD                   ; 589F  E6DD       A := k
+	CAL   YEXP_ATN                ; 589F  E6DD       A := k
 	SWP                           ; 58A1  58
 	LP    $20                     ; 58A2  A0
 	ANIM  $0F                     ; 58A3  600F
@@ -5487,22 +5589,22 @@ L589F:
 L58AC:
 	DECB                          ; 58AC  C3         q_k times:
 	JRCP  L58BF                   ; 58AD  3A11
-	CAL   X0268                   ; 58AF  E268       Z := x
-	CAL   X0323                   ; 58B1  E323       x += y
+	CAL   MANT_X_TO_Z             ; 58AF  E268       Z := x
+	CAL   MANT_ADD_XY             ; 58B1  E323       x += y
 	LP    $20                     ; 58B3  A0
 	LDM                           ; 58B4  59
 	ANIA  $F0                     ; 58B5  64F0
 	CPIA  $E0                     ; 58B7  67E0       shift 14 (k >= 7)?
 	JRZM  L58AC                   ; 58B9  390E       yes: y unchanged
-	CAL   X06FC                   ; 58BB  E6FC       y -= x * 10^-2k
+	CAL   Y_SUB_ZSHR              ; 58BB  E6FC       y -= x * 10^-2k
 	JRM   L58AC                   ; 58BD  2D12
 L58BF:
 	LP    $0D                     ; 58BF  8D
 	SBIM  $01                     ; 58C0  7101       all 13 steps done?
 	JRCP  L58CC                   ; 58C2  3A09
-	CAL   X017E                   ; 58C4  E17E       k - 1
-	CAL   X010C                   ; 58C6  E10C       next q_k into W's last digit
-	CAL   X010F                   ; 58C8  E10F       x / 10: x stays x * 10^k
+	CAL   EXP_DEC_Y               ; 58C4  E17E       k - 1
+	CAL   MANT_SHR_W              ; 58C6  E10C       next q_k into W's last digit
+	CAL   MANT_SHR_X              ; 58C8  E10F       x / 10: x stays x * 10^k
 	JRM   L589F                   ; 58CA  2D2C
 L58CC:
 	LP    $30                     ; 58CC  B0
@@ -5528,14 +5630,14 @@ L58CC:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 TEN_FRAC:
-	CAL   X06EF                   ; 58D0  E6EF       (0D) := 0: step count; Y, W mantissa := 0
+	CAL   CLR_YW_MANT             ; 58D0  E6EF       (0D) := 0: step count; Y, W mantissa := 0
 
 ; The pseudo-division loop as in TAN_DEG: q_k counts up in W's last
 ; digit, Y's exponent is k (LOG_CONST from YEXP_LOG).
 L58D2:
-	CAL   X06BB                   ; 58D2  E6BB
-	CAL   X0754                   ; 58D4  E754       Y := log10(1 + 10^-k) digits
-	CAL   X02AA                   ; 58D6  E2AA
+	CAL   YEXP_LOG                ; 58D2  E6BB
+	CAL   LOG_CONST               ; 58D4  E754       Y := log10(1 + 10^-k) digits
+	CAL   EXPLO_SAVE              ; 58D6  E2AA
 	LIA   $1F                     ; 58D8  021F
 	LII   $06                     ; 58DA  0006
 L58DC:
@@ -5552,12 +5654,12 @@ L58E6:
 	ADW                           ; 58E8  0E
 	LP    $17                     ; 58E9  97
 	SLW                           ; 58EA  1D         f * 10 for the next step
-	CAL   X02BC                   ; 58EB  E2BC
+	CAL   EXPLO_REST              ; 58EB  E2BC
 	LP    $0D                     ; 58ED  8D
 	CPIM  $0C                     ; 58EE  630C
 	JRZP  L58FE                   ; 58F0  380D
 	ADIM  $01                     ; 58F2  7001
-	CAL   X011B                   ; 58F4  E11B
+	CAL   MANT_SHL_W              ; 58F4  E11B
 	LP    $19                     ; 58F6  99
 	LII   $01                     ; 58F7  0001
 	LIA   $10                     ; 58F9  0210
@@ -5566,12 +5668,12 @@ L58E6:
 
 ; Pseudo-multiplication from y = 1 (carry digit).
 L58FE:
-	CAL   X015F                   ; 58FE  E15F       residual dropped
-	CAL   X0159                   ; 5900  E159
+	CAL   CLRMANT_X               ; 58FE  E15F       residual dropped
+	CAL   CLRMANT_Y               ; 5900  E159
 	LP    $19                     ; 5902  99
 	ORIM  $01                     ; 5903  6101       y := 1 (carry digit)
 L5905:
-	CAL   X06BB                   ; 5905  E6BB
+	CAL   YEXP_LOG                ; 5905  E6BB
 	SWP                           ; 5907  58
 	LP    $20                     ; 5908  A0
 	ANIM  $0F                     ; 5909  600F
@@ -5583,20 +5685,20 @@ L5905:
 L5911:
 	DECB                          ; 5911  C3         q_k times:
 	JRCP  L5922                   ; 5912  3A0F
-	CAL   X025E                   ; 5914  E25E       Z := y
+	CAL   MANT_Y_TO_Z             ; 5914  E25E       Z := y
 	LP    $20                     ; 5916  A0
 	LDM                           ; 5917  59
 	ANIA  $F0                     ; 5918  64F0
 	CPIA  $E0                     ; 591A  67E0       shift 14 (k > 12)?
 	JRZM  L5911                   ; 591C  390C       yes: factor 1
-	CAL   X06F7                   ; 591E  E6F7       y += y * 10^-k
+	CAL   Y_ADD_ZSHR              ; 591E  E6F7       y += y * 10^-k
 	JRM   L5911                   ; 5920  2D10
 L5922:
 	LP    $0D                     ; 5922  8D
 	SBIM  $01                     ; 5923  7101
 	JRCP  L592D                   ; 5925  3A07
-	CAL   X010C                   ; 5927  E10C
-	CAL   X017E                   ; 5929  E17E       k - 1
+	CAL   MANT_SHR_W              ; 5927  E10C
+	CAL   EXP_DEC_Y               ; 5929  E17E       k - 1
 	JRM   L5905                   ; 592B  2D27
 L592D:
 	LP    $30                     ; 592D  B0
@@ -5623,19 +5725,19 @@ L592D:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 ATN_DEG:
-	CAL   X06EF                   ; 5931  E6EF       (0D) := 0: step count; Y, W mantissa := 0
+	CAL   CLR_YW_MANT             ; 5931  E6EF       (0D) := 0: step count; Y, W mantissa := 0
 	LP    $1A                     ; 5933  9A
 	ORIM  $10                     ; 5934  6110       y := 1
 L5936:
-	CAL   X06DD                   ; 5936  E6DD
+	CAL   YEXP_ATN                ; 5936  E6DD
 	SWP                           ; 5938  58
 	LP    $20                     ; 5939  A0
 	ANIM  $0F                     ; 593A  600F
 	ORMA                          ; 593C  47
 	ADM                           ; 593D  44         (20) high := 2k: the shift for y
-	CAL   X02AA                   ; 593E  E2AA
+	CAL   EXPLO_SAVE              ; 593E  E2AA
 L5940:
-	CAL   X0268                   ; 5940  E268       Z := x
+	CAL   MANT_X_TO_Z             ; 5940  E268       Z := x
 	LII   $06                     ; 5942  0006
 	LP    $17                     ; 5944  97
 	LIQ   $1F                     ; 5945  131F
@@ -5648,7 +5750,7 @@ L5940:
 	ANIA  $F0                     ; 594F  64F0
 	CPIA  $E0                     ; 5951  67E0       shift 14 (k >= 7)?
 	JRZM  L5940                   ; 5953  3914       yes: y unchanged
-	CAL   X06F7                   ; 5955  E6F7       y += x * 10^-2k
+	CAL   Y_ADD_ZSHR              ; 5955  E6F7       y += x * 10^-2k
 	JRM   L5940                   ; 5957  2D18
 L5959:
 	LP    $17                     ; 5959  97
@@ -5656,7 +5758,7 @@ L5959:
 	ADW                           ; 595C  0E
 	LP    $17                     ; 595D  97
 	SLW                           ; 595E  1D         x * 10: x stays x * 10^k
-	CAL   X02BC                   ; 595F  E2BC
+	CAL   EXPLO_REST              ; 595F  E2BC
 	LP    $0D                     ; 5961  8D
 	CPIM  $0C                     ; 5962  630C
 	JRZP  L5972                   ; 5964  380D
@@ -5671,10 +5773,10 @@ L5959:
 
 ; Pseudo-multiplication: X := sum q_k * atn(10^-k), last step first.
 L5972:
-	CAL   X015F                   ; 5972  E15F       X mantissa := 0: the sum
+	CAL   CLRMANT_X               ; 5972  E15F       X mantissa := 0: the sum
 L5974:
-	CAL   X06DD                   ; 5974  E6DD
-	CAL   X074A                   ; 5976  E74A       Y := atn(10^-k) digits
+	CAL   YEXP_ATN                ; 5974  E6DD
+	CAL   ATN_CONST               ; 5976  E74A       Y := atn(10^-k) digits
 	LP    $2F                     ; 5978  AF
 	LDM                           ; 5979  59
 	ANIA  $0F                     ; 597A  640F
@@ -5682,15 +5784,15 @@ L5974:
 L597D:
 	DECB                          ; 597D  C3
 	JRCP  L5984                   ; 597E  3A05
-	CAL   X0323                   ; 5980  E323       X += atn(10^-k), q_k times
+	CAL   MANT_ADD_XY             ; 5980  E323       X += atn(10^-k), q_k times
 	JRM   L597D                   ; 5982  2D06
 L5984:
 	LP    $0D                     ; 5984  8D
 	SBIM  $01                     ; 5985  7101
 	JRCP  L5991                   ; 5987  3A09
-	CAL   X017E                   ; 5989  E17E       k - 1
-	CAL   X010C                   ; 598B  E10C
-	CAL   X010F                   ; 598D  E10F       sum / 10: the next constant is larger
+	CAL   EXP_DEC_Y               ; 5989  E17E       k - 1
+	CAL   MANT_SHR_W              ; 598B  E10C
+	CAL   MANT_SHR_X              ; 598D  E10F       sum / 10: the next constant is larger
 	JRM   L5974                   ; 598F  2D1C
 L5991:
 	LP    $30                     ; 5991  B0
@@ -5719,16 +5821,16 @@ L5991:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 LOG10_MANT:
-	CAL   X06EF                   ; 5995  E6EF       (0D) := 0: step count; Y, W mantissa := 0
+	CAL   CLR_YW_MANT             ; 5995  E6EF       (0D) := 0: step count; Y, W mantissa := 0
 	LP    $1A                     ; 5997  9A
 	ORIM  $10                     ; 5998  6110       P := 1
 L599A:
-	CAL   X06BB                   ; 599A  E6BB
+	CAL   YEXP_LOG                ; 599A  E6BB
 	SWP                           ; 599C  58
 	LP    $20                     ; 599D  A0
 	ANIM  $0F                     ; 599E  600F
 	ORMA                          ; 59A0  47         (20) high := k: the shift
-	CAL   X02AA                   ; 59A1  E2AA
+	CAL   EXPLO_SAVE              ; 59A1  E2AA
 L59A3:
 	LII   $06                     ; 59A3  0006
 	LP    $17                     ; 59A5  97
@@ -5737,13 +5839,13 @@ L59A3:
 	JRCP  L59BC                   ; 59A9  3A12       borrow: q_k done
 	LP    $2F                     ; 59AB  AF
 	ADIM  $01                     ; 59AC  7001
-	CAL   X025E                   ; 59AE  E25E       Z := P
+	CAL   MANT_Y_TO_Z             ; 59AE  E25E       Z := P
 	LP    $20                     ; 59B0  A0
 	LDM                           ; 59B1  59
 	ANIA  $F0                     ; 59B2  64F0
 	CPIA  $E0                     ; 59B4  67E0       shift 14 (k > 12)?
 	JRZM  L59A3                   ; 59B6  3914       yes: factor 1
-	CAL   X06F7                   ; 59B8  E6F7       P := P * (1 + 10^-k)
+	CAL   Y_ADD_ZSHR              ; 59B8  E6F7       P := P * (1 + 10^-k)
 	JRM   L59A3                   ; 59BA  2D18
 L59BC:
 	LP    $17                     ; 59BC  97
@@ -5751,12 +5853,12 @@ L59BC:
 	ADW                           ; 59BF  0E
 	LP    $17                     ; 59C0  97
 	SLW                           ; 59C1  1D         (m - P) * 10 for the next step
-	CAL   X02BC                   ; 59C2  E2BC
+	CAL   EXPLO_REST              ; 59C2  E2BC
 	LP    $0D                     ; 59C4  8D
 	CPIM  $0C                     ; 59C5  630C
 	JRZP  L59D5                   ; 59C7  380D
 	ADIM  $01                     ; 59C9  7001
-	CAL   X011B                   ; 59CB  E11B       W << 1 digit, its exponent kept
+	CAL   MANT_SHL_W              ; 59CB  E11B       W << 1 digit, its exponent kept
 	LP    $19                     ; 59CD  99
 	LII   $01                     ; 59CE  0001
 	LIA   $10                     ; 59D0  0210
@@ -5765,10 +5867,10 @@ L59BC:
 
 ; Pseudo-multiplication: X := sum q_k * log10(1 + 10^-k), last first.
 L59D5:
-	CAL   X015F                   ; 59D5  E15F       X mantissa := 0: the sum
+	CAL   CLRMANT_X               ; 59D5  E15F       X mantissa := 0: the sum
 L59D7:
-	CAL   X06BB                   ; 59D7  E6BB
-	CAL   X0754                   ; 59D9  E754       Y := log10(1 + 10^-k) digits
+	CAL   YEXP_LOG                ; 59D7  E6BB
+	CAL   LOG_CONST               ; 59D9  E754       Y := log10(1 + 10^-k) digits
 	LP    $2F                     ; 59DB  AF
 	LDM                           ; 59DC  59
 	ANIA  $0F                     ; 59DD  640F
@@ -5776,15 +5878,15 @@ L59D7:
 L59E0:
 	DECB                          ; 59E0  C3
 	JRCP  L59E7                   ; 59E1  3A05
-	CAL   X0323                   ; 59E3  E323       X += the constant, q_k times
+	CAL   MANT_ADD_XY             ; 59E3  E323       X += the constant, q_k times
 	JRM   L59E0                   ; 59E5  2D06
 L59E7:
 	LP    $0D                     ; 59E7  8D
 	SBIM  $01                     ; 59E8  7101
 	JRCP  L59F4                   ; 59EA  3A09
-	CAL   X017E                   ; 59EC  E17E       k - 1
-	CAL   X010C                   ; 59EE  E10C
-	CAL   X010F                   ; 59F0  E10F       sum / 10: the next constant is larger
+	CAL   EXP_DEC_Y               ; 59EC  E17E       k - 1
+	CAL   MANT_SHR_W              ; 59EE  E10C
+	CAL   MANT_SHR_X              ; 59F0  E10F       sum / 10: the next constant is larger
 	JRM   L59D7                   ; 59F2  2D1C
 L59F4:
 	LP    $30                     ; 59F4  B0
@@ -5800,7 +5902,7 @@ L59F4:
 ; to the names in the second keyword table at 485A (EOF, DSKF, ...).
 ; The two bytes before it at 59F8 (8B 59 = LP 0B, LDM: A := N, as at
 ; TOKNAME_N) are not reached by anything: an unused entry. Called from
-; B08:66BB, 6AE9, 6BC7 and through V08_0C (B09:40B0, B0A:40A4).
+; B08:66BB, 6AE9, 6BC7 and through V08_0C (B09:FAR_TOKNAME_EF, B0A:FAR_TOKNAME_EF).
 ;
 ;   Entry parameters: A = token (second byte)
 ; Modified registers: NC: X = the length byte before the name, A = the
@@ -5822,7 +5924,7 @@ TOKNAME_EF:
 ;------------------------------------------------------------------------------
 ; $5A09 - Finds the keyword of the token in N
 ; TOKNAME with A := N. Called from B08:6B85; V08_0B (4021) is reached
-; only from the unreferenced stub B09:40AC.
+; only from the unreferenced stub B09:FAR_TOKNAME_N.
 ;------------------------------------------------------------------------------
 TOKNAME_N:
 	LP    $0B                     ; 5A09  8B         A := N, the token
@@ -5836,7 +5938,7 @@ TOKNAME_N:
 ; to the name of the keyword in the table at 446E; an entry 00 00 marks
 ; a code without a keyword (EE). The byte before the name holds the
 ; class and the length. Called from B08:669C, 6AC7 and through V08_24
-; (B09:4728, 5678 via 40BC; B0A:40B8).
+; (B09:4728, 5678 via 40BC; B0A:FAR_TOKNAME).
 ;
 ;   Entry parameters: A = token
 ; Modified registers: NC: X = the length byte before the name (IXL
@@ -5894,19 +5996,19 @@ L5A30:
 ;   Error conditions: C from SIO_PROBE passed out, not raised
 ;------------------------------------------------------------------------------
 KEY_PNP:
-	CALL  CALL09_21               ; 5A32  784165     B09:PRT_INIT (V09_21): CE-126P there?
-	CALL  CALL09_22               ; 5A35  784169     B09:SIO_PROBE (V09_22): serial device?
+	CALL  FAR_PRT_INIT            ; 5A32  784165     B09:PRT_INIT (V09_21): CE-126P there?
+	CALL  FAR_SIO_PROBE           ; 5A35  784169     B09:SIO_PROBE (V09_22): serial device?
 	RC                            ; 5A38  D1         SIO_PROBE C (ERROR 8 code): mark kept
-	CAL   X08B7                   ; 5A39  E8B7       PRINT mark (307C b6) on?
+	CAL   TST_PRINT               ; 5A39  E8B7       PRINT mark (307C b6) on?
 	JRZP  L5A43                   ; 5A3B  3807
 	LIDP  LCD_STAT_7C             ; 5A3D  10307C     yes: PRINT mark off
 	ANID  $BF                     ; 5A40  D4BF
 	RTN                           ; 5A42  37
 L5A43:
-	CAL   X0874                   ; 5A43  E874
+	CAL   DP_FF57                 ; 5A43  E874
 	TSID  $0C                     ; 5A45  D60C       printer or serial device answered?
 	JRZP  L5A4D                   ; 5A47  3805       no: mark stays off
-	CAL   X08B3                   ; 5A49  E8B3
+	CAL   DP_STAT7C               ; 5A49  E8B3
 	ORID  $40                     ; 5A4B  D540       PRINT mark (307C b6) on
 L5A4D:
 	RTN                           ; 5A4D  37
@@ -5931,7 +6033,7 @@ L5A4D:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 LINE_CLEAR:
-	CAL   X0832                   ; 5A4E  E832
+	CAL   DP_FF12                 ; 5A4E  E832
 	ANID  $CA                     ; 5A50  D4CA       FF12 b0, b2, b4, b5 := 0
 	LP    $37                     ; 5A52  B7
 	ANIM  $3F                     ; 5A53  603F       (37) b6, b7 := 0
@@ -5948,7 +6050,7 @@ LINE_CLEAR:
 	LDD                           ; 5A68  57
 	CPIA  $B0                     ; 5A69  67B0       FF34 = B0: INPUT without a prompt?
 	LIB   $FE                     ; 5A6B  03FE
-	CAL   X03AE                   ; 5A6D  E3AE       Y := FE(FF34) - 1
+	CAL   LD_Y_BA1                ; 5A6D  E3AE       Y := FE(FF34) - 1
 	JRZP  L5A88                   ; 5A6F  3818       yes: '?' line
 	LIA   $0D                     ; 5A71  020D
 	IYS                           ; 5A73  26         CR at FE(FF34): cut after the prompt
@@ -5963,9 +6065,9 @@ L5A79:
 	IYS                           ; 5A7D  26
 	JRM   L5A79                   ; 5A7E  2D06
 L5A80:
-	CAL   X0848                   ; 5A80  E848       FF55 b0-b5 := 0
+	CAL   CLR_FF55                ; 5A80  E848       FF55 b0-b5 := 0
 	ORID  $20                     ; 5A82  D520       FF55 b5 := 1: cursor on
-	CALL  CALL09_19               ; 5A84  784145     B09:SHOW_INBUF_TXT: line with cursor
+	CALL  FAR_INBUF_TXT           ; 5A84  784145     B09:SHOW_INBUF_TXT: line with cursor
 	RTN                           ; 5A87  37
 
 ; INPUT without a prompt: the line is "?" CR.
@@ -5974,7 +6076,7 @@ L5A88:
 	IYS                           ; 5A8A  26
 	LIA   $0D                     ; 5A8B  020D       FEB1 := CR
 	IYS                           ; 5A8D  26
-	CAL   X0848                   ; 5A8E  E848       FF55 b0-b5 := 0
+	CAL   CLR_FF55                ; 5A8E  E848       FF55 b0-b5 := 0
 	JRP   SHOW_BUF_NOCUR          ; 5A90  2CD1       show the buffer, no blinking cursor
 
 
@@ -5992,12 +6094,12 @@ KEY_RUNPRO:
 	JRZP  L5A99                   ; 5A95  3803
 	ORIM  $01                     ; 5A97  6101       yes: (35) b0 := 1, broken off
 L5A99:
-	CAL   X08A1                   ; 5A99  E8A1       ROM:TST_RUN: RUN mode (303D b5)?
+	CAL   TST_RUN                 ; 5A99  E8A1       ROM:TST_RUN: RUN mode (303D b5)?
 	JRZP  L5AA4                   ; 5A9B  3808       no: to RUN
 	ANID  $9F                     ; 5A9D  D49F       RUN, CAL off
 	ORID  $10                     ; 5A9F  D510       PRO on
 L5AA1:
-	CAL   X0E22                   ; 5AA1  EE22       ROM:SHOW_PROMPT: '>' line
+	CAL   SHOW_PROMPT             ; 5AA1  EE22       ROM:SHOW_PROMPT: '>' line
 	RTN                           ; 5AA3  37
 L5AA4:
 	ANID  $AF                     ; 5AA4  D4AF       PRO, CAL off
@@ -6033,7 +6135,7 @@ MSG_BREAKIN:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 SHOW_ERR_LINE:
-	CAL   X1593                   ; 5AB8  F593       (38-39) := X, the error position
+	CAL   ST_X_R38                ; 5AB8  F593       (38-39) := X, the error position
 	LIDP  ERR_CURSOR              ; 5ABA  10FF69
 	LP    $38                     ; 5ABD  B8
 	EXBD                          ; 5ABE  1B         FF69 := X: ERR_CURSOR
@@ -6045,7 +6147,7 @@ SHOW_ERR_LINE:
 	EXBD                          ; 5AC7  1B         FF58 := X, (38-39) := old FF58
 	LP    $35                     ; 5AC8  B5
 	ANIM  $EF                     ; 5AC9  60EF       (35) b4 := 0: run ended
-	CAL   X03AA                   ; 5ACB  E3AA       Y := FEAF, before the buffer
+	CAL   LD_Y_FEAF               ; 5ACB  E3AA       Y := FEAF, before the buffer
 	LIDP  $5AB3                   ; 5ACD  105AB3     10-14 := "ERROR" (5AB3)
 	LP    $10                     ; 5AD0  90
 	LII   $04                     ; 5AD1  0004
@@ -6070,26 +6172,26 @@ SHOW_ERR_LINE:
 	IYS                           ; 5AEC  26
 	LIA   $20                     ; 5AED  0220
 	IYS                           ; 5AEF  26
-	CAL   X0EE3                   ; 5AF0  EEE3       (3A-3B) := X, the error position
+	CAL   X_TO_R3A                ; 5AF0  EEE3       (3A-3B) := X, the error position
 	CALL  LINE_AT_3A              ; 5AF2  787546     X -> line holding (3A), from FF98
 	DX                            ; 5AF5  05
-	CALL  CALL09_18               ; 5AF6  784141     B09:LINENO_ASCII: line number at Y+1
+	CALL  FAR_LINENO_ASCII        ; 5AF6  784141     B09:LINENO_ASCII: line number at Y+1
 	LIA   $0D                     ; 5AF9  020D
 	IYS                           ; 5AFB  26
-	CAL   X083A                   ; 5AFC  E83A
+	CAL   DP_FF14                 ; 5AFC  E83A
 	ORID  $02                     ; 5AFE  D502       FF14 b1 := 1
-	CAL   X0848                   ; 5B00  E848       FF55 b0-b5 := 0
+	CAL   CLR_FF55                ; 5B00  E848       FF55 b0-b5 := 0
 	ORID  $02                     ; 5B02  D502       FF55 b1 := 1 (error shown?)
 	CALL  SHOW_BUF_NOCUR          ; 5B04  785B62     show the buffer
 
 ; Shared tail of SHOW_ERR_LINE and SHOW_ERR: E mark on, BUSY off, LCD on.
 L5B07:
-	CAL   X08B3                   ; 5B07  E8B3
+	CAL   DP_STAT7C               ; 5B07  E8B3
 	ORID  $01                     ; 5B09  D501       307C b0 := 1: E mark
-	CAL   X089D                   ; 5B0B  E89D
+	CAL   DP_STAT3D               ; 5B0B  E89D
 	ANID  $FE                     ; 5B0D  D4FE       303D b0 := 0: BUSY off
 	LIA   $01                     ; 5B0F  0201       control port 5F := 01: LCD on
-	CAL   X04BA                   ; 5B11  E4BA
+	CAL   SET_CTRL                ; 5B11  E4BA
 	RTN                           ; 5B13  37
 
 
@@ -6109,9 +6211,9 @@ L5B07:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 SHOW_ERR:
-	CAL   X0938                   ; 5B14  E938       ROM:CLR_10_27: 10-27 := 00
-	CAL   X1B4C                   ; 5B16  FB4C       ROM:BACK_TO_PREFIX: X onto EF/FE before
-	CAL   X1593                   ; 5B18  F593       (38-39) := X, the error position
+	CAL   CLR_10_27               ; 5B14  E938       ROM:CLR_10_27: 10-27 := 00
+	CAL   BACK_TO_PREFIX          ; 5B16  FB4C       ROM:BACK_TO_PREFIX: X onto EF/FE before
+	CAL   ST_X_R38                ; 5B18  F593       (38-39) := X, the error position
 	LIDP  $5AB3                   ; 5B1A  105AB3     10-14 := "ERROR"
 	LP    $10                     ; 5B1D  90
 	LII   $04                     ; 5B1E  0004
@@ -6122,10 +6224,10 @@ SHOW_ERR:
 	LDM                           ; 5B26  59
 	LP    $16                     ; 5B27  96         (16) := the digit
 	EXAM                          ; 5B28  DB
-	CAL   X082E                   ; 5B29  E82E
+	CAL   DP_KEYFLAGS             ; 5B29  E82E
 	ANID  $E1                     ; 5B2B  D4E1       FF54 b1-b4 := 0
-	CALL  CALL09_27               ; 5B2D  7840E9     B09:LCD_TEXT10: draw 10-27
-	CAL   X0844                   ; 5B30  E844
+	CALL  FAR_LCD_TEXT10          ; 5B2D  7840E9     B09:LCD_TEXT10: draw 10-27
+	CAL   DP_FF55                 ; 5B30  E844
 	ANID  $FA                     ; 5B32  D4FA       FF55 b0, b2 := 0
 	ORID  $02                     ; 5B34  D502       FF55 b1 := 1 (error shown?)
 	JRM   L5B07                   ; 5B36  2D30       E mark, BUSY off, LCD on
@@ -6147,14 +6249,14 @@ KEY_BRK:
 	TSIM  $01                     ; 5B3D  6201       already broken off ((35) b0)?
 	JRNZP L5B61                   ; 5B3F  2821
 	ORIM  $01                     ; 5B41  6101       (35) b0 := 1: broken off
-	CAL   X0844                   ; 5B43  E844
+	CAL   DP_FF55                 ; 5B43  E844
 	ANID  $DD                     ; 5B45  D4DD       FF55 b1, b5 := 0
 	ORID  $10                     ; 5B47  D510       FF55 b4 := 1 (BREAK shown?)
 	LIDP  $5AAA                   ; 5B49  105AAA     18-20 := "BREAK IN " (5AAA, 9 bytes)
 	LP    $18                     ; 5B4C  98
 	LII   $08                     ; 5B4D  0008
 	MVWD                          ; 5B4F  18
-	CAL   X03AA                   ; 5B50  E3AA       Y := FEAF
+	CAL   LD_Y_FEAF               ; 5B50  E3AA       Y := FEAF
 	IY                            ; 5B52  06
 	LP    $18                     ; 5B53  98
 	EXWD                          ; 5B54  19         FEB0-FEB8 := "BREAK IN "
@@ -6176,11 +6278,11 @@ L5B61:
 ; Modified registers: 10-27, LCD; A, K, X, P, DP and what SHOW_BUF_X changes
 ;------------------------------------------------------------------------------
 SHOW_BUF_NOCUR:
-	CAL   X0EFE                   ; 5B62  EEFE       ROM:K_SET_10: K := 10
+	CAL   K_SET_10                ; 5B62  EEFE       ROM:K_SET_10: K := 10
 	LIDP  KEY_FLAGS               ; 5B64  10FF54
 	ANID  $FB                     ; 5B67  D4FB       FF54 b2 := 0: no cursor blink
-	CAL   X03A2                   ; 5B69  E3A2       X := FEAF
-	CALL  CALL09_01               ; 5B6B  7840E5     B09:SHOW_BUF_X: expand and show
+	CAL   LD_X_FEAF               ; 5B69  E3A2       X := FEAF
+	CALL  FAR_SHOW_BUF_X          ; 5B6B  7840E5     B09:SHOW_BUF_X: expand and show
 	RTN                           ; 5B6E  37
 
 
@@ -6190,7 +6292,7 @@ SHOW_BUF_NOCUR:
 ; Called from 674F. Sets Y := BA - 1 and goes on in LINENO_FF58.
 ;------------------------------------------------------------------------------
 LINENO_BA_FF58:
-	CAL   X03AE                   ; 5B6F  E3AE       ROM:LD_Y_BA1: Y := BA - 1
+	CAL   LD_Y_BA1                ; 5B6F  E3AE       ROM:LD_Y_BA1: Y := BA - 1
 
 
 
@@ -6210,7 +6312,7 @@ LINENO_FF58:
 	MVBD                          ; 5B75  1A
 	CALL  LINE_AT_3A_BAS          ; 5B76  787542     X -> line holding (3A), from FF01
 	DX                            ; 5B79  05         X := line - 1
-	CALL  CALL09_18               ; 5B7A  784141     B09:LINENO_ASCII: number at Y+1
+	CALL  FAR_LINENO_ASCII        ; 5B7A  784141     B09:LINENO_ASCII: number at Y+1
 	RTN                           ; 5B7D  37
 
 
@@ -6237,23 +6339,23 @@ EDIT_AT_FF58:
 	LP    $04                     ; 5B81  84
 	MVBD                          ; 5B82  1A
 	DXL                           ; 5B83  25         A := the byte before
-	CAL   X1B81                   ; 5B84  FB81       ROM:IS_PREFIX: EF or FE?
+	CAL   IS_PREFIX               ; 5B84  FB81       ROM:IS_PREFIX: EF or FE?
 	JRZP  L5B89                   ; 5B86  3802       yes: X stays on the prefix
 	IX                            ; 5B88  04         no: X back to FF58
 L5B89:
 	LP    $3A                     ; 5B89  BA
 	LIQ   $04                     ; 5B8A  1304
 	MVB                           ; 5B8C  0A         (3A-3B) := cursor position in the program
-	CAL   X0EED                   ; 5B8D  EEED       ROM:SET_FF14B3: ':' after the line number
-	CAL   X0848                   ; 5B8F  E848       ROM:CLR_FF55: FF55 b0-b5 := 0
+	CAL   SET_FF14B3              ; 5B8D  EEED       ROM:SET_FF14B3: ':' after the line number
+	CAL   CLR_FF55                ; 5B8F  E848       ROM:CLR_FF55: FF55 b0-b5 := 0
 	ORID  $24                     ; 5B91  D524       FF55 b2, b5 := 1: cursor on
-	CAL   X082E                   ; 5B93  E82E
+	CAL   DP_KEYFLAGS             ; 5B93  E82E
 	ORID  $02                     ; 5B95  D502       FF54 b1 := 1: auto-repeat allowed
-	CAL   X1710                   ; 5B97  F710       ROM:KEY_REPEAT_INIT
+	CAL   KEY_REPEAT_INIT         ; 5B97  F710       ROM:KEY_REPEAT_INIT
 	CALL  LINE_AT_3A              ; 5B99  787546     X -> line holding (3A), from FF98
 	DX                            ; 5B9C  05         X := line - 1
-	CALL  CALL09_1E               ; 5B9D  784159     B09:LINENO_IOBUF: CR fill, number at FEB0
-	CAL   X0ED2                   ; 5BA0  EED2       BA := X, the length byte
+	CALL  FAR_LINENO_IOBUF        ; 5B9D  784159     B09:LINENO_IOBUF: CR fill, number at FEB0
+	CAL   LD_BA_X                 ; 5BA0  EED2       BA := X, the length byte
 	LP    $3A                     ; 5BA2  BA
 	SBB                           ; 5BA3  15         (3A-3B) := offset of the position
 	LP    $06                     ; 5BA4  86
@@ -6265,10 +6367,10 @@ L5B89:
 	STD                           ; 5BAC  52
 	DX                            ; 5BAD  05         X := line start
 	DX                            ; 5BAE  05
-	CAL   X0EE3                   ; 5BAF  EEE3       (3A-3B) := line start
+	CAL   X_TO_R3A                ; 5BAF  EEE3       (3A-3B) := line start
 	IX                            ; 5BB1  04         X := the length byte
 	IX                            ; 5BB2  04
-	CALL  CALL09_1D               ; 5BB3  784155     B09:LINE_TO_BUF: text after the digits, show
+	CALL  FAR_LINE_TO_BUF         ; 5BB3  784155     B09:LINE_TO_BUF: text after the digits, show
 	RTN                           ; 5BB6  37
 
 
@@ -6281,11 +6383,11 @@ L5B89:
 ; small mark go off.
 ;------------------------------------------------------------------------------
 KEY_KANA:
-	CAL   X0854                   ; 5BB7  E854
+	CAL   DP_FF16                 ; 5BB7  E854
 	TSID  $80                     ; 5BB9  D680       Japanese mode (FF16 b7)?
 	JRZP  L5BC9                   ; 5BBB  380D       no: ignore the key
-	CAL   X0F5E                   ; 5BBD  EF5E       ROM:EDIT_RESET2
-	CAL   X0893                   ; 5BBF  E893
+	CAL   EDIT_RESET2             ; 5BBD  EF5E       ROM:EDIT_RESET2
+	CAL   DP_STAT3C               ; 5BBF  E893
 	TSID  $01                     ; 5BC1  D601       KANA (303C b0) on?
 	JRNZP L5BCA                   ; 5BC3  2806       yes: switch off
 	ANID  $F0                     ; 5BC5  D4F0       KANA on, b1-b3 (small, SML, STAT) off
@@ -6305,9 +6407,9 @@ L5BCA:
 ; toggles: 03 or 01.
 ;------------------------------------------------------------------------------
 KEY_SML:
-	CAL   X0854                   ; 5BCD  E854
+	CAL   DP_FF16                 ; 5BCD  E854
 	TSID  $80                     ; 5BCF  D680       Japanese mode (FF16 b7)?
-	CAL   X0893                   ; 5BD1  E893       DP := 303C (flags kept)
+	CAL   DP_STAT3C               ; 5BD1  E893       DP := 303C (flags kept)
 	JRZP  L5BD9                   ; 5BD3  3805       no: SML toggle
 	TSID  $01                     ; 5BD5  D601       KANA (303C b0) on?
 	JRNZP L5BE5                   ; 5BD7  280D       yes: small-kana toggle
@@ -6339,7 +6441,7 @@ L5BEE:
 
 ;------------------------------------------------------------------------------
 ; $5BF3 - Expression evaluator: scans the expression at X into floatX
-; Entered from ROM:EVAL_EXPR / EVAL_EXPR2 (0B28/0B31) through FAR08_02 and V08_02 (4006), after they
+; Entered from ROM:EVAL_EXPR / EVAL_EXPR2 (0B28/0B31) through FAR_EVAL_LOOP and V08_02 (4006), after they
 ; set (37) := 01 (operand expected), FF37 := C0 (value stack FDC0, 8 bytes a value), FF38 := 40
 ; (operator stack 3040-304F), FF3C := 50 (byte stack 3050), FF39 := 60 (string buffer FE60), FF3A
 ; := 01 (argument count) and (33) b0 := 0. This is not the statement loop: statements are
@@ -6398,7 +6500,7 @@ L5BF8:
 L5C1D:
 	CASE1 16,L5C54                ; 5C1D  7A105C54
 	CASE2                         ; 5C21  69
-	DL    $2E,X0BD4
+	DL    $2E,EV_NUM
 	DL    $2B,EV_SIGN
 	DL    $2D,EV_SIGN
 	DL    $2A,EV_BINOP
@@ -6408,11 +6510,11 @@ L5C1D:
 	DL    $3D,EV_RELOP
 	DL    $3E,EV_RELOP
 	DL    $2C,EV_COMMA
-	DL    $28,X0BE3
+	DL    $28,EV_PAREN
 	DL    $29,EV_RPAREN
-	DL    $22,X0C0F
+	DL    $22,EV_STRING
 	DL    $FC,EV_SQRT_CHAR
-	DL    $FB,X0B94
+	DL    $FB,FN_PI
 	DL    $26,EV_HEXCONST
 	DW    EV_END          ; default
 L5C54:
@@ -6434,7 +6536,7 @@ L5C68:
 	CPIA  $FD                     ; 5C68  67FD       FB or FC?
 	JRCM  L5C1D                   ; 5C6A  3B4E       yes: table
 L5C6C:
-	JP    X0D77                   ; 5C6C  790D77     ROM:ERR_1: syntax error
+	JP    ERR_1                   ; 5C6C  790D77     ROM:ERR_1: syntax error
 
 ; A one-byte token 80-FA.
 L5C6F:
@@ -6447,10 +6549,10 @@ L5C79:
 	CALL  KW_SHARED_5EFB          ; 5C79  785EFB     80-AD: function or operator word
 	JRP   L5C92                   ; 5C7C  2C15
 L5C7E:
-	CAL   X0B94                   ; 5C7E  EB94       ROM:FN_PI
+	CAL   FN_PI                   ; 5C7E  EB94       ROM:FN_PI
 	JRP   L5C92                   ; 5C80  2C11
 L5C82:
-	CAL   X0B5B                   ; 5C82  EB5B       ROM:FN_MEM
+	CAL   FN_MEM                  ; 5C82  EB5B       ROM:FN_MEM
 	JRP   L5C92                   ; 5C84  2C0D
 L5C86:
 	DX                            ; 5C86  05         X back onto the EF
@@ -6458,10 +6560,10 @@ L5C87:
 	CALL  EV_END                  ; 5C87  785DCD     EV_END: close the expression
 	JRP   L5C92                   ; 5C8A  2C07
 L5C8C:
-	CAL   X0BA3                   ; 5C8C  EBA3       ROM:EV_VAR: variable
+	CAL   EV_VAR                  ; 5C8C  EBA3       ROM:EV_VAR: variable
 	JRP   L5C92                   ; 5C8E  2C03
 L5C90:
-	CAL   X0BD4                   ; 5C90  EBD4       ROM:EV_NUM: number
+	CAL   EV_NUM                  ; 5C90  EBD4       ROM:EV_NUM: number
 
 ; After each element: C ends with the error, (33) b0 ends the expression, else the next byte.
 L5C92:
@@ -6475,7 +6577,7 @@ L5C92:
 	LP    $14                     ; 5CA0  94
 	CPIM  $D0                     ; 5CA1  63D0       string descriptor ((14) = D0)?
 	JRNCP L5CA9                   ; 5CA3  2A05       yes: no rounding
-	CAL   X0FD9                   ; 5CA5  EFD9       ROM:BCD_ROUND: 10 digits
+	CAL   BCD_ROUND               ; 5CA5  EFD9       ROM:BCD_ROUND: 10 digits
 	JRCP  L5CB9                   ; 5CA7  3A11       overflow: C, error
 L5CA9:
 	DX                            ; 5CA9  05         X before the terminator
@@ -6486,7 +6588,7 @@ L5CA9:
 	TSID  $20                     ; 5CB1  D620       from EVAL_EXPR (FF13 b5)?
 	JRZP  L5CB9                   ; 5CB3  3805
 	ANID  $DF                     ; 5CB5  D4DF       yes: FF13 b5 := 0
-	CAL   X0D4F                   ; 5CB7  ED4F       ROM:CHK_FF13B4: HEX form -> value
+	CAL   CHK_FF13B4              ; 5CB7  ED4F       ROM:CHK_FF13B4: HEX form -> value
 L5CB9:
 	RTN                           ; 5CB9  37
 
@@ -6505,13 +6607,13 @@ L5CB9:
 ;   Error conditions: no operand allowed here: C, ERROR 1
 ;------------------------------------------------------------------------------
 EV_HEXCONST:
-	CAL   X1364                   ; 5CBA  F364       ROM:CHK_37_22: operand allowed?
+	CAL   CHK_37_22               ; 5CBA  F364       ROM:CHK_37_22: operand allowed?
 	JRCP  L5CFC                   ; 5CBC  3A3F       no: C, ERROR 1
 	IXL                           ; 5CBE  24         peek the next byte
 	DX                            ; 5CBF  05
 	CPIA  $28                     ; 5CC0  6728       '('?
 	JRZP  L5CDC                   ; 5CC2  3819       yes: the function DECI(
-	CAL   X0C38                   ; 5CC4  EC38       ROM:EV_HEX_INIT: X := 0, K := 0A, 0s skipped
+	CAL   EV_HEX_INIT             ; 5CC4  EC38       ROM:EV_HEX_INIT: X := 0, K := 0A, 0s skipped
 
 ; Digit loop: A = the character, K = digits left.
 L5CC6:
@@ -6548,10 +6650,10 @@ L5CED:
 	DECK                          ; 5CEF  49
 	JRNZM L5CED                   ; 5CF0  2904
 L5CF2:
-	CAL   X0D4A                   ; 5CF2  ED4A
+	CAL   EX_X_R38                ; 5CF2  ED4A
 	CALL  V08_04                  ; 5CF4  78400C     V08_04 (4AB6): hex digits -> value
-	CAL   X0D4A                   ; 5CF7  ED4A
-	CAL   X0DB9                   ; 5CF9  EDB9       ROM:EV_STATE02: operand done
+	CAL   EX_X_R38                ; 5CF7  ED4A
+	CAL   EV_STATE02              ; 5CF9  EDB9       ROM:EV_STATE02: operand done
 	DX                            ; 5CFB  05         X back: the next byte is read again
 L5CFC:
 	RTN                           ; 5CFC  37
@@ -6567,7 +6669,7 @@ L5CFC:
 ; Error conditions: C and (34) = error (1, 5, or of an executed operator)
 ;------------------------------------------------------------------------------
 EV_RELOP:
-	CAL   X1373                   ; 5CFD  F373       ROM:CHK_37_1D: operator allowed?
+	CAL   CHK_37_1D               ; 5CFD  F373       ROM:CHK_37_1D: operator allowed?
 	JRCP  L5D11                   ; 5CFF  3A11       no: C, ERROR 1
 	CPIA  $3C                     ; 5D01  673C       '<'?
 	JRNZP L5D12                   ; 5D03  280E
@@ -6576,7 +6678,7 @@ EV_RELOP:
 	JRNZP L5D23                   ; 5D08  281A
 	LIA   $62                     ; 5D0A  0262       yes: 62
 L5D0C:
-	CAL   X0DBE                   ; 5D0C  EDBE       ROM:EV_STATE08: after an operator
+	CAL   EV_STATE08              ; 5D0C  EDBE       ROM:EV_STATE08: after an operator
 	CALL  EV_OP_PREC              ; 5D0E  785F93     push the operator (5F93)
 L5D11:
 	RTN                           ; 5D11  37
@@ -6613,7 +6715,7 @@ L5D2D:
 ; Error conditions: C and (34) = 5 (operator stack full) or of the binary path
 ;------------------------------------------------------------------------------
 EV_SIGN:
-	CAL   X1373                   ; 5D30  F373       ROM:CHK_37_1D: operand done (binary)?
+	CAL   CHK_37_1D               ; 5D30  F373       ROM:CHK_37_1D: operand done (binary)?
 	DX                            ; 5D32  05         X back onto the character
 	JPNC  EV_BINOP_PM             ; 5D33  7D5F80     yes: binary + or -
 	LP    $37                     ; 5D36  B7
@@ -6624,7 +6726,7 @@ EV_SIGN:
 	DECA                          ; 5D3F  43
 	STD                           ; 5D40  52
 	LIB   $30                     ; 5D41  0330
-	CAL   X03AE                   ; 5D43  E3AE       Y := its slot - 1
+	CAL   LD_Y_BA1                ; 5D43  E3AE       Y := its slot - 1
 	IY                            ; 5D45  06
 	LDD                           ; 5D46  57         A := the previous sign
 	CPIA  $65                     ; 5D47  6765       '-' (65)?
@@ -6635,9 +6737,9 @@ EV_SIGN:
 L5D50:
 	LIA   $64                     ; 5D50  0264       64: sign '+'
 L5D52:
-	CAL   X0B7A                   ; 5D52  EB7A       ROM:PUSH_OP: onto the operator stack
+	CAL   PUSH_OP                 ; 5D52  EB7A       ROM:PUSH_OP: onto the operator stack
 	JRCP  L5D5B                   ; 5D54  3A06       full: C, ERROR 5
-	CAL   X0DC3                   ; 5D56  EDC3
+	CAL   EV_STATE_CLR            ; 5D56  EDC3
 	ORIM  $04                     ; 5D58  6104       state 04: after a sign
 	RC                            ; 5D5A  D1
 L5D5B:
@@ -6662,21 +6764,21 @@ L5D61:
 ; Error conditions: C and (34) = error (1, 5, or of an executed operator)
 ;------------------------------------------------------------------------------
 EV_COMMA:
-	CAL   X1373                   ; 5D65  F373       ROM:CHK_37_1D: operand before it?
+	CAL   CHK_37_1D               ; 5D65  F373       ROM:CHK_37_1D: operand before it?
 	JRCP  L5D7F                   ; 5D67  3A17       no: C, ERROR 1
 L5D69:
-	CAL   X0DD0                   ; 5D69  EDD0       ROM:OPSTK_EMPTY
+	CAL   OPSTK_EMPTY             ; 5D69  EDD0       ROM:OPSTK_EMPTY
 	JRZP  L5D80                   ; 5D6B  3814       empty: end or subscript list
 	CALL  OPTOP_CMP_SEP           ; 5D6D  786038     top an operator (priority < 09)?
 	JRCP  L5D87                   ; 5D70  3A16       yes: execute it
 L5D72:
 	DX                            ; 5D72  05         A := ',' again
 	IXL                           ; 5D73  24
-	CAL   X0B7A                   ; 5D74  EB7A       ROM:PUSH_OP: ',' (C: ERROR 5)
+	CAL   PUSH_OP                 ; 5D74  EB7A       ROM:PUSH_OP: ',' (C: ERROR 5)
 	JRCP  L5D7F                   ; 5D76  3A08
 	CALL  VSTK_PUSH               ; 5D78  785FA4     floatX -> value stack (5FA4)
 	JRCP  L5D7F                   ; 5D7B  3A03
-	CAL   X0DB4                   ; 5D7D  EDB4       ROM:EV_STATE01: operand expected
+	CAL   EV_STATE01              ; 5D7D  EDB4       ROM:EV_STATE01: operand expected
 L5D7F:
 	RTN                           ; 5D7F  37
 L5D80:
@@ -6685,9 +6787,9 @@ L5D80:
 	JRNZM L5D72                   ; 5D83  2912       yes: push the ','
 	JRP   L5DD5                   ; 5D85  2C4F       no: the ',' ends the expression
 L5D87:
-	CAL   X0D4A                   ; 5D87  ED4A
+	CAL   EX_X_R38                ; 5D87  ED4A
 	CALL  APPLY_OP                ; 5D89  7848E6     execute the top operator (48E6)
-	CAL   X0D4A                   ; 5D8C  ED4A
+	CAL   EX_X_R38                ; 5D8C  ED4A
 	JRNCM L5D69                   ; 5D8E  2B26       NC: test the next one
 	RTN                           ; 5D90  37
 
@@ -6703,13 +6805,13 @@ L5D87:
 ; Error conditions: no operand allowed here: C, ERROR 1
 ;------------------------------------------------------------------------------
 EV_HEXFN:
-	CAL   X1364                   ; 5D91  F364       ROM:CHK_37_22: operand allowed?
+	CAL   CHK_37_22               ; 5D91  F364       ROM:CHK_37_22: operand allowed?
 	JRCP  L5DCC                   ; 5D93  3A38       no: C, ERROR 1
 	IXL                           ; 5D95  24         peek the next byte
 	DX                            ; 5D96  05
 	CPIA  $28                     ; 5D97  6728       '('?
 	JRZP  L5DB3                   ; 5D99  3819       yes: the function HEX(
-	CAL   X0C38                   ; 5D9B  EC38       ROM:EV_HEX_INIT: X := 0, K := 0A, 0s skipped
+	CAL   EV_HEX_INIT             ; 5D9B  EC38       ROM:EV_HEX_INIT: X := 0, K := 0A, 0s skipped
 L5D9D:
 	CPIA  $3A                     ; 5D9D  673A       not a digit: end of the number
 	JRNCP L5DB8                   ; 5D9F  2A18
@@ -6734,10 +6836,10 @@ L5DB8:
 	DECK                          ; 5DBA  49
 	JRNZM L5DB8                   ; 5DBB  2904
 L5DBD:
-	CAL   X0D4A                   ; 5DBD  ED4A
+	CAL   EX_X_R38                ; 5DBD  ED4A
 	CALL  HEX_CONV                ; 5DBF  784ABD     4ABD: to the HEX form?
-	CAL   X0DB9                   ; 5DC2  EDB9       ROM:EV_STATE02: operand done
-	CAL   X0D4A                   ; 5DC4  ED4A
+	CAL   EV_STATE02              ; 5DC2  EDB9       ROM:EV_STATE02: operand done
+	CAL   EX_X_R38                ; 5DC4  ED4A
 	LIDP  WAIT_FLAG               ; 5DC6  10FF13     FF13 b4 := 1: floatX in HEX form
 	ORID  $10                     ; 5DC9  D510
 	DX                            ; 5DCB  05         X back: the next byte is read again
@@ -6755,24 +6857,24 @@ L5DCC:
 ; Error conditions: C and (34) = error (1, or of an executed operator)
 ;------------------------------------------------------------------------------
 EV_END:
-	CAL   X1373                   ; 5DCD  F373       ROM:CHK_37_1D: operand before it?
+	CAL   CHK_37_1D               ; 5DCD  F373       ROM:CHK_37_1D: operand before it?
 	JRCP  L5DDD                   ; 5DCF  3A0D       no: C, ERROR 1
 L5DD1:
-	CAL   X0DD0                   ; 5DD1  EDD0       ROM:OPSTK_EMPTY
+	CAL   OPSTK_EMPTY             ; 5DD1  EDD0       ROM:OPSTK_EMPTY
 	JRNZP L5DDE                   ; 5DD3  280A       no: execute the top
 L5DD5:
-	CAL   X0DC7                   ; 5DD5  EDC7       ROM:VSTK_EMPTY: value stack empty?
-	JPNZ  X0D77                   ; 5DD7  7C0D77     no: ERROR 1
+	CAL   VSTK_EMPTY              ; 5DD5  EDC7       ROM:VSTK_EMPTY: value stack empty?
+	JPNZ  ERR_1                   ; 5DD7  7C0D77     no: ERROR 1
 	LP    $33                     ; 5DDA  B3
 	ORIM  $01                     ; 5DDB  6101       (33) b0 := 1: expression complete
 L5DDD:
 	RTN                           ; 5DDD  37
 L5DDE:
 	CALL  OPTOP_CMP_SEP           ; 5DDE  786038     top an operator (priority < 09)?
-	JPNC  X0D77                   ; 5DE1  7D0D77     no ('(' ',' array): ERROR 1
-	CAL   X0D4A                   ; 5DE4  ED4A
+	JPNC  ERR_1                   ; 5DE1  7D0D77     no ('(' ',' array): ERROR 1
+	CAL   EX_X_R38                ; 5DE4  ED4A
 	CALL  APPLY_OP                ; 5DE6  7848E6     execute the top operator (48E6)
-	CAL   X0D4A                   ; 5DE9  ED4A
+	CAL   EX_X_R38                ; 5DE9  ED4A
 	JRNCM L5DD1                   ; 5DEB  2B1B       NC: test the next one
 	RTN                           ; 5DED  37
 
@@ -6784,7 +6886,7 @@ L5DDE:
 ; operators are executed down to the opening element, which decides:
 ;   '('            popped; floatX is the value of the parenthesis
 ;   ','            K := number of arguments (commas + 1) -> FF3A; below them a '(' with a function:
-;                  REC 81, POL 82 (B08:4B0E, 4B21), MID$ AA (4ED8), LEFT$ AB (4EA6), RIGHT$ AC (4F27),
+;                  REC 81, POL 82 (B08:DO_REC, 4B21), MID$ AA (4ED8), LEFT$ AB (4EA6), RIGHT$ AC (4F27),
 ;                  other functions ERROR 9; an array letter: two subscripts (ERROR 3 for three)
 ;   array letter   one subscript; 40 = the A(n) form (ROM:FIXARR_ADDR)
 ; The subscripts go to FF4F (last) and FF50 (first, popped from the value stack) and
@@ -6794,18 +6896,18 @@ L5DDE:
 ; Error conditions: C and (34) = error (1, 3, 9, or of the function or element routine)
 ;------------------------------------------------------------------------------
 EV_RPAREN:
-	CAL   X1373                   ; 5DEE  F373       ROM:CHK_37_1D: operand before it?
+	CAL   CHK_37_1D               ; 5DEE  F373       ROM:CHK_37_1D: operand before it?
 	JRCP  L5E08                   ; 5DF0  3A17       no: C, ERROR 1
-	CAL   X0DC3                   ; 5DF2  EDC3
+	CAL   EV_STATE_CLR            ; 5DF2  EDC3
 	ORIM  $20                     ; 5DF4  6120       state 20: after ')'
 L5DF6:
-	CAL   X0DD0                   ; 5DF6  EDD0       ROM:OPSTK_EMPTY
+	CAL   OPSTK_EMPTY             ; 5DF6  EDD0       ROM:OPSTK_EMPTY
 	JRZP  L5E09                   ; 5DF8  3810       empty: end of a subscript list?
 	CALL  OPTOP_CMP_SEP           ; 5DFA  786038     top an operator (priority < 09)?
 	JRNCP L5E11                   ; 5DFD  2A13       no: the opening element
-	CAL   X0D4A                   ; 5DFF  ED4A
+	CAL   EX_X_R38                ; 5DFF  ED4A
 	CALL  APPLY_OP                ; 5E01  7848E6     execute the top operator (48E6)
-	CAL   X0D4A                   ; 5E04  ED4A
+	CAL   EX_X_R38                ; 5E04  ED4A
 	JRNCM L5DF6                   ; 5E06  2B11       NC: test the next one
 L5E08:
 	RTN                           ; 5E08  37
@@ -6816,7 +6918,7 @@ L5E09:
 
 ; Shared ERROR 1 exit.
 L5E0E:
-	CAL   X0D77                   ; 5E0E  ED77       ROM:ERR_1
+	CAL   ERR_1                   ; 5E0E  ED77       ROM:ERR_1
 	RTN                           ; 5E10  37
 
 ; The opening element at Y (DP).
@@ -6826,7 +6928,7 @@ L5E11:
 	JRZP  L5E1D                   ; 5E14  3808
 	CPIA  $28                     ; 5E16  6728       '('?
 	JRNZP L5EB4                   ; 5E18  289B       no: array letter, one subscript
-	CAL   X0DD7                   ; 5E1A  EDD7       ROM:OPSTK_SET_Y: pop the '('
+	CAL   OPSTK_SET_Y             ; 5E1A  EDD7       ROM:OPSTK_SET_Y: pop the '('
 	RTN                           ; 5E1C  37
 
 ; Commas on top: count them (K) down to the '(' or the array letter below.
@@ -6834,7 +6936,7 @@ L5E1D:
 	LP    $06                     ; 5E1D  86
 	LIQ   $3A                     ; 5E1E  133A
 	EXB                           ; 5E20  0B         Y kept in (3A-3B)
-	CAL   X0D4F                   ; 5E21  ED4F       ROM:CHK_FF13B4: HEX form -> value
+	CAL   CHK_FF13B4              ; 5E21  ED4F       ROM:CHK_FF13B4: HEX form -> value
 	JRCM  L5E08                   ; 5E23  3B1C
 	LP    $06                     ; 5E25  86
 	LIQ   $3A                     ; 5E26  133A
@@ -6861,8 +6963,8 @@ L5E2D:
 	JRZM  L5E0E                   ; 5E45  3938       yes: ERROR 1
 	DY                            ; 5E47  07
 	LDD                           ; 5E48  57         A := the function token below '('
-	CAL   X0DD7                   ; 5E49  EDD7       ROM:OPSTK_SET_Y: pop '(' and function
-	CAL   X0D4A                   ; 5E4B  ED4A
+	CAL   OPSTK_SET_Y             ; 5E49  EDD7       ROM:OPSTK_SET_Y: pop '(' and function
+	CAL   EX_X_R38                ; 5E4B  ED4A
 	CPIA  $81                     ; 5E4D  6781       REC?
 	JRZP  L5EDF                   ; 5E4F  388F
 	CPIA  $82                     ; 5E51  6782       POL?
@@ -6872,8 +6974,8 @@ L5E2D:
 	CPIA  $AA                     ; 5E59  67AA       MID$ LEFT$ RIGHT$ (AA-AC)?
 	JRNCP L5EDF                   ; 5E5B  2A83
 L5E5D:
-	CAL   X0D93                   ; 5E5D  ED93       ROM:ERR_9: no function of several args
-	CAL   X0D4A                   ; 5E5F  ED4A
+	CAL   ERR_9                   ; 5E5D  ED93       ROM:ERR_9: no function of several args
+	CAL   EX_X_R38                ; 5E5F  ED4A
 	RTN                           ; 5E61  37
 
 ; Commas down to the stack bottom: two subscripts of a subscript list.
@@ -6897,12 +6999,12 @@ L5E73:
 	JRCM  L5E0E                   ; 5E77  3B6A       no: ERROR 1
 	CPIM  $5B                     ; 5E79  635B
 	JRNCM L5E0E                   ; 5E7B  2B6E
-	CAL   X0DD7                   ; 5E7D  EDD7       ROM:OPSTK_SET_Y: pop letter and commas
-	CAL   X0BEE                   ; 5E7F  EBEE       ROM:POP_BYTE: N := second name byte
+	CAL   OPSTK_SET_Y             ; 5E7D  EDD7       ROM:OPSTK_SET_Y: pop letter and commas
+	CAL   POP_BYTE                ; 5E7F  EBEE       ROM:POP_BYTE: N := second name byte
 	LP    $08                     ; 5E81  88
 	CPIM  $03                     ; 5E82  6303       three subscripts or more?
-	JPNC  X0D7B                   ; 5E84  7D0D7B     yes: ERROR 3
-	CAL   X174F                   ; 5E87  F74F       ROM:BCD_TO_BYTE: last subscript -> (18)
+	JPNC  ERR_3                   ; 5E84  7D0D7B     yes: ERROR 3
+	CAL   BCD_TO_BYTE             ; 5E87  F74F       ROM:BCD_TO_BYTE: last subscript -> (18)
 	JRCM  L5E08                   ; 5E89  3B82       C: error
 	LIDP  $FF4F                   ; 5E8B  10FF4F     FF4F := (18), the second subscript
 	MVDM                          ; 5E8E  53
@@ -6913,19 +7015,19 @@ L5E73:
 	SBIA  $08                     ; 5E97  7508       FF37 - 8: pop the first subscript
 	STD                           ; 5E99  52
 	LIB   $FD                     ; 5E9A  03FD
-	CAL   X03AE                   ; 5E9C  E3AE       Y := FD(FF37) - 1
+	CAL   LD_Y_BA1                ; 5E9C  E3AE       Y := FD(FF37) - 1
 	IY                            ; 5E9E  06
 	LP    $10                     ; 5E9F  90
 	LII   $07                     ; 5EA0  0007
 	MVWD                          ; 5EA2  18         floatX := the popped value
-	CAL   X174F                   ; 5EA3  F74F       ROM:BCD_TO_BYTE -> (18)
+	CAL   BCD_TO_BYTE             ; 5EA3  F74F       ROM:BCD_TO_BYTE -> (18)
 	JRCM  L5E08                   ; 5EA5  3B9E       C: error
 	LIDP  $FF50                   ; 5EA7  10FF50     FF50 := (18), the first subscript
 	MVDM                          ; 5EAA  53
 	LP    $33                     ; 5EAB  B3
 	ANIM  $2D                     ; 5EAC  602D       (33) b1, b4, b6, b7 := 0
 	ORIM  $28                     ; 5EAE  6128       (33) b3, b5 := 1: array, fetch
-	CAL   X0D4A                   ; 5EB0  ED4A
+	CAL   EX_X_R38                ; 5EB0  ED4A
 	JRP   L5EDB                   ; 5EB2  2C28       fetch the element
 
 ; ')' on an array letter: one subscript. *** A HEX-form subscript (FF13
@@ -6934,33 +7036,33 @@ L5E73:
 ; 00, and 5ED2 returns C with a stale (34) and X still swapped. The
 ; comma path (5E1D) keeps Y and rereads the stack instead.
 L5EB4:
-	CAL   X0D4F                   ; 5EB4  ED4F       *** HEX subscript: A := 00/08, letter lost
+	CAL   CHK_FF13B4              ; 5EB4  ED4F       *** HEX subscript: A := 00/08, letter lost
 	JRCM  L5E08                   ; 5EB6  3BAF       C: error
 	LP    $33                     ; 5EB8  B3
 	ANIM  $29                     ; 5EB9  6029       (33) b1, b2, b4, b6, b7 := 0
 	ORIM  $28                     ; 5EBB  6128       (33) b3, b5 := 1: array, fetch
-	CAL   X0DD7                   ; 5EBD  EDD7       ROM:OPSTK_SET_Y: pop the letter
+	CAL   OPSTK_SET_Y             ; 5EBD  EDD7       ROM:OPSTK_SET_Y: pop the letter
 	LP    $0A                     ; 5EBF  8A
 	EXAM                          ; 5EC0  DB         M := the array letter
-	CAL   X0BEE                   ; 5EC1  EBEE       ROM:POP_BYTE: N := second name byte
-	CAL   X0D4A                   ; 5EC3  ED4A
+	CAL   POP_BYTE                ; 5EC1  EBEE       ROM:POP_BYTE: N := second name byte
+	CAL   EX_X_R38                ; 5EC3  ED4A
 	LP    $0A                     ; 5EC5  8A
 	CPIM  $40                     ; 5EC6  6340       40: the A(n) form?
 	JRNZP L5ED2                   ; 5EC8  2809       no: an array
 	LP    $33                     ; 5ECA  B3
 	ORIM  $80                     ; 5ECB  6180       (33) b7 := 1: A(n) form
-	CAL   X187B                   ; 5ECD  F87B       ROM:FIXARR_ADDR: A(n)
+	CAL   FIXARR_ADDR             ; 5ECD  F87B       ROM:FIXARR_ADDR: A(n)
 L5ECF:
-	CAL   X0D4A                   ; 5ECF  ED4A       X back
+	CAL   EX_X_R38                ; 5ECF  ED4A       X back
 	RTN                           ; 5ED1  37
 L5ED2:
 	RC                            ; 5ED2  D1         M below 40 (only via 5EB4): C, X swapped
-	CAL   X174F                   ; 5ED3  F74F       ROM:BCD_TO_BYTE: subscript -> (18)
+	CAL   BCD_TO_BYTE             ; 5ED3  F74F       ROM:BCD_TO_BYTE: subscript -> (18)
 	JRCM  L5ECF                   ; 5ED5  3B07       C: error
 	LIDP  $FF4F                   ; 5ED7  10FF4F
 	EXBD                          ; 5EDA  1B         FF4F := n, FF50 := (19) = 0
 L5EDB:
-	CAL   X178C                   ; 5EDB  F78C       ROM:ARRAY_ELEM: element (FF4F, FF50) of M:N
+	CAL   ARRAY_ELEM              ; 5EDB  F78C       ROM:ARRAY_ELEM: element (FF4F, FF50) of M:N
 	JRM   L5ECF                   ; 5EDD  2D0F
 
 ; Function of several arguments, X in (38-39); each handler checks FF3A (2 or 3 arguments).
@@ -6977,7 +7079,7 @@ L5EF2:
 	LIA   $01                     ; 5EF2  0201
 	LIDP  $FF3A                   ; 5EF4  10FF3A     FF3A := 01: argument count reset
 	STD                           ; 5EF7  52
-	CAL   X0D4A                   ; 5EF8  ED4A
+	CAL   EX_X_R38                ; 5EF8  ED4A
 	RTN                           ; 5EFA  37
 
 
@@ -7012,7 +7114,7 @@ KW_SHARED_5EFB:
 	JPZ   EV_HEXFN                ; 5F12  7E5D91     yes: HEX n or HEX(
 	CPIA  $21                     ; 5F15  6721       XOR (EF A1)?
 	JRZP  EV_BINOP                ; 5F17  386D
-	CAL   X1364                   ; 5F19  F364       ROM:CHK_37_22: operand allowed?
+	CAL   CHK_37_22               ; 5F19  F364       ROM:CHK_37_22: operand allowed?
 	JRCP  L5F23                   ; 5F1B  3A07       no: C, ERROR 1
 
 
@@ -7024,9 +7126,9 @@ KW_SHARED_5EFB:
 ; Error conditions: operator stack full: C, ERROR 5
 ;------------------------------------------------------------------------------
 EV_PUSH_FN:
-	CAL   X0DC3                   ; 5F1D  EDC3
+	CAL   EV_STATE_CLR            ; 5F1D  EDC3
 	ORIM  $10                     ; 5F1F  6110       state 10: after a function word
-	CAL   X0B7A                   ; 5F21  EB7A       ROM:PUSH_OP: the token (C: ERROR 5)
+	CAL   PUSH_OP                 ; 5F21  EB7A       ROM:PUSH_OP: the token (C: ERROR 5)
 L5F23:
 	RTN                           ; 5F23  37
 
@@ -7126,7 +7228,7 @@ OP_PRIO_TAB:
 ; is one before the sign. Continues in EV_OP_PREC with the character as operator.
 ;------------------------------------------------------------------------------
 EV_BINOP_PM:
-	CAL   X0DBE                   ; 5F80  EDBE       state 08: after an operator
+	CAL   EV_STATE08              ; 5F80  EDBE       state 08: after an operator
 	IXL                           ; 5F82  24         A = '+' or '-'
 	JRP   EV_OP_PREC              ; 5F83  2C0F
 
@@ -7148,9 +7250,9 @@ EV_BINOP_PM:
 ;    Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 EV_BINOP:
-	CAL   X1373                   ; 5F85  F373       operand done (02) or ')' (20) before?
+	CAL   CHK_37_1D               ; 5F85  F373       operand done (02) or ')' (20) before?
 	JRCP  L5FCA                   ; 5F87  3A42       no: ERROR 1
-	CAL   X0DBE                   ; 5F89  EDBE       state 08: after an operator
+	CAL   EV_STATE08              ; 5F89  EDBE       state 08: after an operator
 	DXL                           ; 5F8B  25         byte before the token
 	CPIA  $EF                     ; 5F8C  67EF       EF prefix?
 	IXL                           ; 5F8E  24
@@ -7174,13 +7276,13 @@ EV_OP_PREC:
 	LP    $0A                     ; 5F93  8A         M := the new operator
 	EXAM                          ; 5F94  DB
 L5F95:
-	CAL   X0DD0                   ; 5F95  EDD0       Z = operator stack empty, A = FF38
+	CAL   OPSTK_EMPTY             ; 5F95  EDD0       Z = operator stack empty, A = FF38
 	LIB   $30                     ; 5F97  0330       Y = DP -> the top operator (3040 + n - 1)
-	CAL   X03AE                   ; 5F99  E3AE
+	CAL   LD_Y_BA1                ; 5F99  E3AE
 	JRNZP L5FCB                   ; 5F9B  282F       not empty: compare priorities
 	CPIA  $50                     ; 5F9D  6750       *** never true here: A = 40 (empty)
-	JPZ   X0D83                   ; 5F9F  7E0D83
-	CAL   X0B89                   ; 5FA2  EB89       empty: push M, the stack top is 3040
+	JPZ   ERR_5                   ; 5F9F  7E0D83
+	CAL   PUSH_OPY                ; 5FA2  EB89       empty: push M, the stack top is 3040
 
 
 
@@ -7198,8 +7300,8 @@ VSTK_PUSH:
 	LIDP  $FF37                   ; 5FA4  10FF37     FF37: next free value slot
 	LDD                           ; 5FA7  57
 	CPIA  $00                     ; 5FA8  6700       8 slots used (C0 + 64 wrapped)?
-	JPZ   X0D83                   ; 5FAA  7E0D83     yes: ERROR 5
-	CAL   X0D4F                   ; 5FAD  ED4F       finish a pending conversion (FF13 b4)
+	JPZ   ERR_5                   ; 5FAA  7E0D83     yes: ERROR 5
+	CAL   CHK_FF13B4              ; 5FAD  ED4F       finish a pending conversion (FF13 b4)
 	JRCP  L5FCA                   ; 5FAF  3A1A
 	LIDP  $FF37                   ; 5FB1  10FF37
 	LDD                           ; 5FB4  57
@@ -7245,16 +7347,16 @@ L5FE5:
 	LP    $0A                     ; 5FE5  8A
 	LDM                           ; 5FE6  59
 	PUSH                          ; 5FE7  34
-	CAL   X0D4A                   ; 5FE8  ED4A
+	CAL   EX_X_R38                ; 5FE8  ED4A
 	CALL  APPLY_OP                ; 5FEA  7848E6     apply the top operator: floatX = result
-	CAL   X0D4A                   ; 5FED  ED4A
+	CAL   EX_X_R38                ; 5FED  ED4A
 	POP                           ; 5FEF  5B
 	LP    $0A                     ; 5FF0  8A
 	EXAM                          ; 5FF1  DB
 	JRNCM L5F95                   ; 5FF2  2B5E       compare with the next one
 	RTN                           ; 5FF4  37         C: error from the operation
 L5FF5:
-	CAL   X0B7C                   ; 5FF5  EB7C       push M; error 5 when full
+	CAL   PUSH_OPM                ; 5FF5  EB7C       push M; error 5 when full
 	JRNCM VSTK_PUSH               ; 5FF7  2B54       then floatX onto the value stack
 	RTN                           ; 5FF9  37
 
@@ -7285,20 +7387,20 @@ EV_SQRT_CHAR:
 ;    Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 FN_INKEY:
-	CAL   X136D                   ; 5FFF  F36D       operand expected here?
+	CAL   CHK_37_26               ; 5FFF  F36D       operand expected here?
 	JRCP  L6014                   ; 6001  3A12       no: ERROR 1
-	CAL   X132E                   ; 6003  F32E       floatX := descriptor of FE(FF39), K := 0
-	CAL   X0D4A                   ; 6005  ED4A
-	CAL   X0E68                   ; 6007  EE68       one scan: C = key, A = matrix code
+	CAL   STR_DESC_FE             ; 6003  F32E       floatX := descriptor of FE(FF39), K := 0
+	CAL   EX_X_R38                ; 6005  ED4A
+	CAL   KEY_SCAN                ; 6007  EE68       one scan: C = key, A = matrix code
 	JRCP  L6015                   ; 6009  3A0B       key down
-	CAL   X0D4A                   ; 600B  ED4A       no key: text pointer back
+	CAL   EX_X_R38                ; 600B  ED4A       no key: text pointer back
 
 ; Empty string: length 0, operand done.
 L600D:
 	LIA   $00                     ; 600D  0200       (17) := 0: length 0
 	LP    $17                     ; 600F  97
 	EXAM                          ; 6010  DB
-	CAL   X0DB9                   ; 6011  EDB9       state 02: operand done
+	CAL   EV_STATE02              ; 6011  EDB9       state 02: operand done
 	RC                            ; 6013  D1
 L6014:
 	RTN                           ; 6014  37
@@ -7308,21 +7410,21 @@ L6015:
 	JRNCP L601C                   ; 6019  2A02
 	INCB                          ; 601B  C2
 L601C:
-	CAL   X03A6                   ; 601C  E3A6       X := before KEYTAB_NORMAL entry
+	CAL   LD_X_BA1                ; 601C  E3A6       X := before KEYTAB_NORMAL entry
 	IXL                           ; 601E  24         A := the key's unshifted value
-	CAL   X0D4A                   ; 601F  ED4A
+	CAL   EX_X_R38                ; 601F  ED4A
 	CPIA  $60                     ; 6021  6760       60 and up (tokens, lower case): ""
 	JRNCM L600D                   ; 6023  2B17
 	CPIA  $20                     ; 6025  6720       below 20 (control keys): ""
 	JRCM  L600D                   ; 6027  3B1B
 	LP    $06                     ; 6029  86         Y at FEAF: string buffer full?
 	CPIM  $AF                     ; 602A  63AF
-	JPNC  X0D83                   ; 602C  7D0D83     yes: ERROR 5
+	JPNC  ERR_5                   ; 602C  7D0D83     yes: ERROR 5
 	IYS                           ; 602F  26         the character into the string buffer
 	LIA   $01                     ; 6030  0201
 	LP    $08                     ; 6032  88
 	EXAM                          ; 6033  DB
-	CAL   X0C2B                   ; 6034  EC2B       (17) := 1, FF39 + 1, state 02
+	CAL   EV_STR_END              ; 6034  EC2B       (17) := 1, FF39 + 1, state 02
 	RC                            ; 6036  D1
 	RTN                           ; 6037  37
 
@@ -7339,7 +7441,7 @@ L601C:
 ;------------------------------------------------------------------------------
 OPTOP_CMP_SEP:
 	LIB   $30                     ; 6038  0330       Y := 30xx - 1: the top operator
-	CAL   X03AE                   ; 603A  E3AE
+	CAL   LD_Y_BA1                ; 603A  E3AE
 	LDD                           ; 603C  57
 	CALL  OP_PRIORITY             ; 603D  785F24     A := its priority
 	CPIA  $09                     ; 6040  6709       C: an operator, Z: separator, else '('
@@ -7373,7 +7475,7 @@ OPTOP_CMP_SEP:
 KEY_BASIC:
 	LIDP  $FF8B                   ; 6043  10FF8B     FF8B b0: SHIFT locked?
 	TSID  $01                     ; 6046  D601
-	CAL   X089D                   ; 6048  E89D
+	CAL   DP_STAT3D               ; 6048  E89D
 	JRNZP L604E                   ; 604A  2803       yes: SHIFT stays
 	ANID  $FB                     ; 604C  D4FB       no: 303D b2 (SHIFT) := 0
 L604E:
@@ -7381,7 +7483,7 @@ L604E:
 	CPIA  $1F                     ; 6050  671F       control value?
 	JRCP  L609B                   ; 6052  3A48
 	JRNZP L605E                   ; 6054  2809       not EXP (1F)
-	CAL   X0893                   ; 6056  E893       EXP: katakana mode (303C b0)?
+	CAL   DP_STAT3C               ; 6056  E893       EXP: katakana mode (303C b0)?
 	TSID  $01                     ; 6058  D601
 	JRNZP L605E                   ; 605A  2803       yes: 1F stays
 	LIA   $45                     ; 605C  0245       no: EXP gives 'E'
@@ -7393,13 +7495,13 @@ L605E:
 	PUSH                          ; 6061  34
 	LIA   $CA                     ; 6062  02CA
 	PUSH                          ; 6064  34
-	CAL   X12D6                   ; 6065  F2D6       reset the line unless an error is shown
+	CAL   INPUT_RESET             ; 6065  F2D6       reset the line unless an error is shown
 	JRCP  L6155                   ; 6067  3AED       error shown (FF55 b1): key ignored
-	CAL   X0844                   ; 6069  E844       A = the key again; result shown (b0)?
+	CAL   DP_FF55                 ; 6069  E844       A = the key again; result shown (b0)?
 	TSID  $01                     ; 606B  D601
 	JRZP  KEY_INSERT              ; 606D  38F3       no: into the line
-	CAL   X1B1D                   ; 606F  FB1D       floatX := LAST_CALC, the shown result
-	CAL   X1585                   ; 6071  F585       a string?
+	CAL   EX_X_LASTCALC           ; 606F  FB1D       floatX := LAST_CALC, the shown result
+	CAL   IS_STRING               ; 6071  F585       a string?
 	JRNCP KEY_INSERT              ; 6073  2AED       yes: the key starts a new line
 	CPIA  $83                     ; 6075  6783       ROT?
 	JRZP  L6093                   ; 6077  381B
@@ -7421,8 +7523,8 @@ L605E:
 ; new line (as if typed).
 L6093:
 	PUSH                          ; 6093  34
-	CAL   X1B22                   ; 6094  FB22       result as text at FEB0, Y -> its end
-	CAL   X0F59                   ; 6096  EF59       edit state cleared
+	CAL   FMT_PLAIN               ; 6094  FB22       result as text at FEB0, Y -> its end
+	CAL   EDIT_RESET              ; 6096  EF59       edit state cleared
 	JP    L6323                   ; 6098  796323     operator behind it, cursor, show
 
 ; Control values 00-1E. 00-04 and 0E-13 through the table at 60B1, 05-0D and 14-16
@@ -7435,26 +7537,26 @@ L609B:
 	CPIA  $04                     ; 60A3  6704       04 (up): table 1
 	JRZP  L60AF                   ; 60A5  3809
 	JRNCP L60D5                   ; 60A7  2A2D       05-0D: table 2
-	CAL   X15E8                   ; 60A9  F5E8       00-03: E symbol off
+	CAL   STAT_E_OFF              ; 60A9  F5E8       00-03: E symbol off
 	PUSH                          ; 60AB  34
-	CAL   X0F5E                   ; 60AC  EF5E       edit state cleared
+	CAL   EDIT_RESET2             ; 60AC  EF5E       edit state cleared
 	POP                           ; 60AE  5B
 L60AF:
-	CAL   X0897                   ; 60AF  E897       small-kana mark off
+	CAL   SMALL_OFF               ; 60AF  E897       small-kana mark off
 	CASE1 4,L60C4                 ; 60B1  7A0460C4   02 CL, 03 CA, 04 up, 0E right, else left
 	CASE2                         ; 60B5  69
 	DL    $02,LINE_CLEAR
-	DL    $03,X0984
+	DL    $03,RUN_INIT
 	DL    $04,KEY_UP
 	DL    $0E,KEY_RIGHT
 	DW    KEY_LEFT          ; default
 
 ; Common end of the control keys: system copy updated, back to the key loop.
 L60C4:
-	CAL   X11E0                   ; 60C4  F1E0       FF00-FF1F -> RAM base+06 copy
-	JP    X09CA                   ; 60C6  7909CA     back to the key loop (TO_KEYLOOP)
+	CAL   SYSRAM_SAVE             ; 60C4  F1E0       FF00-FF1F -> RAM base+06 copy
+	JP    TO_KEYLOOP              ; 60C6  7909CA     back to the key loop (TO_KEYLOOP)
 L60C9:
-	CAL   X0893                   ; 60C9  E893       17-1E: katakana mode?
+	CAL   DP_STAT3C               ; 60C9  E893       17-1E: katakana mode?
 	TSID  $01                     ; 60CB  D601
 	JRZM  L60C4                   ; 60CD  390A       no: ignored
 	JRM   L605E                   ; 60CF  2D72       yes: kana punctuation, as a character
@@ -7464,22 +7566,22 @@ L60D1:
 
 ; Table 2 (05-0D, 14-16): ignored while an error is shown.
 L60D5:
-	CAL   X0844                   ; 60D5  E844       error shown (FF55 b1)?
+	CAL   DP_FF55                 ; 60D5  E844       error shown (FF55 b1)?
 	TSID  $02                     ; 60D7  D602
 	JRNZM L60C4                   ; 60D9  2916       yes: ignored
 	PUSH                          ; 60DB  34
 	CPIA  $15                     ; 60DC  6715       SML (15) keeps the small-kana mark
 	JRZP  L60E2                   ; 60DE  3803
-	CAL   X0897                   ; 60E0  E897
+	CAL   SMALL_OFF               ; 60E0  E897
 L60E2:
 	CPIA  $0A                     ; 60E2  670A       05-09: edit state cleared
 	JRNCP L60E8                   ; 60E4  2A03
-	CAL   X0F5E                   ; 60E6  EF5E
+	CAL   EDIT_RESET2             ; 60E6  EF5E
 L60E8:
 	POP                           ; 60E8  5B
 	CPIA  $09                     ; 60E9  6709       CAL key?
 	JRNZP L60F0                   ; 60EB  2804
-	JP    FJMP0A_02               ; 60ED  7940E0     yes: B0A:WARM_RESTART (CAL mode)
+	JP    FARJP_WARMSTART         ; 60ED  7940E0     yes: B0A:WARM_RESTART (CAL mode)
 L60F0:
 	CASE1 8,L610F                 ; 60F0  7A08610F   down P-NP BRK mode INS DEL kana SML; ENTER
 	CASE2                         ; 60F4  69
@@ -7519,9 +7621,9 @@ L6111:
 ;    Error conditions: ERROR n through L694A
 ;------------------------------------------------------------------------------
 KEY_FUNC_NOW:
-	CAL   X0F03                   ; 611D  EF03       interpreter and key flags reset
+	CAL   STATE_RESET             ; 611D  EF03       interpreter and key flags reset
 	PUSH                          ; 611F  34
-	CAL   X0F59                   ; 6120  EF59       edit state cleared
+	CAL   EDIT_RESET              ; 6120  EF59       edit state cleared
 	POP                           ; 6122  5B
 	CPIA  $FC                     ; 6123  67FC
 	JRNZP L6129                   ; 6125  2803
@@ -7533,32 +7635,32 @@ L6129:
 L6130:
 	ANID  $EF                     ; 6130  D4EF       FF13 b4 := 0
 	CALL  L49A0                   ; 6132  7849A0     apply the function: floatX = result
-	CAL   X03A2                   ; 6135  E3A2       X := FEB0, the error position
+	CAL   LD_X_FEAF               ; 6135  E3A2       X := FEB0, the error position
 	IX                            ; 6137  04
 	JRCP  L61C6                   ; 6138  3A8D       error
-	CAL   X0FD9                   ; 613A  EFD9       to 10 digits
+	CAL   BCD_ROUND               ; 613A  EFD9       to 10 digits
 	JRCP  L61C6                   ; 613C  3A89       rounding overflow: ERROR 2
 L613E:
-	CAL   X1AF7                   ; 613E  FAF7       ANSWER, LAST_CALC := result
-	CAL   X0844                   ; 6140  E844       FF55 b0 := 1: result shown
+	CAL   STORE_ANSWER            ; 613E  FAF7       ANSWER, LAST_CALC := result
+	CAL   DP_FF55                 ; 6140  E844       FF55 b0 := 1: result shown
 	ORID  $01                     ; 6142  D501
-	CAL   X08B3                   ; 6144  E8B3       307C (PRINT bar b6) kept on the stack
+	CAL   DP_STAT7C               ; 6144  E8B3       307C (PRINT bar b6) kept on the stack
 	LDD                           ; 6146  57
 	PUSH                          ; 6147  34
 	ANID  $BF                     ; 6148  D4BF       PRINT bar off: show only, no LPRINT
-	CALL  CALL09_1A               ; 614A  784149     B09:RESULT_OUT: show the result
+	CALL  FAR_RESULT_OUT          ; 614A  784149     B09:RESULT_OUT: show the result
 	POP                           ; 614D  5B
-	CAL   X08B3                   ; 614E  E8B3       307C back
+	CAL   DP_STAT7C               ; 614E  E8B3       307C back
 	STD                           ; 6150  52
 	JRCP  L61C6                   ; 6151  3A74       output error
-	CAL   X04B8                   ; 6153  E4B8
+	CAL   LCD_ON                  ; 6153  E4B8
 L6155:
 	RTN                           ; 6155  37         to TO_KEYLOOP
 L6156:
 	TSID  $10                     ; 6156  D610       FF13 b4 (hex conversion) set?
 	JRZM  L6130                   ; 6158  3929       no: compute DECI
 	ANID  $EF                     ; 615A  D4EF       yes: clear it, just show the value
-	CAL   X03A2                   ; 615C  E3A2
+	CAL   LD_X_FEAF               ; 615C  E3A2
 	IX                            ; 615E  04
 	JRM   L613E                   ; 615F  2D22
 
@@ -7579,7 +7681,7 @@ L6156:
 ;    Error conditions: ERROR n through L694A (number or function)
 ;------------------------------------------------------------------------------
 KEY_INSERT:
-	CAL   X084E                   ; 6161  E84E       line being edited (FF55 b5)?
+	CAL   TST_FF55_B5             ; 6161  E84E       line being edited (FF55 b5)?
 	JPZ   KEY_NEWINPUT            ; 6163  7E62F7     no: new line
 	TSID  $01                     ; 6166  D601       result shown (b0)?
 	JPNZ  KEY_NEWINPUT            ; 6168  7C62F7     yes: new line
@@ -7598,8 +7700,8 @@ L617C:
 	JRNZP L61CD                   ; 617F  284D
 
 ; A function key: does the line hold only a signed number?
-	CAL   X03A2                   ; 6181  E3A2
-	CAL   X1598                   ; 6183  F598       first non-space
+	CAL   LD_X_FEAF               ; 6181  E3A2
+	CAL   SKIP_SPACES             ; 6183  F598       first non-space
 	DX                            ; 6185  05
 	LP    $18                     ; 6186  98         (18) counts the '-' signs
 	ANIM  $00                     ; 6187  6000
@@ -7622,7 +7724,7 @@ L61A2:
 	DX                            ; 61A2  05         X before the number
 	LP    $33                     ; 61A3  B3         (33) b1 := 0: read point and exponent
 	ANIM  $FD                     ; 61A4  60FD
-	CAL   X0C49                   ; 61A6  EC49       floatX := the number
+	CAL   READ_NUM                ; 61A6  EC49       floatX := the number
 	JRCP  L61BE                   ; 61A8  3A15       too large: ERROR 9
 	IXL                           ; 61AA  24
 	CPIA  $0D                     ; 61AB  670D       nothing after it?
@@ -7633,76 +7735,76 @@ L61A2:
 	LP    $11                     ; 61B4  91         yes: sign negative (byte 1 b3)
 	ORIM  $08                     ; 61B5  6108
 L61B7:
-	CAL   X0F59                   ; 61B7  EF59       edit state cleared
-	CAL   X0F9B                   ; 61B9  EF9B       input buffer FEB0-FEFF := CR
+	CAL   EDIT_RESET              ; 61B7  EF59       edit state cleared
+	CAL   INBUF_RESET             ; 61B9  EF9B       input buffer FEB0-FEFF := CR
 	POP                           ; 61BB  5B
 	JRM   KEY_FUNC_NOW            ; 61BC  2DA0       apply it now
 
 ; The number cannot be read: line cleared, ERROR n with X at FEB0.
 L61BE:
-	CAL   X0F59                   ; 61BE  EF59
-	CAL   X0F9B                   ; 61C0  EF9B
+	CAL   EDIT_RESET              ; 61BE  EF59
+	CAL   INBUF_RESET             ; 61C0  EF9B
 	POP                           ; 61C2  5B
-	CAL   X03A2                   ; 61C3  E3A2
+	CAL   LD_X_FEAF               ; 61C3  E3A2
 	IX                            ; 61C5  04
 L61C6:
 	JP    EXEC_ERR                ; 61C6  79694A
 L61C9:
-	CAL   X0844                   ; 61C9  E844       FF55 b6 := 1: no plain number
+	CAL   DP_FF55                 ; 61C9  E844       FF55 b6 := 1: no plain number
 	ORID  $40                     ; 61CB  D540
 
 ; Insert the key; in katakana mode romaji first.
 L61CD:
 	POP                           ; 61CD  5B
-	CALL  CALL0B_01               ; 61CE  7841E3     B0B: 17-1D -> kana sign (C, A = code)
+	CALL  FAR_KANA_SIGN           ; 61CE  7841E3     B0B: 17-1D -> kana sign (C, A = code)
 	JPC   L634C                   ; 61D1  7F634C     yes: A = kana code
 	PUSH                          ; 61D4  34
 	LIDP  LCD_STAT_3C             ; 61D5  10303C     katakana mode (303C b0)?
 	TSID  $01                     ; 61D8  D601
 	JRZP  L61F9                   ; 61DA  381E       no: store the key
 	EXAB                          ; 61DC  DA
-	CAL   X0F96                   ; 61DD  EF96
+	CAL   LDA_INPOS               ; 61DD  EF96
 	CPIA  $FF                     ; 61DF  67FF       at FEFF: stored plain, no romaji
 	JRZP  L6223                   ; 61E1  3841
 	EXAB                          ; 61E3  DA
-	CALL  CALL0B_02               ; 61E4  7841E7     B0B: vowel ends a syllable?
+	CALL  FAR_ROMA_VOWEL          ; 61E4  7841E7     B0B: vowel ends a syllable?
 	JRCP  L624F                   ; 61E7  3A67       yes: convert
 L61E9:
 	POP                           ; 61E9  5B
 	PUSH                          ; 61EA  34
-	CALL  CALL0B_03               ; 61EB  7841EB     B0B: double consonant, n + consonant?
+	CALL  FAR_ROMA_PAIR           ; 61EB  7841EB     B0B: double consonant, n + consonant?
 	JRCP  L6227                   ; 61EE  3A38       yes: small tsu or n first
 	POP                           ; 61F0  5B
 	PUSH                          ; 61F1  34
-	CAL   X0FA9                   ; 61F2  EFA9       letter A-Z?
+	CAL   IS_UPPER                ; 61F2  EFA9       letter A-Z?
 	JRNCP L6223                   ; 61F4  2A2E       no: stored as it is
-	CALL  CALL0B_04               ; 61F6  7841EF     B0B: letter -> romaji buffer FFC8
+	CALL  FAR_ROMA_ADD            ; 61F6  7841EF     B0B: letter -> romaji buffer FFC8
 
 ; Store the key at the cursor. On a 2-byte character the prefix byte is removed
 ; first; the cursor moves one place on (not past FEFF).
 L61F9:
-	CAL   X0FB3                   ; 61F9  EFB3       X := FE(FF3F) - 1, A = FF3F
-	CAL   X1589                   ; 61FB  F589
+	CAL   LDX_INPOS               ; 61F9  EFB3       X := FE(FF3F) - 1, A = FF3F
+	CAL   CP_X_TO_Y               ; 61FB  F589
 	CPIA  $FF                     ; 61FD  67FF       cursor at FEFF?
 	JRNCP L6215                   ; 61FF  2A15
-	CAL   X1B80                   ; 6201  FB80       on a 2-byte character (EF/FE)?
+	CAL   NEXT_IS_PREFIX          ; 6201  FB80       on a 2-byte character (EF/FE)?
 	JRNZP L6210                   ; 6203  280C       no: overwrite in place
 	LP    $04                     ; 6205  84         yes: B := bytes from the prefix to FEFF
 	LDM                           ; 6206  59
 	LIB   $FF                     ; 6207  03FF
 	LP    $03                     ; 6209  83
 	SBM                           ; 620A  45
-	CAL   X0E0F                   ; 620B  EE0F       the rest one place down: prefix gone
+	CAL   COPY_XY_B               ; 620B  EE0F       the rest one place down: prefix gone
 	LIA   $0D                     ; 620D  020D       CR into FEFF
 	IYS                           ; 620F  26
 L6210:
-	CAL   X0F96                   ; 6210  EF96       FF3F + 1: cursor on
+	CAL   LDA_INPOS               ; 6210  EF96       FF3F + 1: cursor on
 	INCA                          ; 6212  42
 	STD                           ; 6213  52
 	DECA                          ; 6214  43         A = the old position
 L6215:
 	LIB   $FE                     ; 6215  03FE
-	CAL   X03AE                   ; 6217  E3AE
+	CAL   LD_Y_BA1                ; 6217  E3AE
 	POP                           ; 6219  5B
 	CPIA  $1F                     ; 621A  671F       EXP?
 	JRNZP L6220                   ; 621C  2803
@@ -7711,7 +7813,7 @@ L6220:
 	IYS                           ; 6220  26         the key into the line
 	JRP   L62AA                   ; 6221  2C88       show the line
 L6223:
-	CAL   X0F59                   ; 6223  EF59       edit state cleared
+	CAL   EDIT_RESET              ; 6223  EF59       edit state cleared
 	JRM   L61F9                   ; 6225  2D2D
 
 ; Katakana: a doubled consonant gives small tsu (FE AF), n before a consonant
@@ -7719,11 +7821,11 @@ L6223:
 L6227:
 	EXAB                          ; 6227  DA         A := the pending consonant (B0B)
 	PUSH                          ; 6228  34
-	CAL   X0FB3                   ; 6229  EFB3
-	CAL   X1B4C                   ; 622B  FB4C       onto the prefix of a 2-byte character
-	CAL   X0EF3                   ; 622D  EEF3       cursor := X
-	CAL   X1B88                   ; 622F  FB88       room for the FE prefix
-	CAL   X0FBF                   ; 6231  EFBF
+	CAL   LDX_INPOS               ; 6229  EFB3
+	CAL   BACK_TO_PREFIX          ; 622B  FB4C       onto the prefix of a 2-byte character
+	CAL   XL_TO_FF3F              ; 622D  EEF3       cursor := X
+	CAL   BUF_INS_SPACE           ; 622F  FB88       room for the FE prefix
+	CAL   LDY_INPOS               ; 6231  EFBF
 	LIA   $FE                     ; 6233  02FE       prefix FE: kana
 	IYS                           ; 6235  26
 	POP                           ; 6236  5B
@@ -7734,10 +7836,10 @@ L6227:
 	LIA   $AF                     ; 623F  02AF       no: small tsu
 L6241:
 	IYS                           ; 6241  26
-	CAL   X158E                   ; 6242  F58E
+	CAL   CP_Y_TO_X               ; 6242  F58E
 	IX                            ; 6244  04
-	CAL   X0EF3                   ; 6245  EEF3       cursor behind the kana
-	CAL   X0F59                   ; 6247  EF59       edit state cleared
+	CAL   XL_TO_FF3F              ; 6245  EEF3       cursor behind the kana
+	CAL   EDIT_RESET              ; 6247  EF59       edit state cleared
 	JRM   L61E9                   ; 6249  2D61       the letter again
 L624B:
 	LIA   $DD                     ; 624B  02DD       n: kana N
@@ -7746,7 +7848,7 @@ L624B:
 ; Katakana: a vowel ends the syllable. The romaji already in the line (FF70 - C8
 ; letters before the cursor) are replaced by the kana text from FFC1 (length FFC0).
 L624F:
-	CALL  CALL0B_05               ; 624F  7841F3     B0B: romaji FFC8.. -> kana FFC0..
+	CALL  FAR_ROMA_TO_KANA        ; 624F  7841F3     B0B: romaji FFC8.. -> kana FFC0..
 	LIDP  $FF70                   ; 6252  10FF70     romaji letters in the line?
 	LDD                           ; 6255  57
 	CPIA  $C8                     ; 6256  67C8       none
@@ -7761,18 +7863,18 @@ L624F:
 	SBM                           ; 6265  45         L := kana bytes - n
 	JRZP  L6274                   ; 6266  380D       same length: no room needed
 L6268:
-	CAL   X0FB3                   ; 6268  EFB3
+	CAL   LDX_INPOS               ; 6268  EFB3
 	IXL                           ; 626A  24
 	CPIA  $0D                     ; 626B  670D       cursor at the line end?
 	JRZP  L6274                   ; 626D  3806
-	CAL   X1B88                   ; 626F  FB88       no: one byte room
+	CAL   BUF_INS_SPACE           ; 626F  FB88       no: one byte room
 	DECL                          ; 6271  C9         L times (wraps if kana shorter?)
 	JRNZM L6268                   ; 6272  290B
 L6274:
 	LIA   $C0                     ; 6274  02C0       X := FFBF
 	LIB   $FF                     ; 6276  03FF
-	CAL   X03A6                   ; 6278  E3A6
-	CAL   X0FBF                   ; 627A  EFBF
+	CAL   LD_X_BA1                ; 6278  E3A6
+	CAL   LDY_INPOS               ; 627A  EFBF
 	LP    $06                     ; 627C  86
 	POP                           ; 627D  5B
 	SBM                           ; 627E  45         Y back over the romaji letters
@@ -7786,7 +7888,7 @@ L6281:
 	LP    $06                     ; 6286  86         Y at FEFF: buffer end?
 	CPIM  $FF                     ; 6287  63FF
 	JRNZM L6281                   ; 6289  2909
-	CAL   X1B81                   ; 628B  FB81       last byte a prefix?
+	CAL   IS_PREFIX               ; 628B  FB81       last byte a prefix?
 	JRNZP L629B                   ; 628D  280D       no: cursor on it
 	LIA   $0D                     ; 628F  020D       yes: CR instead of half a character
 	STD                           ; 6291  52
@@ -7804,9 +7906,9 @@ L629B:
 	DY                            ; 629B  07
 L629C:
 	LP    $06                     ; 629C  86         FF3F := Y low: the cursor
-	CAL   X0870                   ; 629D  E870
+	CAL   DP_FF3F                 ; 629D  E870
 	MVDM                          ; 629F  53
-	CAL   X0F59                   ; 62A0  EF59       edit state cleared
+	CAL   EDIT_RESET              ; 62A0  EF59       edit state cleared
 	LIDP  $FF6B                   ; 62A2  10FF6B     FF6B b4: the key starts a new syllable?
 	TSID  $10                     ; 62A5  D610
 	JRNZM L61E9                   ; 62A7  29BF       yes: handle the key again
@@ -7824,7 +7926,7 @@ L62AD:
 ; byte of room is made. With FF6B b3 a voicing mark before the cursor is replaced.
 L62B2:
 	PUSH                          ; 62B2  34
-	CAL   X0FB3                   ; 62B3  EFB3       X := FE(FF3F) - 1, A = FF3F
+	CAL   LDX_INPOS               ; 62B3  EFB3       X := FE(FF3F) - 1, A = FF3F
 	CPIA  $FE                     ; 62B5  67FE       FEFE or FEFF: no room for 2 bytes
 	JRNCP L62F2                   ; 62B7  2A3A
 	LIDP  $FF6B                   ; 62B9  10FF6B     FF6B b3 (voicing mark)?
@@ -7840,28 +7942,28 @@ L62B2:
 	JRNCP L62D6                   ; 62CC  2A09
 	DXL                           ; 62CE  25         A := the byte before it
 	IX                            ; 62CF  04
-	CAL   X1B81                   ; 62D0  FB81       FE DE / FE DF?
-	CAL   X0F96                   ; 62D2  EF96
+	CAL   IS_PREFIX               ; 62D0  FB81       FE DE / FE DF?
+	CAL   LDA_INPOS               ; 62D2  EF96
 	JRZP  L62E1                   ; 62D4  380C       yes: store over the mark
 L62D6:
-	CAL   X1B80                   ; 62D6  FB80       on a 2-byte character?
+	CAL   NEXT_IS_PREFIX          ; 62D6  FB80       on a 2-byte character?
 	JRZP  L62DC                   ; 62D8  3803
-	CAL   X1B88                   ; 62DA  FB88       no: one byte room
+	CAL   BUF_INS_SPACE           ; 62DA  FB88       no: one byte room
 L62DC:
-	CAL   X0F96                   ; 62DC  EF96       FF3F + 2: cursor behind the kana
+	CAL   LDA_INPOS               ; 62DC  EF96       FF3F + 2: cursor behind the kana
 	ADIA  $02                     ; 62DE  7402
 	STD                           ; 62E0  52
 L62E1:
 	SBIA  $02                     ; 62E1  7502       A := position of the kana
 L62E3:
 	LIB   $FE                     ; 62E3  03FE
-	CAL   X03AE                   ; 62E5  E3AE
+	CAL   LD_Y_BA1                ; 62E5  E3AE
 	LIA   $FE                     ; 62E7  02FE       prefix FE
 	IYS                           ; 62E9  26
 	POP                           ; 62EA  5B         the kana code
 	IYS                           ; 62EB  26
-	CAL   X0897                   ; 62EC  E897       small-kana mark off
-	CAL   X0F63                   ; 62EE  EF63       edit state cleared (FF6B b1, b2)
+	CAL   SMALL_OFF               ; 62EC  E897       small-kana mark off
+	CAL   EDIT_RESET3             ; 62EE  EF63       edit state cleared (FF6B b1, b2)
 	JRM   L62AA                   ; 62F0  2D47
 L62F2:
 	JRZM  L62E3                   ; 62F2  3910       FEFE: still fits; FEFF: dropped
@@ -7883,29 +7985,29 @@ L62F4:
 ;  Modified registers: all; FEB0.., FF3F, FF55, FF13 b4
 ;------------------------------------------------------------------------------
 KEY_NEWINPUT:
-	CALL  CALL0B_01               ; 62F7  7841E3     B0B: 17-1D -> kana sign (C, A = code)
+	CALL  FAR_KANA_SIGN           ; 62F7  7841E3     B0B: 17-1D -> kana sign (C, A = code)
 	PUSH                          ; 62FA  34
 	JRCP  L6341                   ; 62FB  3A45       yes: FE + kana at FEB0
 	LIDP  LCD_STAT_3C             ; 62FD  10303C     katakana mode?
 	TSID  $01                     ; 6300  D601
 	JRZP  L6321                   ; 6302  381E       no: store the key
-	CALL  CALL0B_02               ; 6304  7841E7     B0B: vowel ends a syllable?
+	CALL  FAR_ROMA_VOWEL          ; 6304  7841E7     B0B: vowel ends a syllable?
 	JRNCP L6315                   ; 6307  2A0D
-	CALL  CALL0B_05               ; 6309  7841F3     yes: romaji -> kana FFC0..
+	CALL  FAR_ROMA_TO_KANA        ; 6309  7841F3     yes: romaji -> kana FFC0..
 	POP                           ; 630C  5B
-	CAL   X03AA                   ; 630D  E3AA
-	CAL   X0F7D                   ; 630F  EF7D       kana text to FEB0.., cursor behind
-	CAL   X0F59                   ; 6311  EF59       edit state cleared
+	CAL   LD_Y_FEAF               ; 630D  E3AA
+	CAL   COPY_FFC0_Y             ; 630F  EF7D       kana text to FEB0.., cursor behind
+	CAL   EDIT_RESET              ; 6311  EF59       edit state cleared
 	JRP   L6330                   ; 6313  2C1C
 L6315:
-	CALL  CALL0B_03               ; 6315  7841EB     B0B: double consonant (result unused)
+	CALL  FAR_ROMA_PAIR           ; 6315  7841EB     B0B: double consonant (result unused)
 	POP                           ; 6318  5B
 	PUSH                          ; 6319  34
-	CAL   X0FA9                   ; 631A  EFA9       letter A-Z?
+	CAL   IS_UPPER                ; 631A  EFA9       letter A-Z?
 	JRNCP L633D                   ; 631C  2A20       no: edit state cleared, store it
-	CALL  CALL0B_04               ; 631E  7841EF     B0B: letter -> romaji buffer FFC8
+	CALL  FAR_ROMA_ADD            ; 631E  7841EF     B0B: letter -> romaji buffer FFC8
 L6321:
-	CAL   X03AA                   ; 6321  E3AA       Y := FEAF
+	CAL   LD_Y_FEAF               ; 6321  E3AA       Y := FEAF
 L6323:
 	POP                           ; 6323  5B
 	CPIA  $1F                     ; 6324  671F       EXP?
@@ -7936,27 +8038,27 @@ EDIT_AFTER_Y:
 ; $632C - Puts the cursor at Y and shows the line being edited
 ;------------------------------------------------------------------------------
 EDIT_AT_Y:
-	CAL   X0870                   ; 632C  E870       FF3F := Y low: the cursor
+	CAL   DP_FF3F                 ; 632C  E870       FF3F := Y low: the cursor
 	LP    $06                     ; 632E  86
 	MVDM                          ; 632F  53
 L6330:
-	CAL   X0844                   ; 6330  E844       FF55: b7 kept, others cleared
+	CAL   DP_FF55                 ; 6330  E844       FF55: b7 kept, others cleared
 	ANID  $80                     ; 6332  D480
 	ORID  $20                     ; 6334  D520       b5: line being edited
 	LIDP  WAIT_FLAG               ; 6336  10FF13
 	ANID  $EF                     ; 6339  D4EF       FF13 b4 := 0
 	JRM   L62AA                   ; 633B  2D92
 L633D:
-	CAL   X0F59                   ; 633D  EF59       edit state cleared
+	CAL   EDIT_RESET              ; 633D  EF59       edit state cleared
 	JRM   L6321                   ; 633F  2D1F
 
 ; Kana punctuation as the first key: FE + code at FEB0.
 L6341:
-	CAL   X03AA                   ; 6341  E3AA
+	CAL   LD_Y_FEAF               ; 6341  E3AA
 	LIA   $FE                     ; 6343  02FE       prefix FE
 	IYS                           ; 6345  26
-	CAL   X0897                   ; 6346  E897       small-kana mark off
-	CAL   X0F63                   ; 6348  EF63       edit state cleared (FF6B b1, b2)
+	CAL   SMALL_OFF               ; 6346  E897       small-kana mark off
+	CAL   EDIT_RESET3             ; 6348  EF63       edit state cleared (FF6B b1, b2)
 	JRM   L6323                   ; 634A  2D28       the kana code behind it
 
 ; Kana punctuation (A1-A5, B0) during editing: a pending 'n' or 'm' in the romaji
@@ -7970,7 +8072,7 @@ L634C:
 	JRNCM L62B2                   ; 6356  2BA5
 L6358:
 	PUSH                          ; 6358  34
-	CAL   X0FD1                   ; 6359  EFD1       X := FF(FF70) - 1
+	CAL   LDX_FF70                ; 6359  EFD1       X := FF(FF70) - 1
 	CPIA  $C9                     ; 635B  67C9       exactly one romaji letter pending?
 	JRNZP L6381                   ; 635D  2823
 	LDD                           ; 635F  57         A := that letter
@@ -7979,17 +8081,17 @@ L6358:
 	CPIA  $4D                     ; 6364  674D       'M'?
 	JRNZP L6381                   ; 6366  281A
 L6368:
-	CAL   X0FB3                   ; 6368  EFB3
+	CAL   LDX_INPOS               ; 6368  EFB3
 	CPIA  $FF                     ; 636A  67FF       at FEFF: no room
 	JRNCM L62F4                   ; 636C  2B79
 	IX                            ; 636E  04
-	CAL   X1B88                   ; 636F  FB88       room for the second byte
-	CAL   X0F96                   ; 6371  EF96       FF3F + 1
+	CAL   BUF_INS_SPACE           ; 636F  FB88       room for the second byte
+	CAL   LDA_INPOS               ; 6371  EF96       FF3F + 1
 	INCA                          ; 6373  42
 	STD                           ; 6374  52
 	SBIA  $02                     ; 6375  7502       A := position of the letter
 	LIB   $FE                     ; 6377  03FE
-	CAL   X03AE                   ; 6379  E3AE
+	CAL   LD_Y_BA1                ; 6379  E3AE
 	LIA   $FE                     ; 637B  02FE       FE DD (kana N) over the letter
 	IYS                           ; 637D  26
 	LIA   $DD                     ; 637E  02DD
@@ -8016,18 +8118,18 @@ L6381:
 ;------------------------------------------------------------------------------
 KEY_DEF_RUN:
 	EXAB                          ; 6384  DA
-	CAL   X089D                   ; 6385  E89D       303D: DEF, SHIFT, HYP := 0
+	CAL   DP_STAT3D               ; 6385  E89D       303D: DEF, SHIFT, HYP := 0
 	ANID  $F1                     ; 6387  D4F1
 	LIA   $09                     ; 6389  0209       return to 09CA, TO_KEYLOOP
 	PUSH                          ; 638B  34
 	LIA   $CA                     ; 638C  02CA
 	PUSH                          ; 638E  34
-	CAL   X12D6                   ; 638F  F2D6       reset the line unless an error is shown
+	CAL   INPUT_RESET             ; 638F  F2D6       reset the line unless an error is shown
 	JPC   L6155                   ; 6391  7F6155     error shown: key ignored
 	SBIA  $80                     ; 6394  7580       A = the label character
 	LIDP  $FF3B                   ; 6396  10FF3B
 	STD                           ; 6399  52
-	CAL   X04B4                   ; 639A  E4B4       LCD off while the program runs
+	CAL   LCD_OFF                 ; 639A  E4B4       LCD off while the program runs
 	LIA   $D0                     ; 639C  02D0       (14) := D0: floatX is a string
 	LP    $14                     ; 639E  94
 	EXAM                          ; 639F  DB
@@ -8043,12 +8145,12 @@ KEY_DEF_RUN:
 	JRCP  L63D2                   ; 63AF  3A22       not found: ERROR 4
 
 ; Found: reset the run state and the stacks, then look behind the label.
-	CAL   X0F59                   ; 63B1  EF59
-	CAL   X128A                   ; 63B3  F28A       FOR and GOSUB stacks empty
-	CAL   X1B67                   ; 63B5  FB67
-	CAL   X1B5A                   ; 63B7  FB5A       X := (3A-3B)
-	CALL  CALL09_21               ; 63B9  784165     B09:PRT_INIT, printer
-	CALL  CALL09_22               ; 63BC  784169     B09:SIO_PROBE, serial device
+	CAL   EDIT_RESET              ; 63B1  EF59
+	CAL   STACKS_RESET            ; 63B3  F28A       FOR and GOSUB stacks empty
+	CAL   RESET_FLAGS2            ; 63B5  FB67
+	CAL   X_FROM_R3A              ; 63B7  FB5A       X := (3A-3B)
+	CALL  FAR_PRT_INIT            ; 63B9  784165     B09:PRT_INIT, printer
+	CALL  FAR_SIO_PROBE           ; 63BC  784169     B09:SIO_PROBE, serial device
 	RC                            ; 63BF  D1
 	IX                            ; 63C0  04         X -> behind the label string
 	IX                            ; 63C1  04
@@ -8060,12 +8162,12 @@ KEY_DEF_RUN:
 L63C9:
 	CPIA  $E1                     ; 63C9  67E1       AREAD?
 	JRZP  L63E0                   ; 63CB  3814
-	CAL   X1B58                   ; 63CD  FB58       X := (3A-3B), interpreter flags reset
+	CAL   RESET_STATE_X           ; 63CD  FB58       X := (3A-3B), interpreter flags reset
 	JP    EXEC_STMT               ; 63CF  796658     run the line from its start
 
 ; Not found (ERROR 4 set by FIND_LINE): cursor kept, error shown.
 L63D2:
-	CAL   X0844                   ; 63D2  E844       FF55 b5 := 1: line being edited
+	CAL   DP_FF55                 ; 63D2  E844       FF55 b5 := 1: line being edited
 	ORID  $20                     ; 63D4  D520
 	LIDL  $3F                     ; 63D6  113F       XL := FF3F, the error position
 	LP    $04                     ; 63D8  84
@@ -8078,12 +8180,12 @@ L63DA:
 ; AREAD v: the variable gets the shown value or the typed text.
 L63E0:
 	PUSH                          ; 63E0  34
-	CAL   X0922                   ; 63E1  E922       input buffer ends at FEFF
+	CAL   BUF_TERM                ; 63E1  E922       input buffer ends at FEFF
 	POP                           ; 63E3  5B
 	LP    $33                     ; 63E4  B3         (33): create, no fetch, no DIM
 	ANIM  $9F                     ; 63E5  609F
 	ORIM  $02                     ; 63E7  6102
-	CAL   X19DE                   ; 63E9  F9DE       Y -> before the variable's data
+	CAL   VAR_ADDR_Y              ; 63E9  F9DE       Y -> before the variable's data
 	JRCP  L642F                   ; 63EB  3A43       bad name: ERROR n
 	LIDP  INPUT_VAR               ; 63ED  10FF31     FF31 := Y: the AREAD variable
 	LP    $06                     ; 63F0  86
@@ -8101,7 +8203,7 @@ L6401:
 	LIDP  $FF33                   ; 6401  10FF33     FF33 := room: element size, 00 fixed
 	STD                           ; 6404  52
 L6405:
-	CAL   X0844                   ; 6405  E844       result shown (FF55 b0)?
+	CAL   DP_FF55                 ; 6405  E844       result shown (FF55 b0)?
 	TSID  $01                     ; 6407  D601
 	JRNZP L6443                   ; 6409  2839       yes: the shown value
 	TSID  $20                     ; 640B  D620       something typed (b5)?
@@ -8128,7 +8230,7 @@ L642E:
 
 ; Continue the program after the AREAD statement.
 L642F:
-	CAL   X0844                   ; 642F  E844       FF55: only b6, b7 kept
+	CAL   DP_FF55                 ; 642F  E844       FF55: only b6, b7 kept
 	ANID  $C0                     ; 6431  D4C0
 	JP    L66DA                   ; 6433  7966DA     C: error, else next statement
 
@@ -8145,11 +8247,11 @@ L6436:
 
 ; A result is shown (FF55 b0): the variable takes it from LAST_CALC.
 L6443:
-	CAL   X1B1D                   ; 6443  FB1D       floatX <-> LAST_CALC: the shown value
+	CAL   EX_X_LASTCALC           ; 6443  FB1D       floatX <-> LAST_CALC: the shown value
 
 ; Store the value; its type must match the variable (else ERROR 9).
 L6445:
-	CAL   X1585                   ; 6445  F585       C: number, NC: string
+	CAL   IS_STRING               ; 6445  F585       C: number, NC: string
 	LP    $33                     ; 6447  B3
 	JRNCP L6453                   ; 6448  2A0A
 	TSIM  $04                     ; 644A  6204       number into a string variable?
@@ -8162,12 +8264,12 @@ L6453:
 	TSIM  $04                     ; 6453  6204       string into a numeric variable?
 	JRNZP L645B                   ; 6455  2805       no: string variable, 645B
 L6457:
-	CAL   X0D93                   ; 6457  ED93       ERROR 9
+	CAL   ERR_9                   ; 6457  ED93       ERROR 9
 	JRM   L642F                   ; 6459  2D2B
 
 ; String: copy it from the string buffer into the variable.
 L645B:
-	CAL   X13D5                   ; 645B  F3D5       FF2A := X: the text pointer
+	CAL   ST_X_FF2A               ; 645B  F3D5       FF2A := X: the text pointer
 	LP    $04                     ; 645D  84         X := (15-16): the string address
 	LIQ   $15                     ; 645E  1315
 	MVB                           ; 6460  0A
@@ -8186,7 +8288,7 @@ L645B:
 L6473:
 	EXAB                          ; 6473  DA         B := room
 	CALL  STR_TO_VAR              ; 6474  7864FA     copy at most B characters
-	CAL   X13DA                   ; 6477  F3DA       X := FF2A: text pointer back
+	CAL   LD_X_FF2A               ; 6477  F3DA       X := FF2A: text pointer back
 	JRM   L642E                   ; 6479  2D4C       NC, continue the program
 
 
@@ -8210,13 +8312,13 @@ KW_LET:
 	LP    $33                     ; 647B  B3         (33): b5 b6 := 0, b1 := 1: create, no fetch
 	ANIM  $9F                     ; 647C  609F
 	ORIM  $02                     ; 647E  6102
-	CAL   X19DE                   ; 6480  F9DE       Y -> the variable's data - 1
+	CAL   VAR_ADDR_Y              ; 6480  F9DE       Y -> the variable's data - 1
 	JRCP  L6498                   ; 6482  3A15       bad name, no room: C
 	PUSH                          ; 6484  34         keep A: the element size
 	IXL                           ; 6485  24
 	CPIA  $3D                     ; 6486  673D       '=' next?
 	POP                           ; 6488  5B
-	JPNZ  X0D77                   ; 6489  7C0D77     no: ERROR 1
+	JPNZ  ERR_1                   ; 6489  7C0D77     no: ERROR 1
 	CALL  LET_ASSIGN              ; 648C  7864A1     evaluate and store
 	JRCP  L6498                   ; 648F  3A08
 	IXL                           ; 6491  24         ',': another assignment
@@ -8274,14 +8376,14 @@ L64AF:
 ; Second entry of LET_ASSIGN, called from READ (73F7).
 ;------------------------------------------------------------------------------
 LET_EVAL:
-	CAL   X0B28                   ; 64B0  EB28       value -> floatX
+	CAL   EVAL_EXPR               ; 64B0  EB28       value -> floatX
 	JRCP  L64D1                   ; 64B2  3A1E
-	CAL   X1AF7                   ; 64B4  FAF7       also into ANSWER and LAST_CALC
+	CAL   STORE_ANSWER            ; 64B4  FAF7       also into ANSWER and LAST_CALC
 	LIDP  $FF30                   ; 64B6  10FF30
-	CAL   X1585                   ; 64B9  F585       C: number, NC: string
+	CAL   IS_STRING               ; 64B9  F585       C: number, NC: string
 	JRNCP L64D2                   ; 64BB  2A16
 	TSID  $80                     ; 64BD  D680       numeric variable (FF30 b7)?
-	JPZ   X0D93                   ; 64BF  7E0D93     no: ERROR 9
+	JPZ   ERR_9                   ; 64BF  7E0D93     no: ERROR 9
 
 
 
@@ -8315,8 +8417,8 @@ L64D1:
 ; String value: copy it into the variable, cut to its size.
 L64D2:
 	TSID  $80                     ; 64D2  D680       numeric variable?
-	JPNZ  X0D93                   ; 64D4  7C0D93     yes: ERROR 9
-	CAL   X0DF6                   ; 64D7  EDF6       keep the text pointer on the stack
+	JPNZ  ERR_9                   ; 64D4  7C0D93     yes: ERROR 9
+	CAL   PUSH_X                  ; 64D7  EDF6       keep the text pointer on the stack
 	LDD                           ; 64D9  57         A := FF30: the size, 00 = fixed
 	CPIA  $00                     ; 64DA  6700
 	LIDP  LAST_VAR                ; 64DC  10FF2E     Y := FF2E: data address - 1
@@ -8336,7 +8438,7 @@ L64E8:
 	MVB                           ; 64EF  0A
 	DX                            ; 64F0  05
 	CALL  STR_TO_VAR              ; 64F1  7864FA     copy at most B characters
-	CAL   X0E01                   ; 64F4  EE01       text pointer back, NC
+	CAL   POP_X                   ; 64F4  EE01       text pointer back, NC
 	RTN                           ; 64F6  37
 L64F7:
 	EXAB                          ; 64F7  DA         B := FF30: the size
@@ -8366,7 +8468,7 @@ STR_TO_VAR:
 L6502:
 	DECK                          ; 6502  49         all K characters copied?
 	JRCP  L6514                   ; 6503  3A10       yes: end mark
-	CAL   X1B80                   ; 6505  FB80       A := (++X); Z: a prefix EF/FE
+	CAL   NEXT_IS_PREFIX          ; 6505  FB80       A := (++X); Z: a prefix EF/FE
 	IYS                           ; 6507  26
 	JRNZP L6518                   ; 6508  280F       not a prefix: (33) b7 := 0 (6518)
 	ADIM  $80                     ; 650A  7080       prefix: (33) b7 := 1
@@ -8406,14 +8508,14 @@ L6518:
 ;   Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 INPUT_ASSIGN:
-	CAL   X1593                   ; 651C  F593       (38-39) := X
-	CAL   X13D5                   ; 651E  F3D5       FF2A := X as well
-	CAL   X0FCB                   ; 6520  EFCB       X := FE(FF34) - 1: the typed entry
+	CAL   ST_X_R38                ; 651C  F593       (38-39) := X
+	CAL   ST_X_FF2A               ; 651E  F3D5       FF2A := X as well
+	CAL   LDX_FF34                ; 6520  EFCB       X := FE(FF34) - 1: the typed entry
 	IXL                           ; 6522  24         empty entry (CR)?
 	DX                            ; 6523  05
 	CPIA  $0D                     ; 6524  670D
 	JRNZP L652D                   ; 6526  2806
-	CAL   X1580                   ; 6528  F580       yes: X back, skip the rest of the line
+	CAL   LD_X_R38                ; 6528  F580       yes: X back, skip the rest of the line
 	JP    KW_REM                  ; 652A  797465
 L652D:
 	LIDP  INPUT_VAR               ; 652D  10FF31     Y := FF31: the variable (INPUT_VAR)
@@ -8435,7 +8537,7 @@ L6545:
 	LP    $33                     ; 6545  B3         (33) b7 := 0: no prefix stored yet
 	ANIM  $7F                     ; 6546  607F
 L6548:
-	CAL   X1B80                   ; 6548  FB80       A := (++X); Z: a prefix EF/FE
+	CAL   NEXT_IS_PREFIX          ; 6548  FB80       A := (++X); Z: a prefix EF/FE
 	JRZP  L656D                   ; 654A  3822       prefix: (33) b7 := 1 (656D)
 	ANIM  $7F                     ; 654C  607F       not a prefix: (33) b7 := 0
 	CPIA  $FA                     ; 654E  67FA       FA (INS gap): skipped
@@ -8455,7 +8557,7 @@ L6563:
 	LIA   $00                     ; 6563  0200
 	IYS                           ; 6565  26
 L6566:
-	CAL   X1580                   ; 6566  F580
+	CAL   LD_X_R38                ; 6566  F580
 	LP    $35                     ; 6568  B5         (35) b1-b3 := 0: INPUT done; NC
 	ANIM  $F1                     ; 6569  60F1
 	RC                            ; 656B  D1
@@ -8468,15 +8570,15 @@ L656D:
 ; Number: tokenize the entry in place and evaluate it. The bytes 2D 0C
 ; at 6571 (JRM 6566) are never reached.
 L6573:
-	CAL   X1589                   ; 6573  F589       Y := X: tokens over the text
+	CAL   CP_X_TO_Y               ; 6573  F589       Y := X: tokens over the text
 	CALL  TOKEN_LINE              ; 6575  786E0E     tokenize the entry (6E0E)
-	CAL   X0FCB                   ; 6578  EFCB
-	CAL   X0B28                   ; 657A  EB28       value -> floatX
+	CAL   LDX_FF34                ; 6578  EFCB
+	CAL   EVAL_EXPR               ; 657A  EB28       value -> floatX
 	JRCP  L6597                   ; 657C  3A1A
 	IXL                           ; 657E  24         must end at the CR
 	CPIA  $0D                     ; 657F  670D
 	JRNZP L6595                   ; 6581  2813       more text after it: ERROR 9
-	CAL   X1585                   ; 6583  F585
+	CAL   IS_STRING               ; 6583  F585
 	JRNCP L6595                   ; 6585  2A0F       a string: ERROR 9
 	LIDP  INPUT_VAR               ; 6587  10FF31     Y := FF31: the variable
 	LP    $06                     ; 658A  86
@@ -8485,11 +8587,11 @@ L6573:
 	LII   $07                     ; 658D  0007
 	LP    $10                     ; 658F  90
 	EXWD                          ; 6590  19
-	CAL   X13DA                   ; 6591  F3DA       X := FF2A: the text pointer
+	CAL   LD_X_FF2A               ; 6591  F3DA       X := FF2A: the text pointer
 	RC                            ; 6593  D1
 	RTN                           ; 6594  37
 L6595:
-	CAL   X0D93                   ; 6595  ED93       ERROR 9
+	CAL   ERR_9                   ; 6595  ED93       ERROR 9
 L6597:
 	RTN                           ; 6597  37
 
@@ -8510,26 +8612,26 @@ L6597:
 ; Modified registers: all registers; C after an error or a stop
 ;------------------------------------------------------------------------------
 KEY_DOWN_RUN:
-	CAL   X083A                   ; 6598  E83A       FF14 b4 := 0
+	CAL   DP_FF14                 ; 6598  E83A       FF14 b4 := 0
 	ANID  $EF                     ; 659A  D4EF
-	CAL   X08A1                   ; 659C  E8A1       RUN mode?
+	CAL   TST_RUN                 ; 659C  E8A1       RUN mode?
 	JPZ   PRO_UPDOWN              ; 659E  7E7755     no: PRO-mode down-arrow (7755)
 	LP    $35                     ; 65A1  B5         a program active ((35) b4)?
 	TSIM  $10                     ; 65A2  6210
 	JPZ   RUN_LASTANS             ; 65A4  7E76F5
-	CAL   X0922                   ; 65A7  E922       0D at the end of the input buffer
+	CAL   BUF_TERM                ; 65A7  E922       0D at the end of the input buffer
 	LP    $36                     ; 65A9  B6         (36) b1 := 0 (program), b0 := 1 (step)
 	ANIM  $FD                     ; 65AA  60FD
 	ORIM  $01                     ; 65AC  6101
-	CAL   X157B                   ; 65AE  F57B       X, (38-39) := FF65: where it stopped
+	CAL   LD_X_FF65               ; 65AE  F57B       X, (38-39) := FF65: where it stopped
 	LP    $35                     ; 65B0  B5         INPUT or PRINT pending ((35) b1-b3)?
 	TSIM  $0E                     ; 65B1  620E
-	CAL   X082E                   ; 65B3  E82E
+	CAL   DP_KEYFLAGS             ; 65B3  E82E
 	JRZP  L65F7                   ; 65B5  3841       no: step on at 65F7
 	TSID  $02                     ; 65B7  D602       key repeating (FF54 b1)?
 	JRNZP L6619                   ; 65B9  285F       yes: drop it
 	ORID  $02                     ; 65BB  D502       FF54 b1 := 1, first repeat delay
-	CAL   X1710                   ; 65BD  F710
+	CAL   KEY_REPEAT_INIT         ; 65BD  F710
 	LP    $35                     ; 65BF  B5         halted by BREAK or a step ((35) b0)?
 	TSIM  $01                     ; 65C0  6201
 	JRZP  L65C9                   ; 65C2  3806
@@ -8553,7 +8655,7 @@ L65C9:
 ; Modified registers: all registers; C after an error or a stop
 ;------------------------------------------------------------------------------
 INPUT_DONE:
-	CAL   X084E                   ; 65CD  E84E       an entry typed (FF55 b5)?
+	CAL   TST_FF55_B5             ; 65CD  E84E       an entry typed (FF55 b5)?
 	JRNZP L65DD                   ; 65CF  280D
 	LP    $35                     ; 65D1  B5         no: skip the rest of the line
 	CALL  KW_REM                  ; 65D2  787465
@@ -8564,13 +8666,13 @@ L65D8:
 L65DD:
 	CALL  INPUT_ASSIGN            ; 65DD  78651C     typed entry -> the INPUT variable
 	JPC   SHOW_ERR                ; 65E0  7F5B14     error: "ERROR n" (5B14)
-	CAL   X0848                   ; 65E3  E848
+	CAL   CLR_FF55                ; 65E3  E848
 	IXL                           ; 65E5  24         another variable after ','?
 	CPIA  $2C                     ; 65E6  672C
 	DX                            ; 65E8  05
 	JPNZ  L6820                   ; 65E9  7C6820     no: continue the program
 	IX                            ; 65EC  04         X -> the ',', before the next item
-	CAL   X04B4                   ; 65ED  E4B4
+	CAL   LCD_OFF                 ; 65ED  E4B4
 	LP    $36                     ; 65EF  B6
 	ANIM  $FD                     ; 65F0  60FD
 	CALL  KW_INPUT                ; 65F2  7874AB     the next INPUT item
@@ -8579,26 +8681,26 @@ L65DD:
 ; Nothing pending: run one line from FF65. Key held (FF54 b1): the next
 ; repeat at once; first press: the normal repeat delay.
 L65F7:
-	CAL   X0848                   ; 65F7  E848       FF55 b0-b5 := 0
+	CAL   CLR_FF55                ; 65F7  E848       FF55 b0-b5 := 0
 	ANIM  $FE                     ; 65F9  60FE       (35) b0 := 0
-	CAL   X082E                   ; 65FB  E82E       key repeating (FF54 b1)?
+	CAL   DP_KEYFLAGS             ; 65FB  E82E       key repeating (FF54 b1)?
 	TSID  $02                     ; 65FD  D602
 	JRZP  L660D                   ; 65FF  380D
-	CAL   X04B4                   ; 6601  E4B4       LCD off while running
+	CAL   LCD_OFF                 ; 6601  E4B4       LCD off while running
 	CALL  EXEC_STMT               ; 6603  786658     run to the end of the line
 	JRCP  L661B                   ; 6606  3A14       stopped (C): FF54 b1 := 0
 	LIA   $FF                     ; 6608  02FF       repeat on the next pass
-	JP    X1712                   ; 660A  791712
+	JP    KEY_REPEAT_SET          ; 660A  791712
 L660D:
 	ORID  $02                     ; 660D  D502       FF54 b1 := 1
-	CAL   X04B4                   ; 660F  E4B4
+	CAL   LCD_OFF                 ; 660F  E4B4
 	CALL  EXEC_STMT               ; 6611  786658
 	JRCP  L661F                   ; 6614  3A0A
-	JP    X1710                   ; 6616  791710     first repeat after 51 passes
+	JP    KEY_REPEAT_INIT         ; 6616  791710     first repeat after 51 passes
 L6619:
 	ANIM  $FE                     ; 6619  60FE       (35) b0 := 0
 L661B:
-	CAL   X082E                   ; 661B  E82E       FF54 b1 := 0: no repeat
+	CAL   DP_KEYFLAGS             ; 661B  E82E       FF54 b1 := 0: no repeat
 	ANID  $FD                     ; 661D  D4FD
 L661F:
 	RTN                           ; 661F  37
@@ -8607,7 +8709,7 @@ L661F:
 L6620:
 	LP    $35                     ; 6620  B5         (35) b4 := 0
 	ANIM  $EF                     ; 6621  60EF
-	CALL  CALL0A_04               ; 6623  784172     B0A:SIO_CLOSE (V0A_04)
+	CALL  FAR_SIO_CLOSE           ; 6623  784172     B0A:SIO_CLOSE (V0A_04)
 	JP    L68DD                   ; 6626  7968DD     prompt, C
 
 ; NEXT, IF, GOSUB and RETURN are dispatched here directly; as a direct
@@ -8640,7 +8742,7 @@ L6649:
 ;------------------------------------------------------------------------------
 ; $6651 - Executes the line in the input buffer
 ; Reached from the ENTER key handler (6CC6) with X = FEAF, after
-; ROM:0F03 set (36) b1. Puts IA and 3E00 at rest (ROM:1321, the tail
+; ROM:STATE_RESET set (36) b1. Puts IA and 3E00 at rest (ROM:1321, the tail
 ; of PORTS_RESET). A direct command ((36) b1) is dispatched from its
 ; first byte, otherwise EXEC_STMT.
 ;------------------------------------------------------------------------------
@@ -8689,7 +8791,7 @@ EXEC_BUF:
 ;   Error conditions: shown here, C
 ;------------------------------------------------------------------------------
 EXEC_STMT:
-	CAL   X1598                   ; 6658  F598       A := first non-space after X
+	CAL   SKIP_SPACES             ; 6658  F598       A := first non-space after X
 	CPIA  $22                     ; 665A  6722       a label "..."?
 	JRNZP L6672                   ; 665C  2815       no: dispatch it
 L665E:
@@ -8727,13 +8829,13 @@ L6672:
 	JPZ   L682D                   ; 6692  7E682D
 	CPIA  $FB                     ; 6695  67FB       FB and up (pi, root ...): the same
 	JPNC  L682D                   ; 6697  7D682D
-	CAL   X0D4A                   ; 669A  ED4A       text pointer -> (38-39)
+	CAL   EX_X_R38                ; 669A  ED4A       text pointer -> (38-39)
 	CALL  TOKNAME                 ; 669C  785A0B     X -> the keyword entry (index 4390)
 	JRNCP L66C0                   ; 669F  2A20
 
 ; No keyword entry: skipped like DATA.
 L66A1:
-	CAL   X0D4A                   ; 66A1  ED4A
+	CAL   EX_X_R38                ; 66A1  ED4A
 	LIDP  $FF55                   ; 66A3  10FF55     FF55 b0 := 0
 	ANID  $FE                     ; 66A6  D4FE
 	CALL  KW_AREAD_DATA           ; 66A8  7872F3     skip to the statement end
@@ -8747,7 +8849,7 @@ L66B3:
 	IXL                           ; 66B3  24
 	CPIA  $A8                     ; 66B4  67A8       EF 80-A7 (EOF ... XOR): calculation
 	JPC   L68A8                   ; 66B6  7F68A8
-	CAL   X0D4A                   ; 66B9  ED4A
+	CAL   EX_X_R38                ; 66B9  ED4A
 	CALL  TOKNAME_EF              ; 66BB  7859FA     X -> the keyword entry (index 4794)
 	JRCM  L66A1                   ; 66BE  3B1E       none: skipped like DATA
 
@@ -8757,7 +8859,7 @@ L66C0:
 	LP    $04                     ; 66C2  84
 	ADB                           ; 66C3  14
 	IX                            ; 66C4  04
-	CAL   X1277                   ; 66C5  F277       FF60 := JP, Y = FF60
+	CAL   MK_CALL_JP              ; 66C5  F277       FF60 := JP, Y = FF60
 	IXL                           ; 66C7  24         FF61-FF62 := handler address
 	IYS                           ; 66C8  26
 	IXL                           ; 66C9  24
@@ -8765,7 +8867,7 @@ L66C0:
 	IX                            ; 66CB  04         DP -> the next entry's length byte
 	LP    $36                     ; 66CC  B6         direct command ((36) b1)?
 	TSIM  $02                     ; 66CD  6202
-	CAL   X0D4A                   ; 66CF  ED4A       X: the text again
+	CAL   EX_X_R38                ; 66CF  ED4A       X: the text again
 	JRNZP L67BE                   ; 66D1  28EC
 	TSID  $20                     ; 66D3  D620       allowed in a program (b5)?
 	JRZP  L67B4                   ; 66D5  38DE       no: ERROR 1 IN line
@@ -8802,7 +8904,7 @@ L66DC:
 ; Modified registers: as EXEC_STMT
 ;------------------------------------------------------------------------------
 STMT_NEXT:
-	CAL   X1593                   ; 66ED  F593
+	CAL   ST_X_R38                ; 66ED  F593
 	LIDP  $FF58                   ; 66EF  10FF58     FF58 := X: statement end (line number)
 	LP    $38                     ; 66F2  B8
 	EXBD                          ; 66F3  1B
@@ -8822,7 +8924,7 @@ L6702:
 	MVB                           ; 6705  0A
 	LP    $3E                     ; 6706  BE         (3E) := 0 (meaning not traced)
 	ANIM  $00                     ; 6707  6000
-	CAL   X1580                   ; 6709  F580
+	CAL   LD_X_R38                ; 6709  F580
 
 ; Before the next statement: BREAK, then single step or TRON.
 L670B:
@@ -8856,7 +8958,7 @@ L6717:
 L6732:
 	ANIM  $DF                     ; 6732  60DF       (35) b5 := 0
 L6734:
-	CAL   X13E0                   ; 6734  F3E0       key code 07 (BRK) marked held
+	CAL   KEY_SET07               ; 6734  F3E0       key code 07 (BRK) marked held
 	LIDP  $FF65                   ; 6736  10FF65     FF65 := X: resume point (CONT)
 	LP    $04                     ; 6739  84
 	EXBD                          ; 673A  1B
@@ -8879,7 +8981,7 @@ L6741:
 	LIA   $0D                     ; 6755  020D
 	IYS                           ; 6757  26
 	CALL  SHOW_BUF_NOCUR          ; 6758  785B62     show the buffer
-	CAL   X04B8                   ; 675B  E4B8
+	CAL   LCD_ON                  ; 675B  E4B8
 	RC                            ; 675D  D1         NC: halted at the line end
 	RTN                           ; 675E  37
 
@@ -8917,7 +9019,7 @@ L677F:
 	LP    $35                     ; 6781  B5
 	TSIM  $20                     ; 6782  6220       BREAK?
 	JPZ   EXEC_STMT               ; 6784  7E6658     no: run the new program
-	CAL   X0989                   ; 6787  E989       reset display and buffer
+	CAL   RUN_INIT2               ; 6787  E989       reset display and buffer
 	JP    L68DD                   ; 6789  7968DD     prompt, C
 
 ; BREAK: skip the rest of the statement. INPUT or PRINT wait: keep the
@@ -8946,10 +9048,10 @@ L67A8:
 	LIDP  WAIT_FLAG               ; 67A8  10FF13     CHAIN loaded a program (FF13 b0)?
 	TSID  $01                     ; 67AB  D601
 	JRZP  EXEC_ERR_LN             ; 67AD  3808       no: "ERROR n IN line"
-	CAL   X0989                   ; 67AF  E989       yes: reset display and buffer
+	CAL   RUN_INIT2               ; 67AF  E989       yes: reset display and buffer
 	JP    EXEC_ERR                ; 67B1  79694A
 L67B4:
-	CAL   X0D77                   ; 67B4  ED77       ERROR 1
+	CAL   ERR_1                   ; 67B4  ED77       ERROR 1
 
 
 
@@ -9006,17 +9108,17 @@ L67F0:
 	LIA   $20                     ; 67F9  0220
 	LII   $16                     ; 67FB  0016
 	FILM                          ; 67FD  1E
-	CAL   X082E                   ; 67FE  E82E       FF54 b1-b4 := 0
+	CAL   DP_KEYFLAGS             ; 67FE  E82E       FF54 b1-b4 := 0
 	ANID  $E1                     ; 6800  D4E1
-	CALL  CALL09_27               ; 6802  7840E9     show "?" (B09:LCD_TEXT10)
-	CAL   X0844                   ; 6805  E844
+	CALL  FAR_LCD_TEXT10          ; 6802  7840E9     show "?" (B09:LCD_TEXT10)
+	CAL   DP_FF55                 ; 6805  E844
 	ANID  $C0                     ; 6807  D4C0
 	LIDL  $34                     ; 6809  1134       FF34 := B0: the entry from FEB0
 	LIA   $B0                     ; 680B  02B0
 	STD                           ; 680D  52
 	JRP   L68E4                   ; 680E  2CD5       LCD on, C: wait for the entry
 L6810:
-	CAL   X1B58                   ; 6810  FB58       X := (3A-3B), flags reset
+	CAL   RESET_STATE_X           ; 6810  FB58       X := (3A-3B), flags reset
 	JP    EXEC_STMT               ; 6812  796658
 L6815:
 	LIDP  $FF55                   ; 6815  10FF55     a program line shown (FF55 b2)?
@@ -9024,7 +9126,7 @@ L6815:
 	JRZP  L68DD                   ; 681A  38C2
 	JRP   L68E4                   ; 681C  2CC7       yes: keep the display
 L681E:
-	CAL   X157B                   ; 681E  F57B       X := FF65: resume point
+	CAL   LD_X_FF65               ; 681E  F57B       X := FF65: resume point
 
 ; Continue the program from X: no INPUT pending, not direct.
 L6820:
@@ -9032,8 +9134,8 @@ L6820:
 	ANIM  $F1                     ; 6821  60F1
 	LP    $36                     ; 6823  B6
 	ANIM  $FD                     ; 6824  60FD
-	CAL   X0848                   ; 6826  E848
-	CAL   X04B4                   ; 6828  E4B4       LCD off while running
+	CAL   CLR_FF55                ; 6826  E848
+	CAL   LCD_OFF                 ; 6828  E4B4       LCD off while running
 	JP    STMT_NEXT               ; 682A  7966ED
 
 ; Not a statement: a letter starts an assignment, anything else a
@@ -9051,9 +9153,9 @@ L682D:
 	LIDP  LCD_STAT_7C             ; 683B  10307C     PRINT mark on (307C b6)?
 	TSID  $40                     ; 683E  D640
 	JRZP  L6873                   ; 6840  3832       no: assignment
-	CALL  CALL09_21               ; 6842  784165     B09:PRT_INIT (V09_21)
-	CALL  CALL09_22               ; 6845  784169     B09:SIO_PROBE (V09_22)
-	CAL   X1738                   ; 6848  F738       CE-126P ready?
+	CALL  FAR_PRT_INIT            ; 6842  784165     B09:PRT_INIT (V09_21)
+	CALL  FAR_SIO_PROBE           ; 6845  784169     B09:SIO_PROBE (V09_22)
+	CAL   TST_126P_RDY            ; 6848  F738       CE-126P ready?
 	JRNZP L6853                   ; 684A  2808
 	LIDP  $FF57                   ; 684C  10FF57     serial device error (FF57 b5)?
 	TSID  $20                     ; 684F  D620
@@ -9063,9 +9165,9 @@ L6853:
 	LIDP  $FF57                   ; 6854  10FF57     printer or serial device (FF57 b2 b3)?
 	TSID  $0C                     ; 6857  D60C
 	JRZP  L6869                   ; 6859  380F
-	CALL  CALL09_1F               ; 685B  78415D     print the line (B09:PRT_OR_SIO)
+	CALL  FAR_PRT_OR_SIO          ; 685B  78415D     print the line (B09:PRT_OR_SIO)
 	JRCP  EXEC_ERR                ; 685E  3AEB
-	CAL   X03A2                   ; 6860  E3A2       X := FEAF: the line again
+	CAL   LD_X_FEAF               ; 6860  E3A2       X := FEAF: the line again
 	LP    $35                     ; 6862  B5         BREAK?
 	TSIM  $20                     ; 6863  6220
 	JRZP  L6873                   ; 6865  380D       no: assignment
@@ -9079,18 +9181,18 @@ L6869:
 
 ; Assignment var=expr (implicit LET); without '=' a calculation.
 L6873:
-	CAL   X13D5                   ; 6873  F3D5
+	CAL   ST_X_FF2A               ; 6873  F3D5
 	LP    $33                     ; 6875  B3         (33): create, no fetch
 	ANIM  $9F                     ; 6876  609F
 	ORIM  $02                     ; 6878  6102
-	CAL   X19DE                   ; 687A  F9DE       Y -> the variable's data - 1
+	CAL   VAR_ADDR_Y              ; 687A  F9DE       Y -> the variable's data - 1
 	JRCP  L689C                   ; 687C  3A1F
 	PUSH                          ; 687E  34
 	IXL                           ; 687F  24
 	CPIA  $3D                     ; 6880  673D       '='?
 	POP                           ; 6882  5B
 	JRZP  L6889                   ; 6883  3805
-	CAL   X13DA                   ; 6885  F3DA       no: X back, a calculation
+	CAL   LD_X_FF2A               ; 6885  F3DA       no: X back, a calculation
 	JRP   L68FB                   ; 6887  2C73
 L6889:
 	CALL  LET_ASSIGN              ; 6889  7864A1     evaluate and store
@@ -9112,7 +9214,7 @@ L689C:
 ; An expression as a statement in a program: ERROR 9.
 L68A3:
 	IX                            ; 68A3  04         error position after it
-	CAL   X0D93                   ; 68A4  ED93       ERROR 9
+	CAL   ERR_9                   ; 68A4  ED93       ERROR 9
 	JRM   EXEC_ERR_LN             ; 68A6  2DF1
 L68A8:
 	DX                            ; 68A8  05         X -> before the EF
@@ -9126,9 +9228,9 @@ L68AA:
 	LIDP  LCD_STAT_7C             ; 68AF  10307C     PRINT mark on?
 	TSID  $40                     ; 68B2  D640
 	JRZP  L68F9                   ; 68B4  3844       no: calculate
-	CALL  CALL09_21               ; 68B6  784165
-	CALL  CALL09_22               ; 68B9  784169
-	CAL   X1738                   ; 68BC  F738
+	CALL  FAR_PRT_INIT            ; 68B6  784165
+	CALL  FAR_SIO_PROBE           ; 68B9  784169
+	CAL   TST_126P_RDY            ; 68BC  F738
 	JRNZP L68C7                   ; 68BE  2808
 	LIDP  $FF57                   ; 68C0  10FF57
 	TSID  $20                     ; 68C3  D620
@@ -9138,7 +9240,7 @@ L68C7:
 	LIDP  $FF57                   ; 68C8  10FF57
 	TSID  $0C                     ; 68CB  D60C
 	JRZP  L68EF                   ; 68CD  3821
-	CALL  CALL09_1F               ; 68CF  78415D
+	CALL  FAR_PRT_OR_SIO          ; 68CF  78415D
 	JRCP  EXEC_ERR                ; 68D2  3A77
 	LP    $35                     ; 68D4  B5
 	TSIM  $20                     ; 68D5  6220
@@ -9147,20 +9249,20 @@ L68C7:
 ; Stop: clear BREAK, show the prompt, LCD on, C.
 L68D9:
 	ANIM  $DF                     ; 68D9  60DF
-	CAL   X13E0                   ; 68DB  F3E0       key code 07 (BRK) marked held
+	CAL   KEY_SET07               ; 68DB  F3E0       key code 07 (BRK) marked held
 L68DD:
 	LIDP  LCD_STAT_3D             ; 68DD  10303D     BUSY mark off (303D b0)
 	ANID  $FE                     ; 68E0  D4FE
-	CAL   X0E22                   ; 68E2  EE22       prompt '>'
+	CAL   SHOW_PROMPT             ; 68E2  EE22       prompt '>'
 L68E4:
-	CAL   X04B8                   ; 68E4  E4B8
-	CAL   X11E0                   ; 68E6  F1E0       FF00-FF1F -> the system copy
+	CAL   LCD_ON                  ; 68E4  E4B8
+	CAL   SYSRAM_SAVE             ; 68E6  F1E0       FF00-FF1F -> the system copy
 	SC                            ; 68E8  D0
 	RTN                           ; 68E9  37
 
 ; Serial device error: ERROR 8 (from SIO_PROBE) at the line start.
 L68EA:
-	CAL   X03A2                   ; 68EA  E3A2       X := FEB0: error position
+	CAL   LD_X_FEAF               ; 68EA  E3A2       X := FEB0: error position
 	IX                            ; 68EC  04
 	JRP   EXEC_ERR                ; 68ED  2C5C
 L68EF:
@@ -9170,42 +9272,42 @@ L68EF:
 	LIDP  LCD_STAT_7C             ; 68F4  10307C
 	ANID  $BF                     ; 68F7  D4BF
 L68F9:
-	CAL   X03A2                   ; 68F9  E3A2       X := FEAF: the line start
+	CAL   LD_X_FEAF               ; 68F9  E3A2       X := FEAF: the line start
 
 ; Calculate the expression at X+1 (direct only); show it at the CR.
 L68FB:
 	LP    $36                     ; 68FB  B6         direct command?
 	TSIM  $02                     ; 68FC  6202
 	JRZM  L68A3                   ; 68FE  395C       no: ERROR 9
-	CAL   X0B31                   ; 6900  EB31       value -> floatX
+	CAL   EVAL_EXPR2              ; 6900  EB31       value -> floatX
 	JRCP  EXEC_ERR                ; 6902  3A47
-	CAL   X1AF7                   ; 6904  FAF7       into ANSWER and LAST_CALC
+	CAL   STORE_ANSWER            ; 6904  FAF7       into ANSWER and LAST_CALC
 L6906:
 	IXL                           ; 6906  24         CR after it?
 	CPIA  $0D                     ; 6907  670D
 	JRNZP L691E                   ; 6909  2814
 	LIDP  $FF55                   ; 690B  10FF55     FF55 b0 := 1: show it
 	ORID  $01                     ; 690E  D501
-	CALL  CALL09_1A               ; 6910  784149     print, show (B09:RESULT_OUT)
+	CALL  FAR_RESULT_OUT          ; 6910  784149     print, show (B09:RESULT_OUT)
 	JRCP  EXEC_ERR                ; 6913  3A36
-	CAL   X08C3                   ; 6915  E8C3       BREAK?
+	CAL   TST_BRK                 ; 6915  E8C3       BREAK?
 	JRNZM L68D9                   ; 6917  293F       yes: stop
-	CAL   X1593                   ; 6919  F593
-	CAL   X04B8                   ; 691B  E4B8       LCD on; NC: the result stays shown
+	CAL   ST_X_R38                ; 6919  F593
+	CAL   LCD_ON                  ; 691B  E4B8       LCD on; NC: the result stays shown
 	RTN                           ; 691D  37
 
 ; ',': several values; all but the last only printed (PRINT mark on).
 L691E:
 	CPIA  $2C                     ; 691E  672C       ','?
 	JRNZP L6948                   ; 6920  2827       no: ERROR 1
-	CAL   X08B7                   ; 6922  E8B7       PRINT mark on?
+	CAL   TST_PRINT               ; 6922  E8B7       PRINT mark on?
 	JRZP  L6936                   ; 6924  3811       no: next item
 	LIDP  $FF57                   ; 6926  10FF57     printer or serial device?
 	TSID  $0C                     ; 6929  D60C
 	JRZP  L695B                   ; 692B  382F       no: PRINT mark off (695B)
-	CALL  CALL09_1A               ; 692D  784149     print the value
+	CALL  FAR_RESULT_OUT          ; 692D  784149     print the value
 	JRCP  EXEC_ERR                ; 6930  3A19
-	CAL   X08C3                   ; 6932  E8C3       BREAK?
+	CAL   TST_BRK                 ; 6932  E8C3       BREAK?
 	JRNZM L68D9                   ; 6934  295C       yes: stop
 L6936:
 	IXL                           ; 6936  24         peek the next item
@@ -9219,7 +9321,7 @@ L6936:
 	CPIA  $B0                     ; 6944  67B0       B0-FA, a statement: ERROR 1
 	JRCP  L6961                   ; 6946  3A1A       below B0: letter or calculation (6961)
 L6948:
-	CAL   X0D77                   ; 6948  ED77       ERROR 1
+	CAL   ERR_1                   ; 6948  ED77       ERROR 1
 
 
 
@@ -9247,7 +9349,7 @@ L694F:
 
 ; PRINT mark on, but no printer or serial device (FF57 b2, b3): the mark goes off.
 L695B:
-	CAL   X08B3                   ; 695B  E8B3       DP := 307C
+	CAL   DP_STAT7C               ; 695B  E8B3       DP := 307C
 	ANID  $BF                     ; 695D  D4BF       307C b6 := 0: PRINT mark off
 	JRM   L6936                   ; 695F  2D2A       on with the item after the ','
 L6961:
@@ -9285,18 +9387,18 @@ L696B:
 ;   Error conditions: C and ERROR 1 (not PRO, not TEXT, password, argument)
 ;------------------------------------------------------------------------------
 CMD_BASIC:
-	CAL   X08A7                   ; 6975  E8A7       PRO mode?
-	JPZ   X0D77                   ; 6977  7E0D77     no: ERROR 1
-	CAL   X085E                   ; 697A  E85E       TEXT mode (FF16 b6)?
-	JPZ   X0D77                   ; 697C  7E0D77     no: ERROR 1
-	CAL   X083E                   ; 697F  E83E       password set: ERROR 1
-	JPNZ  X0D77                   ; 6981  7C0D77
+	CAL   TST_PRO                 ; 6975  E8A7       PRO mode?
+	JPZ   ERR_1                   ; 6977  7E0D77     no: ERROR 1
+	CAL   TST_TEXT                ; 697A  E85E       TEXT mode (FF16 b6)?
+	JPZ   ERR_1                   ; 697C  7E0D77     no: ERROR 1
+	CAL   TST_PASS                ; 697F  E83E       password set: ERROR 1
+	JPNZ  ERR_1                   ; 6981  7C0D77
 	IXL                           ; 6984  24         nothing may follow
 	CPIA  $0D                     ; 6985  670D
-	JPNZ  X0D77                   ; 6987  7C0D77
+	JPNZ  ERR_1                   ; 6987  7C0D77
 	DX                            ; 698A  05         X back
-	CAL   X0AD3                   ; 698B  EAD3       FF49-FF4A := X
-	CALL  CALL0A_1A               ; 698D  7841C2     B0A:TAPE_FOUND (V0A_1A): LCD, '*'
+	CAL   SAVE_X                  ; 698B  EAD3       FF49-FF4A := X
+	CALL  FAR_TAPE_FOUND          ; 698D  7841C2     B0A:TAPE_FOUND (V0A_1A): LCD, '*'
 	LIDP  $7A58                   ; 6990  107A58     glyph 14 08 3E 08 14 ('*') -> 10-14
 	LP    $10                     ; 6993  90
 	LII   $04                     ; 6994  0004
@@ -9321,10 +9423,10 @@ CMD_BASIC:
 ; Modified registers: NC; program area, FF03, FF05, FF98, FF12 b7, FF16 b6; all
 ;------------------------------------------------------------------------------
 RETOKEN_ALL:
-	CAL   X0874                   ; 699C  E874       DP := FF57
+	CAL   DP_FF57                 ; 699C  E874       DP := FF57
 	ORID  $40                     ; 699E  D540       FF57 b6 := 1: conversion mode
-	CAL   X15AB                   ; 69A0  F5AB       X := BAS_START (its FF mark)
-	CAL   X1589                   ; 69A2  F589       Y := X: written in place
+	CAL   LDX_BASSTART            ; 69A0  F5AB       X := BAS_START (its FF mark)
+	CAL   CP_X_TO_Y               ; 69A2  F589       Y := X: written in place
 L69A4:
 	IXL                           ; 69A4  24         number high byte copied down
 	IYS                           ; 69A5  26
@@ -9355,13 +9457,13 @@ L69A4:
 	EXAM                          ; 69C7  DB         L := 0, A := old - new
 	LP    $08                     ; 69C8  88
 	EXAM                          ; 69C9  DB         K := old - new
-	CAL   X15B7                   ; 69CA  F5B7       BA := BAS_END
+	CAL   LDBA_BASEND             ; 69CA  F5B7       BA := BAS_END
 	LP    $02                     ; 69CC  82         BA := saved bytes, KL := BAS_END
 	LIQ   $08                     ; 69CD  1308
 	EXB                           ; 69CF  0B
 	LP    $08                     ; 69D0  88
 	SBB                           ; 69D1  15         KL := BAS_END - saved bytes
-	CAL   X082A                   ; 69D2  E82A
+	CAL   DP_BAS_END              ; 69D2  E82A
 	LP    $08                     ; 69D4  88
 	EXBD                          ; 69D5  1B         BAS_END := KL
 	LP    $06                     ; 69D6  86         Y := end of the line
@@ -9369,22 +9471,22 @@ L69A4:
 	MVB                           ; 69D9  0A
 	JRM   L69A4                   ; 69DA  2D37       next line
 L69DC:
-	CAL   X137E                   ; 69DC  F37E       (0C-0D) := Y
+	CAL   Y_TO_R0C                ; 69DC  F37E       (0C-0D) := Y
 	CAL   X125C                   ; 69DE  F25C       ROM:NEXT_BLOCK at 125C: more blocks?
 	LP    $06                     ; 69E0  86         Y back
 	LIQ   $0C                     ; 69E1  130C
 	MVB                           ; 69E3  0A
 	JRCM  L69A4                   ; 69E4  3B41       C: another block
-	CAL   X1207                   ; 69E6  F207       (FF03) <-> Y
-	CAL   X0854                   ; 69E8  E854       DP := FF16
+	CAL   EX_Y_BASEND             ; 69E6  F207       (FF03) <-> Y
+	CAL   DP_FF16                 ; 69E8  E854       DP := FF16
 	ANID  $BF                     ; 69EA  D4BF       FF16 b6 := 0: BASIC mode
 L69EC:
-	CAL   X0844                   ; 69EC  E844       DP := FF55
+	CAL   DP_FF55                 ; 69EC  E844       DP := FF55
 	ANID  $E0                     ; 69EE  D4E0       FF55 b0-b4 := 0
-	CAL   X0874                   ; 69F0  E874       DP := FF57
+	CAL   DP_FF57                 ; 69F0  E874       DP := FF57
 	ANID  $BF                     ; 69F2  D4BF       FF57 b6 := 0
-	CAL   X098D                   ; 69F4  E98D       interpreter flags, DATA pointer
-	CAL   X0AE0                   ; 69F6  EAE0       X := FF49-FF4A
+	CAL   CLR_FLAGS               ; 69F4  E98D       interpreter flags, DATA pointer
+	CAL   REST_X                  ; 69F6  EAE0       X := FF49-FF4A
 	RC                            ; 69F8  D1         NC: done
 	RTN                           ; 69F9  37
 
@@ -9409,18 +9511,18 @@ L69EC:
 ;                     ERROR 6 (no room)
 ;------------------------------------------------------------------------------
 CMD_TEXT:
-	CAL   X08A7                   ; 69FA  E8A7       PRO mode?
-	JPZ   X0D77                   ; 69FC  7E0D77
-	CAL   X085E                   ; 69FF  E85E       TEXT mode already: ERROR 1
-	JPNZ  X0D77                   ; 6A01  7C0D77
-	CAL   X083E                   ; 6A04  E83E       password set: ERROR 1
-	JPNZ  X0D77                   ; 6A06  7C0D77
+	CAL   TST_PRO                 ; 69FA  E8A7       PRO mode?
+	JPZ   ERR_1                   ; 69FC  7E0D77
+	CAL   TST_TEXT                ; 69FF  E85E       TEXT mode already: ERROR 1
+	JPNZ  ERR_1                   ; 6A01  7C0D77
+	CAL   TST_PASS                ; 6A04  E83E       password set: ERROR 1
+	JPNZ  ERR_1                   ; 6A06  7C0D77
 	IXL                           ; 6A09  24         nothing may follow
 	CPIA  $0D                     ; 6A0A  670D
-	JPNZ  X0D77                   ; 6A0C  7C0D77
+	JPNZ  ERR_1                   ; 6A0C  7C0D77
 	DX                            ; 6A0F  05         X back
-	CAL   X0AD3                   ; 6A10  EAD3       FF49-FF4A := X
-	CALL  CALL0A_1A               ; 6A12  7841C2     B0A:TAPE_FOUND (V0A_1A): LCD, '*'
+	CAL   SAVE_X                  ; 6A10  EAD3       FF49-FF4A := X
+	CALL  FAR_TAPE_FOUND          ; 6A12  7841C2     B0A:TAPE_FOUND (V0A_1A): LCD, '*'
 	LIDP  $7A58                   ; 6A15  107A58     glyph 14 08 3E 08 14 ('*') -> 10-14
 	LP    $10                     ; 6A18  90
 	LII   $04                     ; 6A19  0004
@@ -9428,7 +9530,7 @@ CMD_TEXT:
 	LIDP  $3045                   ; 6A1C  103045     into 3045-3049
 	LP    $10                     ; 6A1F  90
 	EXWD                          ; 6A20  19
-	CAL   X15AB                   ; 6A21  F5AB       X := BAS_START (its FF mark)
+	CAL   LDX_BASSTART            ; 6A21  F5AB       X := BAS_START (its FF mark)
 L6A23:
 	IXL                           ; 6A23  24         number high byte
 	CPIA  $FF                     ; 6A24  67FF       FF: end of the block (6ABB)
@@ -9437,13 +9539,13 @@ L6A23:
 	IXL                           ; 6A29  24         A := old length
 	LP    $08                     ; 6A2A  88
 	EXAM                          ; 6A2B  DB         K := old length
-	CAL   X1593                   ; 6A2C  F593       (38-39) := X: length byte
+	CAL   ST_X_R38                ; 6A2C  F593       (38-39) := X: length byte
 	LP    $0E                     ; 6A2E  8E         (0E-0F) := X
 	LIQ   $04                     ; 6A2F  1304
 	MVB                           ; 6A31  0A
 	LIA   $80                     ; 6A32  0280       Y := FD7F: text built at FD80
 	LIB   $FD                     ; 6A34  03FD
-	CAL   X03AE                   ; 6A36  E3AE
+	CAL   LD_Y_BA1                ; 6A36  E3AE
 L6A38:
 	IXL                           ; 6A38  24         next byte
 	CPIA  $7B                     ; 6A39  677B       below 7B: a character
@@ -9493,14 +9595,14 @@ L6A5E:
 	LP    $08                     ; 6A72  88         KL := X
 	LIQ   $04                     ; 6A73  1304
 	MVB                           ; 6A75  0A
-	CAL   X082A                   ; 6A76  E82A       X := BAS_END
+	CAL   DP_BAS_END              ; 6A76  E82A       X := BAS_END
 	LP    $04                     ; 6A78  84
 	MVBD                          ; 6A79  1A
-	CAL   X1589                   ; 6A7A  F589       Y := X
+	CAL   CP_X_TO_Y               ; 6A7A  F589       Y := X
 	LP    $06                     ; 6A7C  86         Y := new end (B = 00) ***
 	LIB   $00                     ; 6A7D  0300
 	ADB                           ; 6A7F  14
-	CAL   X137E                   ; 6A80  F37E       (0C-0D) := new end
+	CAL   Y_TO_R0C                ; 6A80  F37E       (0C-0D) := new end
 	LIDP  VAR_PTR                 ; 6A82  10FF07     BA := VAR_PTR
 	LP    $02                     ; 6A85  82
 	MVBD                          ; 6A86  1A
@@ -9510,8 +9612,8 @@ L6A5E:
 	CALL  MAKE_ROOM               ; 6A8B  786DFE     room after dropping the variables?
 	JRCP  L6ADE                   ; 6A8E  3A4F       no room below FB10: tokenize back, ERROR 6
 L6A90:
-	CAL   X137E                   ; 6A90  F37E       (0C-0D) := new end
-	CAL   X082A                   ; 6A92  E82A       BAS_END := new end
+	CAL   Y_TO_R0C                ; 6A90  F37E       (0C-0D) := new end
+	CAL   DP_BAS_END              ; 6A92  E82A       BAS_END := new end
 	LP    $0C                     ; 6A94  8C
 	EXBD                          ; 6A95  1B
 	IX                            ; 6A96  04         X, Y one past the old and new end
@@ -9530,7 +9632,7 @@ L6A9E:
 	JRNCM L6A9E                   ; 6AA4  2B07
 	LIA   $80                     ; 6AA6  0280       X := FD7F
 	LIB   $FD                     ; 6AA8  03FD
-	CAL   X03A6                   ; 6AAA  E3A6
+	CAL   LD_X_BA1                ; 6AAA  E3A6
 	LP    $06                     ; 6AAC  86         Y := (0E-0F): length byte
 	LIQ   $0E                     ; 6AAD  130E
 	MVB                           ; 6AAF  0A
@@ -9539,17 +9641,17 @@ L6A9E:
 	DY                            ; 6AB2  07         new length byte
 	IYS                           ; 6AB3  26
 	EXAB                          ; 6AB4  DA         B := length
-	CAL   X0E0F                   ; 6AB5  EE0F       text from FD80 into the line
-	CAL   X1580                   ; 6AB7  F580       X := end of the new line
+	CAL   COPY_XY_B               ; 6AB5  EE0F       text from FD80 into the line
+	CAL   LD_X_R38                ; 6AB7  F580       X := end of the new line
 	JRM   L6A23                   ; 6AB9  2D97       next line
 L6ABB:
-	CAL   X125A                   ; 6ABB  F25A       ROM:NEXT_BLOCK: another block?
+	CAL   NEXT_BLOCK              ; 6ABB  F25A       ROM:NEXT_BLOCK: another block?
 	JRCM  L6A23                   ; 6ABD  3B9B
-	CAL   X0854                   ; 6ABF  E854       DP := FF16
+	CAL   DP_FF16                 ; 6ABF  E854       DP := FF16
 	ORID  $40                     ; 6AC1  D540       FF16 b6 := 1: TEXT mode
 	JRM   L69EC                   ; 6AC3  2DD8       common end (69EC)
 L6AC5:
-	CAL   X159E                   ; 6AC5  F59E       (0C-0D) := X: source position
+	CAL   EX_X_R0C                ; 6AC5  F59E       (0C-0D) := X: source position
 	CALL  TOKNAME                 ; 6AC7  785A0B     X := name - 1; C: none
 	JRCP  L6AD4                   ; 6ACA  3A09       no entry: '~'
 L6ACC:
@@ -9564,15 +9666,15 @@ L6AD4:
 L6AD7:
 	LIA   $20                     ; 6AD7  0220       one blank after the keyword
 	IYS                           ; 6AD9  26
-	CAL   X159E                   ; 6ADA  F59E       X := source position
+	CAL   EX_X_R0C                ; 6ADA  F59E       X := source position
 	JRM   L6A53                   ; 6ADC  2D8A       length check (6A53)
 L6ADE:
 	CALL  RETOKEN_ALL             ; 6ADE  78699C     no room: tokenize it all back
-	CAL   X0AE0                   ; 6AE1  EAE0       X := FF49-FF4A
-	JP    X0D87                   ; 6AE3  790D87     ERROR 6
+	CAL   REST_X                  ; 6AE1  EAE0       X := FF49-FF4A
+	JP    ERR_6                   ; 6AE3  790D87     ERROR 6
 L6AE6:
 	IXL                           ; 6AE6  24         A := xx
-	CAL   X159E                   ; 6AE7  F59E       (0C-0D) := X: source position
+	CAL   EX_X_R0C                ; 6AE7  F59E       (0C-0D) := X: source position
 	CALL  TOKNAME_EF              ; 6AE9  7859FA     X := name - 1 from the EF table
 	JRCM  L6AD4                   ; 6AEC  3B19       no entry: '~'
 	JRM   L6ACC                   ; 6AEE  2D23       copy the name
@@ -9585,10 +9687,10 @@ L6AE6:
 
 ;------------------------------------------------------------------------------
 ; $6AF0 - Expands tokenized text into internal RAM up to DISP_END (FF6C)
-; Reached through V08_09 (B09:CALL08_09 from 52B2 and 580E). Sets FF6B b7 and goes on in
+; Reached through V08_09 (B09:FAR_DETOK_DEND from 52B2 and 580E). Sets FF6B b7 and goes on in
 ; DETOK_NEXT. The three entries share one loop: from X+1 each item is written into
 ; internal RAM from (K) on. A character (also 00) goes as it is, FE xx as xx, a token
-; as its keyword name (B08:5A09 or 59FA find the table entry; '~' for a token without
+; as its keyword name (B08:TOKNAME_N or 59FA find the table entry; '~' for a token without
 ; one) and one blank. The one-byte tokens B1-EE, 83 (ROT), 98 (INT), A1 (AND), A2 (OR)
 ; and EF A0-FF also get a blank before them, unless they follow ':' or another keyword
 ; or start the text ((33) b0). When the item at the cursor (FF3F) is written, FF3E :=
@@ -9608,7 +9710,7 @@ L6AE6:
 ;                     DP; 28-2F after a long keyword
 ;------------------------------------------------------------------------------
 DETOK_DISPEND:
-	CAL   X087D                   ; 6AF0  E87D       DP := FF6B
+	CAL   DP_FF6B                 ; 6AF0  E87D       DP := FF6B
 	ORID  $80                     ; 6AF2  D580       FF6B b7 := 1: end at DISP_END
 	JRP   DETOK_NEXT              ; 6AF4  2C05
 
@@ -9616,18 +9718,18 @@ DETOK_DISPEND:
 
 ;------------------------------------------------------------------------------
 ; $6AF6 - Expands tokenized text into internal RAM up to CR
-; Reached through V08_06 (B09:CALL08_06 from SHOW_BUF_X, 4584). FF6B b7 := 0, then
+; Reached through V08_06 (B09:FAR_DETOK_CR from SHOW_BUF_X, 4584). FF6B b7 := 0, then
 ; as DETOK_DISPEND.
 ;------------------------------------------------------------------------------
 DETOK_CR:
-	CAL   X087D                   ; 6AF6  E87D       DP := FF6B
+	CAL   DP_FF6B                 ; 6AF6  E87D       DP := FF6B
 	ANID  $7F                     ; 6AF8  D47F       FF6B b7 := 0: end at CR
 
 
 
 ;------------------------------------------------------------------------------
 ; $6AFA - Expands the next items of tokenized text into internal RAM
-; Reached through V08_08 (B09:CALL08_08 from LPRT_ITEMS, 4809) with FF6B as it is, and
+; Reached through V08_08 (B09:FAR_DETOK_NEXT from LPRT_ITEMS, 4809) with FF6B as it is, and
 ; from the two entries above. (33) b0 := 1: no blank before a first keyword. The
 ; interface is that of DETOK_DISPEND.
 ;------------------------------------------------------------------------------
@@ -9640,7 +9742,7 @@ L6AFD:
 	TSID  $80                     ; 6B01  D680       end at DISP_END (FF6C)?
 	JRZP  L6B0B                   ; 6B03  3807
 	PUSH                          ; 6B05  34
-	CAL   X0ED7                   ; 6B06  EED7       Z: X = DISP_END
+	CAL   CMP_X_DISPEND           ; 6B06  EED7       Z: X = DISP_END
 	POP                           ; 6B08  5B
 	JRZP  L6B38                   ; 6B09  382E       reached: text end
 L6B0B:
@@ -9648,7 +9750,7 @@ L6B0B:
 	CPIM  $00                     ; 6B0C  6300
 	JRZP  L6B38                   ; 6B0E  3829
 	EXAB                          ; 6B10  DA         B := byte
-	CAL   X0870                   ; 6B11  E870       A := cursor position (FF3F)
+	CAL   DP_FF3F                 ; 6B11  E870       A := cursor position (FF3F)
 	LDD                           ; 6B13  57
 	EXAB                          ; 6B14  DA         A := byte, B := cursor
 	CPIA  $80                     ; 6B15  6780       00-7F: a character
@@ -9667,7 +9769,7 @@ L6B23:
 	JRNZP L6B2C                   ; 6B28  2803
 	ORIM  $01                     ; 6B2A  6101
 L6B2C:
-	CAL   X1300                   ; 6B2C  F300       cursor here: FF3E := K
+	CAL   CURS_IF_XL              ; 6B2C  F300       cursor here: FF3E := K
 L6B2E:
 	LIDP  $FF6B                   ; 6B2E  10FF6B
 	TSID  $80                     ; 6B31  D680       end at CR (FF6B b7 clear)?
@@ -9686,7 +9788,7 @@ L6B38:
 
 ; FE xx: the character xx (80-FF) without its marker.
 L6B41:
-	CAL   X1300                   ; 6B41  F300       cursor on the FE: FF3E := K
+	CAL   CURS_IF_XL              ; 6B41  F300       cursor on the FE: FF3E := K
 	IXL                           ; 6B43  24         A := xx
 	LP    $33                     ; 6B44  B3
 	ANIM  $FE                     ; 6B45  60FE       (33) b0 := 0
@@ -9709,7 +9811,7 @@ L6B55:
 
 ; One-byte token: a blank (unless after ':' or a keyword), the name, a blank.
 L6B56:
-	CAL   X1589                   ; 6B56  F589       Y := X: token position
+	CAL   CP_X_TO_Y               ; 6B56  F589       Y := X: token position
 	LP    $0B                     ; 6B58  8B
 	EXAM                          ; 6B59  DB         N := token
 	CPIM  $B1                     ; 6B5A  63B1       B1-EE: statements, blank before
@@ -9739,7 +9841,7 @@ L6B74:
 L6B80:
 	LP    $33                     ; 6B80  B3
 	ORIM  $01                     ; 6B81  6101       (33) b0 := 1: a blank follows anyway
-	CAL   X1300                   ; 6B83  F300       cursor on the token: FF3E := K
+	CAL   CURS_IF_XL              ; 6B83  F300       cursor on the token: FF3E := K
 	CALL  TOKNAME_N               ; 6B85  785A09     X := name - 1, A := length; C: none
 L6B88:
 	LP    $08                     ; 6B88  88         P := K
@@ -9761,7 +9863,7 @@ L6B9A:
 	LIA   $20                     ; 6B9A  0220       blank after the keyword
 	EXAM                          ; 6B9C  DB
 	LDP                           ; 6B9D  20         A := P
-	CAL   X158E                   ; 6B9E  F58E       X := token position
+	CAL   CP_Y_TO_X               ; 6B9E  F58E       X := token position
 	STP                           ; 6BA0  30         P := address of the blank
 L6BA1:
 	LDP                           ; 6BA1  20         A := end of the item + 1
@@ -9776,7 +9878,7 @@ L6BA1:
 ; 80-9F (EOF, DSKF, LOF, LOC).
 L6BAB:
 	IXL                           ; 6BAB  24         A := xx
-	CAL   X1589                   ; 6BAC  F589       Y := X: position of xx
+	CAL   CP_X_TO_Y               ; 6BAC  F589       Y := X: position of xx
 	LP    $0B                     ; 6BAE  8B
 	EXAM                          ; 6BAF  DB         N := xx
 	CPIM  $A0                     ; 6BB0  63A0       EF 80-9F: functions, no blank
@@ -9794,7 +9896,7 @@ L6BC0:
 	LP    $33                     ; 6BC0  B3
 	ORIM  $01                     ; 6BC1  6101       (33) b0 := 1
 	DX                            ; 6BC3  05         X back onto the EF
-	CAL   X1300                   ; 6BC4  F300       cursor on the EF: FF3E := K
+	CAL   CURS_IF_XL              ; 6BC4  F300       cursor on the EF: FF3E := K
 	IXL                           ; 6BC6  24         A := xx again
 	CALL  TOKNAME_EF              ; 6BC7  7859FA     X := name - 1 from the EF table
 	JRM   L6B88                   ; 6BCA  2D43       write it as a one-byte token
@@ -9828,11 +9930,11 @@ L6BC0:
 ;                     room below FB10): shown through SHOW_ERR (5B14)
 ;------------------------------------------------------------------------------
 KEY_ENTER:
-	CAL   X04B4                   ; 6BCC  E4B4       LCD off while working
-	CAL   X0893                   ; 6BCE  E893       DP := 303C
+	CAL   LCD_OFF                 ; 6BCC  E4B4       LCD off while working
+	CAL   DP_STAT3C               ; 6BCE  E893       DP := 303C
 	TSID  $01                     ; 6BD0  D601       b0: kana input?
 	JRZP  L6BF1                   ; 6BD2  381E
-	CAL   X0FB3                   ; 6BD4  EFB3       X := cursor - 1
+	CAL   LDX_INPOS               ; 6BD4  EFB3       X := cursor - 1
 	IXL                           ; 6BD6  24
 	CPIA  $0D                     ; 6BD7  670D       cursor on the CR (end)?
 	JRNZP L6BF1                   ; 6BD9  2817
@@ -9843,7 +9945,7 @@ KEY_ENTER:
 	LDD                           ; 6BE3  57
 	CPIA  $C9                     ; 6BE4  67C9
 	JRNZP L6BF1                   ; 6BE6  280A
-	CAL   X0FBF                   ; 6BE8  EFBF       Y := cursor - 1
+	CAL   LDY_INPOS               ; 6BE8  EFBF       Y := cursor - 1
 	DY                            ; 6BEA  07         Y := cursor - 2
 	LIA   $FE                     ; 6BEB  02FE       'N' -> FE DD (katakana N)
 	IYS                           ; 6BED  26
@@ -9852,8 +9954,8 @@ KEY_ENTER:
 
 ; Romaji state cleared, buffer cut at FEFF; an INPUT answer goes straight to 65CD.
 L6BF1:
-	CAL   X0F59                   ; 6BF1  EF59       303C b1, FF6B b0-b3, FF70, FFC8-FFCB := 0
-	CAL   X0922                   ; 6BF3  E922       FEFF := CR
+	CAL   EDIT_RESET              ; 6BF1  EF59       303C b1, FF6B b0-b3, FF70, FFC8-FFCB := 0
+	CAL   BUF_TERM                ; 6BF3  E922       FEFF := CR
 	LP    $35                     ; 6BF5  B5
 	ANIM  $BF                     ; 6BF6  60BF       (35) b6 := 0
 	TSIM  $10                     ; 6BF8  6210       (35) b4: program halted?
@@ -9863,8 +9965,8 @@ L6BF1:
 	TSIM  $01                     ; 6C00  6201       (35) b0 clear: INPUT answer (6CB5)
 	JRZP  L6CB5                   ; 6C02  38B2
 L6C04:
-	CAL   X03A2                   ; 6C04  E3A2       X := FEAF
-	CAL   X084E                   ; 6C06  E84E       FF55 b5: an edit line?
+	CAL   LD_X_FEAF               ; 6C04  E3A2       X := FEAF
+	CAL   TST_FF55_B5             ; 6C06  E84E       FF55 b5: an edit line?
 	JRZP  L6C1E                   ; 6C08  3815       no: buffer := CR (6C1E)
 	LP    $35                     ; 6C0A  B5
 	TSIM  $06                     ; 6C0B  6206       (35) b1 or b2?
@@ -9879,14 +9981,14 @@ L6C04:
 	DX                            ; 6C1B  05
 	JRP   L6C20                   ; 6C1C  2C03
 L6C1E:
-	CAL   X0FA0                   ; 6C1E  EFA0       no edit line: FEB0-FEFF := CR
+	CAL   INBUF_CR                ; 6C1E  EFA0       no edit line: FEB0-FEFF := CR
 
 ; Tokenize in place, except a TEXT-mode program line (PRO mode, first byte a digit).
 L6C20:
-	CAL   X1589                   ; 6C20  F589       Y := X: tokenized in place
-	CAL   X085E                   ; 6C22  E85E       TEXT mode (FF16 b6)?
+	CAL   CP_X_TO_Y               ; 6C20  F589       Y := X: tokenized in place
+	CAL   TST_TEXT                ; 6C22  E85E       TEXT mode (FF16 b6)?
 	JRZP  L6C2A                   ; 6C24  3805
-	CAL   X08A7                   ; 6C26  E8A7       TEXT and PRO: a program line?
+	CAL   TST_PRO                 ; 6C26  E8A7       TEXT and PRO: a program line?
 	JRNZP L6C3A                   ; 6C28  2811
 L6C2A:
 	CALL  TOKEN_LINE              ; 6C2A  786E0E     tokenize X+1.. into Y+1..
@@ -9908,10 +10010,10 @@ L6C3A:
 
 ; PRO mode: a line that starts with a digit is a program line; others are executed.
 L6C44:
-	CAL   X03A2                   ; 6C44  E3A2       X := FEAF
-	CAL   X08A7                   ; 6C46  E8A7       PRO mode?
+	CAL   LD_X_FEAF               ; 6C44  E3A2       X := FEAF
+	CAL   TST_PRO                 ; 6C46  E8A7       PRO mode?
 	JRZP  L6C8A                   ; 6C48  3841       no: RUN mode (6C8A)
-	CAL   X084E                   ; 6C4A  E84E       FF55 b5 clear: no edit line
+	CAL   TST_FF55_B5             ; 6C4A  E84E       FF55 b5 clear: no edit line
 	JPZ   L6D75                   ; 6C4C  7E6D75
 	TSID  $01                     ; 6C4F  D601       FF55 b0 set: nothing to store
 	JPNZ  L6D75                   ; 6C51  7C6D75
@@ -9921,7 +10023,7 @@ L6C44:
 	JRCP  L6CC2                   ; 6C58  3A69
 	CPIA  $3A                     ; 6C5A  673A
 	JRNCP L6CC2                   ; 6C5C  2A65
-	CAL   X083E                   ; 6C5E  E83E       password set (FF14 b5): ignored
+	CAL   TST_PASS                ; 6C5E  E83E       password set (FF14 b5): ignored
 	JPNZ  L6D75                   ; 6C60  7C6D75
 	CAL   X0152                   ; 6C63  E152       floatX := 0, sign kept
 	LP    $11                     ; 6C65  91         exponent: F0, +10 per digit
@@ -9947,13 +10049,13 @@ L6C72:
 	DECB                          ; 6C82  C3         sixth digit: ERROR 4
 	JRNZM L6C72                   ; 6C83  2912
 L6C85:
-	CAL   X0D7F                   ; 6C85  ED7F       ERROR 4 (line number)
+	CAL   ERR_4                   ; 6C85  ED7F       ERROR 4 (line number)
 	JP    SHOW_ERR                ; 6C87  795B14     show the error
 
 ; Not PRO mode: ENTER continues a halted program, answers an INPUT or executes.
 L6C8A:
-	CAL   X08A1                   ; 6C8A  E8A1       RUN mode?
-	CAL   X0844                   ; 6C8C  E844       DP := FF55
+	CAL   TST_RUN                 ; 6C8A  E8A1       RUN mode?
+	CAL   DP_FF55                 ; 6C8C  E844       DP := FF55
 	JRZP  L6CBA                   ; 6C8E  382B       no: execute or prompt (6CBA)
 	LP    $35                     ; 6C90  B5
 	TSIM  $10                     ; 6C91  6210       (35) b4: program halted?
@@ -9969,7 +10071,7 @@ L6C8A:
 L6CA5:
 	ANID  $C0                     ; 6CA5  D4C0       FF55 b0-b5 := 0
 	ANIM  $F0                     ; 6CA7  60F0       (35) b0-b3 := 0
-	CAL   X157B                   ; 6CA9  F57B       X := (FF65): where the program halted
+	CAL   LD_X_FF65               ; 6CA9  F57B       X := (FF65): where the program halted
 	LP    $36                     ; 6CAB  B6
 	ANIM  $FD                     ; 6CAC  60FD       (36) b1 := 0
 	JP    STMT_NEXT               ; 6CAE  7966ED     continue the program
@@ -9977,7 +10079,7 @@ L6CB1:
 	TSIM  $02                     ; 6CB1  6202       (35) b1: INPUT waits?
 	JRZP  L6CBA                   ; 6CB3  3806
 L6CB5:
-	CAL   X157B                   ; 6CB5  F57B       X := (FF65)
+	CAL   LD_X_FF65               ; 6CB5  F57B       X := (FF65)
 	JP    INPUT_DONE              ; 6CB7  7965CD     take the INPUT answer
 L6CBA:
 	TSID  $20                     ; 6CBA  D620       FF55 b5 clear: prompt
@@ -9985,8 +10087,8 @@ L6CBA:
 	TSID  $01                     ; 6CBE  D601       FF55 b0 set: prompt
 	JRNZP L6D75                   ; 6CC0  28B4
 L6CC2:
-	CAL   X0F03                   ; 6CC2  EF03       interpreter, key and display flags
-	CAL   X03A2                   ; 6CC4  E3A2       X := FEAF
+	CAL   STATE_RESET             ; 6CC2  EF03       interpreter, key and display flags
+	CAL   LD_X_FEAF               ; 6CC4  E3A2       X := FEAF
 	JP    EXEC_BUF                ; 6CC6  796651     execute the line in the buffer
 
 ; The number has ended: a ':' after it is removed, the mantissa aligned and converted.
@@ -9996,7 +10098,7 @@ L6CC9:
 	LP    $28                     ; 6CCD  A8         (28-29) := X (the ':')
 	LIQ   $04                     ; 6CCE  1304
 	MVB                           ; 6CD0  0A
-	CAL   X1589                   ; 6CD1  F589       Y := X
+	CAL   CP_X_TO_Y               ; 6CD1  F589       Y := X
 	DY                            ; 6CD3  07         Y onto the byte before the ':'
 L6CD4:
 	IXL                           ; 6CD4  24         text one byte down over the ':'
@@ -10014,10 +10116,10 @@ L6CDE:
 	JRM   L6CDE                   ; 6CE3  2D06
 L6CE5:
 	DX                            ; 6CE5  05         X := text - 1
-	CAL   X1593                   ; 6CE6  F593       (38-39) := text - 1
-	CAL   X098D                   ; 6CE8  E98D       interpreter flags, DATA pointer
-	CAL   X1602                   ; 6CEA  F602       (18-19) := number, 1-65279
-	CAL   X1580                   ; 6CEC  F580       X := text - 1
+	CAL   ST_X_R38                ; 6CE6  F593       (38-39) := text - 1
+	CAL   CLR_FLAGS               ; 6CE8  E98D       interpreter flags, DATA pointer
+	CAL   BCD_TO_LINENO           ; 6CEA  F602       (18-19) := number, 1-65279
+	CAL   LD_X_R38                ; 6CEC  F580       X := text - 1
 	JRCM  L6C85                   ; 6CEE  3B6A       out of range: ERROR 4
 	LP    $35                     ; 6CF0  B5
 	ANIM  $EF                     ; 6CF1  60EF       (35) b4 := 0: no CONT after an edit
@@ -10032,11 +10134,11 @@ L6CF6:
 	LDM                           ; 6CFD  59
 	LP    $0A                     ; 6CFE  8A
 	EXAM                          ; 6CFF  DB         M := new length
-	CAL   X11FB                   ; 6D00  F1FB       X := BAS_END (its FF mark)
+	CAL   LDX_BASEND              ; 6D00  F1FB       X := BAS_END (its FF mark)
 	DXL                           ; 6D02  25         byte before the end mark
 	CPIA  $FF                     ; 6D03  67FF       FF: the last block is empty (6D64)
 	JRZP  L6D64                   ; 6D05  385E
-	CAL   X15DD                   ; 6D07  F5DD       FF98 := FF05: search the last block
+	CAL   SET_CUR_MERGE           ; 6D07  F5DD       FF98 := FF05: search the last block
 	CALL  FIND_LINE_BLK           ; 6D09  786FC3     (3A-3B) := the line or the next one
 	LP    $09                     ; 6D0C  89         A := L
 	LDM                           ; 6D0D  59
@@ -10061,7 +10163,7 @@ L6CF6:
 	INCK                          ; 6D22  48
 	DECL                          ; 6D23  C9         L := 0: nothing new
 L6D24:
-	CAL   X1589                   ; 6D24  F589       Y := X
+	CAL   CP_X_TO_Y               ; 6D24  F589       Y := X
 	LP    $08                     ; 6D26  88
 	LDM                           ; 6D27  59
 	LP    $09                     ; 6D28  89
@@ -10076,11 +10178,11 @@ L6D24:
 	LP    $08                     ; 6D31  88
 	LIQ   $04                     ; 6D32  1304
 	MVB                           ; 6D34  0A         KL := X
-	CAL   X15B7                   ; 6D35  F5B7       BA := BAS_END
+	CAL   LDBA_BASEND             ; 6D35  F5B7       BA := BAS_END
 	LP    $08                     ; 6D37  88
 	SBB                           ; 6D38  15         KL := X - BAS_END: negative count
-	CAL   X123D                   ; 6D39  F23D       (Y+1..) := (X+1..), up to the end mark
-	CAL   X1207                   ; 6D3B  F207       BAS_END := new end
+	CAL   COPY_UP_NEG             ; 6D39  F23D       (Y+1..) := (X+1..), up to the end mark
+	CAL   EX_Y_BASEND             ; 6D3B  F207       BAS_END := new end
 	LP    $0A                     ; 6D3D  8A
 	CPIM  $01                     ; 6D3E  6301       deleted (only the number)?
 	JRZP  L6D7B                   ; 6D40  383A
@@ -10092,12 +10194,12 @@ L6D42:
 	MVB                           ; 6D45  0A
 L6D46:
 	IY                            ; 6D46  06         Y onto the low byte
-	CAL   X1580                   ; 6D47  F580       X := text - 1
+	CAL   LD_X_R38                ; 6D47  F580       X := text - 1
 	LP    $0A                     ; 6D49  8A
 	LDM                           ; 6D4A  59         A := new length
 	IYS                           ; 6D4B  26         length byte
 	EXAB                          ; 6D4C  DA         B := length
-	CAL   X0E0F                   ; 6D4D  EE0F       copy the text with its CR
+	CAL   COPY_XY_B               ; 6D4D  EE0F       copy the text with its CR
 
 ; Y is swapped with the LCD RAM 3040-3041 (the LCD is off; SHOW_PRGLINE redraws it).
 ; Nothing reads 3040-3041 back and Y is set again before use; the PC-1425 has the same
@@ -10105,20 +10207,20 @@ L6D46:
 	LIDP  LCD_RIGHT               ; 6D4F  103040     Y <-> 3040-3041 (LCD RAM): no use?
 	LP    $06                     ; 6D52  86
 	EXBD                          ; 6D53  1B
-	CAL   X098D                   ; 6D54  E98D       interpreter flags, DATA pointer
-	CAL   X0848                   ; 6D56  E848       FF55 b0-b5 := 0
+	CAL   CLR_FLAGS               ; 6D54  E98D       interpreter flags, DATA pointer
+	CAL   CLR_FF55                ; 6D56  E848       FF55 b0-b5 := 0
 	ORID  $04                     ; 6D58  D504       FF55 b2 := 1
-	CAL   X0EED                   ; 6D5A  EEED       ':' after the number when shown
-	CAL   X11E0                   ; 6D5C  F1E0       system RAM copy for power-off
-	CALL  CALL09_1B               ; 6D5E  78414D     B09:SHOW_PRGLINE: the line at (3A-3B)
+	CAL   SET_FF14B3              ; 6D5A  EEED       ':' after the number when shown
+	CAL   SYSRAM_SAVE             ; 6D5C  F1E0       system RAM copy for power-off
+	CALL  FAR_SHOW_PRGLINE        ; 6D5E  78414D     B09:SHOW_PRGLINE: the line at (3A-3B)
 L6D61:
-	CAL   X04B8                   ; 6D61  E4B8       LCD on
+	CAL   LCD_ON                  ; 6D61  E4B8       LCD on
 	RTN                           ; 6D63  37
 
 ; The last block is empty: insert at its end mark.
 L6D64:
 	IX                            ; 6D64  04         X back onto the end mark
-	CAL   X0EE3                   ; 6D65  EEE3       (3A-3B) := X: insert here
+	CAL   X_TO_R3A                ; 6D65  EEE3       (3A-3B) := X: insert here
 
 ; New line: M + 3 bytes are made room for at (3A-3B); a bare number does nothing.
 L6D67:
@@ -10134,16 +10236,16 @@ L6D67:
 
 ; Done: prompt, system RAM copy, LCD on.
 L6D75:
-	CAL   X0E22                   ; 6D75  EE22       '>' prompt line
-	CAL   X11E0                   ; 6D77  F1E0       system RAM copy
+	CAL   SHOW_PROMPT             ; 6D75  EE22       '>' prompt line
+	CAL   SYSRAM_SAVE             ; 6D77  F1E0       system RAM copy
 	JRM   L6D61                   ; 6D79  2D19
 
 ; Line deleted: is the last merged block empty now (FF just before the end mark)?
 L6D7B:
-	CAL   X0832                   ; 6D7B  E832       DP := FF12
+	CAL   DP_FF12                 ; 6D7B  E832       DP := FF12
 	TSID  $80                     ; 6D7D  D680       b7 clear: no merged blocks
 	JRZM  L6D75                   ; 6D7F  390B
-	CAL   X11FB                   ; 6D81  F1FB       X := BAS_END
+	CAL   LDX_BASEND              ; 6D81  F1FB       X := BAS_END
 	DXL                           ; 6D83  25         byte before the end mark
 	CPIA  $FF                     ; 6D84  67FF       FF: the last block is empty
 	JRNZM L6D75                   ; 6D86  2912
@@ -10152,7 +10254,7 @@ L6D7B:
 
 ;------------------------------------------------------------------------------
 ; $6D88 - Ends the program at X and recounts the merged blocks
-; Reached through V08_41 (B0A:FAR08_41 from 6418, X = MERGE_PTR, when a converted
+; Reached through V08_41 (B0A:FAR_DROP_LASTBLK from 6418, X = MERGE_PTR, when a converted
 ; program has run out of room) and from 6D84, when a deleted line has left the last
 ; merged block empty (X = its start mark). BAS_END := X; the blocks are then walked
 ; from BAS_START, MERGE_PTR (FF05) and FF98 end at the start mark of the last one,
@@ -10164,25 +10266,25 @@ L6D7B:
 ;------------------------------------------------------------------------------
 DROP_LASTBLK:
 	LP    $04                     ; 6D88  84         BAS_END := X, X := old end
-	CAL   X082A                   ; 6D89  E82A
+	CAL   DP_BAS_END              ; 6D89  E82A
 	EXBD                          ; 6D8B  1B
-	CAL   X15C9                   ; 6D8C  F5C9       FF05 := BAS_START: the first block
-	CAL   X15AB                   ; 6D8E  F5AB       X := BAS_START
+	CAL   SET_MERGE_BAS           ; 6D8C  F5C9       FF05 := BAS_START: the first block
+	CAL   LDX_BASSTART            ; 6D8E  F5AB       X := BAS_START
 L6D90:
-	CAL   X124C                   ; 6D90  F24C       X := FF mark ending this block
-	CAL   X1379                   ; 6D92  F379       (0C-0D) := X
-	CAL   X15B7                   ; 6D94  F5B7       BA := BAS_END
+	CAL   SKIP_BLOCK              ; 6D90  F24C       X := FF mark ending this block
+	CAL   X_TO_R0C                ; 6D92  F379       (0C-0D) := X
+	CAL   LDBA_BASEND             ; 6D94  F5B7       BA := BAS_END
 	LP    $0C                     ; 6D96  8C
 	SBB                           ; 6D97  15         the last block?
 	JRZP  L6DA3                   ; 6D98  380A
-	CAL   X1379                   ; 6D9A  F379       (0C-0D) := X
+	CAL   X_TO_R0C                ; 6D9A  F379       (0C-0D) := X
 	LP    $0C                     ; 6D9C  8C
 	LIDP  MERGE_PTR               ; 6D9D  10FF05     FF05 := X: start of the next block
 	EXBD                          ; 6DA0  1B
 	JRM   L6D90                   ; 6DA1  2D12
 L6DA3:
-	CAL   X15DD                   ; 6DA3  F5DD       FF98 := FF05: the current block
-	CAL   X15BD                   ; 6DA5  F5BD       BA := BAS_START
+	CAL   SET_CUR_MERGE           ; 6DA3  F5DD       FF98 := FF05: the current block
+	CAL   LDBA_BASSTART           ; 6DA5  F5BD       BA := BAS_START
 	LIDL  $05                     ; 6DA7  1105       X := (FF05)
 	LP    $04                     ; 6DA9  84
 	MVBD                          ; 6DAA  1A
@@ -10202,12 +10304,12 @@ L6DB5:
 
 ; Room for A more bytes: the program from KL up to the end mark moves up by A.
 L6DBB:
-	CAL   X11FB                   ; 6DBB  F1FB       X := BAS_END
-	CAL   X1589                   ; 6DBD  F589       Y := X
+	CAL   LDX_BASEND              ; 6DBB  F1FB       X := BAS_END
+	CAL   CP_X_TO_Y               ; 6DBD  F589       Y := X
 	LP    $06                     ; 6DBF  86
 	LIB   $00                     ; 6DC0  0300       Y := new end, A bytes higher
 	ADB                           ; 6DC2  14
-	CAL   X137E                   ; 6DC3  F37E       (0C-0D) := new end
+	CAL   Y_TO_R0C                ; 6DC3  F37E       (0C-0D) := new end
 	LIDP  VAR_PTR                 ; 6DC5  10FF07     BA := VAR_PTR
 	LP    $02                     ; 6DC8  82
 	MVBD                          ; 6DC9  1A
@@ -10215,13 +10317,13 @@ L6DBB:
 	SBB                           ; 6DCB  15
 	JRNCP L6DF1                   ; 6DCC  2A24       no: drop them or ERROR 6 (6DF1)
 L6DCE:
-	CAL   X137E                   ; 6DCE  F37E       (0C-0D) := new end
-	CAL   X082A                   ; 6DD0  E82A       DP := BAS_END
+	CAL   Y_TO_R0C                ; 6DCE  F37E       (0C-0D) := new end
+	CAL   DP_BAS_END              ; 6DD0  E82A       DP := BAS_END
 	LP    $0C                     ; 6DD2  8C         BAS_END := new end
 	EXBD                          ; 6DD3  1B
 	IX                            ; 6DD4  04         X, Y one past the old and new end
 	IY                            ; 6DD5  06
-	CAL   X0ED2                   ; 6DD6  EED2       BA := X
+	CAL   LD_BA_X                 ; 6DD6  EED2       BA := X
 	LP    $08                     ; 6DD8  88         KL := KL - X: negative count
 	SBB                           ; 6DD9  15
 L6DDA:
@@ -10247,8 +10349,8 @@ L6DDA:
 L6DF1:
 	CALL  MAKE_ROOM               ; 6DF1  786DFE     room after dropping the variables?
 	JRNCM L6DCE                   ; 6DF4  2B27
-	CAL   X0D87                   ; 6DF6  ED87       ERROR 6
-	CAL   X03A2                   ; 6DF8  E3A2       X := FEAF
+	CAL   ERR_6                   ; 6DF6  ED87       ERROR 6
+	CAL   LD_X_FEAF               ; 6DF8  E3A2       X := FEAF
 	IX                            ; 6DFA  04         X := FEB0
 	JP    SHOW_ERR                ; 6DFB  795B14     show the error
 
@@ -10267,13 +10369,13 @@ L6DF1:
 ;   Error conditions: C: no room (the caller raises ERROR 6)
 ;------------------------------------------------------------------------------
 MAKE_ROOM:
-	CAL   X137E                   ; 6DFE  F37E       (0C-0D) := Y
+	CAL   Y_TO_R0C                ; 6DFE  F37E       (0C-0D) := Y
 	LIA   $10                     ; 6E00  0210       BA := FB10: the fixed variables
 	LIB   $FB                     ; 6E02  03FB
 	LP    $0C                     ; 6E04  8C
 	SBB                           ; 6E05  15         new end below FB10?
 	JRNCP L6E0C                   ; 6E06  2A05
-	CAL   X113C                   ; 6E08  F13C       yes: drop the variables
+	CAL   VARS_RESET              ; 6E08  F13C       yes: drop the variables
 	RC                            ; 6E0A  D1         NC: room
 	RTN                           ; 6E0B  37
 L6E0C:
@@ -10306,7 +10408,7 @@ TOKEN_LINE:
 
 ;------------------------------------------------------------------------------
 ; $6E1D - Tokenizes the text at X+1 into Y+1 up to CR
-; Reached through V08_27 (B0A:FAR08_27 from SIO_TXT2LINE 4BAA and DSK_TOKLINE 727E), from
+; Reached through V08_27 (B0A:FAR_TOKENIZE from SIO_TXT2LINE 4BAA and DSK_TOKLINE 727E), from
 ; TOKEN_LINE and from RETOKEN_ALL (69B9, unreachable). The output is never longer
 ; than the text, so Y = X works in place. Letters a-z count as A-Z. At a letter the
 ; keywords that start with it are tried in table order: the index 435C (26 pointers by
@@ -10355,7 +10457,7 @@ L6E35:
 	LP    $0A                     ; 6E41  8A         K := letter
 	EXAM                          ; 6E42  DB
 	LDM                           ; 6E43  59
-	CAL   X159E                   ; 6E44  F59E       (0C-0D) := text position
+	CAL   EX_X_R0C                ; 6E44  F59E       (0C-0D) := text position
 	SBIA  $41                     ; 6E46  7541       A := 2 * (letter - 'A')
 	SL                            ; 6E48  5A
 	PUSH                          ; 6E49  34
@@ -10380,7 +10482,7 @@ L6E59:
 	LIQ   $02                     ; 6E61  1302
 	MVB                           ; 6E63  0A
 L6E64:
-	CAL   X159E                   ; 6E64  F59E       X := text, (0C-0D) := table
+	CAL   EX_X_R0C                ; 6E64  F59E       X := text, (0C-0D) := table
 L6E66:
 	IXL                           ; 6E66  24         next text character
 	CPIA  $61                     ; 6E67  6761
@@ -10397,7 +10499,7 @@ L6E75:
 L6E79:
 	CPIA  $FA                     ; 6E79  67FA       FA skipped as well
 	JRZM  L6E66                   ; 6E7B  3916
-	CAL   X159E                   ; 6E7D  F59E       X := table, (0C-0D) := text
+	CAL   EX_X_R0C                ; 6E7D  F59E       X := table, (0C-0D) := text
 	EXAB                          ; 6E7F  DA         B := text character
 	LP    $03                     ; 6E80  83
 	IXL                           ; 6E81  24         next name byte
@@ -10415,7 +10517,7 @@ L6E89:
 	TSIA  $10                     ; 6E91  6610       flag b4, next letter: EF table (6F2D)
 	JRNZP L6F2D                   ; 6E93  2899
 	IX                            ; 6E95  04         X onto its first name character
-	CAL   X159E                   ; 6E96  F59E       (0C-0D) := table, X := text
+	CAL   EX_X_R0C                ; 6E96  F59E       (0C-0D) := table, X := text
 	LP    $04                     ; 6E98  84         X := (0E-0F): back to the letter
 	LIQ   $0E                     ; 6E99  130E
 	MVB                           ; 6E9B  0A
@@ -10442,7 +10544,7 @@ L6EB2:
 	CPIA  $FA                     ; 6EB2  67FA       FA: dropped
 	JRZM  TOKENIZE                ; 6EB4  3998
 L6EB6:
-	CAL   X1B81                   ; 6EB6  FB81       EF or FE prefix?
+	CAL   IS_PREFIX               ; 6EB6  FB81       EF or FE prefix?
 	JRZP  L6EC2                   ; 6EB8  3809
 	IYS                           ; 6EBA  26         write the byte
 	CPIA  $D7                     ; 6EBB  67D7       a REM token (D7)?
@@ -10492,13 +10594,13 @@ L6EF0:
 	LIDP  $FF57                   ; 6EF0  10FF57     FF57 b6: '.' is a plain character?
 	TSID  $40                     ; 6EF3  D640
 	JRNZM L6E75                   ; 6EF5  2981
-	CAL   X159E                   ; 6EF7  F59E       X := table, (0C-0D) := text
+	CAL   EX_X_R0C                ; 6EF7  F59E       X := table, (0C-0D) := text
 	IXL                           ; 6EF9  24         next name byte
 	CPIA  $5B                     ; 6EFA  675B       name not complete: skip it (6F23)
 	JRCP  L6F23                   ; 6EFC  3A26
 L6EFE:
 	IYS                           ; 6EFE  26         name complete: write the token
-	CAL   X159E                   ; 6EFF  F59E       X := text
+	CAL   EX_X_R0C                ; 6EFF  F59E       X := text
 	DX                            ; 6F01  05         the character after it is read again
 L6F02:
 	CPIA  $D7                     ; 6F02  67D7       REM?
@@ -10532,7 +10634,7 @@ L6F23:
 	JRCM  L6F23                   ; 6F26  3B04
 L6F28:
 	IYS                           ; 6F28  26         store the token
-	CAL   X159E                   ; 6F29  F59E       X := text pointer, (0C-0D) := table
+	CAL   EX_X_R0C                ; 6F29  F59E       X := text pointer, (0C-0D) := table
 	JRM   L6F02                   ; 6F2B  2D2A       REM token (D7)? then the next character
 
 ; No keyword of the first table matches: try the second table (index 4760,
@@ -10542,7 +10644,7 @@ L6F2D:
 	LIQ   $0E                     ; 6F2D  130E       X := (0E-0F), the keyword's first letter
 	LP    $04                     ; 6F2F  84
 	MVB                           ; 6F30  0A
-	CAL   X159E                   ; 6F31  F59E       (0C-0D) := text, X free
+	CAL   EX_X_R0C                ; 6F31  F59E       (0C-0D) := text, X free
 
 ; Also from 6E5C when the first table has no entry for the letter; K =
 ; the letter, (0C-0D) -> it in the text.
@@ -10573,7 +10675,7 @@ L6F48:
 	LIQ   $02                     ; 6F50  1302
 	MVB                           ; 6F52  0A
 L6F53:
-	CAL   X159E                   ; 6F53  F59E       X := text, (0C-0D) := table
+	CAL   EX_X_R0C                ; 6F53  F59E       X := text, (0C-0D) := table
 L6F55:
 	IXL                           ; 6F55  24         next text character
 	CPIA  $61                     ; 6F56  6761       a-z: to upper case
@@ -10590,7 +10692,7 @@ L6F64:
 L6F68:
 	CPIA  $FA                     ; 6F68  67FA       and so is code FA
 	JRZM  L6F55                   ; 6F6A  3916
-	CAL   X159E                   ; 6F6C  F59E       X := table, (0C-0D) := text
+	CAL   EX_X_R0C                ; 6F6C  F59E       X := table, (0C-0D) := text
 	EXAB                          ; 6F6E  DA         B := the text character
 	LP    $03                     ; 6F6F  83
 	IXL                           ; 6F70  24         next byte of the entry
@@ -10608,7 +10710,7 @@ L6F78:
 	TSIA  $10                     ; 6F80  6610       b4: next letter's list, no keyword
 	JRNZM L6EDF                   ; 6F82  29A4
 	IX                            ; 6F84  04         X := the entry's first letter
-	CAL   X159E                   ; 6F85  F59E       (0C-0D) := table, X := text
+	CAL   EX_X_R0C                ; 6F85  F59E       (0C-0D) := table, X := text
 	LP    $04                     ; 6F87  84         X := the keyword's first letter again
 	LIQ   $0E                     ; 6F88  130E
 	MVB                           ; 6F8A  0A
@@ -10617,7 +10719,7 @@ L6F8D:
 	LIDP  $FF57                   ; 6F8D  10FF57     FF57 b6: '.' a plain character?
 	TSID  $40                     ; 6F90  D640
 	JRNZM L6F64                   ; 6F92  292F
-	CAL   X159E                   ; 6F94  F59E       X := table
+	CAL   EX_X_R0C                ; 6F94  F59E       X := table
 	IXL                           ; 6F96  24         next byte of the entry
 	CPIA  $80                     ; 6F97  6780       a name letter: abbreviation
 	JRCP  L6FA7                   ; 6F99  3A0D
@@ -10627,7 +10729,7 @@ L6F9B:
 	IYS                           ; 6F9E  26
 	POP                           ; 6F9F  5B
 	IYS                           ; 6FA0  26         then the token
-	CAL   X159E                   ; 6FA1  F59E       X := text pointer
+	CAL   EX_X_R0C                ; 6FA1  F59E       X := text pointer
 	DX                            ; 6FA3  05         the '.' or other character stays
 L6FA4:
 	INCL                          ; 6FA4  C8         L + 1, 6F09 adds the other: two bytes
@@ -10641,7 +10743,7 @@ L6FA7:
 	IYS                           ; 6FAF  26
 	POP                           ; 6FB0  5B
 	IYS                           ; 6FB1  26
-	CAL   X159E                   ; 6FB2  F59E       X := text; the '.' is consumed
+	CAL   EX_X_R0C                ; 6FB2  F59E       X := text; the '.' is consumed
 	JRM   L6FA4                   ; 6FB4  2D11
 
 
@@ -10649,7 +10751,7 @@ L6FA7:
 ;------------------------------------------------------------------------------
 ; $6FB6 - Finds the program line given in floatX (a line number or a label)
 ; Called by FIND_LINE2 (75D1, for GOTO, GOSUB, ON, RUN n and others) and
-; through V08_22 (B09:40B4 from 48F4, 4993, 49CB, 58EA, 592A). A number
+; through V08_22 (B09:FAR_FIND_LINE from 48F4, 4993, 49CB, 58EA, 592A). A number
 ; (BCD_TO_LINENO, 1-65279) is looked up in the current program block (FF98):
 ; in a direct command ((36) b1) from the block start; in a running program
 ; from the line after the current one ((38-39)), and from the block start
@@ -10667,9 +10769,9 @@ L6FA7:
 ;                     (3A-3B) := X as it came)
 ;------------------------------------------------------------------------------
 FIND_LINE:
-	CAL   X1585                   ; 6FB6  F585       a string: look for a label
+	CAL   IS_STRING               ; 6FB6  F585       a string: look for a label
 	JRNCP FIND_LABEL              ; 6FB8  2A5B
-	CAL   X1602                   ; 6FBA  F602       (18-19) := the line number
+	CAL   BCD_TO_LINENO           ; 6FBA  F602       (18-19) := the line number
 	JRCP  L6FE8                   ; 6FBC  3A2B       out of range: ERROR 4
 L6FBE:
 	LP    $36                     ; 6FBE  B6         (36) b1: direct command?
@@ -10691,7 +10793,7 @@ L6FBE:
 ;   Error conditions: C and (34) = 4 (ERROR 4) as in FIND_LINE
 ;------------------------------------------------------------------------------
 FIND_LINE_BLK:
-	CAL   X15A5                   ; 6FC3  F5A5       X := block start (FF98), its FF mark
+	CAL   LDX_PROGSTART           ; 6FC3  F5A5       X := block start (FF98), its FF mark
 L6FC5:
 	IXL                           ; 6FC5  24         high byte of the line number
 	CPIA  $FF                     ; 6FC6  67FF       FF: end of the block, not found
@@ -10748,12 +10850,12 @@ L6FE8:
 L6FF3:
 	CALL  LINE_SET                ; 6FF3  786FDF     line past the target: make it current
 L6FF6:
-	CAL   X0D7F                   ; 6FF6  ED7F       ERROR 4 (line not found)
+	CAL   ERR_4                   ; 6FF6  ED7F       ERROR 4 (line not found)
 	RTN                           ; 6FF8  37
 
 ; Running program: try the lines after the current one first.
 L6FF9:
-	CAL   X1580                   ; 6FF9  F580       X := (38-39), the text pointer
+	CAL   LD_X_R38                ; 6FF9  F580       X := (38-39), the text pointer
 L6FFB:
 	IXL                           ; 6FFB  24         skip to the end of the current line
 	CPIA  $0D                     ; 6FFC  670D
@@ -10792,15 +10894,15 @@ L6FFB:
 ;                     left at the last merged block
 ;------------------------------------------------------------------------------
 FIND_LABEL:
-	CAL   X086C                   ; 7014  E86C       FF56 b3 := 0: current block first
+	CAL   DP_FF56                 ; 7014  E86C       FF56 b3 := 0: current block first
 	ANID  $F7                     ; 7016  D4F7
 L7018:
 	CAL   X0218                   ; 7018  E218       floatW := the label (flag kept)
-	CAL   X15A5                   ; 701A  F5A5       X := start of the current block (FF98)
-	CAL   X086C                   ; 701C  E86C       FF56 b3: second pass?
+	CAL   LDX_PROGSTART           ; 701A  F5A5       X := start of the current block (FF98)
+	CAL   DP_FF56                 ; 701C  E86C       FF56 b3: second pass?
 	TSID  $08                     ; 701E  D608
 	JRZP  L7024                   ; 7020  3803
-	CAL   X15AB                   ; 7022  F5AB       yes: X := BASIC start (FF01)
+	CAL   LDX_BASSTART            ; 7022  F5AB       yes: X := BASIC start (FF01)
 L7024:
 	IXL                           ; 7024  24         high byte of the next line number
 	CPIA  $FF                     ; 7025  67FF       FF: end of this block
@@ -10827,10 +10929,10 @@ L7034:
 ; End of a block: in the second pass go on with the next merged block
 ; until the BASIC end (FF03); after the first pass restart from the start.
 L7040:
-	CAL   X086C                   ; 7040  E86C       FF56 b3: second pass?
+	CAL   DP_FF56                 ; 7040  E86C       FF56 b3: second pass?
 	TSID  $08                     ; 7042  D608
 	JRZP  L705B                   ; 7044  3816
-	CAL   X15B7                   ; 7046  F5B7       BA := BASIC end (FF03)
+	CAL   LDBA_BASEND             ; 7046  F5B7       BA := BASIC end (FF03)
 	LP    $0A                     ; 7048  8A         (0A-0B) := X, this FF mark
 	LIQ   $04                     ; 7049  1304
 	MVB                           ; 704B  0A
@@ -10847,7 +10949,7 @@ L7040:
 L705B:
 	ORID  $08                     ; 705B  D508       FF56 b3 := 1: whole program now
 	CAL   X01E1                   ; 705D  E1E1       floatX := the label again (flag kept)
-	CAL   X15D3                   ; 705F  F5D3       FF98 := BASIC start (FF01)
+	CAL   SET_CUR_BAS             ; 705F  F5D3       FF98 := BASIC start (FF01)
 	JRM   L7018                   ; 7061  2D4A
 
 
@@ -10864,7 +10966,7 @@ L705B:
 LABEL_PUSH:
 	LIA   $C3                     ; 7063  02C3       Y := FDC3: slot FDC0, byte 4 next
 	LIB   $FD                     ; 7065  03FD
-	CAL   X0398                   ; 7067  E398
+	CAL   LD_Y_BA                 ; 7067  E398
 	LIA   $D0                     ; 7069  02D0       FDC4 := D0: a string
 	IYS                           ; 706B  26
 	IX                            ; 706C  04         X -> the label's first character
@@ -10911,9 +11013,9 @@ L7084:
 L708E:
 	CALL  LABEL_PUSH              ; 708E  787063     slot FDC0: D0, address
 	CALL  LABEL_LEN               ; 7091  787078     slot FDC0: length; FF37 := C8
-	CAL   X0DF6                   ; 7094  EDF6       keep X (the line)
+	CAL   PUSH_X                  ; 7094  EDF6       keep X (the line)
 	CALL  OP_EQ                   ; 7096  784C56     floatX := (label = floatX), 1 or 0
-	CAL   X0E01                   ; 7099  EE01       X back
+	CAL   POP_X                   ; 7099  EE01       X back
 	LP    $12                     ; 709B  92         1 (mantissa 10): equal?
 	CPIM  $10                     ; 709C  6310
 	JRZP  L70A4                   ; 709E  3805
@@ -10951,7 +11053,7 @@ KW_RETURN:
 	LIDP  GOSUB_LEVEL             ; 70AE  10FF36     A := FF36, GOSUB level
 	LDD                           ; 70B1  57
 	CPIA  $AC                     ; 70B2  67AC       AC: stack empty
-	JPZ   X0D83                   ; 70B4  7E0D83     RETURN without GOSUB: ERROR 5
+	JPZ   ERR_5                   ; 70B4  7E0D83     RETURN without GOSUB: ERROR 5
 	DECA                          ; 70B7  43         Y := FF(level - 1)
 	LIB   $FF                     ; 70B8  03FF
 	LP    $06                     ; 70BA  86
@@ -10960,33 +11062,33 @@ KW_RETURN:
 	DY                            ; 70BE  07         Y := FF(level - 2), the top frame
 	LP    $3A                     ; 70BF  BA         (3A-3B) := the return pointer
 	MVBD                          ; 70C0  1A
-	CAL   X0AD3                   ; 70C1  EAD3       keep X in FF49
-	CAL   X15D3                   ; 70C3  F5D3       FF98 := BASIC start (FF01)
-	CAL   X15AB                   ; 70C5  F5AB       X := BASIC start
+	CAL   SAVE_X                  ; 70C1  EAD3       keep X in FF49
+	CAL   SET_CUR_BAS             ; 70C3  F5D3       FF98 := BASIC start (FF01)
+	CAL   LDX_BASSTART            ; 70C5  F5AB       X := BASIC start
 
 ; Find the merged block that contains the return pointer: a block ends at
 ; its FF mark, which is also the start of the next block.
 L70C7:
-	CAL   X124C                   ; 70C7  F24C       X := the FF end mark of the block
-	CAL   X1379                   ; 70C9  F379       (0C-0D) := X
+	CAL   SKIP_BLOCK              ; 70C7  F24C       X := the FF end mark of the block
+	CAL   X_TO_R0C                ; 70C9  F379       (0C-0D) := X
 	LIQ   $3A                     ; 70CB  133A       BA := the return pointer
 	LP    $02                     ; 70CD  82
 	MVB                           ; 70CE  0A
 	LP    $0C                     ; 70CF  8C         block end - return pointer
 	SBB                           ; 70D0  15
 	JRNCP L70E3                   ; 70D1  2A11       inside this block
-	CAL   X1379                   ; 70D3  F379
-	CAL   X15B7                   ; 70D5  F5B7       BA := BASIC end (FF03)
+	CAL   X_TO_R0C                ; 70D3  F379
+	CAL   LDBA_BASEND             ; 70D5  F5B7       BA := BASIC end (FF03)
 	LP    $0C                     ; 70D7  8C         last block?
 	SBB                           ; 70D8  15
 	JRZP  L70E3                   ; 70D9  3809
-	CAL   X1379                   ; 70DB  F379       (0C-0D) := X
+	CAL   X_TO_R0C                ; 70DB  F379       (0C-0D) := X
 	LP    $0C                     ; 70DD  8C         FF98 := X: the next block is current
 	LIDL  $98                     ; 70DE  1198
 	EXBD                          ; 70E0  1B
 	JRM   L70C7                   ; 70E1  2D1B       search on from there
 L70E3:
-	CAL   X0AE0                   ; 70E3  EAE0       X back from FF49
+	CAL   REST_X                  ; 70E3  EAE0       X back from FF49
 	LIDP  GOSUB_LEVEL             ; 70E5  10FF36     FF36 := level - 2: popped
 	LP    $06                     ; 70E8  86
 	MVDM                          ; 70E9  53
@@ -11018,31 +11120,31 @@ KW_FOR:
 	LP    $33                     ; 70ED  B3         (33): b1 create, b5 b6 := 0 (no fetch)
 	ANIM  $9F                     ; 70EE  609F
 	ORIM  $02                     ; 70F0  6102
-	CAL   X19DE                   ; 70F2  F9DE       Y -> byte before the variable's data
+	CAL   VAR_ADDR_Y              ; 70F2  F9DE       Y -> byte before the variable's data
 	JRCP  L7166                   ; 70F4  3A71
 	LP    $33                     ; 70F6  B3         (33) b2: a string variable?
 	TSIM  $04                     ; 70F7  6204
-	JPNZ  X0D93                   ; 70F9  7C0D93     yes: ERROR 9
+	JPNZ  ERR_9                   ; 70F9  7C0D93     yes: ERROR 9
 	IXL                           ; 70FC  24         must be '='
 	CPIA  $3D                     ; 70FD  673D
-	JPNZ  X0D77                   ; 70FF  7C0D77     else ERROR 1
+	JPNZ  ERR_1                   ; 70FF  7C0D77     else ERROR 1
 	LP    $0A                     ; 7102  8A         (0A-0B) := Y, variable address - 1
 	LIQ   $06                     ; 7103  1306
 	MVB                           ; 7105  0A
 	LIDP  FOR_LEVEL               ; 7106  10FF35     A := FF35, FOR level
 	LDD                           ; 7109  57
 	CPIA  $60                     ; 710A  6760       60: five loops open
-	JPZ   X0D83                   ; 710C  7E0D83     ERROR 5
+	JPZ   ERR_5                   ; 710C  7E0D83     ERROR 5
 	LIB   $FE                     ; 710F  03FE
-	CAL   X03AE                   ; 7111  E3AE       Y := FE(level) - 1
+	CAL   LD_Y_BA1                ; 7111  E3AE       Y := FE(level) - 1
 	IY                            ; 7113  06         DP := FE(level), the new frame
 	LP    $0A                     ; 7114  8A         +0: variable address - 1
 	EXBD                          ; 7115  1B
-	CAL   X0B28                   ; 7116  EB28       floatX := start value a
+	CAL   EVAL_EXPR               ; 7116  EB28       floatX := start value a
 	JRCP  L7166                   ; 7118  3A4D
-	CAL   X1585                   ; 711A  F585       a string?
-	JPNC  X0D93                   ; 711C  7D0D93     yes: ERROR 9
-	CAL   X1281                   ; 711F  F281       Y := FE(level) - 1
+	CAL   IS_STRING               ; 711A  F585       a string?
+	JPNC  ERR_9                   ; 711C  7D0D93     yes: ERROR 9
+	CAL   LDY_FORTOP              ; 711F  F281       Y := FE(level) - 1
 	IY                            ; 7121  06
 	LP    $06                     ; 7122  86         Y := the variable address - 1
 	MVBD                          ; 7123  1A
@@ -11052,12 +11154,12 @@ KW_FOR:
 	EXWD                          ; 7128  19
 	IXL                           ; 7129  24         must be TO (D0)
 	CPIA  $D0                     ; 712A  67D0
-	JPNZ  X0D77                   ; 712C  7C0D77     else ERROR 1
-	CAL   X0B28                   ; 712F  EB28       floatX := limit b
+	JPNZ  ERR_1                   ; 712C  7C0D77     else ERROR 1
+	CAL   EVAL_EXPR               ; 712F  EB28       floatX := limit b
 	JRCP  L7166                   ; 7131  3A34
-	CAL   X1585                   ; 7133  F585       a string?
-	JPNC  X0D93                   ; 7135  7D0D93     yes: ERROR 9
-	CAL   X1281                   ; 7138  F281       Y := FE(level) - 1
+	CAL   IS_STRING               ; 7133  F585       a string?
+	JPNC  ERR_9                   ; 7135  7D0D93     yes: ERROR 9
+	CAL   LDY_FORTOP              ; 7138  F281       Y := FE(level) - 1
 	IY                            ; 713A  06         DP := frame + 2
 	IY                            ; 713B  06
 	IY                            ; 713C  06
@@ -11067,12 +11169,12 @@ KW_FOR:
 	IXL                           ; 7141  24         STEP (D1)?
 	CPIA  $D1                     ; 7142  67D1
 	JRNZP L7167                   ; 7144  2822
-	CAL   X0B28                   ; 7146  EB28       floatX := step c
+	CAL   EVAL_EXPR               ; 7146  EB28       floatX := step c
 	JRCP  L7166                   ; 7148  3A1D
-	CAL   X1585                   ; 714A  F585       a string?
-	JPNC  X0D93                   ; 714C  7D0D93     yes: ERROR 9
+	CAL   IS_STRING               ; 714A  F585       a string?
+	JPNC  ERR_9                   ; 714C  7D0D93     yes: ERROR 9
 L714F:
-	CAL   X1281                   ; 714F  F281       Y := FE(level) - 1
+	CAL   LDY_FORTOP              ; 714F  F281       Y := FE(level) - 1
 	LP    $06                     ; 7151  86
 	ADIM  $09                     ; 7152  7009       Y := frame + 8
 	IY                            ; 7154  06         DP := frame + 9
@@ -11111,7 +11213,7 @@ L7167:
 ;                     pointer (X + 1 when nothing is stored); A, P, Q
 ;------------------------------------------------------------------------------
 SAVE_NEXTSTMT:
-	CAL   X1593                   ; 716F  F593       (38-39) := X
+	CAL   ST_X_R38                ; 716F  F593       (38-39) := X
 	IXL                           ; 7171  24         byte after the statement
 	CPIA  $3A                     ; 7172  673A       ':': point at it
 	JRZP  L7183                   ; 7174  380E
@@ -11129,7 +11231,7 @@ L7183:
 	LP    $04                     ; 7184  84         store X (2 bytes)
 	EXBD                          ; 7185  1B
 L7186:
-	CAL   X0D4A                   ; 7186  ED4A       X back from (38-39)
+	CAL   EX_X_R38                ; 7186  ED4A       X back from (38-39)
 	RTN                           ; 7188  37
 
 
@@ -11158,9 +11260,9 @@ KW_NEXT:
 	ORIM  $20                     ; 718C  6120
 	IXL                           ; 718E  24         first letter
 	CPIA  $5B                     ; 718F  675B       'A'-'Z', else ERROR 1
-	JPNC  X0D77                   ; 7191  7D0D77
+	JPNC  ERR_1                   ; 7191  7D0D77
 	CPIA  $41                     ; 7194  6741
-	JPC   X0D77                   ; 7196  7F0D77
+	JPC   ERR_1                   ; 7196  7F0D77
 	PUSH                          ; 7199  34         keep the letter
 	IXL                           ; 719A  24         next byte, X back
 	DX                            ; 719B  05
@@ -11170,11 +11272,11 @@ KW_NEXT:
 	JRZP  L71B3                   ; 71A2  3810
 	DX                            ; 71A4  05         X before the name again
 	POP                           ; 71A5  5B
-	CAL   X19DE                   ; 71A6  F9DE       Y -> v's data - 1, floatX := v
+	CAL   VAR_ADDR_Y              ; 71A6  F9DE       Y -> v's data - 1, floatX := v
 	JRCP  L7252                   ; 71A8  3AA9
-	CAL   X1585                   ; 71AA  F585       a string?
-	JPNC  X0D93                   ; 71AC  7D0D93     yes: ERROR 9
-	CAL   X0D4A                   ; 71AF  ED4A       X <-> (38-39): text pointer aside
+	CAL   IS_STRING               ; 71AA  F585       a string?
+	JPNC  ERR_9                   ; 71AC  7D0D93     yes: ERROR 9
+	CAL   EX_X_R38                ; 71AF  ED4A       X <-> (38-39): text pointer aside
 	JRP   L71D7                   ; 71B1  2C25
 
 ; One-letter name: fixed variable A at FBD8 ... Z at FB10.
@@ -11236,10 +11338,10 @@ L71DB:
 	STD                           ; 71F7  52
 	JRM   L71DB                   ; 71F8  2D1E
 L71FA:
-	CAL   X0D83                   ; 71FA  ED83       NEXT without FOR: ERROR 5
+	CAL   ERR_5                   ; 71FA  ED83       NEXT without FOR: ERROR 5
 	JRP   L724E                   ; 71FC  2C51
 L71FE:
-	CAL   X0D93                   ; 71FE  ED93       string variable: ERROR 9
+	CAL   ERR_9                   ; 71FE  ED93       string variable: ERROR 9
 	JRP   L724E                   ; 7200  2C4D
 L7202:
 	IX                            ; 7202  04         X := frame + 2
@@ -11257,7 +11359,7 @@ L7202:
 	LP    $19                     ; 7212  99         c negative?
 	TSIM  $08                     ; 7213  6208
 	JRNZP L7253                   ; 7215  283D
-	CAL   X10C2                   ; 7217  F0C2       floatX := v + c
+	CAL   BCD_ADD                 ; 7217  F0C2       floatX := v + c
 	JRCP  L724E                   ; 7219  3A34       overflow: ERROR 2
 	LP    $17                     ; 721B  97         (17) := 00, guard byte
 	ANIM  $00                     ; 721C  6000
@@ -11312,7 +11414,7 @@ L7252:
 
 ; Negative step: v + c into v, then compare b (X) with v (W).
 L7253:
-	CAL   X10C2                   ; 7253  F0C2       floatX := v + c
+	CAL   BCD_ADD                 ; 7253  F0C2       floatX := v + c
 	JRCM  L724E                   ; 7255  3B08       overflow: ERROR 2
 	LP    $10                     ; 7257  90         floatX := b, floatW := v + c
 	LIQ   $28                     ; 7258  1328
@@ -11385,9 +11487,9 @@ L7291:
 ;   Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 KW_ON:
-	CAL   X0B28                   ; 7298  EB28       floatX := k
+	CAL   EVAL_EXPR               ; 7298  EB28       floatX := k
 	JRCP  L72A6                   ; 729A  3A0B
-	CAL   X15EE                   ; 729C  F5EE       (18) := k, 1-80
+	CAL   BCD_TO_W06              ; 729C  F5EE       (18) := k, 1-80
 	JRNCP L72AA                   ; 729E  2A0B
 	LP    $34                     ; 72A0  B4         out of range (ERROR 3)?
 	CPIM  $03                     ; 72A1  6303
@@ -11405,7 +11507,7 @@ L72AA:
 	CPIA  $E0                     ; 72AE  67E0       GOSUB (E0)?
 	JRZP  L72B9                   ; 72B0  3808
 	CPIA  $C6                     ; 72B2  67C6       GOTO (C6)?
-	JPNZ  X0D77                   ; 72B4  7C0D77     else ERROR 1
+	JPNZ  ERR_1                   ; 72B4  7C0D77     else ERROR 1
 	ORIM  $80                     ; 72B7  6180       (36) b7 := 1: GOTO
 L72B9:
 	LP    $18                     ; 72B9  98         B := k
@@ -11435,7 +11537,7 @@ L72DB:
 	DX                            ; 72DB  05         X before the ':' or CR: fall through
 	RTN                           ; 72DC  37
 L72DD:
-	CAL   X0B28                   ; 72DD  EB28       floatX := the target
+	CAL   EVAL_EXPR               ; 72DD  EB28       floatX := the target
 	JRCM  L72A6                   ; 72DF  3B3A
 	CALL  FIND_LINE2              ; 72E1  7875CF     (3A-3B) -> the line
 	JRCM  L72A6                   ; 72E4  3B3F       not found: ERROR 4
@@ -11501,7 +11603,7 @@ KW_GOTO:
 	LIDP  LCD_STAT_3D             ; 730B  10303D     303D b5: RUN mode?
 	TSID  $20                     ; 730E  D620
 	JRNZP L7315                   ; 7310  2804
-	CAL   X0D93                   ; 7312  ED93       no: ERROR 9
+	CAL   ERR_9                   ; 7312  ED93       no: ERROR 9
 	RTN                           ; 7314  37
 L7315:
 	CALL  GOTO_TARGET             ; 7315  78735B     (3A-3B) -> the target line
@@ -11536,17 +11638,17 @@ JUMP_SET:
 L7321:
 	IXL                           ; 7321  24         next byte
 	CPIA  $0D                     ; 7322  670D       must be CR, else ERROR 1
-	JPNZ  X0D77                   ; 7324  7C0D77
+	JPNZ  ERR_1                   ; 7324  7C0D77
 	DX                            ; 7327  05         X back before the CR
 L7328:
 	RTN                           ; 7328  37
 L7329:
 	ORIM  $10                     ; 7329  6110       (36) b4 := 1: start the program
-	CAL   X128A                   ; 732B  F28A       FF35 := 06, FF36 := AC
+	CAL   STACKS_RESET            ; 732B  F28A       FF35 := 06, FF36 := AC
 	LP    $35                     ; 732D  B5         (35) b1-b3 := 0
 	ANIM  $F1                     ; 732E  60F1
-	CALL  CALL09_21               ; 7330  784165     B09:PRT_INIT: printer there?
-	CALL  CALL09_22               ; 7333  784169     B09:SIO_PROBE: serial device?
+	CALL  FAR_PRT_INIT            ; 7330  784165     B09:PRT_INIT: printer there?
+	CALL  FAR_SIO_PROBE           ; 7333  784169     B09:SIO_PROBE: serial device?
 	RC                            ; 7336  D1         NC: the dispatcher (67E4) starts the run
 	RTN                           ; 7337  37
 
@@ -11578,7 +11680,7 @@ L733D:
 	LIDP  GOSUB_LEVEL             ; 733D  10FF36     A := FF36, GOSUB level
 	LDD                           ; 7340  57
 	CPIA  $C0                     ; 7341  67C0       C0: ten levels open
-	JPNC  X0D83                   ; 7343  7D0D83     ERROR 5
+	JPNC  ERR_5                   ; 7343  7D0D83     ERROR 5
 	LP    $06                     ; 7346  86         Y := FF(level)
 	EXAM                          ; 7347  DB
 	LIA   $FF                     ; 7348  02FF
@@ -11614,7 +11716,7 @@ L735A:
 ;                     errors of EVAL_EXPR
 ;------------------------------------------------------------------------------
 GOTO_TARGET:
-	CAL   X1593                   ; 735B  F593       (38-39) := X: start of the target
+	CAL   ST_X_R38                ; 735B  F593       (38-39) := X: start of the target
 	IXL                           ; 735D  24         peek at the first character
 	DX                            ; 735E  05
 	CPIA  $30                     ; 735F  6730       a digit?
@@ -11622,7 +11724,7 @@ GOTO_TARGET:
 	CPIA  $3A                     ; 7363  673A
 	JRNCP L737D                   ; 7365  2A17
 	CALL  READ_LINENO             ; 7367  7878E2     decimal literal -> (10-11)
-	JPC   X0D7F                   ; 736A  7F0D7F     0 or above 65279: ERROR 4
+	JPC   ERR_4                   ; 736A  7F0D7F     0 or above 65279: ERROR 4
 	CPIA  $0D                     ; 736D  670D       literal ends the statement (CR or ':')?
 	JRZP  L7375                   ; 736F  3805
 	CPIA  $3A                     ; 7371  673A
@@ -11636,8 +11738,8 @@ L7375:
 
 ; An expression or label: evaluate from the start, then search the line.
 L737D:
-	CAL   X1580                   ; 737D  F580       X := start of the target again
-	CAL   X0B28                   ; 737F  EB28       floatX := line number or label string
+	CAL   LD_X_R38                ; 737D  F580       X := start of the target again
+	CAL   EVAL_EXPR               ; 737F  EB28       floatX := line number or label string
 	JRCP  L7386                   ; 7381  3A04       error: C
 	CALL  FIND_LINE2              ; 7383  7875CF     (3A-3B) -> length byte of the line
 L7386:
@@ -11681,7 +11783,7 @@ KW_READ:
 	LP    $33                     ; 7392  B3         (33): b1 create, b5 fetch and b6 DIM off
 	ANIM  $9F                     ; 7393  609F
 	ORIM  $02                     ; 7395  6102
-	CAL   X19DE                   ; 7397  F9DE       Y -> byte before the variable's data
+	CAL   VAR_ADDR_Y              ; 7397  F9DE       Y -> byte before the variable's data
 	JRCP  L73CA                   ; 7399  3A30       error: C
 	LIDP  LAST_VAR                ; 739B  10FF2E     LAST_VAR (FF2E-2F) := Y
 	LP    $06                     ; 739E  86
@@ -11693,7 +11795,7 @@ KW_READ:
 	LIA   $88                     ; 73A7  0288       number: type byte 88
 L73A9:
 	STD                           ; 73A9  52         FF30 := type
-	CAL   X0DF6                   ; 73AA  EDF6       READ text pointer onto the stack
+	CAL   PUSH_X                  ; 73AA  EDF6       READ text pointer onto the stack
 	LIDP  READ_PTR                ; 73AC  10FF2C     X := READ_PTR
 	LP    $04                     ; 73AF  84
 	MVBD                          ; 73B0  1A
@@ -11707,11 +11809,11 @@ L73A9:
 	JRZP  L73EA                   ; 73BF  382A       yes: next line
 	CPIA  $3A                     ; 73C1  673A       ':': end of the DATA statement
 	JRZP  L73E5                   ; 73C3  3821       yes: skip the rest of the line
-	CAL   X0D77                   ; 73C5  ED77       anything else: ERROR 1
+	CAL   ERR_1                   ; 73C5  ED77       anything else: ERROR 1
 
 ; Error exit: X := READ text pointer from the stack, C.
 L73C7:
-	CAL   X0E01                   ; 73C7  EE01       X := READ text pointer
+	CAL   POP_X                   ; 73C7  EE01       X := READ text pointer
 	SC                            ; 73C9  D0         C: error
 L73CA:
 	RTN                           ; 73CA  37
@@ -11719,7 +11821,7 @@ L73CA:
 ; Search for a DATA statement at the start of the line (X -> length byte
 ; or the byte before the text); a leading "label" and ':' are skipped.
 L73CB:
-	CAL   X1598                   ; 73CB  F598       A := first character of the line text
+	CAL   SKIP_SPACES             ; 73CB  F598       A := first character of the line text
 	CPIA  $22                     ; 73CD  6722       a "label"?
 	JRNZP L73E0                   ; 73CF  2810       no label: a DATA token?
 L73D1:
@@ -11752,17 +11854,17 @@ L73EA:
 	IX                            ; 73F0  04
 	JRM   L73CB                   ; 73F1  2D27       look at that line
 L73F3:
-	CAL   X0D83                   ; 73F3  ED83       out of DATA: ERROR 5
+	CAL   ERR_5                   ; 73F3  ED83       out of DATA: ERROR 5
 	JRM   L73C7                   ; 73F5  2D2F
 
 ; Read one item: evaluate it and assign it to LAST_VAR (L64B0).
 L73F7:
 	CALL  LET_EVAL                ; 73F7  7864B0     item -> variable at FF2E (type FF30)
 	JRCM  L73C7                   ; 73FA  3B34       error: C with X restored
-	CAL   X09C4                   ; 73FC  E9C4       READ_PTR := X, after the item
+	CAL   XCH_READPTR             ; 73FC  E9C4       READ_PTR := X, after the item
 	LIDP  WAIT_FLAG               ; 73FE  10FF13     FF13 b1 := 0: pointer on an item
 	ANID  $FD                     ; 7401  D4FD
-	CAL   X0E01                   ; 7403  EE01       X := READ text pointer
+	CAL   POP_X                   ; 7403  EE01       X := READ text pointer
 	IXL                           ; 7405  24         ',' in the READ: next variable
 	CPIA  $2C                     ; 7406  672C
 	JRZM  KW_READ                 ; 7408  3977       yes: READ the next variable
@@ -11794,9 +11896,9 @@ KW_RESTORE:
 	CPIA  $0D                     ; 740F  670D       no argument (CR)?
 	JRNZP L7420                   ; 7411  280E       no: maybe ':' or an argument
 L7413:
-	CAL   X0D4A                   ; 7413  ED4A       READ_PTR := first line of the block
-	CAL   X09BF                   ; 7415  E9BF
-	CAL   X0D4A                   ; 7417  ED4A
+	CAL   EX_X_R38                ; 7413  ED4A       READ_PTR := first line of the block
+	CAL   RESTORE_PTR             ; 7415  E9BF
+	CAL   EX_X_R38                ; 7417  ED4A
 L7419:
 	LIDP  WAIT_FLAG               ; 7419  10FF13     FF13 b1 := 1: READ searches for DATA
 	ORID  $02                     ; 741C  D502
@@ -11806,7 +11908,7 @@ L741F:
 L7420:
 	CPIA  $3A                     ; 7420  673A       no argument (':')?
 	JRZM  L7413                   ; 7422  3910
-	CAL   X0B28                   ; 7424  EB28       floatX := line number or label
+	CAL   EVAL_EXPR               ; 7424  EB28       floatX := line number or label
 	JRCM  L741F                   ; 7426  3B08       error: C
 	CALL  FIND_LINE2              ; 7428  7875CF     (3A-3B) -> length byte of that line
 	JRCM  L741F                   ; 742B  3B0D       line not found: C
@@ -11833,9 +11935,9 @@ L7420:
 ;   Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 KW_IF:
-	CAL   X0B28                   ; 7434  EB28       floatX := the condition
+	CAL   EVAL_EXPR               ; 7434  EB28       floatX := the condition
 	JRCP  L7464                   ; 7436  3A2D       error: C
-	CAL   X1585                   ; 7438  F585       a string?
+	CAL   IS_STRING               ; 7438  F585       a string?
 	JRNCP L7454                   ; 743A  2A19       string: test its length
 	LP    $11                     ; 743C  91         number negative ((11) b3)?
 	TSIM  $08                     ; 743D  6208
@@ -11932,7 +12034,7 @@ KW_TROFF:
 ; b5 DE): DEG lights DE and G.
 ;------------------------------------------------------------------------------
 KW_DEGREE:
-	CAL   X08B3                   ; 7478  E8B3       DP := 307C
+	CAL   DP_STAT7C               ; 7478  E8B3       DP := 307C
 	ANID  $C7                     ; 747A  D4C7       RAD, G, DE off
 	ORID  $30                     ; 747C  D530       DE + G: DEG
 	RTN                           ; 747E  37
@@ -11944,7 +12046,7 @@ KW_DEGREE:
 ; RADIAN: 307C b3 (RAD) only.
 ;------------------------------------------------------------------------------
 KW_RADIAN:
-	CAL   X08B3                   ; 747F  E8B3       DP := 307C
+	CAL   DP_STAT7C               ; 747F  E8B3       DP := 307C
 	ANID  $C7                     ; 7481  D4C7       RAD, G, DE off
 	ORID  $08                     ; 7483  D508       RAD
 	RTN                           ; 7485  37
@@ -11956,7 +12058,7 @@ KW_RADIAN:
 ; GRAD: 307C b3 + b4 (G and RAD).
 ;------------------------------------------------------------------------------
 KW_GRAD:
-	CAL   X08B3                   ; 7486  E8B3       DP := 307C
+	CAL   DP_STAT7C               ; 7486  E8B3       DP := 307C
 	ANID  $C7                     ; 7488  D4C7       RAD, G, DE off
 	ORID  $18                     ; 748A  D518       G + RAD: GRAD
 	RTN                           ; 748C  37
@@ -11979,11 +12081,11 @@ KW_GRAD:
 ;   Error conditions: C and (34) = 9
 ;------------------------------------------------------------------------------
 KW_CONT:
-	CAL   X08A1                   ; 748D  E8A1       RUN mode?
-	JPZ   X0D93                   ; 748F  7E0D93     no: ERROR 9
+	CAL   TST_RUN                 ; 748D  E8A1       RUN mode?
+	JPZ   ERR_9                   ; 748F  7E0D93     no: ERROR 9
 	LP    $35                     ; 7492  B5
 	TSIM  $10                     ; 7493  6210       program stopped, CONT possible ((35) b4)?
-	JPZ   X0D93                   ; 7495  7E0D93     no: ERROR 9
+	JPZ   ERR_9                   ; 7495  7E0D93     no: ERROR 9
 	TSIM  $09                     ; 7498  6209       stopped (b0) or PRINT wait (b3)?
 	JRZP  L74AA                   ; 749A  380F       no (INPUT pending): nothing to do
 	ANIM  $FE                     ; 749C  60FE       (35) b0 := 0
@@ -12022,19 +12124,19 @@ L74AA:
 KW_INPUT:
 	IXL                           ; 74AB  24         '#': INPUT #
 	CPIA  $23                     ; 74AC  6723
-	JPZ   CALL0A_19               ; 74AE  7E41BE     bank 0A V0A_19 (tape or CE-140F)
+	JPZ   FAR_INPUT_TAPE          ; 74AE  7E41BE     bank 0A V0A_19 (tape or CE-140F)
 	DX                            ; 74B1  05
 	LP    $36                     ; 74B2  B6         a direct command ((36) b1)?
 	TSIM  $02                     ; 74B3  6202
 	JRNZP L74D0                   ; 74B5  281A       yes: ERROR 1
 	CPIA  $22                     ; 74B7  6722       a prompt string?
-	CAL   X0FA0                   ; 74B9  EFA0       buffer := CR (flags of the CPIA kept)
+	CAL   INBUF_CR                ; 74B9  EFA0       buffer := CR (flags of the CPIA kept)
 	JRNZP L74DF                   ; 74BB  2823       no prompt: "?"
 	IX                            ; 74BD  04
 	IXL                           ; 74BE  24
 	CPIA  $22                     ; 74BF  6722       empty prompt ""?
 	JRZP  L74D6                   ; 74C1  3814       yes: separator check
-	CAL   X03AA                   ; 74C3  E3AA       Y := FEAF: copy the prompt to FEB0
+	CAL   LD_Y_FEAF               ; 74C3  E3AA       Y := FEAF: copy the prompt to FEB0
 	DX                            ; 74C5  05
 
 ; Copy the prompt to the input buffer up to the closing '"'.
@@ -12050,7 +12152,7 @@ L74C6:
 L74D0:
 	LP    $35                     ; 74D0  B5         (35) b1, b2 := 0
 	ANIM  $F9                     ; 74D1  60F9
-	CAL   X0D77                   ; 74D3  ED77       ERROR 1
+	CAL   ERR_1                   ; 74D3  ED77       ERROR 1
 	RTN                           ; 74D5  37
 
 ; Empty prompt "": a ',' or ';' must follow; treated as no prompt.
@@ -12063,7 +12165,7 @@ L74D6:
 
 ; No prompt: the buffer shows "?".
 L74DF:
-	CAL   X03AA                   ; 74DF  E3AA       Y := FEAF
+	CAL   LD_Y_FEAF               ; 74DF  E3AA       Y := FEAF
 	LIA   $3F                     ; 74E1  023F       "?" CR into FEB0
 	IYS                           ; 74E3  26
 	LIA   $0D                     ; 74E4  020D
@@ -12077,11 +12179,11 @@ L74E9:
 
 ; ',' (or "?"): input from FEB0 on, the first key clears the prompt.
 L74ED:
-	CAL   X0844                   ; 74ED  E844       FF55 b5 := 0: no cursor yet
+	CAL   DP_FF55                 ; 74ED  E844       FF55 b5 := 0: no cursor yet
 	ANID  $DF                     ; 74EF  D4DF
-	CAL   X03AA                   ; 74F1  E3AA       Y := FEB0
+	CAL   LD_Y_FEAF               ; 74F1  E3AA       Y := FEB0
 	IY                            ; 74F3  06
-	CAL   X13CF                   ; 74F4  F3CF       FF34 := B0: input starts at FEB0
+	CAL   ST_YL_FF34              ; 74F4  F3CF       FF34 := B0: input starts at FEB0
 	LIDL  $3F                     ; 74F6  113F       FF3F := B0: cursor at the start
 	MVDM                          ; 74F8  53
 	JRP   L750C                   ; 74F9  2C12
@@ -12093,7 +12195,7 @@ L74FB:
 	IXL                           ; 74FE  24         ';' after the prompt?
 	CPIA  $3B                     ; 74FF  673B
 	JRNZM L74E9                   ; 7501  2919       not ';': it must be ','
-	CAL   X13CF                   ; 7503  F3CF       FF34 := position of that CR
+	CAL   ST_YL_FF34              ; 7503  F3CF       FF34 := position of that CR
 	LIDL  $3F                     ; 7505  113F       FF3F := the same: cursor after the prompt
 	MVDM                          ; 7507  53
 	LIDL  $55                     ; 7508  1155       FF55 b5 := 1: cursor on
@@ -12104,7 +12206,7 @@ L750C:
 	LP    $33                     ; 750C  B3         (33): b1 create, b5 fetch and b6 DIM off
 	ANIM  $9F                     ; 750D  609F
 	ORIM  $02                     ; 750F  6102
-	CAL   X19DE                   ; 7511  F9DE       Y -> byte before the variable's data
+	CAL   VAR_ADDR_Y              ; 7511  F9DE       Y -> byte before the variable's data
 	JRCP  L7537                   ; 7513  3A23       error: C
 	LIDP  INPUT_VAR               ; 7515  10FF31     INPUT_VAR (FF31-32) := Y
 	LP    $06                     ; 7518  86
@@ -12121,12 +12223,12 @@ L7525:
 	LP    $35                     ; 7529  B5         (35) b2 := 1: string input pending
 	ORIM  $04                     ; 752A  6104
 L752C:
-	CAL   X0D4A                   ; 752C  ED4A       text pointer aside in (38-39)
-	CAL   X084E                   ; 752E  E84E       cursor on (FF55 b5, prompt with ';')?
+	CAL   EX_X_R38                ; 752C  ED4A       text pointer aside in (38-39)
+	CAL   TST_FF55_B5             ; 752E  E84E       cursor on (FF55 b5, prompt with ';')?
 	JRNZP L753D                   ; 7530  280C       yes: show with the cursor
 	CALL  SHOW_BUF_NOCUR          ; 7532  785B62     no: show the prompt line (L5B62)
 L7535:
-	CAL   X0D4A                   ; 7535  ED4A       X := text pointer
+	CAL   EX_X_R38                ; 7535  ED4A       X := text pointer
 L7537:
 	RTN                           ; 7537  37
 
@@ -12136,7 +12238,7 @@ L7538:
 	ORIM  $02                     ; 7539  6102
 	JRM   L752C                   ; 753B  2D10
 L753D:
-	CALL  CALL09_19               ; 753D  784145     B09 SHOW_INBUF_TXT: prompt and cursor
+	CALL  FAR_INBUF_TXT           ; 753D  784145     B09 SHOW_INBUF_TXT: prompt and cursor
 	JRM   L7535                   ; 7540  2D0C
 
 
@@ -12156,7 +12258,7 @@ L753D:
 ;                     (3E-3F), (0A-0B), A, B, P, Q, DP
 ;------------------------------------------------------------------------------
 LINE_AT_3A_BAS:
-	CAL   X15AB                   ; 7542  F5AB       X := BASIC start (FF01)
+	CAL   LDX_BASSTART            ; 7542  F5AB       X := BASIC start (FF01)
 	JRP   L7548                   ; 7544  2C03
 
 
@@ -12165,7 +12267,7 @@ LINE_AT_3A_BAS:
 ; $7546 - Finds the line holding address (3A-3B), from the block start
 ;------------------------------------------------------------------------------
 LINE_AT_3A:
-	CAL   X15A5                   ; 7546  F5A5       X := start of the current block
+	CAL   LDX_PROGSTART           ; 7546  F5A5       X := start of the current block
 
 ; Next line: stop at the first line that starts after (3A-3B).
 L7548:
@@ -12223,7 +12325,7 @@ L7572:
 ;                     := 0, FF54 b1 := 1; those of B09 SHOW_PRGLINE
 ;------------------------------------------------------------------------------
 EDIT_NEXT_LINE:
-	CAL   X0EE8                   ; 7578  EEE8       X := the line shown
+	CAL   R3A_TO_X                ; 7578  EEE8       X := the line shown
 	IX                            ; 757A  04         skip the number low byte
 	IXL                           ; 757B  24         length; X += length: at the CR
 	LIB   $00                     ; 757C  0300
@@ -12235,24 +12337,24 @@ EDIT_NEXT_LINE:
 
 ; Show the line at X: (3A-3B) := X, B09 SHOW_PRGLINE through V09_1B.
 L7585:
-	CAL   X0EE3                   ; 7585  EEE3       (3A-3B) := the new line
-	CAL   X0EED                   ; 7587  EEED       FF14 b3 := 1: ':' after the number
-	CAL   X0844                   ; 7589  E844       FF55 b5 := 0: no cursor
+	CAL   X_TO_R3A                ; 7585  EEE3       (3A-3B) := the new line
+	CAL   SET_FF14B3              ; 7587  EEED       FF14 b3 := 1: ':' after the number
+	CAL   DP_FF55                 ; 7589  E844       FF55 b5 := 0: no cursor
 	ANID  $DF                     ; 758B  D4DF
-	CAL   X082E                   ; 758D  E82E       FF54 b1 := 1: auto-repeat allowed
+	CAL   DP_KEYFLAGS             ; 758D  E82E       FF54 b1 := 1: auto-repeat allowed
 	ORID  $02                     ; 758F  D502
-	CALL  CALL09_1B               ; 7591  78414D     B09 SHOW_PRGLINE: show (3A-3B)
+	CALL  FAR_SHOW_PRGLINE        ; 7591  78414D     B09 SHOW_PRGLINE: show (3A-3B)
 	RTN                           ; 7594  37
 
 ; FF: the BASIC end (stay) or the start of the next merged block.
 L7595:
-	CAL   X15B7                   ; 7595  F5B7       BA := BASIC end (FF03)
-	CAL   X0ECB                   ; 7597  EECB       X = FF03?
+	CAL   LDBA_BASEND             ; 7595  F5B7       BA := BASIC end (FF03)
+	CAL   X_MINUS_BA              ; 7597  EECB       X = FF03?
 	JRZP  L759E                   ; 7599  3804       the BASIC end: stay
 	IXL                           ; 759B  24         no: first line of the next block
 	JRM   L7585                   ; 759C  2D18       first line of the next block
 L759E:
-	CAL   X0EF8                   ; 759E  EEF8       FF54 b1 := 0: stop the repeat
+	CAL   KEY_NOREPEAT            ; 759E  EEF8       FF54 b1 := 0: stop the repeat
 	RTN                           ; 75A0  37
 
 
@@ -12269,12 +12371,12 @@ L759E:
 ; Modified registers: as EDIT_NEXT_LINE
 ;------------------------------------------------------------------------------
 EDIT_PREV_LINE:
-	CAL   X0EE8                   ; 75A1  EEE8       X := the line shown
+	CAL   R3A_TO_X                ; 75A1  EEE8       X := the line shown
 	DXL                           ; 75A3  25         byte before it
 	CPIA  $FF                     ; 75A4  67FF       FF: block start
 	JRZP  L75B5                   ; 75A6  380E       FF: a block start
-	CAL   X0EE3                   ; 75A8  EEE3       (3A-3B) := the CR of the previous line
-	CAL   X0832                   ; 75AA  E832       merged blocks (FF12 b7)?
+	CAL   X_TO_R3A                ; 75A8  EEE3       (3A-3B) := the CR of the previous line
+	CAL   DP_FF12                 ; 75AA  E832       merged blocks (FF12 b7)?
 	TSID  $80                     ; 75AC  D680
 	JRNZP L75C3                   ; 75AE  2814       yes: search from FF01
 	CALL  LINE_AT_3A              ; 75B0  787546     no: X := its start, from the block start
@@ -12282,11 +12384,11 @@ EDIT_PREV_LINE:
 
 ; At a block start: the program start stays, else go to the block before.
 L75B5:
-	CAL   X15BD                   ; 75B5  F5BD       BA := BASIC start (FF01)
-	CAL   X0ECB                   ; 75B7  EECB       X = FF01?
+	CAL   LDBA_BASSTART           ; 75B5  F5BD       BA := BASIC start (FF01)
+	CAL   X_MINUS_BA              ; 75B7  EECB       X = FF01?
 	JRZM  L759E                   ; 75B9  391C       yes: stay, repeat off
 	DX                            ; 75BB  05         X -> CR of the last line before
-	CAL   X0EE3                   ; 75BC  EEE3       (3A-3B) := X
+	CAL   X_TO_R3A                ; 75BC  EEE3       (3A-3B) := X
 	CALL  LINE_AT_3A_BAS          ; 75BE  787542     X := start of that line, from FF01
 	JRM   L7585                   ; 75C1  2D3D
 
@@ -12297,7 +12399,7 @@ L75C3:
 
 ; FIND_LINE for a line number already in (18-19) (from GOTO_TARGET).
 L75C8:
-	CAL   X0D4A                   ; 75C8  ED4A       X <-> (38-39): search from the text position
+	CAL   EX_X_R38                ; 75C8  ED4A       X <-> (38-39): search from the text position
 	CALL  L6FBE                   ; 75CA  786FBE     FIND_LINE without the conversion
 	JRP   L75D4                   ; 75CD  2C06
 
@@ -12319,10 +12421,10 @@ L75C8:
 ;                     number out of range
 ;------------------------------------------------------------------------------
 FIND_LINE2:
-	CAL   X0D4A                   ; 75CF  ED4A       X <-> (38-39) around the search
+	CAL   EX_X_R38                ; 75CF  ED4A       X <-> (38-39) around the search
 	CALL  FIND_LINE               ; 75D1  786FB6     (3A-3B) -> the line, (3C-3D) := number
 L75D4:
-	CAL   X0D4A                   ; 75D4  ED4A
+	CAL   EX_X_R38                ; 75D4  ED4A
 	JRCP  L75DE                   ; 75D6  3A07       not found: C
 	LIA   $02                     ; 75D8  0202       (3A-3B) += 2: the length byte
 	LIB   $00                     ; 75DA  0300
@@ -12361,39 +12463,39 @@ KEY_INS:
 L75E5:
 	LP    $33                     ; 75E5  B3         (33) := 0 DEL / 1 INS
 	EXAM                          ; 75E6  DB
-	CAL   X084E                   ; 75E7  E84E       cursor on (FF55 b5)?
+	CAL   TST_FF55_B5             ; 75E7  E84E       cursor on (FF55 b5)?
 	JRZP  L7611                   ; 75E9  3827       no cursor: ignore
 	TSID  $01                     ; 75EB  D601       no cursor shown (FF55 b0)?
 	JRNZP L7611                   ; 75ED  2823       no cursor shown: ignore
-	CAL   X0FB3                   ; 75EF  EFB3       X := cursor - 1
+	CAL   LDX_INPOS               ; 75EF  EFB3       X := cursor - 1
 	IXL                           ; 75F1  24         character at the cursor
 	CPIA  $0D                     ; 75F2  670D       the final CR: nothing to do
 	JRZP  L7611                   ; 75F4  381C       at the CR: ignore
 	LP    $33                     ; 75F6  B3         INS?
 	TSIM  $01                     ; 75F7  6201
 	JRNZP L7601                   ; 75F9  2807       yes: INS
-	CAL   X1111                   ; 75FB  F111       DEL: remove the character at X
-	CAL   X0922                   ; 75FD  E922       0D at FEFF
+	CAL   BUF_DEL_CHAR            ; 75FB  F111       DEL: remove the character at X
+	CAL   BUF_TERM                ; 75FD  E922       0D at FEFF
 	JRP   L7608                   ; 75FF  2C08
 L7601:
-	CAL   X10F8                   ; 7601  F0F8       INS: gap at X, the rest moves up
+	CAL   BUF_INS_GAP             ; 7601  F0F8       INS: gap at X, the rest moves up
 	LIA   $FA                     ; 7603  02FA       FA into the gap
 	DYS                           ; 7605  27
-	CAL   X0933                   ; 7606  E933       cut a token prefix at FEFF
+	CAL   BUF_TERM2               ; 7606  E933       cut a token prefix at FEFF
 
 ; Show the buffer again: as a program line or as text.
 L7608:
-	CAL   X0844                   ; 7608  E844       a program line (FF55 b2)?
+	CAL   DP_FF55                 ; 7608  E844       a program line (FF55 b2)?
 	TSID  $04                     ; 760A  D604
 	JRNZP L7612                   ; 760C  2805       yes: with the line number
-	CALL  CALL09_19               ; 760E  784145     no: B09 SHOW_INBUF_TXT
+	CALL  FAR_INBUF_TXT           ; 760E  784145     no: B09 SHOW_INBUF_TXT
 L7611:
 	RTN                           ; 7611  37
 L7612:
-	CAL   X083A                   ; 7612  E83A       FF14 b3 := 0
+	CAL   DP_FF14                 ; 7612  E83A       FF14 b3 := 0
 	ANID  $F7                     ; 7614  D4F7       FF14 b3 := 0: no ':' after the number
 L7616:
-	CALL  CALL09_1C               ; 7616  784151     B09 SHOW_INBUF: with the line number
+	CALL  FAR_SHOW_INBUF          ; 7616  784151     B09 SHOW_INBUF: with the line number
 	RTN                           ; 7619  37
 
 
@@ -12427,7 +12529,7 @@ KEY_RIGHT:
 L7620:
 	LP    $33                     ; 7620  B3         (33) := direction
 	EXAM                          ; 7621  DB
-	CAL   X083A                   ; 7622  E83A       FF14 b3 := 0
+	CAL   DP_FF14                 ; 7622  E83A       FF14 b3 := 0
 	ANID  $F7                     ; 7624  D4F7
 	LIDL  $55                     ; 7626  1155       error shown, cursor not yet placed?
 	TSID  $02                     ; 7628  D602
@@ -12435,21 +12537,21 @@ L7620:
 	TSID  $20                     ; 762C  D620       cursor on (FF55 b5)?
 	JRZP  L76B4                   ; 762E  3885       cursor off: ignore
 	ANID  $FD                     ; 7630  D4FD       FF55 b1 := 0
-	CAL   X15E8                   ; 7632  F5E8       error mark E off
-	CAL   X1580                   ; 7634  F580       X := error position (38-39)
+	CAL   STAT_E_OFF              ; 7632  F5E8       error mark E off
+	CAL   LD_X_R38                ; 7634  F580       X := error position (38-39)
 	LIDP  $FF3F                   ; 7636  10FF3F     FF3F := its low byte: cursor there
 	LP    $04                     ; 7639  84
 	MVDM                          ; 763A  53
 L763B:
-	CAL   X1710                   ; 763B  F710       start the auto-repeat count
-	CAL   X0F5E                   ; 763D  EF5E       FF6B, FF70, FFC8-FFCB reset
+	CAL   KEY_REPEAT_INIT         ; 763B  F710       start the auto-repeat count
+	CAL   EDIT_RESET2             ; 763D  EF5E       FF6B, FF70, FFC8-FFCB reset
 L763F:
-	CAL   X082E                   ; 763F  E82E       FF54 b1 := 1: repeat allowed
+	CAL   DP_KEYFLAGS             ; 763F  E82E       FF54 b1 := 1: repeat allowed
 	ORID  $02                     ; 7641  D502
 	LP    $33                     ; 7643  B3         a program line ((33) b2)?
 	TSIM  $04                     ; 7644  6204
 	JRNZM L7616                   ; 7646  2931       yes: show with the line number
-	CALL  CALL09_19               ; 7648  784145     B09 SHOW_INBUF_TXT
+	CALL  FAR_INBUF_TXT           ; 7648  784145     B09 SHOW_INBUF_TXT
 	RTN                           ; 764B  37
 
 ; No error pending: INPUT active ((35) b1/b2 with b0 clear)?
@@ -12479,7 +12581,7 @@ L766E:
 	LP    $33                     ; 766E  B3         (33) b1 := 1
 	ORIM  $02                     ; 766F  6102
 L7671:
-	CAL   X084E                   ; 7671  E84E       cursor on (FF55 b5)?
+	CAL   TST_FF55_B5             ; 7671  E84E       cursor on (FF55 b5)?
 	JRZP  L76B4                   ; 7673  3840       cursor off: ignore
 	TSID  $01                     ; 7675  D601       cursor shown (FF55 b0 clear)?
 	JRZP  L768A                   ; 7677  3812       shown: move it
@@ -12497,16 +12599,16 @@ L7684:
 
 ; Move the cursor one step.
 L768A:
-	CAL   X082E                   ; 768A  E82E       repeat already running (FF54 b1)?
+	CAL   DP_KEYFLAGS             ; 768A  E82E       repeat already running (FF54 b1)?
 	TSID  $02                     ; 768C  D602
 	JRNZP L7692                   ; 768E  2803       running: no new count
-	CAL   X1710                   ; 7690  F710       no: start the repeat count
+	CAL   KEY_REPEAT_INIT         ; 7690  F710       no: start the repeat count
 L7692:
-	CAL   X0FB3                   ; 7692  EFB3       X := cursor - 1
+	CAL   LDX_INPOS               ; 7692  EFB3       X := cursor - 1
 	LP    $33                     ; 7694  B3         left?
 	TSIM  $01                     ; 7695  6201
 	JRZP  L76B5                   ; 7697  381D       left: L76B5
-	CAL   X1B80                   ; 7699  FB80       A := character at the cursor; a prefix?
+	CAL   NEXT_IS_PREFIX          ; 7699  FB80       A := character at the cursor; a prefix?
 	LP    $04                     ; 769B  84
 	JRNZP L76A8                   ; 769C  280B       plain character: L76A8
 	CPIM  $FE                     ; 769E  63FE       prefix at FEFE or later: stop
@@ -12514,7 +12616,7 @@ L7692:
 	IX                            ; 76A2  04         skip the token's first byte
 L76A3:
 	IX                            ; 76A3  04         one byte on
-	CAL   X0F5E                   ; 76A4  EF5E       FF6B, FF70, FFC8-FFCB reset
+	CAL   EDIT_RESET2             ; 76A4  EF5E       FF6B, FF70, FFC8-FFCB reset
 	JRP   L76CD                   ; 76A6  2C26
 L76A8:
 	CPIM  $FF                     ; 76A8  63FF       cursor at FEFF: stop
@@ -12524,7 +12626,7 @@ L76A8:
 
 ; Stop: no auto-repeat.
 L76B0:
-	CAL   X082E                   ; 76B0  E82E       FF54 b1 := 0
+	CAL   DP_KEYFLAGS             ; 76B0  E82E       FF54 b1 := 0
 	ANID  $FD                     ; 76B2  D4FD
 L76B4:
 	RTN                           ; 76B4  37
@@ -12545,10 +12647,10 @@ L76BF:
 	JRZM  L76B0                   ; 76C6  3917       yes: stop
 	EXAB                          ; 76C8  DA         A := cursor
 L76C9:
-	CAL   X1B4C                   ; 76C9  FB4C       X back onto a token prefix
-	CAL   X0F5E                   ; 76CB  EF5E       FF6B, FF70, FFC8-FFCB reset
+	CAL   BACK_TO_PREFIX          ; 76C9  FB4C       X back onto a token prefix
+	CAL   EDIT_RESET2             ; 76CB  EF5E       FF6B, FF70, FFC8-FFCB reset
 L76CD:
-	CAL   X0EF3                   ; 76CD  EEF3       FF3F := X low: the new cursor
+	CAL   XL_TO_FF3F              ; 76CD  EEF3       FF3F := X low: the new cursor
 	JRM   L763F                   ; 76CF  2D91
 
 
@@ -12565,9 +12667,9 @@ L76CD:
 ; Modified registers: FF14 b4 := 1; see the paths
 ;------------------------------------------------------------------------------
 KEY_UP:
-	CAL   X083A                   ; 76D1  E83A       FF14 b4 := 1: up
+	CAL   DP_FF14                 ; 76D1  E83A       FF14 b4 := 1: up
 	ORID  $10                     ; 76D3  D510
-	CAL   X08A1                   ; 76D5  E8A1       RUN mode?
+	CAL   TST_RUN                 ; 76D5  E8A1       RUN mode?
 	JRZP  PRO_UPDOWN              ; 76D7  387D       no: PRO-mode line display
 	LP    $35                     ; 76D9  B5
 	TSIM  $10                     ; 76DA  6210       program stopped ((35) b4)?
@@ -12575,16 +12677,16 @@ KEY_UP:
 
 ; Show the line where the program stopped (L5B7E, from FF58).
 L76DE:
-	CAL   X15E8                   ; 76DE  F5E8       error mark E off
-	CAL   X083E                   ; 76E0  E83E       password set?
+	CAL   STAT_E_OFF              ; 76DE  F5E8       error mark E off
+	CAL   TST_PASS                ; 76E0  E83E       password set?
 	JRNZP L77C0                   ; 76E2  28DD       yes: nothing
-	CAL   X082E                   ; 76E4  E82E       auto-repeat running (FF54 b1)?
+	CAL   DP_KEYFLAGS             ; 76E4  E82E       auto-repeat running (FF54 b1)?
 	TSID  $02                     ; 76E6  D602
 	JRNZP L77C0                   ; 76E8  28D7       yes: nothing
 	ORID  $08                     ; 76EA  D508       FF54 b3 := 1: report the release
 	JP    EDIT_AT_FF58            ; 76EC  795B7E     show the stop line
 L76EF:
-	CAL   X083A                   ; 76EF  E83A       error line kept (FF14 b1)?
+	CAL   DP_FF14                 ; 76EF  E83A       error line kept (FF14 b1)?
 	TSID  $02                     ; 76F1  D602
 	JRNZM L76DE                   ; 76F3  2916       yes: show it
 
@@ -12603,10 +12705,10 @@ L76EF:
 ;                     of FMT_VALUE
 ;------------------------------------------------------------------------------
 RUN_LASTANS:
-	CAL   X082E                   ; 76F5  E82E       repeat or release report pending?
+	CAL   DP_KEYFLAGS             ; 76F5  E82E       repeat or release report pending?
 	TSID  $0A                     ; 76F7  D60A
 	JRNZP L77C0                   ; 76F9  28C6       yes: nothing
-	CAL   X0844                   ; 76FB  E844       FF55 b1 or b2 set?
+	CAL   DP_FF55                 ; 76FB  E844       FF55 b1 or b2 set?
 	TSID  $06                     ; 76FD  D606
 	JRNZP L77C0                   ; 76FF  28C0       yes: nothing
 	TSID  $20                     ; 7701  D620       cursor on (FF55 b5)?
@@ -12614,19 +12716,19 @@ RUN_LASTANS:
 	TSID  $01                     ; 7705  D601       and shown (b0 clear)?
 	JRZP  L770B                   ; 7707  3803
 L7709:
-	CAL   X0F9B                   ; 7709  EF9B       no: FF3F := B0, buffer := CR
+	CAL   INBUF_RESET             ; 7709  EF9B       no: FF3F := B0, buffer := CR
 L770B:
 	LIDP  ANSWER                  ; 770B  10FFF8     floatX := ANSWER (FFF8)
 	LP    $10                     ; 770E  90
 	LII   $07                     ; 770F  0007
 	MVWD                          ; 7711  18
-	CAL   X0844                   ; 7712  E844       no cursor (FF55 b0)?
+	CAL   DP_FF55                 ; 7712  E844       no cursor (FF55 b0)?
 	TSID  $01                     ; 7714  D601
 	JRZP  L771D                   ; 7716  3806       no: at the cursor
-	CAL   X1B22                   ; 7718  FB22       format at column 0
+	CAL   FMT_PLAIN               ; 7718  FB22       format at column 0
 	JP    EDIT_AFTER_Y            ; 771A  79632B     cursor after it, show
 L771D:
-	CAL   X1B3C                   ; 771D  FB3C       USING off (saved in FF4B-FF4E)
+	CAL   USING_SAVE              ; 771D  FB3C       USING off (saved in FF4B-FF4E)
 	LP    $33                     ; 771F  B3         (33): b0, b5, b7 off; b1 on
 	ANIM  $5E                     ; 7720  605E
 	ORIM  $02                     ; 7722  6102
@@ -12637,14 +12739,14 @@ L771D:
 	STD                           ; 772C  52
 	CPIA  $4F                     ; 772D  674F       last column (4F)?
 	JRZP  L7746                   ; 772F  3816       yes: L7746
-	CALL  CALL09_0B               ; 7731  78410D     B09 FMT_VALUE at FF53
+	CALL  FAR_FMT_VALUE           ; 7731  78410D     B09 FMT_VALUE at FF53
 	JRNCP L773B                   ; 7734  2A06       C: no room?
-	CAL   X1580                   ; 7736  F580       copy one byte from (38-39)+1 to Y?
+	CAL   LD_X_R38                ; 7736  F580       copy one byte from (38-39)+1 to Y?
 	IXL                           ; 7738  24
 	IYS                           ; 7739  26
 	DY                            ; 773A  07
 L773B:
-	CAL   X1B2F                   ; 773B  FB2F       USING back
+	CAL   USING_RESTORE           ; 773B  FB2F       USING back
 	LP    $06                     ; 773D  86
 	CPIM  $FF                     ; 773E  63FF       Y at FEFF?
 	JPNC  EDIT_AT_Y               ; 7740  7D632C     yes: cursor := FEFF
@@ -12652,11 +12754,11 @@ L773B:
 
 ; Column 4F: format, then put the byte after (38-39) back at FEFF?
 L7746:
-	CALL  CALL09_0B               ; 7746  78410D     B09 FMT_VALUE at column 4F
+	CALL  FAR_FMT_VALUE           ; 7746  78410D     B09 FMT_VALUE at column 4F
 	LIA   $FF                     ; 7749  02FF       Y := FEFE
 	LIB   $FE                     ; 774B  03FE
-	CAL   X03AE                   ; 774D  E3AE
-	CAL   X1580                   ; 774F  F580       X := (38-39)
+	CAL   LD_Y_BA1                ; 774D  E3AE
+	CAL   LD_X_R38                ; 774F  F580       X := (38-39)
 	IXL                           ; 7751  24
 	IYS                           ; 7752  26
 	JRM   L773B                   ; 7753  2D19
@@ -12677,73 +12779,73 @@ L7746:
 ;                     FF54 b1; those of B09 SHOW_PRGLINE
 ;------------------------------------------------------------------------------
 PRO_UPDOWN:
-	CAL   X083E                   ; 7755  E83E       password set?
+	CAL   TST_PASS                ; 7755  E83E       password set?
 	JRNZP L77C0                   ; 7757  2868       yes: nothing
 	LP    $35                     ; 7759  B5         program stopped ((35) b4)?
 	TSIM  $10                     ; 775A  6210
 	JRZP  L7779                   ; 775C  381C       no: L7779
-	CAL   X15E8                   ; 775E  F5E8       error mark E off
-	CAL   X0844                   ; 7760  E844       a program line shown (FF55 b2)?
+	CAL   STAT_E_OFF              ; 775E  F5E8       error mark E off
+	CAL   DP_FF55                 ; 7760  E844       a program line shown (FF55 b2)?
 	TSID  $04                     ; 7762  D604
 	JPZ   EDIT_AT_FF58            ; 7764  7E5B7E     no: show the stop line
 L7767:
-	CAL   X082E                   ; 7767  E82E       repeat running?
+	CAL   DP_KEYFLAGS             ; 7767  E82E       repeat running?
 	TSID  $02                     ; 7769  D602
 	JRNZP L776F                   ; 776B  2803       running: no new count
-	CAL   X1710                   ; 776D  F710       no: start the repeat count
+	CAL   KEY_REPEAT_INIT         ; 776D  F710       no: start the repeat count
 L776F:
-	CAL   X083A                   ; 776F  E83A       up (FF14 b4)?
+	CAL   DP_FF14                 ; 776F  E83A       up (FF14 b4)?
 	TSID  $10                     ; 7771  D610
 	JPZ   EDIT_NEXT_LINE          ; 7773  7E7578     down: the next line
 	JP    EDIT_PREV_LINE          ; 7776  7975A1     up: the previous line
 
 ; Not stopped: a program present?
 L7779:
-	CAL   X15A5                   ; 7779  F5A5       X := start of the current block
+	CAL   LDX_PROGSTART           ; 7779  F5A5       X := start of the current block
 	IXL                           ; 777B  24
 	CPIA  $FF                     ; 777C  67FF       no program
 	JRZP  L77C0                   ; 777E  3841       yes: nothing
-	CAL   X15E8                   ; 7780  F5E8       error mark E off
-	CAL   X0844                   ; 7782  E844
+	CAL   STAT_E_OFF              ; 7780  F5E8       error mark E off
+	CAL   DP_FF55                 ; 7782  E844
 	TSID  $04                     ; 7784  D604       a program line shown?
 	JRNZM L7767                   ; 7786  2920       yes: step from it
 	LIDL  $14                     ; 7788  1114       error line kept (FF14 b1)?
 	TSID  $02                     ; 778A  D602
 	JRZP  L7797                   ; 778C  380A       no: L7797
-	CAL   X082E                   ; 778E  E82E       repeat running?
+	CAL   DP_KEYFLAGS             ; 778E  E82E       repeat running?
 	TSID  $02                     ; 7790  D602
 	JPZ   EDIT_AT_FF58            ; 7792  7E5B7E     no: show that line
 	JRM   L776F                   ; 7795  2D27
 L7797:
-	CAL   X082E                   ; 7797  E82E       repeat running?
+	CAL   DP_KEYFLAGS             ; 7797  E82E       repeat running?
 	TSID  $02                     ; 7799  D602
 	JRNZM L776F                   ; 779B  292D       yes: step
 	LIDL  $14                     ; 779D  1114       up?
 	TSID  $10                     ; 779F  D610
 	JRZP  L77C1                   ; 77A1  381F       down: first line of the last block
-	CAL   X11FB                   ; 77A3  F1FB       X := BASIC end (FF03)
+	CAL   LDX_BASEND              ; 77A3  F1FB       X := BASIC end (FF03)
 	DXL                           ; 77A5  25         byte before the end mark
 	CPIA  $FF                     ; 77A6  67FF       FF: no line
 	JRZP  L77C0                   ; 77A8  3817       yes: nothing
-	CAL   X0EE3                   ; 77AA  EEE3       (3A-3B) := X
+	CAL   X_TO_R3A                ; 77AA  EEE3       (3A-3B) := X
 	CALL  LINE_AT_3A              ; 77AC  787546     X := the last line
 
 ; Show the line at X as a program line.
 L77AF:
-	CAL   X0EED                   ; 77AF  EEED       FF14 b3 := 1: ':' after the number
-	CAL   X0848                   ; 77B1  E848       FF55 b0-b5 := 0, b2 := 1: program line
+	CAL   SET_FF14B3              ; 77AF  EEED       FF14 b3 := 1: ':' after the number
+	CAL   CLR_FF55                ; 77B1  E848       FF55 b0-b5 := 0, b2 := 1: program line
 	ORID  $04                     ; 77B3  D504
-	CAL   X0EE3                   ; 77B5  EEE3       (3A-3B) := the line
-	CALL  CALL09_1B               ; 77B7  78414D     B09 SHOW_PRGLINE
-	CAL   X082E                   ; 77BA  E82E       FF54 b1 := 1: auto-repeat allowed
+	CAL   X_TO_R3A                ; 77B5  EEE3       (3A-3B) := the line
+	CALL  FAR_SHOW_PRGLINE        ; 77B7  78414D     B09 SHOW_PRGLINE
+	CAL   DP_KEYFLAGS             ; 77BA  E82E       FF54 b1 := 1: auto-repeat allowed
 	ORID  $02                     ; 77BC  D502
-	CAL   X1710                   ; 77BE  F710       start the repeat count
+	CAL   KEY_REPEAT_INIT         ; 77BE  F710       start the repeat count
 L77C0:
 	RTN                           ; 77C0  37
 
 ; Down: the first line of the last merged block.
 L77C1:
-	CAL   X15A3                   ; 77C1  F5A3       X := merge block start (FF05)
+	CAL   LDX_MERGEPTR            ; 77C1  F5A3       X := merge block start (FF05)
 	IX                            ; 77C3  04         its first line
 	JRM   L77AF                   ; 77C4  2D16
 
@@ -12775,16 +12877,16 @@ L77C1:
 ;   Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 KW_DELETE:
-	CAL   X08A7                   ; 77C6  E8A7       PRO mode?
-	JPZ   X0D93                   ; 77C8  7E0D93     no: ERROR 9
-	CAL   X083E                   ; 77CB  E83E       password set?
+	CAL   TST_PRO                 ; 77C6  E8A7       PRO mode?
+	JPZ   ERR_9                   ; 77C8  7E0D93     no: ERROR 9
+	CAL   TST_PASS                ; 77CB  E83E       password set?
 	JPNZ  L78D8                   ; 77CD  7C78D8     yes: skip the line, NC
-	CAL   X0D4A                   ; 77D0  ED4A       text pointer aside
-	CAL   X15A3                   ; 77D2  F5A3       X := start of the last merged block
+	CAL   EX_X_R38                ; 77D0  ED4A       text pointer aside
+	CAL   LDX_MERGEPTR            ; 77D2  F5A3       X := start of the last merged block
 	IXL                           ; 77D4  24         first line number byte
 	CPIA  $FF                     ; 77D5  67FF       FF: the block is empty, skip the line
 	JRZP  L78D6                   ; 77D7  38FE
-	CAL   X0D4A                   ; 77D9  ED4A       X := text pointer
+	CAL   EX_X_R38                ; 77D9  ED4A       X := text pointer
 	LP    $33                     ; 77DB  B3         (33) b0-b2 := 0
 	ANIM  $F8                     ; 77DC  60F8
 	IXL                           ; 77DE  24         first character
@@ -12801,9 +12903,9 @@ KW_DELETE:
 	LP    $18                     ; 77F3  98         (18-19) := from
 	LIQ   $10                     ; 77F4  1310
 	MVB                           ; 77F6  0A
-	CAL   X0D4A                   ; 77F7  ED4A       search it from the block start
+	CAL   EX_X_R38                ; 77F7  ED4A       search it from the block start
 	CALL  FIND_LINE_BLK           ; 77F9  786FC3
-	CAL   X0D4A                   ; 77FC  ED4A
+	CAL   EX_X_R38                ; 77FC  ED4A
 	JRCP  L7865                   ; 77FE  3A66       not found: ERROR 4
 	LP    $0A                     ; 7800  8A         (0A-0B) := from line address
 	LIQ   $3A                     ; 7801  133A
@@ -12833,9 +12935,9 @@ L7808:
 	LP    $18                     ; 7822  98         (18-19) := to
 	LIQ   $10                     ; 7823  1310
 	MVB                           ; 7825  0A
-	CAL   X0D4A                   ; 7826  ED4A       search it from the block start
+	CAL   EX_X_R38                ; 7826  ED4A       search it from the block start
 	CALL  FIND_LINE_BLK           ; 7828  786FC3
-	CAL   X0D4A                   ; 782B  ED4A
+	CAL   EX_X_R38                ; 782B  ED4A
 	JRCP  L7865                   ; 782D  3A37
 	LP    $0C                     ; 782F  8C         (0C-0D) := to line address
 	LIQ   $3A                     ; 7830  133A
@@ -12856,7 +12958,7 @@ L783D:
 
 ; Syntax error exit.
 L7841:
-	JP    X0D77                   ; 7841  790D77     ERROR 1
+	JP    ERR_1                   ; 7841  790D77     ERROR 1
 
 ; After "from,": CR (to the end) or the to number.
 L7844:
@@ -12875,13 +12977,13 @@ L7844:
 	LP    $18                     ; 785A  98         (18-19) := to
 	LIQ   $10                     ; 785B  1310
 	MVB                           ; 785D  0A
-	CAL   X0D4A                   ; 785E  ED4A       search it from the block start
+	CAL   EX_X_R38                ; 785E  ED4A       search it from the block start
 	CALL  FIND_LINE_BLK           ; 7860  786FC3
-	CAL   X0D4A                   ; 7863  ED4A
+	CAL   EX_X_R38                ; 7863  ED4A
 
 ; Shared exit: C from a search or READ_LINENO is ERROR 4.
 L7865:
-	JPC   X0D7F                   ; 7865  7F0D7F     not found, 0 or too big: ERROR 4
+	JPC   ERR_4                   ; 7865  7F0D7F     not found, 0 or too big: ERROR 4
 	LP    $0C                     ; 7868  8C         (0C-0D) := to line address
 	LIQ   $3A                     ; 7869  133A
 	MVB                           ; 786B  0A
@@ -12907,7 +13009,7 @@ L787D:
 ; the rest of the program (FF03 - X bytes, its FF included) down.
 L7882:
 	DX                            ; 7882  05
-	CAL   X0D4A                   ; 7883  ED4A       text pointer aside
+	CAL   EX_X_R38                ; 7883  ED4A       text pointer aside
 	LIDP  BAS_END                 ; 7885  10FF03     (08-09) := BASIC end (FF03)
 	LP    $08                     ; 7888  88
 	MVBD                          ; 7889  1A
@@ -12963,15 +13065,15 @@ L78C0:
 	LIDP  BAS_END                 ; 78C9  10FF03
 	EXBD                          ; 78CC  1B
 	CALL  L6D7B                   ; 78CD  786D7B     merge pointers, prompt, SYSRAM_SAVE
-	CAL   X0984                   ; 78D0  E984       reset the BASIC work state
-	CAL   X0D4A                   ; 78D2  ED4A       X := text pointer
+	CAL   RUN_INIT                ; 78D0  E984       reset the BASIC work state
+	CAL   EX_X_R38                ; 78D2  ED4A       X := text pointer
 L78D4:
 	RC                            ; 78D4  D1         NC: done
 	RTN                           ; 78D5  37
 
 ; Nothing to delete (or a password): skip the rest of the line, NC.
 L78D6:
-	CAL   X0D4A                   ; 78D6  ED4A       X := text pointer
+	CAL   EX_X_R38                ; 78D6  ED4A       X := text pointer
 L78D8:
 	CALL  KW_AREAD_DATA           ; 78D8  7872F3     skip to ':' or CR
 	CPIA  $0D                     ; 78DB  670D       CR: done
@@ -13100,18 +13202,18 @@ L7932:
 ;   Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 KW_RENUM:
-	CAL   X085E                   ; 7933  E85E       TEXT mode?
-	JPNZ  X0D93                   ; 7935  7C0D93     yes: ERROR 9
-	CAL   X08A7                   ; 7938  E8A7       PRO mode?
-	JPZ   X0D93                   ; 793A  7E0D93     no: ERROR 9
-	CAL   X083E                   ; 793D  E83E       password: skip the line, NC
+	CAL   TST_TEXT                ; 7933  E85E       TEXT mode?
+	JPNZ  ERR_9                   ; 7935  7C0D93     yes: ERROR 9
+	CAL   TST_PRO                 ; 7938  E8A7       PRO mode?
+	JPZ   ERR_9                   ; 793A  7E0D93     no: ERROR 9
+	CAL   TST_PASS                ; 793D  E83E       password: skip the line, NC
 	JRNZM L78D8                   ; 793F  2968
 	LP    $28                     ; 7941  A8         (28-2F) := 0
 	LIA   $00                     ; 7942  0200
 	LII   $07                     ; 7944  0007
 	FILM                          ; 7946  1E
-	CAL   X0D4A                   ; 7947  ED4A       text pointer aside
-	CAL   X15A3                   ; 7949  F5A3       X := start of the last merged block
+	CAL   EX_X_R38                ; 7947  ED4A       text pointer aside
+	CAL   LDX_MERGEPTR            ; 7949  F5A3       X := start of the last merged block
 	IXL                           ; 794B  24         first line number byte
 	CPIA  $FF                     ; 794C  67FF       FF: the block is empty, skip the line
 	JRZM  L78D6                   ; 794E  3979
@@ -13124,7 +13226,7 @@ KW_RENUM:
 	ORIM  $0A                     ; 7957  610A
 	LP    $2C                     ; 7959  AC         step (2C) := 10
 	ORIM  $0A                     ; 795A  610A
-	CAL   X0D4A                   ; 795C  ED4A       X := text pointer
+	CAL   EX_X_R38                ; 795C  ED4A       X := text pointer
 	LP    $33                     ; 795E  B3         (33) b0 old given, b1 new given := 0
 	ANIM  $FC                     ; 795F  60FC
 	IXL                           ; 7961  24
@@ -13139,7 +13241,7 @@ KW_RENUM:
 	DX                            ; 7972  05         (33) b1 := 1: new given
 	ORIM  $02                     ; 7973  6102
 	CALL  READ_LINENO             ; 7975  7878E2     (10-11) := new
-	JPC   X0D7F                   ; 7978  7F0D7F     0 or above 65279: ERROR 4
+	JPC   ERR_4                   ; 7978  7F0D7F     0 or above 65279: ERROR 4
 	LP    $28                     ; 797B  A8         new (28-29) := it
 	LIQ   $10                     ; 797C  1310
 	MVB                           ; 797E  0A
@@ -13165,7 +13267,7 @@ L7998:
 
 ; Syntax error exit.
 L799C:
-	JP    X0D77                   ; 799C  790D77     ERROR 1
+	JP    ERR_1                   ; 799C  790D77     ERROR 1
 
 ; After a ',': old after new, step after ",,"; CR needs old.
 L799F:
@@ -13255,16 +13357,16 @@ RENUM_OLD:
 	LP    $18                     ; 7A02  98         (18-19) := old
 	LIQ   $10                     ; 7A03  1310
 	MVB                           ; 7A05  0A
-	CAL   X0D4A                   ; 7A06  ED4A       search it from the block start
+	CAL   EX_X_R38                ; 7A06  ED4A       search it from the block start
 	CALL  FIND_LINE_BLK           ; 7A08  786FC3
-	CAL   X0D4A                   ; 7A0B  ED4A
+	CAL   EX_X_R38                ; 7A0B  ED4A
 L7A0D:
-	JPC   X0D7F                   ; 7A0D  7F0D7F     not found, 0 or too big: ERROR 4
+	JPC   ERR_4                   ; 7A0D  7F0D7F     not found, 0 or too big: ERROR 4
 	LP    $2A                     ; 7A10  AA         old (2A-2B) := it
 	LIQ   $10                     ; 7A11  1310
 	MVB                           ; 7A13  0A
-	CAL   X0D4A                   ; 7A14  ED4A       X := block start
-	CAL   X15A5                   ; 7A16  F5A5
+	CAL   EX_X_R38                ; 7A14  ED4A       X := block start
+	CAL   LDX_PROGSTART           ; 7A16  F5A5
 	LP    $33                     ; 7A18  B3         (33) b7 := 0: no line before old
 	ANIM  $7F                     ; 7A19  607F
 
@@ -13292,7 +13394,7 @@ L7A1B:
 
 ; Old found: the line before must be below new.
 L7A34:
-	CAL   X0D4A                   ; 7A34  ED4A       X := text pointer
+	CAL   EX_X_R38                ; 7A34  ED4A       X := text pointer
 	LP    $33                     ; 7A36  B3         a line before old?
 	TSIM  $80                     ; 7A37  6280
 	JRZP  L7A44                   ; 7A39  380A
@@ -13301,7 +13403,7 @@ L7A34:
 	MVB                           ; 7A3E  0A
 	LP    $0C                     ; 7A3F  8C         line before >= new?
 	SBB                           ; 7A40  15
-	JPNC  X0D93                   ; 7A41  7D0D93     yes: ERROR 9, the order would change
+	JPNC  ERR_9                   ; 7A41  7D0D93     yes: ERROR 9, the order would change
 L7A44:
 	RC                            ; 7A44  D1
 	RTN                           ; 7A45  37
@@ -13319,13 +13421,13 @@ L7A44:
 RENUM_STEP:
 	DX                            ; 7A46  05         back before the digit
 	CALL  READ_LINENO             ; 7A47  7878E2     (10-11) := step
-	JPC   X0D7B                   ; 7A4A  7F0D7B     0 or above 65279: ERROR 3
+	JPC   ERR_3                   ; 7A4A  7F0D7B     0 or above 65279: ERROR 3
 	LP    $2C                     ; 7A4D  AC         step (2C-2D) := it
 	LIQ   $10                     ; 7A4E  1310
 	MVB                           ; 7A50  0A
 	IXL                           ; 7A51  24         CR must follow
 	CPIA  $0D                     ; 7A52  670D
-	JPNZ  X0D77                   ; 7A54  7C0D77     else ERROR 1
+	JPNZ  ERR_1                   ; 7A54  7C0D77     else ERROR 1
 	RTN                           ; 7A57  37
 
 ; Glyph '*', 5 LCD columns: copied to 3045-3049 (column 23) by RENUM
@@ -13336,8 +13438,8 @@ RENUM_STEP:
 ; FF03 - 1) / 4 entries fit between the program end and the variables.
 L7A5D:
 	DX                            ; 7A5D  05         back before the CR
-	CAL   X0D4A                   ; 7A5E  ED4A       text pointer into (38-39)
-	CALL  CALL0A_1A               ; 7A60  7841C2     B0A V0A_1A: LCD clear, "*", BUSY
+	CAL   EX_X_R38                ; 7A5E  ED4A       text pointer into (38-39)
+	CALL  FAR_TAPE_FOUND          ; 7A60  7841C2     B0A V0A_1A: LCD clear, "*", BUSY
 	LIDP  $FF8B                   ; 7A63  10FF8B     FF8B b2 := 1: errors IN line
 	ORID  $04                     ; 7A66  D504
 	LIDP  BAS_END                 ; 7A68  10FF03     BA := BASIC end (FF03)
@@ -13379,7 +13481,7 @@ L7A7C:
 	LIQ   $02                     ; 7A95  1302
 	LP    $1E                     ; 7A97  9E
 	MVB                           ; 7A98  0A
-	CAL   X15A5                   ; 7A99  F5A5       X := block start
+	CAL   LDX_PROGSTART           ; 7A99  F5A5       X := block start
 	LIDP  VAR_PTR                 ; 7A9B  10FF07     Y := VAR_PTR: table grows down
 	LP    $06                     ; 7A9E  86
 	MVBD                          ; 7A9F  1A
@@ -13476,7 +13578,7 @@ L7AF7:
 	IX                            ; 7AF7  04         X -> the line's first text byte
 	IX                            ; 7AF8  04
 	IX                            ; 7AF9  04
-	JP    X0D7B                   ; 7AFA  790D7B     ERROR 3
+	JP    ERR_3                   ; 7AFA  790D7B     ERROR 3
 
 ; Lines from old on: new number = previous new + step.
 L7AFD:
@@ -13538,7 +13640,7 @@ L7B22:
 	MVB                           ; 7B3F  0A
 	LP    $0F                     ; 7B40  8F         (0F) := 0: scan pass
 	ANIM  $00                     ; 7B41  6000
-	CAL   X15A5                   ; 7B43  F5A5       X := block start
+	CAL   LDX_PROGSTART           ; 7B43  F5A5       X := block start
 	LIQ   $04                     ; 7B45  1304       BA := block start
 	LP    $02                     ; 7B47  82
 	MVB                           ; 7B48  0A
@@ -13591,7 +13693,7 @@ L7B7A:
 	JRZP  L7BCF                   ; 7B7D  3851
 	CPIA  $C6                     ; 7B7F  67C6       below C6: plain
 	JRCP  L7BA2                   ; 7B81  3A20
-	CAL   X1B81                   ; 7B83  FB81       EF/FE prefix: skip the second byte
+	CAL   IS_PREFIX               ; 7B83  FB81       EF/FE prefix: skip the second byte
 	JRZP  L7BCC                   ; 7B85  3846
 	CASE1 6,L7BA0                 ; 7B87  7A067BA0   C6 GOTO, E0 GOSUB, E4 RESTORE, D2 THEN,
 	CASE2                         ; 7B8B  69         D7 REM, DC DATA; others plain
@@ -13611,7 +13713,7 @@ L7BA2:
 	JRNZM L7AD1                   ; 7BA8  29D8
 	LP    $09                     ; 7BAA  89         digits + length 81 or more?
 	CPIM  $51                     ; 7BAB  6351
-	JPNC  X0D7B                   ; 7BAD  7D0D7B     yes: ERROR 3
+	JPNC  ERR_3                   ; 7BAD  7D0D7B     yes: ERROR 3
 	LP    $2A                     ; 7BB0  AA         BA := grown program length
 	LDM                           ; 7BB1  59
 	EXAB                          ; 7BB2  DA
@@ -13717,7 +13819,7 @@ L7C29:
 	JRZP  L7C74                   ; 7C2D  3846
 	CPIA  $C6                     ; 7C2F  67C6       below C6: plain
 	JRCP  L7C50                   ; 7C31  3A1E
-	CAL   X1B81                   ; 7C33  FB81       EF/FE prefix: copy the second byte
+	CAL   IS_PREFIX               ; 7C33  FB81       EF/FE prefix: copy the second byte
 	JRZP  L7C70                   ; 7C35  383A
 	CASE1 6,L7C50                 ; 7C37  7A067C50   C6 GOTO, E0 GOSUB, E4 RESTORE, D2 THEN,
 	CASE2                         ; 7C3B  69         D7 REM, DC DATA; others plain
@@ -13747,8 +13849,8 @@ L7C50:
 	LIDP  BAS_END                 ; 7C65  10FF03     FF03 := its address
 	LP    $06                     ; 7C68  86
 	EXBD                          ; 7C69  1B
-	CAL   X0984                   ; 7C6A  E984       reset the BASIC work state
-	CAL   X0D4A                   ; 7C6C  ED4A       X := text pointer
+	CAL   RUN_INIT                ; 7C6A  E984       reset the BASIC work state
+	CAL   EX_X_R38                ; 7C6C  ED4A       X := text pointer
 
 ; Shared exit NC (also the default of the token dispatch).
 L7C6E:
@@ -13802,7 +13904,7 @@ L7C90:
 	JRZP  L7CA0                   ; 7C92  380D
 	CPIA  $22                     ; 7C94  6722       '"'?
 	JRZM  L7C86                   ; 7C96  3911
-	CAL   X1B81                   ; 7C98  FB81       EF/FE prefix?
+	CAL   IS_PREFIX               ; 7C98  FB81       EF/FE prefix?
 	JRZP  L7CA2                   ; 7C9A  3807
 	CPIA  $3A                     ; 7C9C  673A       ':' ends the statement
 	JRNZM RN_DATA                 ; 7C9E  2916
@@ -13830,11 +13932,11 @@ RN_GOTO:
 	JRZP  L7CC1                   ; 7CAE  3812       yes: no syntax check
 	IXL                           ; 7CB0  24         scan: a target must follow
 	CPIA  $0D                     ; 7CB1  670D       CR: ERROR 1
-	JPZ   X0D77                   ; 7CB3  7E0D77
+	JPZ   ERR_1                   ; 7CB3  7E0D77
 	CPIA  $3A                     ; 7CB6  673A       ':': ERROR 1
-	JPZ   X0D77                   ; 7CB8  7E0D77
+	JPZ   ERR_1                   ; 7CB8  7E0D77
 	CPIA  $2C                     ; 7CBB  672C       ',': ERROR 1
-	JPZ   X0D77                   ; 7CBD  7E0D77
+	JPZ   ERR_1                   ; 7CBD  7E0D77
 	DX                            ; 7CC0  05
 L7CC1:
 	CALL  RENUM_REF               ; 7CC1  787D6D     check or rewrite the target
@@ -13851,7 +13953,7 @@ L7CCD:
 	JRZP  L7CDC                   ; 7CD3  3808
 	CPIA  $2C                     ; 7CD5  672C       ',': next target of the list
 	JRZM  RN_GOTO                 ; 7CD7  392D
-	JP    X0D93                   ; 7CD9  790D93     anything else: ERROR 9 (computed)
+	JP    ERR_9                   ; 7CD9  790D93     anything else: ERROR 9 (computed)
 L7CDC:
 	RC                            ; 7CDC  D1
 L7CDD:
@@ -13874,7 +13976,7 @@ L7CEA:
 	CPIA  $0D                     ; 7CEA  670D       CR?
 	JRZP  L7CF3                   ; 7CEC  3806
 	CPIA  $3A                     ; 7CEE  673A       ':'?
-	JPNZ  X0D93                   ; 7CF0  7C0D93     anything else: ERROR 9 (computed)
+	JPNZ  ERR_9                   ; 7CF0  7C0D93     anything else: ERROR 9 (computed)
 L7CF3:
 	RC                            ; 7CF3  D1
 L7CF4:
@@ -13900,9 +14002,9 @@ L7CF4:
 RN_THEN:
 	IXL                           ; 7CF5  24         byte after THEN
 	CPIA  $0D                     ; 7CF6  670D       CR: ERROR 1
-	JPZ   X0D77                   ; 7CF8  7E0D77
+	JPZ   ERR_1                   ; 7CF8  7E0D77
 	CPIA  $3A                     ; 7CFB  673A       ':': ERROR 1
-	JPZ   X0D77                   ; 7CFD  7E0D77
+	JPZ   ERR_1                   ; 7CFD  7E0D77
 	DX                            ; 7D00  05
 	CALL  RENUM_REF               ; 7D01  787D6D     check or rewrite the target
 	JRCP  L7D1A                   ; 7D04  3A15       not a number (or an error)
@@ -13920,7 +14022,7 @@ L7D11:
 L7D13:
 	CPIA  $3A                     ; 7D13  673A       ':'?
 	JRZM  L7D11                   ; 7D15  3905
-	JP    X0D93                   ; 7D17  790D93     anything else: ERROR 9
+	JP    ERR_9                   ; 7D17  790D93     anything else: ERROR 9
 
 ; Not a plain number after THEN.
 L7D1A:
@@ -13935,19 +14037,19 @@ L7D1A:
 	CPIA  $EF                     ; 7D26  67EF       EF prefix?
 	JRZP  L7D4E                   ; 7D28  3825
 	CPIA  $B6                     ; 7D2A  67B6       main token below B6: ERROR 9
-	JPC   X0D93                   ; 7D2C  7F0D93
+	JPC   ERR_9                   ; 7D2C  7F0D93
 	JRZP  L7D4B                   ; 7D2F  381B       B6 (CSAVE): fine
 	CPIA  $BB                     ; 7D31  67BB       B7-BA: ERROR 9
-	JPC   X0D93                   ; 7D33  7F0D93
+	JPC   ERR_9                   ; 7D33  7F0D93
 	CPIA  $BE                     ; 7D36  67BE       BB-BD fine, BE (LOAD) ERROR 9
 	JRCP  L7D4B                   ; 7D38  3A12
-	JPZ   X0D93                   ; 7D3A  7E0D93
+	JPZ   ERR_9                   ; 7D3A  7E0D93
 	CPIA  $D0                     ; 7D3D  67D0       BF-CF fine
 	JRCP  L7D4B                   ; 7D3F  3A0B
 	CPIA  $D3                     ; 7D41  67D3       D0-D2 (TO, STEP, THEN): ERROR 9
-	JPC   X0D93                   ; 7D43  7F0D93
+	JPC   ERR_9                   ; 7D43  7F0D93
 	CPIA  $EC                     ; 7D46  67EC       EC and up: ERROR 9
-	JPNC  X0D93                   ; 7D48  7D0D93
+	JPNC  ERR_9                   ; 7D48  7D0D93
 L7D4B:
 	DX                            ; 7D4B  05         a statement: X back, NC
 	RC                            ; 7D4C  D1
@@ -13955,15 +14057,15 @@ L7D4B:
 L7D4E:
 	IXL                           ; 7D4E  24         EF code: below C0 ERROR 9
 	CPIA  $C0                     ; 7D4F  67C0
-	JPC   X0D93                   ; 7D51  7F0D93
+	JPC   ERR_9                   ; 7D51  7F0D93
 	CPIA  $D9                     ; 7D54  67D9       C0-D8 fine, D9 ERROR 9
 	JRCP  L7D67                   ; 7D56  3A10
-	JPZ   X0D93                   ; 7D58  7E0D93
+	JPZ   ERR_9                   ; 7D58  7E0D93
 	CPIA  $EF                     ; 7D5B  67EF       DA-EE fine, EF ERROR 9
 	JRCP  L7D67                   ; 7D5D  3A09
-	JPZ   X0D93                   ; 7D5F  7E0D93
+	JPZ   ERR_9                   ; 7D5F  7E0D93
 	CPIA  $FA                     ; 7D62  67FA       FA and up: ERROR 9
-	JPNC  X0D93                   ; 7D64  7D0D93
+	JPNC  ERR_9                   ; 7D64  7D0D93
 L7D67:
 	DX                            ; 7D67  05         X back before the EF, NC
 	DX                            ; 7D68  05
@@ -13999,7 +14101,7 @@ L7D6B:
 ;------------------------------------------------------------------------------
 RENUM_REF:
 	CALL  READ_LINENO             ; 7D6D  7878E2     (10-11) := the number, if any
-	JPC   X0D7F                   ; 7D70  7F0D7F     0 or above 65279: ERROR 4
+	JPC   ERR_4                   ; 7D70  7F0D7F     0 or above 65279: ERROR 4
 	LP    $10                     ; 7D73  90         a number (not 0)?
 	CPIM  $00                     ; 7D74  6300
 	JRNZP L7D99                   ; 7D76  2822
@@ -14023,7 +14125,7 @@ L7D8D:
 	CPIA  $0D                     ; 7D8D  670D       CR?
 	JRZP  L7D96                   ; 7D8F  3806
 	CPIA  $3A                     ; 7D91  673A       ':'?
-	JPNZ  X0D93                   ; 7D93  7C0D93     anything else: ERROR 9
+	JPNZ  ERR_9                   ; 7D93  7C0D93     anything else: ERROR 9
 L7D96:
 	DX                            ; 7D96  05         no target: X back, NC
 	RC                            ; 7D97  D1
@@ -14132,7 +14234,7 @@ L7E0B:
 	LIQ   $1E                     ; 7E0B  131E       X := text position
 	LP    $04                     ; 7E0D  84
 	MVB                           ; 7E0E  0A
-	JP    X0D7F                   ; 7E0F  790D7F     ERROR 4
+	JP    ERR_4                   ; 7E0F  790D7F     ERROR 4
 
 ; Found, BA = new number: (0E) := its digits; the copy pass writes it.
 L7E12:
@@ -14298,7 +14400,7 @@ L7EBC:
 	JRZP  L7ED3                   ; 7EBE  3814
 	CPIA  $0D                     ; 7EC0  670D       CR: unclosed string
 	JRZP  L7ED1                   ; 7EC2  380E
-	CAL   X1B81                   ; 7EC4  FB81       EF/FE prefix?
+	CAL   IS_PREFIX               ; 7EC4  FB81       EF/FE prefix?
 	JRNZM RN_STRING               ; 7EC6  2912
 	IXL                           ; 7EC8  24         its second byte
 	LP    $0F                     ; 7EC9  8F         copy pass?
@@ -14333,8 +14435,8 @@ RN_SCAN_DONE:
 RN_ERR6:
 	LIDP  $FF8B                   ; 7EDA  10FF8B     FF8B b2 := 0
 	ANID  $FB                     ; 7EDD  D4FB
-	CAL   X0D4A                   ; 7EDF  ED4A       X := text pointer
-	JP    X0D87                   ; 7EE1  790D87     ERROR 6
+	CAL   EX_X_R38                ; 7EDF  ED4A       X := text pointer
+	JP    ERR_6                   ; 7EE1  790D87     ERROR 6
 
 ; Unused: FF from 7EE4 to 7FFF, also at 7FFE-7FFF (no 55 marker as in
 ; banks 09 and 0B). 7EE3 is the last code byte of bank 08.

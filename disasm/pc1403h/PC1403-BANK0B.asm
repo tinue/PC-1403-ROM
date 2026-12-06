@@ -2,141 +2,141 @@
 ; Image: dumps/pc1403h/extrom0b.bin  (16384 bytes at 4000), MD5 2cdb5ac63c5acb01b57b750ad4a9bd25
 ; Assembler: SC61 cross assembler (disasm/tools/build-sc61.sh): sc61 <file> /b
 
-X010F            EQU $010F
-X011E            EQU $011E
-X012F            EQU $012F
-X0143            EQU $0143
+MANT_SHR_X       EQU $010F   ; in PC1403-INTROM
+MANT_SHL_X       EQU $011E   ; in PC1403-INTROM
+MANT_ZERO_X      EQU $012F   ; in PC1403-INTROM
+CLR_Y            EQU $0143   ; in PC1403-INTROM
 X0146            EQU $0146
-X014F            EQU $014F
-X0159            EQU $0159
-X0169            EQU $0169
-X0176            EQU $0176
-X0181            EQU $0181
-X0188            EQU $0188
-X0192            EQU $0192
-X01A1            EQU $01A1
-X01B0            EQU $01B0
-X01BC            EQU $01BC
-X01CA            EQU $01CA
-X01D8            EQU $01D8
-X01E6            EQU $01E6
-X01F2            EQU $01F2
-X0203            EQU $0203
-X020F            EQU $020F
-X022C            EQU $022C
-X0239            EQU $0239
-X0254            EQU $0254
-X0272            EQU $0272
-X02AA            EQU $02AA
-X02BC            EQU $02BC
-X0311            EQU $0311
-X032C            EQU $032C
-X033C            EQU $033C
-X0355            EQU $0355
-X0360            EQU $0360
-X039D            EQU $039D
-X03A6            EQU $03A6
-X03AE            EQU $03AE
-X03D4            EQU $03D4
-X03E6            EQU $03E6
-X03F6            EQU $03F6
-X03FB            EQU $03FB
-X0400            EQU $0400
-X040A            EQU $040A
-X040F            EQU $040F
-X0414            EQU $0414
-X041C            EQU $041C
-X042E            EQU $042E
-X0433            EQU $0433
-X043D            EQU $043D
-X0442            EQU $0442
-X0447            EQU $0447
-X0454            EQU $0454
-X0466            EQU $0466
-X0476            EQU $0476
-X047C            EQU $047C
-X0480            EQU $0480
-X0484            EQU $0484
-X0488            EQU $0488
-X048C            EQU $048C
-X0490            EQU $0490
-X04B4            EQU $04B4
-X04B8            EQU $04B8
-X04BA            EQU $04BA
-X04C6            EQU $04C6
-X04F5            EQU $04F5
-X04FD            EQU $04FD
-X050E            EQU $050E
-X0524            EQU $0524
-X052D            EQU $052D
-X055C            EQU $055C
-X057D            EQU $057D
-X0583            EQU $0583
-X059B            EQU $059B
-X05B5            EQU $05B5
-X05BA            EQU $05BA
-X05C1            EQU $05C1
-X065C            EQU $065C
-X0790            EQU $0790
-X0826            EQU $0826
-X082E            EQU $082E
-X083A            EQU $083A
-X083E            EQU $083E
-X0870            EQU $0870
-X0874            EQU $0874
-X0893            EQU $0893
-X089D            EQU $089D
-X08BD            EQU $08BD
-X0907            EQU $0907
-X0984            EQU $0984
-X09CA            EQU $09CA
-X0B28            EQU $0B28
-X0D4A            EQU $0D4A
-X0D77            EQU $0D77
-X0D87            EQU $0D87
-X0D93            EQU $0D93
-X0D97            EQU $0D97
-X0E0F            EQU $0E0F
-X0EF3            EQU $0EF3
-X0F59            EQU $0F59
-X0F76            EQU $0F76
-X0F8F            EQU $0F8F
-X0F96            EQU $0F96
-X0FA9            EQU $0FA9
-X0FB3            EQU $0FB3
-X0FD1            EQU $0FD1
-X0FE0            EQU $0FE0
-X0FE2            EQU $0FE2
-X1046            EQU $1046
-X1048            EQU $1048
-X107E            EQU $107E
-X1080            EQU $1080
-X1111            EQU $1111
-X11E0            EQU $11E0
-X126F            EQU $126F
-X1277            EQU $1277
-X1383            EQU $1383
-X13BB            EQU $13BB
-X13D5            EQU $13D5
-X13DA            EQU $13DA
-X149A            EQU $149A
-X1580            EQU $1580
-X159E            EQU $159E
-X15AB            EQU $15AB
-X15EE            EQU $15EE
-X1609            EQU $1609
-X160F            EQU $160F
-X173E            EQU $173E
-X1757            EQU $1757
-X17D8            EQU $17D8
-X19DE            EQU $19DE
-X1B4C            EQU $1B4C
-X1B81            EQU $1B81
-X1B88            EQU $1B88
-X1D36            EQU $1D36
-X1D48            EQU $1D48
-X1D5E            EQU $1D5E
-X1D6E            EQU $1D6E
+CLR_X            EQU $014F   ; in PC1403-INTROM
+CLRMANT_Y        EQU $0159   ; in PC1403-INTROM
+ONE_Y            EQU $0169   ; in PC1403-INTROM
+EXP_INC_X        EQU $0176   ; in PC1403-INTROM
+EXP_DEC_X        EQU $0181   ; in PC1403-INTROM
+EXP_CLR_Y        EQU $0188   ; in PC1403-INTROM
+EXP_SUB_YX       EQU $0192   ; in PC1403-INTROM
+EXP_ADD_XY       EQU $01A1   ; in PC1403-INTROM
+MV_Y_TO_W        EQU $01B0   ; in PC1403-INTROM
+MV_W_TO_Y        EQU $01BC   ; in PC1403-INTROM
+MV_Y_TO_X        EQU $01CA   ; in PC1403-INTROM
+MV_W_TO_X        EQU $01D8   ; in PC1403-INTROM
+MV_X_TO_Y        EQU $01E6   ; in PC1403-INTROM
+MV_Z_TO_X        EQU $01F2   ; in PC1403-INTROM
+MV_X_TO_Z        EQU $0203   ; in PC1403-INTROM
+MV_X_TO_W        EQU $020F   ; in PC1403-INTROM
+EXP_Y_TO_X       EQU $022C   ; in PC1403-INTROM
+EXP_X_TO_Y       EQU $0239   ; in PC1403-INTROM
+MANT_Y_TO_X      EQU $0254   ; in PC1403-INTROM
+EX_X_Y_SGN       EQU $0272   ; in PC1403-INTROM
+EXPLO_SAVE       EQU $02AA   ; in PC1403-INTROM
+EXPLO_REST       EQU $02BC   ; in PC1403-INTROM
+SGN_XOR_XY       EQU $0311   ; in PC1403-INTROM
+MANT_ADD_YX      EQU $032C   ; in PC1403-INTROM
+ROUND_X          EQU $033C   ; in PC1403-INTROM
+SGN_NEG_X        EQU $0355   ; in PC1403-INTROM
+MANT_SUB_YX      EQU $0360   ; in PC1403-INTROM
+LD_X_BA          EQU $039D   ; in PC1403-INTROM
+LD_X_BA1         EQU $03A6   ; in PC1403-INTROM
+LD_Y_BA1         EQU $03AE   ; in PC1403-INTROM
+FY_SWAP_DP       EQU $03D4   ; in PC1403-INTROM
+FX_SWAP_DP       EQU $03E6   ; in PC1403-INTROM
+FX_TO_3090       EQU $03F6   ; in PC1403-INTROM
+FX_FROM_3090     EQU $03FB   ; in PC1403-INTROM
+FX_TO_3088       EQU $0400   ; in PC1403-INTROM
+FX_TO_M          EQU $040A   ; in PC1403-INTROM
+FX_FROM_M        EQU $040F   ; in PC1403-INTROM
+FX_TO_3080       EQU $0414   ; in PC1403-INTROM
+FX_FROM_DP       EQU $041C   ; in PC1403-INTROM
+FY_TO_3090       EQU $042E   ; in PC1403-INTROM
+FY_FROM_3090     EQU $0433   ; in PC1403-INTROM
+FY_FROM_3088     EQU $043D   ; in PC1403-INTROM
+FY_TO_3080       EQU $0442   ; in PC1403-INTROM
+FY_FROM_3080     EQU $0447   ; in PC1403-INTROM
+FY_FROM_DP       EQU $0454   ; in PC1403-INTROM
+FX_TO_BA         EQU $0466   ; in PC1403-INTROM
+FY_FROM_BA       EQU $0476   ; in PC1403-INTROM
+FY_VAR_U         EQU $047C   ; in PC1403-INTROM
+FY_VAR_V         EQU $0480   ; in PC1403-INTROM
+FY_VAR_W         EQU $0484   ; in PC1403-INTROM
+FY_VAR_X         EQU $0488   ; in PC1403-INTROM
+FY_VAR_Y         EQU $048C   ; in PC1403-INTROM
+FY_VAR_Z         EQU $0490   ; in PC1403-INTROM
+LCD_OFF          EQU $04B4   ; in PC1403-INTROM
+LCD_ON           EQU $04B8   ; in PC1403-INTROM
+SET_CTRL         EQU $04BA   ; in PC1403-INTROM
+PWRSW_OFF        EQU $04C6   ; in PC1403-INTROM
+FX_SHR_AB        EQU $04F5   ; in PC1403-INTROM
+PAREN_TST        EQU $04FD   ; in PC1403-INTROM
+CALC_PUSH        EQU $050E   ; in PC1403-INTROM
+CALC_PUSH_X      EQU $0524   ; in PC1403-INTROM
+CALC_POP         EQU $052D   ; in PC1403-INTROM
+CALC_PREC        EQU $055C   ; in PC1403-INTROM
+CALC_PAR_DEC     EQU $057D   ; in PC1403-INTROM
+CALC_PAR_INC     EQU $0583   ; in PC1403-INTROM
+CALC_NEWNUM      EQU $059B   ; in PC1403-INTROM
+CALC_TST_36B4    EQU $05B5   ; in PC1403-INTROM
+CALC_TST_32B3    EQU $05BA   ; in PC1403-INTROM
+FX_NORM          EQU $05C1   ; in PC1403-INTROM
+SPLIT_INT        EQU $065C   ; in PC1403-INTROM
+LD_PI_Y          EQU $0790   ; in PC1403-INTROM
+DP_FF00          EQU $0826   ; in PC1403-INTROM
+DP_KEYFLAGS      EQU $082E   ; in PC1403-INTROM
+DP_FF14          EQU $083A   ; in PC1403-INTROM
+TST_PASS         EQU $083E   ; in PC1403-INTROM
+DP_FF3F          EQU $0870   ; in PC1403-INTROM
+DP_FF57          EQU $0874   ; in PC1403-INTROM
+DP_STAT3C        EQU $0893   ; in PC1403-INTROM
+DP_STAT3D        EQU $089D   ; in PC1403-INTROM
+TST_FF00_B0      EQU $08BD   ; in PC1403-INTROM
+CLR_PASS         EQU $0907   ; in PC1403-INTROM
+RUN_INIT         EQU $0984   ; in PC1403-INTROM
+TO_KEYLOOP       EQU $09CA   ; in PC1403-INTROM
+EVAL_EXPR        EQU $0B28   ; in PC1403-INTROM
+EX_X_R38         EQU $0D4A   ; in PC1403-INTROM
+ERR_1            EQU $0D77   ; in PC1403-INTROM
+ERR_6            EQU $0D87   ; in PC1403-INTROM
+ERR_9            EQU $0D93   ; in PC1403-INTROM
+ERR_CALMODE      EQU $0D97   ; in PC1403-INTROM
+COPY_XY_B        EQU $0E0F   ; in PC1403-INTROM
+XL_TO_FF3F       EQU $0EF3   ; in PC1403-INTROM
+EDIT_RESET       EQU $0F59   ; in PC1403-INTROM
+CLR_FFC0         EQU $0F76   ; in PC1403-INTROM
+LDX_FFBF         EQU $0F8F   ; in PC1403-INTROM
+LDA_INPOS        EQU $0F96   ; in PC1403-INTROM
+IS_UPPER         EQU $0FA9   ; in PC1403-INTROM
+LDX_INPOS        EQU $0FB3   ; in PC1403-INTROM
+LDX_FF70         EQU $0FD1   ; in PC1403-INTROM
+SUB_CORE         EQU $0FE0   ; in PC1403-INTROM
+ADD_CORE         EQU $0FE2   ; in PC1403-INTROM
+SQUARE_CORE      EQU $1046   ; in PC1403-INTROM
+MUL_CORE         EQU $1048   ; in PC1403-INTROM
+RECIP_CORE       EQU $107E   ; in PC1403-INTROM
+DIV_CORE         EQU $1080   ; in PC1403-INTROM
+BUF_DEL_CHAR     EQU $1111   ; in PC1403-INTROM
+SYSRAM_SAVE      EQU $11E0   ; in PC1403-INTROM
+INC_P_TO_BA      EQU $126F   ; in PC1403-INTROM
+MK_CALL_JP       EQU $1277   ; in PC1403-INTROM
+FIND_VAR         EQU $1383   ; in PC1403-INTROM
+FILL0_KL         EQU $13BB   ; in PC1403-INTROM
+ST_X_FF2A        EQU $13D5   ; in PC1403-INTROM
+LD_X_FF2A        EQU $13DA   ; in PC1403-INTROM
+KEY_WAIT         EQU $149A   ; in PC1403-INTROM
+LD_X_R38         EQU $1580   ; in PC1403-INTROM
+EX_X_R0C         EQU $159E   ; in PC1403-INTROM
+LDX_BASSTART     EQU $15AB   ; in PC1403-INTROM
+BCD_TO_W06       EQU $15EE   ; in PC1403-INTROM
+BCD_TO_W16       EQU $1609   ; in PC1403-INTROM
+BCD_TO_WMODE     EQU $160F   ; in PC1403-INTROM
+VAR_SET_HEAD     EQU $173E   ; in PC1403-INTROM
+ROOM_BELOW_Y     EQU $1757   ; in PC1403-INTROM
+MUL16_MN         EQU $17D8   ; in PC1403-INTROM
+VAR_ADDR_Y       EQU $19DE   ; in PC1403-INTROM
+BACK_TO_PREFIX   EQU $1B4C   ; in PC1403-INTROM
+IS_PREFIX        EQU $1B81   ; in PC1403-INTROM
+BUF_INS_SPACE    EQU $1B88   ; in PC1403-INTROM
+FAR_FN_POWER     EQU $1D36   ; in PC1403-INTROM
+FARCALL_08       EQU $1D48   ; in PC1403-INTROM
+FARCALL_09       EQU $1D5E   ; in PC1403-INTROM
+FARCALL_0A       EQU $1D6E   ; in PC1403-INTROM
 LCD_RAM          EQU $3000   ; display LSI RAM 3000-30BF (mirrored at 31xx)
 LCD_STAT_3C      EQU $303C   ; status: b0 kana b1 small b2 SML b3 STAT b4 MATRIX b5/b6 bars (see PC-1403-Ref/PC-140x/PC-140x-Display.md)
 LCD_STAT_3D      EQU $303D   ; status: b0 BUSY b1 DEF b2 SHIFT b3 HYP b4 PRO b5 RUN b6 CAL
@@ -195,13 +195,13 @@ ANSWER           EQU $FFF8
 ; $4000 - Bank 0B jump vectors V0B_00-V0B_2D
 ; Other code reaches bank 0B with J = the low byte of the vector
 ; address and a far call through ROM:FARCALL_0B: the bank 08 stubs
-; CALL0B_01-CALL0B_07 (41E3-41F7: kana input, rounding) and
+; FAR_KANA_SIGN-FAR_RND_FF9A (41E3-41F7: kana input, rounding) and
 ; 41FB-4207 (PASS, CALL, POKE, DIM). ROM:ERR_CALMODE (the CAL-mode
 ; error) selects bank 0B and jumps to 4000 itself; B0A:PORT_RESTART
 ; (4415: end of the cold start and of the CAL key in BASIC) far-jumps
 ; to 4012. V0B_08-V0B_29 are the matrix operations (FC3B code 00-10):
 ; V0B_08-V0B_18 work on X, Y and M, V0B_19-V0B_29 take the names from
-; A$. Only the ROM slot table 1F48-1FCC (JT0B_08-JT0B_29) points at
+; A$. Only the ROM slot table 1F48-1FCC (JT_MAT_ADD-JT_MATA_M_ADD) points at
 ; them; no ROM code calls them (CALL from BASIC or machine code).
 ;------------------------------------------------------------------------------
 V0B_00:
@@ -289,13 +289,13 @@ V0B_28:
 V0B_29:
 	JP    MATA_M_ADD              ; 407B  7966C0     code 10, names from A$
 V0B_2A:
-	JP    PASS_STMT               ; 407E  797887     PASS (B08:41FB)
+	JP    PASS_STMT               ; 407E  797887     PASS (B08:KW_PASS)
 V0B_2B:
-	JP    CALL_STMT               ; 4081  797937     CALL (B08:41FF)
+	JP    CALL_STMT               ; 4081  797937     CALL (B08:KW_CALL)
 V0B_2C:
-	JP    POKE_STMT               ; 4084  797950     POKE (B08:4203)
+	JP    POKE_STMT               ; 4084  797950     POKE (B08:KW_POKE)
 V0B_2D:
-	JP    DIM_STMT                ; 4087  797987     DIM (B08:4207)
+	JP    DIM_STMT                ; 4087  797987     DIM (B08:KW_DIM)
 	DB    $FF,$FF,$FF,$FF,$FF,$FF             ; 408A  ...... unused (FF)
 
 
@@ -315,77 +315,77 @@ V0B_2D:
 ; unreferenced 7A27; SIO_CLOSE 47D0 (serial port: RS, ER, RR and SD
 ; off).
 ;------------------------------------------------------------------------------
-FAR08_07:
-	LIJ   $15                     ; 4090  0115       B08:FN_FACT (V08_07)
+FAR_FN_FACT:
+	LIJ   $15                     ; 4090  0115       Far call B08:FN_FACT (V08_07)
 	JRP   L40DE                   ; 4092  2C4B
-FAR08_0D:
-	LIJ   $27                     ; 4094  0127       B08:FN_DECI (V08_0D)
+FAR_FN_DECI:
+	LIJ   $27                     ; 4094  0127       Far call B08:FN_DECI (V08_0D)
 	JRP   L40DE                   ; 4096  2C47
-FAR08_0E:
-	LIJ   $2A                     ; 4098  012A       B08:FN_LN (V08_0E)
+FAR_FN_LN:
+	LIJ   $2A                     ; 4098  012A       Far call B08:FN_LN (V08_0E)
 	JRP   L40DE                   ; 409A  2C43
-FAR08_0F:
-	LIJ   $2D                     ; 409C  012D       B08:FN_LOG (V08_0F)
+FAR_FN_LOG:
+	LIJ   $2D                     ; 409C  012D       Far call B08:FN_LOG (V08_0F)
 	JRP   L40DE                   ; 409E  2C3F
-FAR08_10:
-	LIJ   $30                     ; 40A0  0130       B08:FN_SQR (V08_10)
+FAR_FN_SQR:
+	LIJ   $30                     ; 40A0  0130       Far call B08:FN_SQR (V08_10)
 	JRP   L40DE                   ; 40A2  2C3B
-FAR08_11:
-	LIJ   $33                     ; 40A4  0133       B08:FN_EXP (V08_11)
+FAR_FN_EXP:
+	LIJ   $33                     ; 40A4  0133       Far call B08:FN_EXP (V08_11)
 	JRP   L40DE                   ; 40A6  2C37
-FAR08_12:
-	LIJ   $36                     ; 40A8  0136       B08:FN_TEN (V08_12)
+FAR_FN_TEN:
+	LIJ   $36                     ; 40A8  0136       Far call B08:FN_TEN (V08_12)
 	JRP   L40DE                   ; 40AA  2C33
-FAR08_13:
-	LIJ   $39                     ; 40AC  0139       B08:FN_CUR (V08_13), cube root
+FAR_FN_CUR:
+	LIJ   $39                     ; 40AC  0139       Far call B08:FN_CUR (V08_13), cube root
 	JRP   L40DE                   ; 40AE  2C2F
-FAR08_14:
-	LIJ   $3C                     ; 40B0  013C       B08:FN_POL (V08_14)
+FAR_FN_POL:
+	LIJ   $3C                     ; 40B0  013C       Far call B08:FN_POL (V08_14)
 	JRP   L40DE                   ; 40B2  2C2B
-FAR08_15:
-	LIJ   $3F                     ; 40B4  013F       B08:FN_SIN (V08_15)
+FAR_FN_SIN:
+	LIJ   $3F                     ; 40B4  013F       Far call B08:FN_SIN (V08_15)
 	JRP   L40DE                   ; 40B6  2C27
-FAR08_16:
-	LIJ   $42                     ; 40B8  0142       B08:FN_COS (V08_16)
+FAR_FN_COS:
+	LIJ   $42                     ; 40B8  0142       Far call B08:FN_COS (V08_16)
 	JRP   L40DE                   ; 40BA  2C23
-FAR08_17:
-	LIJ   $45                     ; 40BC  0145       B08:FN_TAN (V08_17)
+FAR_FN_TAN:
+	LIJ   $45                     ; 40BC  0145       Far call B08:FN_TAN (V08_17)
 	JRP   L40DE                   ; 40BE  2C1F
-FAR08_18:
-	LIJ   $48                     ; 40C0  0148       B08:FN_ASN (V08_18)
+FAR_FN_ASN:
+	LIJ   $48                     ; 40C0  0148       Far call B08:FN_ASN (V08_18)
 	JRP   L40DE                   ; 40C2  2C1B
-FAR08_19:
-	LIJ   $4B                     ; 40C4  014B       B08:FN_ACS (V08_19)
+FAR_FN_ACS:
+	LIJ   $4B                     ; 40C4  014B       Far call B08:FN_ACS (V08_19)
 	JRP   L40DE                   ; 40C6  2C17
-FAR08_1A:
-	LIJ   $4E                     ; 40C8  014E       B08:FN_ATN (V08_1A)
+FAR_FN_ATN:
+	LIJ   $4E                     ; 40C8  014E       Far call B08:FN_ATN (V08_1A)
 	JRP   L40DE                   ; 40CA  2C13
-FAR08_1B:
-	LIJ   $51                     ; 40CC  0151       B08:DMS_TO_DEG (V08_1B)
+FAR_DMS_TO_DEG:
+	LIJ   $51                     ; 40CC  0151       Far call B08:DMS_TO_DEG (V08_1B)
 	JRP   L40DE                   ; 40CE  2C0F
-FAR08_1C:
-	LIJ   $54                     ; 40D0  0154       B08:DEG_TO_DMS (V08_1C)
+FAR_DEG_TO_DMS:
+	LIJ   $54                     ; 40D0  0154       Far call B08:DEG_TO_DMS (V08_1C)
 	JRP   L40DE                   ; 40D2  2C0B
-FAR08_1D:
-	LIJ   $57                     ; 40D4  0157       B08:FN_REC (V08_1D)
+FAR_FN_REC:
+	LIJ   $57                     ; 40D4  0157       Far call B08:FN_REC (V08_1D)
 	JRP   L40DE                   ; 40D6  2C07
-FAR08_1E:
-	LIJ   $5A                     ; 40D8  015A       B08:FN_HEX (V08_1E)
+FAR_FN_HEX:
+	LIJ   $5A                     ; 40D8  015A       Far call B08:FN_HEX (V08_1E)
 	JRP   L40DE                   ; 40DA  2C03
-FAR08_1F:
-	LIJ   $5D                     ; 40DC  015D       B08:FN_HYP (V08_1F), A = 8A-8F
+FAR_FN_HYP:
+	LIJ   $5D                     ; 40DC  015D       Far call B08:FN_HYP (V08_1F), A = 8A-8F
 L40DE:
-	JP    X1D48                   ; 40DE  791D48     ROM:FARCALL_08: bank 08, vector 40(J)
-FAR09_21B:
-	LIJ   $63                     ; 40E1  0163       B09:PRT_INIT (V09_21)
+	JP    FARCALL_08              ; 40DE  791D48     ROM:FARCALL_08: bank 08, vector 40(J)
+FAR_PRT_INIT:
+	LIJ   $63                     ; 40E1  0163       Far call B09:PRT_INIT (V09_21)
 	JRP   L40E7                   ; 40E3  2C03
-FAR09_25:
-	LIJ   $6F                     ; 40E5  016F       B09:LCD_RENDER (V09_25), from K
+FAR_LCD_RENDER:
+	LIJ   $6F                     ; 40E5  016F       Far call B09:LCD_RENDER (V09_25), from K
 L40E7:
-	JP    X1D5E                   ; 40E7  791D5E     ROM:FARCALL_09: bank 09, vector 40(J)
-FAR0A_04:
-	LIJ   $0C                     ; 40EA  010C       B0A:SIO_CLOSE (V0A_04)
-	JP    X1D6E                   ; 40EC  791D6E     ROM:FARCALL_0A: bank 0A, vector 40(J)
+	JP    FARCALL_09              ; 40E7  791D5E     ROM:FARCALL_09: bank 09, vector 40(J)
+FAR_SIO_CLOSE:
+	LIJ   $0C                     ; 40EA  010C       Far call B0A:SIO_CLOSE (V0A_04)
+	JP    FARCALL_0A              ; 40EC  791D6E     ROM:FARCALL_0A: bank 0A, vector 40(J)
 
 ; Data up to 455C: unused FF to 40FF, the romaji pointers ROMAJI_IDX
 ; (4100), the romaji table ROMAJI_TAB (4134-4507) of the kana input
@@ -601,7 +601,7 @@ KEYTAB_CAL:
 ; $455D - Carries out the pending CAL-mode operation
 ; floatX := floatY op floatX for the operator pending on the top of the
 ; operand stack ((37) low nibble): 00 +, 01 -, 02 *, 03 /, and 04 y^x,
-; 05 root through B08:FN_POWER (V08_00, via ROM:FAR08_00; 307F := the
+; 05 root through B08:FN_POWER (V08_00, via ROM:FAR_FN_POWER; 307F := the
 ; code, b0 = ROT). Afterwards floatY holds the constant for a
 ; repeated '=': the second operand (+ - / and the powers) or the first
 ; factor (*), kept in floatW (3080 for the powers) meanwhile. With no
@@ -621,7 +621,7 @@ CAL_DO_OP:
 	LP    $36                     ; 455D  B6         n = (36) low nibble: levels in use
 	TSIM  $0F                     ; 455E  620F
 	JRZP  L4580                   ; 4560  381F       n = 0: the '=' repeat
-	CAL   X020F                   ; 4562  E20F       ROM:MV_X_TO_W: the second operand kept
+	CAL   MV_X_TO_W               ; 4562  E20F       ROM:MV_X_TO_W: the second operand kept
 L4564:
 	LP    $37                     ; 4564  B7         A := pending operator ((37) low)
 	LDM                           ; 4565  59
@@ -632,33 +632,33 @@ L4564:
 	JRZP  L4586                   ; 456E  3817
 	CASE1 2,L457D                 ; 4570  7A02457D   00 ADD_CORE, 01 SUB_CORE, else DIV_CORE
 	CASE2                         ; 4574  69
-	DL    $00,X0FE2
-	DL    $01,X0FE0
-	DW    X1080          ; default
+	DL    $00,ADD_CORE
+	DL    $01,SUB_CORE
+	DW    DIV_CORE          ; default
 L457D:
-	CAL   X01BC                   ; 457D  E1BC       ROM:MV_W_TO_Y: constant for the next '='
+	CAL   MV_W_TO_Y               ; 457D  E1BC       ROM:MV_W_TO_Y: constant for the next '='
 	RTN                           ; 457F  37
 L4580:
-	CAL   X01B0                   ; 4580  E1B0       ROM:MV_Y_TO_W: the kept constant
-	CAL   X0272                   ; 4582  E272       ROM:EX_X_Y_SGN: new number to Y
+	CAL   MV_Y_TO_W               ; 4580  E1B0       ROM:MV_Y_TO_W: the kept constant
+	CAL   EX_X_Y_SGN              ; 4582  E272       ROM:EX_X_Y_SGN: new number to Y
 	JRM   L4564                   ; 4584  2D21
 L4586:
 	LP    $36                     ; 4586  B6         *: n > 0 keeps the first factor
 	TSIM  $0F                     ; 4587  620F
 	JRZP  L458D                   ; 4589  3803
-	CAL   X01B0                   ; 458B  E1B0       ROM:MV_Y_TO_W: the first factor
+	CAL   MV_Y_TO_W               ; 458B  E1B0       ROM:MV_Y_TO_W: the first factor
 L458D:
-	CAL   X1048                   ; 458D  F048       ROM:MUL_CORE: X := X * Y
+	CAL   MUL_CORE                ; 458D  F048       ROM:MUL_CORE: X := X * Y
 	JRM   L457D                   ; 458F  2D13
 L4591:
-	CAL   X0414                   ; 4591  E414       ROM:FX_TO_3080: the second operand kept
+	CAL   FX_TO_3080              ; 4591  E414       ROM:FX_TO_3080: the second operand kept
 	LP    $37                     ; 4593  B7
 	LDM                           ; 4594  59         A := operator 04 or 05
 	ANIA  $0F                     ; 4595  640F
 	LIDP  $307F                   ; 4597  10307F     307F := it: b0 set = root (ROT)
 	STD                           ; 459A  52
-	CAL   X1D36                   ; 459B  FD36       ROM:FAR08_00 -> B08:FN_POWER: Y^X, root
-	CAL   X0447                   ; 459D  E447       ROM:FY_FROM_3080: Y := the constant
+	CAL   FAR_FN_POWER            ; 459B  FD36       ROM:FAR_FN_POWER -> B08:FN_POWER: Y^X, root
+	CAL   FY_FROM_3080            ; 459D  E447       ROM:FY_FROM_3080: Y := the constant
 	RTN                           ; 459F  37
 
 
@@ -703,7 +703,7 @@ L45B5:
 	LIA   $18                     ; 45B5  0218       K := 18: draw 18-2F
 	LP    $08                     ; 45B7  88
 	EXAM                          ; 45B8  DB
-	CALL  FAR09_25                ; 45B9  7840E5     B09:LCD_RENDER, 24 positions
+	CALL  FAR_LCD_RENDER          ; 45B9  7840E5     B09:LCD_RENDER, 24 positions
 	CALL  CAL_SWAPLABEL           ; 45BC  784616     swap back (states 0/2/4: 18-1F to FDC0)
 	POP                           ; 45BF  5B         (20) := the kept L
 	LP    $20                     ; 45C0  A0
@@ -711,7 +711,7 @@ L45B5:
 
 ; LCD on, status marks.
 L45C2:
-	CAL   X04B8                   ; 45C2  E4B8       ROM:LCD_ON
+	CAL   LCD_ON                  ; 45C2  E4B8       ROM:LCD_ON
 	LIDP  LCD_STAT_3C             ; 45C4  10303C     303C := 0: all its marks and bars off
 	ANID  $00                     ; 45C7  D400
 	LP    $32                     ; 45C9  B2         STAT mode ((32) b4)?
@@ -739,7 +739,7 @@ L45E3:
 L45EC:
 	LIDP  LCD_STAT_7C             ; 45EC  10307C     307C := the marks
 	STD                           ; 45EF  52
-	CAL   X04FD                   ; 45F0  E4FD       ROM:PAREN_TST: a parenthesis open?
+	CAL   PAREN_TST               ; 45F0  E4FD       ROM:PAREN_TST: a parenthesis open?
 	JRCP  L45F9                   ; 45F2  3A06
 	LIDP  LCD_STAT_7C             ; 45F4  10307C     yes: ( ) mark (307C b2)
 	ORID  $04                     ; 45F7  D504
@@ -829,9 +829,9 @@ L4631:
 	LP    $38                     ; 4631  B8         floating ((38) = A0)?
 	CPIM  $A0                     ; 4632  63A0
 	JRCP  L4638                   ; 4634  3A03
-	CAL   X033C                   ; 4636  E33C       yes: ROM:ROUND_X to 10 digits
+	CAL   ROUND_X                 ; 4636  E33C       yes: ROM:ROUND_X to 10 digits
 L4638:
-	CAL   X04F5                   ; 4638  E4F5       ROM:FX_SHR_AB: 1 digit right, (20) := AB
+	CAL   FX_SHR_AB               ; 4638  E4F5       ROM:FX_SHR_AB: 1 digit right, (20) := AB
 	LP    $10                     ; 463A  90         exponent 0-9 ((10) = 00)?
 	TSIM  $FF                     ; 463B  62FF
 	JRZP  L4654                   ; 463D  3816
@@ -868,7 +868,7 @@ L465F:
 
 ; Floating: drop the trailing zeros.
 L4664:
-	CAL   X010F                   ; 4664  E10F       ROM:MANT_SHR_X: mantissa 1 digit right
+	CAL   MANT_SHR_X              ; 4664  E10F       ROM:MANT_SHR_X: mantissa 1 digit right
 	LP    $20                     ; 4666  A0         (20): one digit fewer (both nibbles)
 	SBIM  $11                     ; 4667  7111
 	LP    $17                     ; 4669  97         last digit (17 low) not 0?
@@ -901,7 +901,7 @@ L467B:
 	ANIA  $F0                     ; 468E  64F0
 	CPIA  $90                     ; 4690  6790
 	JRNZP L46F2                   ; 4692  285F
-	CAL   X014F                   ; 4694  E14F       yes: a tiny number shows as 0
+	CAL   CLR_X                   ; 4694  E14F       yes: a tiny number shows as 0
 	JRP   L46B1                   ; 4696  2C1A
 L4698:
 	LP    $20                     ; 4698  A0         A := digits behind the point ((20) high)
@@ -920,8 +920,8 @@ L4698:
 
 ; A rounding carry: normalise and start again.
 L46AD:
-	CAL   X011E                   ; 46AD  E11E       ROM:MANT_SHL_X
-	CAL   X05C1                   ; 46AF  E5C1       ROM:FX_NORM: exponent + 1
+	CAL   MANT_SHL_X              ; 46AD  E11E       ROM:MANT_SHL_X
+	CAL   FX_NORM                 ; 46AF  E5C1       ROM:FX_NORM: exponent + 1
 L46B1:
 	LP    $32                     ; 46B1  B2         (32) b2 := 1, again from 4638
 	ORIM  $04                     ; 46B2  6104
@@ -929,7 +929,7 @@ L46B1:
 
 ; Nothing to round: mantissa right, then the text.
 L46B6:
-	CAL   X010F                   ; 46B6  E10F       ROM:MANT_SHR_X
+	CAL   MANT_SHR_X              ; 46B6  E10F       ROM:MANT_SHR_X
 	LP    $20                     ; 46B8  A0         (20): one digit fewer
 	SBIM  $11                     ; 46B9  7111
 	JRM   L4673                   ; 46BB  2D49
@@ -939,7 +939,7 @@ L46BD:
 	LP    $38                     ; 46BD  B8         floating ((38) = A0)?
 	CPIM  $A0                     ; 46BE  63A0
 	JRCP  L46C4                   ; 46C0  3A03
-	CAL   X033C                   ; 46C2  E33C       yes: ROM:ROUND_X to 10 digits
+	CAL   ROUND_X                 ; 46C2  E33C       yes: ROM:ROUND_X to 10 digits
 L46C4:
 	CALL  CAL_FMT_SHR             ; 46C4  78479B     (20) := AB (- ENG offset), mantissa right
 	LP    $38                     ; 46C7  B8         floating?
@@ -949,8 +949,8 @@ L46C4:
 	LP    $12                     ; 46CF  92         carry into the guard digit (12 high)?
 	TSIM  $F0                     ; 46D0  62F0
 	JRZP  L46F2                   ; 46D2  381F
-	CAL   X011E                   ; 46D4  E11E       ROM:MANT_SHL_X
-	CAL   X05C1                   ; 46D6  E5C1       ROM:FX_NORM: exponent + 1
+	CAL   MANT_SHL_X              ; 46D4  E11E       ROM:MANT_SHL_X
+	CAL   FX_NORM                 ; 46D6  E5C1       ROM:FX_NORM: exponent + 1
 	LP    $32                     ; 46D8  B2         exponent form ((32) b2)?
 	TSIM  $04                     ; 46D9  6204
 	JRZP  L46EE                   ; 46DB  3812
@@ -1036,13 +1036,13 @@ L4731:
 	JRZP  L4771                   ; 4733  383D
 
 ; ENG: r = exponent mod 3 by repeated subtraction of 300, 30, 3.
-	CAL   X0203                   ; 4735  E203       ROM:MV_X_TO_Z: the value kept
+	CAL   MV_X_TO_Z               ; 4735  E203       ROM:MV_X_TO_Z: the value kept
 	LP    $10                     ; 4737  90         negative exponent (9xx)?
 	TSIM  $F0                     ; 4738  62F0
 	JRZP  L473E                   ; 473A  3803
-	CAL   X0181                   ; 473C  E181       ROM:EXP_DEC_X: -1, as 999 divides by 3
+	CAL   EXP_DEC_X               ; 473C  E181       ROM:EXP_DEC_X: -1, as 999 divides by 3
 L473E:
-	CAL   X0188                   ; 473E  E188       ROM:EXP_CLR_Y: Y exponent := 000
+	CAL   EXP_CLR_Y               ; 473E  E188       ROM:EXP_CLR_Y: Y exponent := 000
 	LP    $18                     ; 4740  98         Y exponent := 300: the subtrahend
 	ORIM  $30                     ; 4741  6130
 L4743:
@@ -1052,8 +1052,8 @@ L4743:
 	LP    $19                     ; 474B  99         subtrahend down to 003 yet?
 	CPIM  $30                     ; 474C  6330
 	JRNZP L4772                   ; 474E  2823
-	CAL   X0239                   ; 4750  E239       ROM:EXP_X_TO_Y: Y exponent := r
-	CAL   X01F2                   ; 4752  E1F2       ROM:MV_Z_TO_X: the value back
+	CAL   EXP_X_TO_Y              ; 4750  E239       ROM:EXP_X_TO_Y: Y exponent := r
+	CAL   MV_Z_TO_X               ; 4752  E1F2       ROM:MV_Z_TO_X: the value back
 	CALL  CAL_EXPSUB              ; 4754  78477D     exponent - r: a multiple of 3
 	LP    $19                     ; 4757  99         A := r (19 high nibble)
 	LDM                           ; 4758  59
@@ -1154,7 +1154,7 @@ CAL_FMT_SHR:
 	ANIA  $F0                     ; 47A6  64F0       yes: (20) := AB - r
 	SBM                           ; 47A8  45
 L47A9:
-	CAL   X010F                   ; 47A9  E10F       ROM:MANT_SHR_X
+	CAL   MANT_SHR_X              ; 47A9  E10F       ROM:MANT_SHR_X
 	RTN                           ; 47AB  37
 
 
@@ -1184,15 +1184,15 @@ CAL_TO_BASIC:
 	LII   $FF                     ; 47C3  00FF
 	LIA   $00                     ; 47C5  0200
 	FILD                          ; 47C7  1F
-	CALL  FAR09_21B               ; 47C8  7840E1     B09:PRT_INIT (CE-126P select)
+	CALL  FAR_PRT_INIT            ; 47C8  7840E1     B09:PRT_INIT (CE-126P select)
 	LIA   $5C                     ; 47CB  025C       R := 5C: machine stack empty
 	STR                           ; 47CD  32
 	LIJ   $01                     ; 47CE  0101       J := 1 (40EA sets J again)
-	CALL  FAR0A_04                ; 47D0  7840EA     B0A:SIO_CLOSE: serial port off
-	CAL   X0984                   ; 47D3  E984       ROM:RUN_INIT: BASIC work state
-	CAL   X082E                   ; 47D5  E82E       ROM:DP_KEYFLAGS: DP -> FF54
+	CALL  FAR_SIO_CLOSE           ; 47D0  7840EA     B0A:SIO_CLOSE: serial port off
+	CAL   RUN_INIT                ; 47D3  E984       ROM:RUN_INIT: BASIC work state
+	CAL   DP_KEYFLAGS             ; 47D5  E82E       ROM:DP_KEYFLAGS: DP -> FF54
 	ORID  $01                     ; 47D7  D501       FF54 b0: the BASIC key counts as held
-	JP    X09CA                   ; 47D9  7909CA     ROM:TO_KEYLOOP: bank 08; no return
+	JP    TO_KEYLOOP              ; 47D9  7909CA     ROM:TO_KEYLOOP: bank 08; no return
 
 
 
@@ -1230,9 +1230,9 @@ CAL_NEXTKEY:
 	EXBD                          ; 47EA  1B
 	LIJ   $01                     ; 47EB  0101
 	LIA   $03                     ; 47ED  0203
-	CAL   X04BA                   ; 47EF  E4BA       ROM:SET_CTRL: 5F := 03, LCD on
+	CAL   SET_CTRL                ; 47EF  E4BA       ROM:SET_CTRL: 5F := 03, LCD on
 L47F1:
-	CAL   X149A                   ; 47F1  F49A       ROM:KEY_WAIT: A = matrix code
+	CAL   KEY_WAIT                ; 47F1  F49A       ROM:KEY_WAIT: A = matrix code
 	CALL  CAL_KEYMAP              ; 47F3  78480F     (39), A := the CAL code
 	LP    $36                     ; 47F6  B6         error shown ((36) b7)?
 	TSIM  $80                     ; 47F7  6280
@@ -1244,7 +1244,7 @@ L4801:
 	LIDP  KEY_FLAGS               ; 4801  10FF54     an auto-repeat (FF54 b1 still set)?
 	TSID  $02                     ; 4804  D602
 	JRNZP L480A                   ; 4806  2803
-	CAL   X04B4                   ; 4808  E4B4       no: ROM:LCD_OFF while handling it
+	CAL   LCD_OFF                 ; 4808  E4B4       no: ROM:LCD_OFF while handling it
 L480A:
 	CALL  CAL_DISPATCH            ; 480A  784832     run the key's handler
 	JRM   CAL_NEXTKEY             ; 480D  2D2F       next key
@@ -1264,7 +1264,7 @@ CAL_KEYMAP:
 	JRNCP L4816                   ; 4813  2A02
 	INCB                          ; 4815  C2
 L4816:
-	CAL   X03A6                   ; 4816  E3A6       ROM:LD_X_BA1: X := BA - 1
+	CAL   LD_X_BA1                ; 4816  E3A6       ROM:LD_X_BA1: X := BA - 1
 	IXL                           ; 4818  24         A := the CAL code
 	LP    $39                     ; 4819  B9         (39) := it
 	EXAM                          ; 481A  DB
@@ -1433,7 +1433,7 @@ CAL_END_B123:
 ; $48E2 - Key handler end: floatY from 3090, then CAL_END_B12
 ;------------------------------------------------------------------------------
 CAL_END_Y:
-	CAL   X0433                   ; 48E2  E433       ROM:FY_FROM_3090: floatY back
+	CAL   FY_FROM_3090            ; 48E2  E433       ROM:FY_FROM_3090: floatY back
 
 
 
@@ -1466,7 +1466,7 @@ CAL_END_B3:
 ; $48F4 - Key handler end: floatY := 0, operator and levels cleared
 ;------------------------------------------------------------------------------
 CAL_END_CLRY:
-	CAL   X0143                   ; 48F4  E143       ROM:CLR_Y: floatY := 0
+	CAL   CLR_Y                   ; 48F4  E143       ROM:CLR_Y: floatY := 0
 
 
 
@@ -1533,23 +1533,23 @@ CAL_REFRESH:
 	LP    $32                     ; 4910  B2         (32) b5, b6 := 0: TAB pending, HYP off
 	ANIM  $9F                     ; 4911  609F
 	CALL  CAL_SHIFTLOCK           ; 4913  78493B     SHIFT := SHIFT lock
-	CAL   X03F6                   ; 4916  E3F6       ROM:FX_TO_3090: floatX kept
-	CAL   X0442                   ; 4918  E442       ROM:FY_TO_3080: floatY kept
+	CAL   FX_TO_3090              ; 4916  E3F6       ROM:FX_TO_3090: floatX kept
+	CAL   FY_TO_3080              ; 4918  E442       ROM:FY_TO_3080: floatY kept
 	LIJ   $01                     ; 491A  0101       J := 1: 2-byte MVBD/EXBD in CAL_FORMAT
 	LP    $36                     ; 491C  B6         a result ((36) b4)?
 	TSIM  $10                     ; 491D  6210
 	JRNZP L492E                   ; 491F  280E
 	CALL  CAL_SHOWENT             ; 4921  784EFC     no: text of the number being keyed
 L4924:
-	CAL   X03FB                   ; 4924  E3FB       ROM:FX_FROM_3090: floatX back
-	CAL   X0447                   ; 4926  E447       ROM:FY_FROM_3080: floatY back
+	CAL   FX_FROM_3090            ; 4924  E3FB       ROM:FX_FROM_3090: floatX back
+	CAL   FY_FROM_3080            ; 4926  E447       ROM:FY_FROM_3080: floatY back
 	CALL  CAL_LBL_SET             ; 4928  785F93     label text FDC0-FDC7 (5F93)
 	JP    CAL_SHOW                ; 492B  7945A0     draw, marks, key loop
 L492E:
 	LP    $32                     ; 492E  B2         HEX mode ((32) b3)?
 	TSIM  $08                     ; 492F  6208
 	JRZP  L4936                   ; 4931  3804
-	CALL  FAR08_1E                ; 4933  7840D8     yes: B08:V08_1E HEX core on floatX
+	CALL  FAR_FN_HEX              ; 4933  7840D8     yes: B08:V08_1E HEX core on floatX
 L4936:
 	CALL  CAL_FORMAT              ; 4936  784623     format the result
 	JRM   L4924                   ; 4939  2D16
@@ -1601,7 +1601,7 @@ L4957:
 	TSIM  $04                     ; 4958  6204
 	JRZP  CAL_ENTER               ; 495A  3840       no: clear all
 	ANIM  $FB                     ; 495C  60FB       (35) b2 := 0
-	CAL   X014F                   ; 495E  E14F       ROM:CLR_X: CE, floatX := 0
+	CAL   CLR_X                   ; 495E  E14F       ROM:CLR_X: CE, floatX := 0
 	JRM   CAL_END_B1              ; 4960  2D89       show it
 L4962:
 	CPIA  $00                     ; 4962  6700       state 0?
@@ -1640,7 +1640,7 @@ L498D:
 
 ;------------------------------------------------------------------------------
 ; $499B - Enters CAL mode from BASIC (V0B_06)
-; Reached through V0B_06 from B0A:FARJP0B_06 at the end of
+; Reached through V0B_06 from B0A:FARJP_CAL_ENTER at the end of
 ; B0A:PORT_RESTART: the CAL key in BASIC (B0A:WARM_RESTART) and the
 ; cold start (B0A:ENTER_BASIC falls through into PORT_RESTART, which
 ; has already cleared (32) b3, b4: HEX and STAT off). Also the
@@ -1713,7 +1713,7 @@ CAL_START:
 
 ;------------------------------------------------------------------------------
 ; $49D7 - Rounds floatX half up at the decimal given in FF9A (V0B_07)
-; Called through V0B_07 from B08:CALL08_07 (B08:50D2, function MDF)
+; Called through V0B_07 from B08:FAR_RND_FF9A (B08:50D2, function MDF)
 ; with FF9A = number of decimals. RND_TAB (49E1) does the same with
 ; the decimals in the high nibble of (38) (the TAB setting, CAL-mode
 ; display; from CAL_FORMAT 4684, 46A5, 46CC). k := (20) high nibble -
@@ -1957,7 +1957,7 @@ L4A9C:
 
 ; Digit entry. A new number starts unless one is being keyed.
 L4AA6:
-	CAL   X059B                   ; 4AA6  E59B       new number unless one is keyed; P = 35
+	CAL   CALC_NEWNUM             ; 4AA6  E59B       new number unless one is keyed; P = 35
 	TSIM  $01                     ; 4AA8  6201       exponent being keyed?
 	JRNZP L4B15                   ; 4AAA  286A
 	TSIM  $10                     ; 4AAC  6210       point keyed?
@@ -2004,7 +2004,7 @@ L4ADA:
 L4AE5:
 	LP    $36                     ; 4AE5  B6         (36) b4 := 0: entry, not a value
 	ANIM  $EF                     ; 4AE6  60EF
-	CAL   X04B8                   ; 4AE8  E4B8       LCD on
+	CAL   LCD_ON                  ; 4AE8  E4B8       LCD on
 L4AEA:
 	JP    CAL_REFRESH             ; 4AEA  794910     show the entry, back to the key loop
 
@@ -2135,9 +2135,9 @@ L4B82:
 	LP    $32                     ; 4B82  B2         SHIFT: DRG
 	TSIM  $80                     ; 4B83  6280
 	JRNZP L4B97                   ; 4B85  2811
-	CAL   X05BA                   ; 4B87  E5BA       HEX mode (NC)?
+	CAL   CALC_TST_32B3           ; 4B87  E5BA       HEX mode (NC)?
 	JPNC  CK_REFUSE               ; 4B89  7D4D9D     yes: no point in hex, refuse
-	CAL   X059B                   ; 4B8C  E59B       new entry if needed; P = 35
+	CAL   CALC_NEWNUM             ; 4B8C  E59B       new entry if needed; P = 35
 	ORIM  $10                     ; 4B8E  6110       (35) b4 := 1: point keyed
 	JRCP  L4B95                   ; 4B90  3A04       an entry was in progress?
 	LP    $20                     ; 4B92  A0         no: the 0 before the point counts
@@ -2216,24 +2216,24 @@ L4BE1:
 	LP    $10                     ; 4BF2  90         yes: exponent sign (10) b7 toggled
 	ADIM  $80                     ; 4BF3  7080
 L4BF5:
-	CAL   X04B8                   ; 4BF5  E4B8       LCD on
+	CAL   LCD_ON                  ; 4BF5  E4B8       LCD on
 	JP    CAL_REFRESH             ; 4BF7  794910     show the entry, key loop
 L4BFA:
-	CAL   X0355                   ; 4BFA  E355       sign of X inverted
+	CAL   SGN_NEG_X               ; 4BFA  E355       sign of X inverted
 	JRM   L4BF5                   ; 4BFC  2D08
 
 ; SHIFT +/-: STAT mode only (else the SHIFT is ignored).
 L4BFE:
 	TSIM  $10                     ; 4BFE  6210       STAT mode?
 	JRZM  L4BE1                   ; 4C00  3920
-	CAL   X042E                   ; 4C02  E42E       floatY -> 3090
+	CAL   FY_TO_3090              ; 4C02  E42E       floatY -> 3090
 	CALL  STAT_YEST               ; 4C04  785351     STAT_YEST: X := y' = a + b x
 	JP    CAL_END_Y               ; 4C07  7948E2     Y from 3090, result shown
 
 ; HEX mode: the hex entry becomes the value, then negated.
 L4C0A:
 	CALL  CAL_ENTEND              ; 4C0A  784DF5     end the entry (hex digits -> decimal)
-	CAL   X0355                   ; 4C0D  E355       X := -X
+	CAL   SGN_NEG_X               ; 4C0D  E355       X := -X
 	JP    CAL_END_B12             ; 4C0F  7948E4     result shown
 
 ; Matrix mode, state 4: operation 0C (-X).
@@ -2259,9 +2259,9 @@ CK_EXP:
 	JPNZ  CK_HEXDIG               ; 4C27  7C4A6B     yes: hex digit A
 	TSIM  $80                     ; 4C2A  6280       SHIFT?
 	JRNZP L4C42                   ; 4C2C  2815
-	CAL   X05B5                   ; 4C2E  E5B5       (36) b4 or not HEX: always C here
+	CAL   CALC_TST_36B4           ; 4C2E  E5B5       (36) b4 or not HEX: always C here
 	JPNC  CAL_REFRESH             ; 4C30  7D4910     (never: HEX handled above)
-	CAL   X059B                   ; 4C33  E59B       new entry if needed; P = 35
+	CAL   CALC_NEWNUM             ; 4C33  E59B       new entry if needed; P = 35
 	ORIM  $01                     ; 4C35  6101       (35) b0 := 1: exponent being keyed
 	JRCP  L4C3F                   ; 4C37  3A07       an entry was in progress?
 	LP    $17                     ; 4C39  97         no: mantissa := 1
@@ -2273,9 +2273,9 @@ L4C3F:
 
 ; SHIFT EXP: pi.
 L4C42:
-	CAL   X01CA                   ; 4C42  E1CA       X := Y
-	CAL   X0790                   ; 4C44  E790       Y := pi
-	CAL   X0272                   ; 4C46  E272       X = pi, Y = old Y
+	CAL   MV_Y_TO_X               ; 4C42  E1CA       X := Y
+	CAL   LD_PI_Y                 ; 4C44  E790       Y := pi
+	CAL   EX_X_Y_SGN              ; 4C46  E272       X = pi, Y = old Y
 	JP    CAL_END_B12             ; 4C48  7948E4     result shown
 
 
@@ -2301,23 +2301,23 @@ CK_TOHEX:
 	TSIM  $08                     ; 4C5B  6208       already HEX?
 	JPNZ  CK_REFUSE               ; 4C5D  7C4D9D
 	CALL  CAL_FNPREP              ; 4C60  784E0F     end the entry, floatY -> 3090
-	CAL   X065C                   ; 4C63  E65C       Y := integer part, X := fraction
-	CAL   X01CA                   ; 4C65  E1CA       X := the integer part
-	CAL   X05C1                   ; 4C67  E5C1       normalise
-	CALL  FAR08_1E                ; 4C69  7840D8     B08 HEX core (V08_1E)
-	CALL  FAR08_0D                ; 4C6C  784094     B08 DECI core (V08_0D): back to decimal
-	CAL   X0433                   ; 4C6F  E433       floatY from 3090
+	CAL   SPLIT_INT               ; 4C63  E65C       Y := integer part, X := fraction
+	CAL   MV_Y_TO_X               ; 4C65  E1CA       X := the integer part
+	CAL   FX_NORM                 ; 4C67  E5C1       normalise
+	CALL  FAR_FN_HEX              ; 4C69  7840D8     B08 HEX core (V08_1E)
+	CALL  FAR_FN_DECI             ; 4C6C  784094     B08 DECI core (V08_0D): back to decimal
+	CAL   FY_FROM_3090            ; 4C6F  E433       floatY from 3090
 	LP    $32                     ; 4C71  B2         (32) b3 := 1: HEX mode
 	ORIM  $08                     ; 4C72  6108
 	JP    CAL_END_B12             ; 4C74  7948E4     result shown
 
 ; SHIFT ->HEX: ->DEC.
 L4C77:
-	CAL   X042E                   ; 4C77  E42E       floatY -> 3090
-	CAL   X05BA                   ; 4C79  E5BA       HEX mode (NC)?
+	CAL   FY_TO_3090              ; 4C77  E42E       floatY -> 3090
+	CAL   CALC_TST_32B3           ; 4C79  E5BA       HEX mode (NC)?
 	JRNCP L4C89                   ; 4C7B  2A0D
 	CALL  CAL_ENT2X               ; 4C7D  784DC7     no: X := the keyed digits as they are
-	CALL  FAR08_0D                ; 4C80  784094     DECI: read them as hex
+	CALL  FAR_FN_DECI             ; 4C80  784094     DECI: read them as hex
 L4C83:
 	LP    $32                     ; 4C83  B2         (32) b3 := 0: HEX mode off
 	ANIM  $F7                     ; 4C84  60F7
@@ -2343,8 +2343,8 @@ CK_XTOM:
 	TSIM  $10                     ; 4C94  6210
 	JPNZ  STAT_RCLSUM             ; 4C96  7C526F     yes: STAT_RCLSUM, sum of y or y^2
 	CALL  CAL_ENTEND              ; 4C99  784DF5     end the entry
-	CAL   X033C                   ; 4C9C  E33C       round to 10 digits
-	CAL   X040A                   ; 4C9E  E40A       M := X
+	CAL   ROUND_X                 ; 4C9C  E33C       round to 10 digits
+	CAL   FX_TO_M                 ; 4C9E  E40A       M := X
 	JP    CAL_END_B1              ; 4CA0  7948D8     (35) b1 := 1: next digit starts anew
 
 ; Matrix mode, state 4: operation 0E (copy X to M).
@@ -2373,7 +2373,7 @@ CK_RM:
 	LP    $32                     ; 4CBF  B2         STAT mode?
 	TSIM  $10                     ; 4CC0  6210
 	JRNZP L4CD1                   ; 4CC2  280E
-	CAL   X040F                   ; 4CC4  E40F       X := M
+	CAL   FX_FROM_M               ; 4CC4  E40F       X := M
 
 ; Result in HEX mode: integer part only. Shared with CK_XCHG.
 L4CC6:
@@ -2447,7 +2447,7 @@ L4D13:
 	TSIM  $80                     ; 4D19  6280
 	JRNZP L4D24                   ; 4D1B  2808
 	CALL  CAL_ENTEND              ; 4D1D  784DF5     end the entry
-	CAL   X0272                   ; 4D20  E272       X <-> Y
+	CAL   EX_X_Y_SGN              ; 4D20  E272       X <-> Y
 	JRM   L4CC6                   ; 4D22  2D5D       HEX: integer part; result shown
 
 ; SHIFT: STAT on or off.
@@ -2602,7 +2602,7 @@ L4DB7:
 ;    Error conditions: None
 ;------------------------------------------------------------------------------
 CAL_INTX:
-	CAL   X01B0                   ; 4DBC  E1B0       floatW := floatY
+	CAL   MV_Y_TO_W               ; 4DBC  E1B0       floatW := floatY
 
 
 
@@ -2612,10 +2612,10 @@ CAL_INTX:
 ; (CAL_MPLUS, 50C0).
 ;------------------------------------------------------------------------------
 CAL_INTX_W:
-	CAL   X065C                   ; 4DBE  E65C       Y := integer part, X := fraction
-	CAL   X01CA                   ; 4DC0  E1CA       X := integer part
-	CAL   X05C1                   ; 4DC2  E5C1       normalise
-	CAL   X01BC                   ; 4DC4  E1BC       floatY back from floatW
+	CAL   SPLIT_INT               ; 4DBE  E65C       Y := integer part, X := fraction
+	CAL   MV_Y_TO_X               ; 4DC0  E1CA       X := integer part
+	CAL   FX_NORM                 ; 4DC2  E5C1       normalise
+	CAL   MV_W_TO_Y               ; 4DC4  E1BC       floatY back from floatW
 	RTN                           ; 4DC6  37
 
 
@@ -2646,11 +2646,11 @@ CAL_ENT2X:
 	TSIM  $80                     ; 4DD3  6280
 	JRZP  L4DDF                   ; 4DD5  3809
 	ANIM  $7F                     ; 4DD7  607F       yes: drop the mark
-	CAL   X0188                   ; 4DD9  E188       Y exponent := 0 - X exponent
-	CAL   X0192                   ; 4DDB  E192
-	CAL   X022C                   ; 4DDD  E22C       X exponent := -exponent
+	CAL   EXP_CLR_Y               ; 4DD9  E188       Y exponent := 0 - X exponent
+	CAL   EXP_SUB_YX              ; 4DDB  E192
+	CAL   EXP_Y_TO_X              ; 4DDD  E22C       X exponent := -exponent
 L4DDF:
-	CAL   X0188                   ; 4DDF  E188       Y exponent := 009 (P = 19)
+	CAL   EXP_CLR_Y               ; 4DDF  E188       Y exponent := 009 (P = 19)
 	LIA   $90                     ; 4DE1  0290
 	ORMA                          ; 4DE3  47
 	LP    $20                     ; 4DE4  A0         A := decimals, high nibble
@@ -2658,14 +2658,14 @@ L4DDF:
 	ANIA  $F0                     ; 4DE6  64F0
 	LP    $19                     ; 4DE8  99         Y exponent := 9 - decimals
 	SBM                           ; 4DE9  45
-	CAL   X01A1                   ; 4DEA  E1A1       X exponent += 9 - decimals
+	CAL   EXP_ADD_XY              ; 4DEA  E1A1       X exponent += 9 - decimals
 	LP    $17                     ; 4DEC  97         digits two places left: 12-16
 	LII   $05                     ; 4DED  0005
 	SLW                           ; 4DEF  1D
 	LP    $17                     ; 4DF0  97
 	SLW                           ; 4DF1  1D
 L4DF2:
-	CAL   X05C1                   ; 4DF2  E5C1       normalise
+	CAL   FX_NORM                 ; 4DF2  E5C1       normalise
 	RTN                           ; 4DF4  37
 
 
@@ -2681,7 +2681,7 @@ L4DF2:
 ;    Error conditions: ERROR 2 from FX_NORM or DECI
 ;------------------------------------------------------------------------------
 CAL_ENTEND:
-	CAL   X01B0                   ; 4DF5  E1B0       floatW := floatY
+	CAL   MV_Y_TO_W               ; 4DF5  E1B0       floatW := floatY
 	CALL  CAL_ENT2X               ; 4DF7  784DC7     digits -> value
 	LP    $32                     ; 4DFA  B2         HEX mode?
 	TSIM  $08                     ; 4DFB  6208
@@ -2689,9 +2689,9 @@ CAL_ENTEND:
 	LP    $36                     ; 4DFF  B6         and the number was keyed in?
 	TSIM  $10                     ; 4E00  6210
 	JRNZP L4E07                   ; 4E02  2804
-	CALL  FAR08_0D                ; 4E04  784094     B08 DECI core (V08_0D): hex -> decimal
+	CALL  FAR_FN_DECI             ; 4E04  784094     B08 DECI core (V08_0D): hex -> decimal
 L4E07:
-	CAL   X01BC                   ; 4E07  E1BC       floatY back
+	CAL   MV_W_TO_Y               ; 4E07  E1BC       floatY back
 	RTN                           ; 4E09  37
 
 
@@ -2718,7 +2718,7 @@ CAL_FNPREPD:
 ;------------------------------------------------------------------------------
 CAL_FNPREP:
 	CALL  CAL_ENTEND              ; 4E0F  784DF5     end the entry
-	CAL   X042E                   ; 4E12  E42E       floatY -> 3090
+	CAL   FY_TO_3090              ; 4E12  E42E       floatY -> 3090
 	RTN                           ; 4E14  37
 
 
@@ -2753,19 +2753,19 @@ L4E20:
 	JRNZP L4E45                   ; 4E2D  2817       SHIFT?
 	CASE1 4,L4E42                 ; 4E2F  7A044E42   ln, log, 1/x, root; default x^2
 	CASE2                         ; 4E33  69
-	DL    $15,FAR08_0E
-	DL    $16,FAR08_0F
-	DL    $17,X107E
-	DL    $0E,FAR08_10
-	DW    X1046          ; default
+	DL    $15,FAR_FN_LN
+	DL    $16,FAR_FN_LOG
+	DL    $17,RECIP_CORE
+	DL    $0E,FAR_FN_SQR
+	DW    SQUARE_CORE          ; default
 L4E42:
 	JP    CAL_END_Y               ; 4E42  7948E2     Y from 3090, result shown
 L4E45:
 	CASE1 2,L4E52                 ; 4E45  7A024E52   SHIFT: e^x, 10^x; default cube root
 	CASE2                         ; 4E49  69
-	DL    $15,FAR08_11
-	DL    $16,FAR08_12
-	DW    FAR08_13          ; default
+	DL    $15,FAR_FN_EXP
+	DL    $16,FAR_FN_TEN
+	DW    FAR_FN_CUR          ; default
 L4E52:
 	JRM   L4E42                   ; 4E52  2D11
 
@@ -2819,7 +2819,7 @@ CK_RECIP:
 	TSIM  $10                     ; 4E81  6210       STAT mode?
 	JRNZM CK_REFUSE               ; 4E83  29E7       yes: refuse
 	CALL  CAL_ENTEND              ; 4E85  784DF5     end the entry
-	CALL  FAR08_14                ; 4E88  7840B0     B08 POL core (V08_14): X = r, Y = theta
+	CALL  FAR_FN_POL              ; 4E88  7840B0     B08 POL core (V08_14): X = r, Y = theta
 	JP    CAL_END_NOOP            ; 4E8B  7948F6     result shown, operator and levels reset
 
 ; Matrix mode, state 4 without SHIFT: operation 04 (X^-1).
@@ -2857,7 +2857,7 @@ L4EB4:
 	LP    $39                     ; 4EB4  B9         (39), A := the token
 	ADM                           ; 4EB5  44
 	LDM                           ; 4EB6  59
-	CALL  FAR08_1F                ; 4EB7  7840DC     B08 hyperbolic core (V08_1F)
+	CALL  FAR_FN_HYP              ; 4EB7  7840DC     B08 hyperbolic core (V08_1F)
 	JRP   L4ECF                   ; 4EBA  2C14
 L4EBC:
 	TSIM  $80                     ; 4EBC  6280       SHIFT?
@@ -2866,17 +2866,17 @@ L4EBC:
 	JRNZP L4ED2                   ; 4EC0  2811
 	CASE1 2,L4ECF                 ; 4EC2  7A024ECF   sin, cos; default tan
 	CASE2                         ; 4EC6  69
-	DL    $1D,FAR08_15
-	DL    $1E,FAR08_16
-	DW    FAR08_17          ; default
+	DL    $1D,FAR_FN_SIN
+	DL    $1E,FAR_FN_COS
+	DW    FAR_FN_TAN          ; default
 L4ECF:
 	JP    CAL_END_Y               ; 4ECF  7948E2     Y from 3090, result shown
 L4ED2:
 	CASE1 2,L4EDF                 ; 4ED2  7A024EDF   SHIFT: asn, acs; default atn
 	CASE2                         ; 4ED6  69
-	DL    $1D,FAR08_18
-	DL    $1E,FAR08_19
-	DW    FAR08_1A          ; default
+	DL    $1D,FAR_FN_ASN
+	DL    $1E,FAR_FN_ACS
+	DW    FAR_FN_ATN          ; default
 L4EDF:
 	JRM   L4ECF                   ; 4EDF  2D11
 
@@ -2896,12 +2896,12 @@ CK_DEG:
 	LP    $32                     ; 4EEA  B2
 	TSIM  $80                     ; 4EEB  6280       SHIFT?
 	JRNZP L4EF5                   ; 4EED  2807
-	CALL  FAR08_1B                ; 4EEF  7840CC     B08 DEG core (V08_1B)
+	CALL  FAR_DMS_TO_DEG          ; 4EEF  7840CC     B08 DEG core (V08_1B)
 L4EF2:
 	JP    CAL_END_Y               ; 4EF2  7948E2     Y from 3090, result shown
 L4EF5:
 	ORIM  $02                     ; 4EF5  6102       (32) b1 := 1: D.MS result
-	CALL  FAR08_1C                ; 4EF7  7840D0     B08 DMS core (V08_1C)
+	CALL  FAR_DEG_TO_DMS          ; 4EF7  7840D0     B08 DMS core (V08_1C)
 	JRM   L4EF2                   ; 4EFA  2D09
 
 
@@ -2927,7 +2927,7 @@ CAL_SHOWENT:
 	JRZP  L4F25                   ; 4F04  3820
 	LP    $32                     ; 4F06  B2         yes: (32) b2 := 1, E field
 	ORIM  $04                     ; 4F07  6104
-	CAL   X0239                   ; 4F09  E239       Y exponent := the keyed exponent
+	CAL   EXP_X_TO_Y              ; 4F09  E239       Y exponent := the keyed exponent
 	LP    $18                     ; 4F0B  98         negative ((10) b7 copied)?
 	TSIM  $F0                     ; 4F0C  62F0
 	JRZP  L4F12                   ; 4F0E  3803
@@ -2959,7 +2959,7 @@ CAL_SHOWVAL:
 	LP    $10                     ; 4F1B  90         exponent negative?
 	TSIM  $F0                     ; 4F1C  62F0
 	JRZP  L4F84                   ; 4F1E  3865       no: Y exponent := X exponent (4F84)
-	CAL   X0192                   ; 4F20  E192       Y exponent := 0 - X exponent
+	CAL   EXP_SUB_YX              ; 4F20  E192       Y exponent := 0 - X exponent
 	LP    $18                     ; 4F22  98         mark D: negative exponent
 	ORIM  $D0                     ; 4F23  61D0
 
@@ -3022,7 +3022,7 @@ CAL_SIGNTXT:
 	SBM                           ; 4F5C  45
 	LDM                           ; 4F5D  59
 	PUSH                          ; 4F5E  34         keep it
-	CAL   X05BA                   ; 4F5F  E5BA       HEX mode (NC)?
+	CAL   CALC_TST_32B3           ; 4F5F  E5BA       HEX mode (NC)?
 	JRNCP L4F7F                   ; 4F61  2A1D
 	LIDP  $3091                   ; 4F63  103091     sign of the value saved in 3090
 	TSID  $08                     ; 4F66  D608
@@ -3043,7 +3043,7 @@ L4F71:
 	LDP                           ; 4F75  20         A := P
 	CPIA  $19                     ; 4F76  6719       down to column 19
 	JRNZM L4F71                   ; 4F78  2908
-	CAL   X0874                   ; 4F7A  E874       DP -> FF57
+	CAL   DP_FF57                 ; 4F7A  E874       DP -> FF57
 	ANID  $FE                     ; 4F7C  D4FE       FF57 b0 := 0: round again, not cut
 	RTN                           ; 4F7E  37
 
@@ -3055,7 +3055,7 @@ L4F7F:
 
 ; From 4F1E: Y takes the exponent of X, then the digits as usual.
 L4F84:
-	CAL   X0239                   ; 4F84  E239       Y exponent := X exponent
+	CAL   EXP_X_TO_Y              ; 4F84  E239       Y exponent := X exponent
 	JRM   L4F25                   ; 4F86  2D62       on at 4F25
 
 ; No exponent field ((32) b2 clear, from 4F4C): its four characters blank.
@@ -3105,7 +3105,7 @@ L4F9B:
 
 ; Push Y with the pending operator, Y := X; then the operator state.
 L4FA8:
-	CAL   X050E                   ; 4FA8  E50E       CALC_PUSH: Y down a level, Y := X
+	CAL   CALC_PUSH               ; 4FA8  E50E       CALC_PUSH: Y down a level, Y := X
 L4FAA:
 	JP    CAL_END_B3              ; 4FAA  7948EC     (35) b3 := 1, show, key loop (48EC)
 
@@ -3128,17 +3128,17 @@ L4FAD:
 	LP    $03                     ; 4FBC  83
 	CPMA                          ; 4FBD  C7         rank < pending?
 	JRCP  L4FCB                   ; 4FBE  3A0C       yes: pop and compare again
-	CAL   X0524                   ; 4FC0  E524       CALC_PUSH_X: keyed becomes pending
+	CAL   CALC_PUSH_X             ; 4FC0  E524       CALC_PUSH_X: keyed becomes pending
 	JRM   L4FAA                   ; 4FC2  2D19
 
 ; Carry out the pending operations while they bind at least as hard as
 ; the keyed one, then push.
 L4FC4:
-	CAL   X055C                   ; 4FC4  E55C       CALC_PREC: keyed binds harder?
+	CAL   CALC_PREC               ; 4FC4  E55C       CALC_PREC: keyed binds harder?
 	JRCM  L4FA8                   ; 4FC6  3B1F       yes (C): push it
 	CALL  CAL_DO_OP               ; 4FC8  78455D     no: X := Y op X (pending operator)
 L4FCB:
-	CAL   X052D                   ; 4FCB  E52D       CALC_POP: next level -> Y, its operator
+	CAL   CALC_POP                ; 4FCB  E52D       CALC_POP: next level -> Y, its operator
 	JRCM  L4FC4                   ; 4FCD  3B0A       popped: compare again
 	JRM   L4FA8                   ; 4FCF  2D28       no level left: push
 
@@ -3244,12 +3244,12 @@ CAL_EQUALS:
 ; Evaluate the pending operations down to the bottom level.
 L5052:
 	CALL  CAL_DO_OP               ; 5052  78455D     X := Y op X
-	CAL   X052D                   ; 5055  E52D       CALC_POP: level below -> Y, operator
+	CAL   CALC_POP                ; 5055  E52D       CALC_POP: level below -> Y, operator
 	JRCM  L5052                   ; 5057  3B06
 
 ; Shared tail (also CAL_PERCENT): round, HEX integer, end the calculation.
 L5059:
-	CAL   X033C                   ; 5059  E33C       round X to 10 digits
+	CAL   ROUND_X                 ; 5059  E33C       round X to 10 digits
 	LP    $32                     ; 505B  B2         HEX mode ((32) b3)?
 	TSIM  $08                     ; 505C  6208
 	JRZP  L5063                   ; 505E  3804
@@ -3290,25 +3290,25 @@ CAL_MPLUS:
 ; Evaluate the expression first.
 L5084:
 	CALL  CAL_DO_OP               ; 5084  78455D
-	CAL   X052D                   ; 5087  E52D       CALC_POP
+	CAL   CALC_POP                ; 5087  E52D       CALC_POP
 	JRCM  L5084                   ; 5089  3B06
 
 ; M := M + X; X goes to Z and Y to W meanwhile.
 L508B:
-	CAL   X033C                   ; 508B  E33C
-	CAL   X0203                   ; 508D  E203       Z := X
-	CAL   X01B0                   ; 508F  E1B0       W := Y
+	CAL   ROUND_X                 ; 508B  E33C
+	CAL   MV_X_TO_Z               ; 508D  E203       Z := X
+	CAL   MV_Y_TO_W               ; 508F  E1B0       W := Y
 	LIDP  MEM_M                   ; 5091  10FFE8     Y := M
-	CAL   X0454                   ; 5094  E454
-	CAL   X0FE2                   ; 5096  EFE2       X := M + X
-	CAL   X033C                   ; 5098  E33C
+	CAL   FY_FROM_DP              ; 5094  E454
+	CAL   ADD_CORE                ; 5096  EFE2       X := M + X
+	CAL   ROUND_X                 ; 5098  E33C
 	LP    $32                     ; 509A  B2         HEX mode?
 	TSIM  $08                     ; 509B  6208
 	JRNZP L50B0                   ; 509D  2812
-	CAL   X040A                   ; 509F  E40A       M := sum
-	CAL   X01F2                   ; 50A1  E1F2       X := the value added
-	CAL   X01BC                   ; 50A3  E1BC       Y back from W
-	CAL   X033C                   ; 50A5  E33C
+	CAL   FX_TO_M                 ; 509F  E40A       M := sum
+	CAL   MV_Z_TO_X               ; 50A1  E1F2       X := the value added
+	CAL   MV_W_TO_Y               ; 50A3  E1BC       Y back from W
+	CAL   ROUND_X                 ; 50A5  E33C
 
 ; End of M+: after an evaluated expression Y := 0 as well.
 L50A7:
@@ -3319,14 +3319,14 @@ L50A7:
 
 ; HEX mode: the integer part of the sum, below 1E10, becomes M.
 L50B0:
-	CAL   X065C                   ; 50B0  E65C       integer part -> Y
-	CAL   X01CA                   ; 50B2  E1CA       X := it
-	CAL   X05C1                   ; 50B4  E5C1       normalise
+	CAL   SPLIT_INT               ; 50B0  E65C       integer part -> Y
+	CAL   MV_Y_TO_X               ; 50B2  E1CA       X := it
+	CAL   FX_NORM                 ; 50B4  E5C1       normalise
 	LP    $10                     ; 50B6  90         exponent 10 or more?
 	TSIM  $0F                     ; 50B7  620F
-	JPNZ  X0D97                   ; 50B9  7C0D97     yes: CAL-mode error
-	CAL   X040A                   ; 50BC  E40A       M := integer sum
-	CAL   X01F2                   ; 50BE  E1F2       X := the value added
+	JPNZ  ERR_CALMODE             ; 50B9  7C0D97     yes: CAL-mode error
+	CAL   FX_TO_M                 ; 50BC  E40A       M := integer sum
+	CAL   MV_Z_TO_X               ; 50BE  E1F2       X := the value added
 	CALL  CAL_INTX_W              ; 50C0  784DBE     its integer part, Y back from W
 	JRM   L50A7                   ; 50C3  2D1D       end
 
@@ -3371,7 +3371,7 @@ L50E5:
 ; the constant CAL_DO_OP leaves (b for + and -).
 L50E8:
 	CALL  CAL_DO_OP               ; 50E8  78455D
-	CAL   X052D                   ; 50EB  E52D       CALC_POP
+	CAL   CALC_POP                ; 50EB  E52D       CALC_POP
 	JRCM  L50E8                   ; 50ED  3B06
 	LP    $37                     ; 50EF  B7         last operator
 	LDM                           ; 50F0  59
@@ -3386,7 +3386,7 @@ L50E8:
 	LIA   $20                     ; 5100  0220       yes: exponent + 2 (*100)
 	ADN                           ; 5102  0C
 L5103:
-	CAL   X05C1                   ; 5103  E5C1       normalise; y^x, root unchanged
+	CAL   FX_NORM                 ; 5103  E5C1       normalise; y^x, root unchanged
 	JRM   L5059                   ; 5105  2DAD       round, end (5059)
 L5107:
 	SWP                           ; 5107  58         A := 20
@@ -3395,14 +3395,14 @@ L5107:
 
 ; + or -: X := (a op b) / b * 100.
 L510B:
-	CAL   X0272                   ; 510B  E272       X := b, Y := a op b
-	CAL   X1080                   ; 510D  F080       X := Y / X
+	CAL   EX_X_Y_SGN              ; 510B  E272       X := b, Y := a op b
+	CAL   DIV_CORE                ; 510D  F080       X := Y / X
 	LII   $01                     ; 510F  0001
 	LP    $11                     ; 5111  91
 	LIA   $20                     ; 5112  0220       exponent + 2: *100
 	ADN                           ; 5114  0C
-	CAL   X05C1                   ; 5115  E5C1       normalise
-	CAL   X033C                   ; 5117  E33C
+	CAL   FX_NORM                 ; 5115  E5C1       normalise
+	CAL   ROUND_X                 ; 5117  E33C
 	JP    CAL_END_CLRY            ; 5119  7948F4     end with Y := 0
 
 
@@ -3433,21 +3433,21 @@ CAL_LPAREN:
 	LP    $36                     ; 5132  B6         levels in use?
 	TSIM  $0F                     ; 5133  620F
 	JRNZP L513C                   ; 5135  2806
-	CAL   X0143                   ; 5137  E143       no: Y := 0
+	CAL   CLR_Y                   ; 5137  E143       no: Y := 0
 	LP    $37                     ; 5139  B7         no pending operator
 	ANIM  $F0                     ; 513A  60F0
 L513C:
-	CAL   X0583                   ; 513C  E583       parenthesis count of level n + 1
-	JPNZ  X0D97                   ; 513E  7C0D97     16 at this level: CAL-mode error
-	CAL   X014F                   ; 5141  E14F       X := 0
+	CAL   CALC_PAR_INC            ; 513C  E583       parenthesis count of level n + 1
+	JPNZ  ERR_CALMODE             ; 513E  7C0D97     16 at this level: CAL-mode error
+	CAL   CLR_X                   ; 5141  E14F       X := 0
 	JP    CAL_END_CLR35           ; 5143  794904     (35) b0-b4 := 0, show (4904)
 
 ; SHIFT (: polar to rectangular coordinates (ignored in HEX mode).
 L5146:
-	CAL   X05BA                   ; 5146  E5BA       HEX mode?
+	CAL   CALC_TST_32B3           ; 5146  E5BA       HEX mode?
 	JPNC  CK_REFUSE               ; 5148  7D4D9D     yes: ignored
 	CALL  CAL_ENTEND              ; 514B  784DF5     finish the number entry -> X
-	CALL  FAR08_1D                ; 514E  7840D4     B08:FN_REC: X := x, Y := y
+	CALL  FAR_FN_REC              ; 514E  7840D4     B08:FN_REC: X := x, Y := y
 	JP    CAL_END_NOOP            ; 5151  7948F6     end: levels dropped, Y keeps y (48F6)
 
 
@@ -3472,33 +3472,33 @@ CAL_RPAREN:
 	JPNZ  STAT_RCLSUM             ; 515D  7C526F     yes: recall sum of x
 	TSIM  $80                     ; 5160  6280       SHIFT?
 	JRNZP L5185                   ; 5162  2822       yes: n!
-	CAL   X04FD                   ; 5164  E4FD       PAREN_TST: any parenthesis open?
+	CAL   PAREN_TST               ; 5164  E4FD       PAREN_TST: any parenthesis open?
 	JPC   CAL_REFRESH             ; 5166  7F4910     none: just show X
 	CALL  CAL_ENTEND              ; 5169  784DF5     finish the number entry -> X
 
 ; Evaluate down to the level that holds the open parenthesis.
 L516C:
-	CAL   X055C                   ; 516C  E55C       CALC_PREC: C at n = 0 or a parenthesis here
+	CAL   CALC_PREC               ; 516C  E55C       CALC_PREC: C at n = 0 or a parenthesis here
 	JRCP  L517C                   ; 516E  3A0D       yes: close it
 L5170:
 	CALL  CAL_DO_OP               ; 5170  78455D
-	CAL   X052D                   ; 5173  E52D       CALC_POP
+	CAL   CALC_POP                ; 5173  E52D       CALC_POP
 	JRCM  L516C                   ; 5175  3B0A       popped: test that level
-	CAL   X0143                   ; 5177  E143       no level left: Y := 0
+	CAL   CLR_Y                   ; 5177  E143       no level left: Y := 0
 	LP    $37                     ; 5179  B7         no pending operator
 	ANIM  $F0                     ; 517A  60F0
 L517C:
-	CAL   X057D                   ; 517C  E57D       count - 1: was one open here?
+	CAL   CALC_PAR_DEC            ; 517C  E57D       count - 1: was one open here?
 	JPNC  CAL_END_B123            ; 517E  7D48DD     yes: closed, show X (48DD)
-	CAL   X0583                   ; 5181  E583       no: count back, evaluate on
+	CAL   CALC_PAR_INC            ; 5181  E583       no: count back, evaluate on
 	JRM   L5170                   ; 5183  2D14
 
 ; SHIFT ): factorial (ignored in HEX mode).
 L5185:
-	CAL   X05BA                   ; 5185  E5BA       HEX mode?
+	CAL   CALC_TST_32B3           ; 5185  E5BA       HEX mode?
 	JPNC  CK_REFUSE               ; 5187  7D4D9D     yes: ignored
 	CALL  CAL_FNPREP              ; 518A  784E0F     finish the entry, 3090 := Y
-	CALL  FAR08_07                ; 518D  784090     B08:FN_FACT: X := n!
+	CALL  FAR_FN_FACT             ; 518D  784090     B08:FN_FACT: X := n!
 	JP    CAL_END_Y               ; 5190  7948E2     Y back from 3090, show X (48E2)
 
 
@@ -3517,9 +3517,9 @@ L5185:
 STAT_XY:
 	LP    $33                     ; 5193  B3         STAT fresh or two-variable?
 	TSIM  $05                     ; 5194  6205
-	JPZ   X0D97                   ; 5196  7E0D97     no: CAL-mode error
+	JPZ   ERR_CALMODE             ; 5196  7E0D97     no: CAL-mode error
 	ORIM  $06                     ; 5199  6106       x pending, two-variable
-	CAL   X0400                   ; 519B  E400       3088 := x
+	CAL   FX_TO_3088              ; 519B  E400       3088 := x
 	RTN                           ; 519D  37
 
 
@@ -3549,7 +3549,7 @@ STAT_DATA:
 	TSIM  $06                     ; 51A2  6206       two-variable or x pending?
 	JRZP  L51AB                   ; 51A4  3806
 	TSIM  $02                     ; 51A6  6202       yes: is an x pending ((33) b1)?
-	JPZ   X0D97                   ; 51A8  7E0D97     no: CAL-mode error
+	JPZ   ERR_CALMODE             ; 51A8  7E0D97     no: CAL-mode error
 L51AB:
 	ANIM  $DC                     ; 51AB  60DC       clear b0 (fresh), b1 (x), b5
 	LP    $35                     ; 51AD  B5         operator pending ((35) b3)...
@@ -3562,51 +3562,51 @@ L51AB:
 	ANIA  $0F                     ; 51B8  640F
 	CPIA  $02                     ; 51BA  6702       *?
 	JRNZP L51C5                   ; 51BC  2808
-	CAL   X0414                   ; 51BE  E414       yes: 3080 := n
-	CAL   X01CA                   ; 51C0  E1CA       X := v, the operand before *
+	CAL   FX_TO_3080              ; 51BE  E414       yes: 3080 := n
+	CAL   MV_Y_TO_X               ; 51C0  E1CA       X := v, the operand before *
 	LP    $33                     ; 51C2  B3
 	ORIM  $20                     ; 51C3  6120       (33) b5: count n times
 
 ; Accumulate; W keeps the value (y for two-variable data).
 L51C5:
-	CAL   X020F                   ; 51C5  E20F       W := value
+	CAL   MV_X_TO_W               ; 51C5  E20F       W := value
 	LP    $33                     ; 51C7  B3         two-variable ((33) b2)?
 	TSIM  $04                     ; 51C8  6204
 	JRZP  L51E9                   ; 51CA  381E
-	CAL   X1046                   ; 51CC  F046       X := y^2
+	CAL   SQUARE_CORE             ; 51CC  F046       X := y^2
 	LIA   $38                     ; 51CE  0238       U (FB38): sum of y^2
 	CALL  STAT_ACCUM              ; 51D0  78521A
-	CAL   X01D8                   ; 51D3  E1D8       X := y
+	CAL   MV_W_TO_X               ; 51D3  E1D8       X := y
 	LIA   $30                     ; 51D5  0230       V (FB30): sum of y
 	CALL  STAT_ACCUM              ; 51D7  78521A
-	CAL   X01D8                   ; 51DA  E1D8       X := y
-	CAL   X043D                   ; 51DC  E43D       Y := x (from 3088)
-	CAL   X01B0                   ; 51DE  E1B0       W := x
-	CAL   X1048                   ; 51E0  F048       X := x * y
+	CAL   MV_W_TO_X               ; 51DA  E1D8       X := y
+	CAL   FY_FROM_3088            ; 51DC  E43D       Y := x (from 3088)
+	CAL   MV_Y_TO_W               ; 51DE  E1B0       W := x
+	CAL   MUL_CORE                ; 51E0  F048       X := x * y
 	LIA   $28                     ; 51E2  0228       W (FB28): sum of xy
 	CALL  STAT_ACCUM              ; 51E4  78521A
-	CAL   X01D8                   ; 51E7  E1D8       X := x
+	CAL   MV_W_TO_X               ; 51E7  E1D8       X := x
 
 ; Both kinds: sum of x^2, sum of x and the count.
 L51E9:
-	CAL   X1046                   ; 51E9  F046       X := x^2
+	CAL   SQUARE_CORE             ; 51E9  F046       X := x^2
 	LIA   $20                     ; 51EB  0220       X (FB20): sum of x^2
 	CALL  STAT_ACCUM              ; 51ED  78521A
-	CAL   X01D8                   ; 51F0  E1D8       X := x
+	CAL   MV_W_TO_X               ; 51F0  E1D8       X := x
 	LIA   $18                     ; 51F2  0218       Y (FB18): sum of x
 	CALL  STAT_ACCUM              ; 51F4  78521A
-	CAL   X0169                   ; 51F7  E169       Y := 1
-	CAL   X01CA                   ; 51F9  E1CA       X := 1
+	CAL   ONE_Y                   ; 51F7  E169       Y := 1
+	CAL   MV_Y_TO_X               ; 51F9  E1CA       X := 1
 	LIA   $10                     ; 51FB  0210       Z (FB10): count n
 	CALL  STAT_ACCUM              ; 51FD  78521A
 
 ; Copy the new sums from FE60 to the variables from Z (FB10) on.
 	LIA   $60                     ; 5200  0260       X := FE5F
 	LIB   $FE                     ; 5202  03FE
-	CAL   X03A6                   ; 5204  E3A6
+	CAL   LD_X_BA1                ; 5204  E3A6
 	LIA   $10                     ; 5206  0210       Y := FB0F
 	LIB   $FB                     ; 5208  03FB
-	CAL   X03AE                   ; 520A  E3AE
+	CAL   LD_Y_BA1                ; 520A  E3AE
 	LIB   $2F                     ; 520C  032F       47 bytes: Z-U without U byte 7
 	LP    $33                     ; 520E  B3
 	TSIM  $04                     ; 520F  6204
@@ -3614,7 +3614,7 @@ L51E9:
 	LIB   $17                     ; 5213  0317       one-variable: 23 bytes, Z-X without X byte 7
 L5215:
 	ANIM  $CF                     ; 5215  60CF       (33) b4, b5 := 0
-	CAL   X0E0F                   ; 5217  EE0F       copy
+	CAL   COPY_XY_B               ; 5217  EE0F       copy
 	RTN                           ; 5219  37
 
 
@@ -3636,26 +3636,26 @@ STAT_ACCUM:
 	LP    $33                     ; 521B  B3         DATA ((33) b4)?
 	TSIM  $10                     ; 521C  6210
 	JRNZP L5222                   ; 521E  2803
-	CAL   X0355                   ; 5220  E355       no (CD): term negated
+	CAL   SGN_NEG_X               ; 5220  E355       no (CD): term negated
 L5222:
 	LP    $33                     ; 5222  B3         v * n entry ((33) b5)?
 	TSIM  $20                     ; 5223  6220
 	JRZP  L522B                   ; 5225  3805
-	CAL   X0447                   ; 5227  E447       Y := n
-	CAL   X1048                   ; 5229  F048       term := term * n
+	CAL   FY_FROM_3080            ; 5227  E447       Y := n
+	CAL   MUL_CORE                ; 5229  F048       term := term * n
 L522B:
 	POP                           ; 522B  5B
 	PUSH                          ; 522C  34
 	LIB   $FB                     ; 522D  03FB       Y := variable at FB00 + offset
-	CAL   X0476                   ; 522F  E476
-	CAL   X0FE2                   ; 5231  EFE2       X := sum + term
-	CAL   X033C                   ; 5233  E33C
+	CAL   FY_FROM_BA              ; 522F  E476
+	CAL   ADD_CORE                ; 5231  EFE2       X := sum + term
+	CAL   ROUND_X                 ; 5233  E33C
 	POP                           ; 5235  5B
 	ADIA  $50                     ; 5236  7450       FE50 + offset: FB10 -> FE60
 	LIB   $FE                     ; 5238  03FE
-	CAL   X03AE                   ; 523A  E3AE
+	CAL   LD_Y_BA1                ; 523A  E3AE
 	IY                            ; 523C  06
-	CAL   X0466                   ; 523D  E466
+	CAL   FX_TO_BA                ; 523D  E466
 	RTN                           ; 523F  37
 
 
@@ -3676,7 +3676,7 @@ STAT_FUNC:
 	LP    $32                     ; 5240  B2         HEX mode?
 	TSIM  $08                     ; 5241  6208
 	JPNZ  CAL_REFRESH             ; 5243  7C4910     yes: ignored
-	CAL   X042E                   ; 5246  E42E       3090 := Y
+	CAL   FY_TO_3090              ; 5246  E42E       3090 := Y
 	LP    $39                     ; 5248  B9         A := digit
 	LDM                           ; 5249  59
 	CASE1 9,L526C                 ; 524A  7A09526C   10 keys; then Y back, show (526C)
@@ -3711,7 +3711,7 @@ STAT_RCLSUM:
 	LP    $32                     ; 526F  B2         HEX mode?
 	TSIM  $08                     ; 5270  6208
 	JPNZ  CAL_REFRESH             ; 5272  7C4910     yes: ignored
-	CAL   X042E                   ; 5275  E42E       3090 := Y
+	CAL   FY_TO_3090              ; 5275  E42E       3090 := Y
 	LP    $39                     ; 5277  B9         A := key code 0C, 10 or 11
 	LDM                           ; 5278  59
 	LP    $32                     ; 5279  B2
@@ -3739,15 +3739,15 @@ L5296:
 ; Modified registers: floatX = Sxx (sign forced +), floatY; (31)
 ;------------------------------------------------------------------------------
 STAT_SXX:
-	CAL   X048C                   ; 5299  E48C       Y := sum x (Y)
-	CAL   X01CA                   ; 529B  E1CA       X := sum x
-	CAL   X1046                   ; 529D  F046       X := (sum x)^2
-	CAL   X0490                   ; 529F  E490       Y := n (Z)
-	CAL   X0272                   ; 52A1  E272
-	CAL   X1080                   ; 52A3  F080       X := (sum x)^2 / n
-	CAL   X0488                   ; 52A5  E488       Y := sum x^2 (X)
+	CAL   FY_VAR_Y                ; 5299  E48C       Y := sum x (Y)
+	CAL   MV_Y_TO_X               ; 529B  E1CA       X := sum x
+	CAL   SQUARE_CORE             ; 529D  F046       X := (sum x)^2
+	CAL   FY_VAR_Z                ; 529F  E490       Y := n (Z)
+	CAL   EX_X_Y_SGN              ; 52A1  E272
+	CAL   DIV_CORE                ; 52A3  F080       X := (sum x)^2 / n
+	CAL   FY_VAR_X                ; 52A5  E488       Y := sum x^2 (X)
 L52A7:
-	CAL   X0FE0                   ; 52A7  EFE0       X := Y - X
+	CAL   SUB_CORE                ; 52A7  EFE0       X := Y - X
 	LP    $31                     ; 52A9  B1         sign +: no negative rounding rest
 	ANIM  $FE                     ; 52AA  60FE
 	RTN                           ; 52AC  37
@@ -3759,13 +3759,13 @@ L52A7:
 ; Called by STAT_SY, STAT_SIGY and STAT_R. As STAT_SXX.
 ;------------------------------------------------------------------------------
 STAT_SYY:
-	CAL   X0480                   ; 52AD  E480       Y := sum y (V)
-	CAL   X01CA                   ; 52AF  E1CA       X := sum y
-	CAL   X1046                   ; 52B1  F046       X := (sum y)^2
-	CAL   X0490                   ; 52B3  E490       Y := n (Z)
-	CAL   X0272                   ; 52B5  E272
-	CAL   X1080                   ; 52B7  F080       X := (sum y)^2 / n
-	CAL   X047C                   ; 52B9  E47C       Y := sum y^2 (U)
+	CAL   FY_VAR_V                ; 52AD  E480       Y := sum y (V)
+	CAL   MV_Y_TO_X               ; 52AF  E1CA       X := sum y
+	CAL   SQUARE_CORE             ; 52B1  F046       X := (sum y)^2
+	CAL   FY_VAR_Z                ; 52B3  E490       Y := n (Z)
+	CAL   EX_X_Y_SGN              ; 52B5  E272
+	CAL   DIV_CORE                ; 52B7  F080       X := (sum y)^2 / n
+	CAL   FY_VAR_U                ; 52B9  E47C       Y := sum y^2 (U)
 	JRM   L52A7                   ; 52BB  2D15       X := Y - X, sign +
 
 
@@ -3787,15 +3787,15 @@ STAT_SX:
 
 ; X := sqrt(S / (n - 1)).
 L52C5:
-	CAL   X020F                   ; 52C5  E20F       W := S
-	CAL   X0169                   ; 52C7  E169
-	CAL   X01CA                   ; 52C9  E1CA       X := 1
-	CAL   X0490                   ; 52CB  E490       Y := n
-	CAL   X0FE0                   ; 52CD  EFE0       X := n - 1
-	CAL   X01BC                   ; 52CF  E1BC       Y := S
+	CAL   MV_X_TO_W               ; 52C5  E20F       W := S
+	CAL   ONE_Y                   ; 52C7  E169
+	CAL   MV_Y_TO_X               ; 52C9  E1CA       X := 1
+	CAL   FY_VAR_Z                ; 52CB  E490       Y := n
+	CAL   SUB_CORE                ; 52CD  EFE0       X := n - 1
+	CAL   MV_W_TO_Y               ; 52CF  E1BC       Y := S
 L52D1:
-	CAL   X1080                   ; 52D1  F080       X := S / X
-	CALL  FAR08_10                ; 52D3  7840A0     B08:FN_SQR: X := sqrt(X)
+	CAL   DIV_CORE                ; 52D1  F080       X := S / X
+	CALL  FAR_FN_SQR              ; 52D3  7840A0     B08:FN_SQR: X := sqrt(X)
 	RTN                           ; 52D6  37
 
 
@@ -3817,8 +3817,8 @@ STAT_SIGX:
 
 ; X := sqrt(S / n).
 L52DF:
-	CAL   X0490                   ; 52DF  E490       Y := n
-	CAL   X0272                   ; 52E1  E272       X := n, Y := S
+	CAL   FY_VAR_Z                ; 52DF  E490       Y := n
+	CAL   EX_X_Y_SGN              ; 52E1  E272       X := n, Y := S
 	JRM   L52D1                   ; 52E3  2D13       divide, root (52D1)
 
 
@@ -3830,15 +3830,15 @@ L52DF:
 ; Modified registers: floatX = Sxy, floatY; (31)
 ;------------------------------------------------------------------------------
 STAT_SXY:
-	CAL   X048C                   ; 52E5  E48C       Y := sum x (Y)
-	CAL   X01CA                   ; 52E7  E1CA       X := sum x
-	CAL   X0480                   ; 52E9  E480       Y := sum y (V)
-	CAL   X1048                   ; 52EB  F048       X := sum x * sum y
-	CAL   X0490                   ; 52ED  E490       Y := n (Z)
-	CAL   X0272                   ; 52EF  E272
-	CAL   X1080                   ; 52F1  F080       X := product / n
-	CAL   X0484                   ; 52F3  E484       Y := sum xy (W)
-	CAL   X0FE0                   ; 52F5  EFE0       X := Y - X
+	CAL   FY_VAR_Y                ; 52E5  E48C       Y := sum x (Y)
+	CAL   MV_Y_TO_X               ; 52E7  E1CA       X := sum x
+	CAL   FY_VAR_V                ; 52E9  E480       Y := sum y (V)
+	CAL   MUL_CORE                ; 52EB  F048       X := sum x * sum y
+	CAL   FY_VAR_Z                ; 52ED  E490       Y := n (Z)
+	CAL   EX_X_Y_SGN              ; 52EF  E272
+	CAL   DIV_CORE                ; 52F1  F080       X := product / n
+	CAL   FY_VAR_W                ; 52F3  E484       Y := sum xy (W)
+	CAL   SUB_CORE                ; 52F5  EFE0       X := Y - X
 	RTN                           ; 52F7  37
 
 
@@ -3856,20 +3856,20 @@ L52FA:
 	LP    $30                     ; 52FA  B0         (30) := flag
 	EXAM                          ; 52FB  DB
 	CALL  STAT_SXY                ; 52FC  7852E5     X := Sxy
-	CAL   X020F                   ; 52FF  E20F       W := Sxy
+	CAL   MV_X_TO_W               ; 52FF  E20F       W := Sxy
 	CALL  STAT_SXX                ; 5301  785299     X := Sxx
-	CAL   X01BC                   ; 5304  E1BC       Y := Sxy
-	CAL   X1080                   ; 5306  F080       X := b = Sxy / Sxx
+	CAL   MV_W_TO_Y               ; 5304  E1BC       Y := Sxy
+	CAL   DIV_CORE                ; 5306  F080       X := b = Sxy / Sxx
 	LP    $30                     ; 5308  B0         a wanted?
 	ANIM  $40                     ; 5309  6040
 	JRZP  L531B                   ; 530B  380F       no: b
-	CAL   X048C                   ; 530D  E48C       Y := sum x (Y)
-	CAL   X1048                   ; 530F  F048       X := b * sum x
-	CAL   X0480                   ; 5311  E480       Y := sum y (V)
-	CAL   X0FE0                   ; 5313  EFE0       X := sum y - b sum x
-	CAL   X0490                   ; 5315  E490       Y := n (Z)
-	CAL   X0272                   ; 5317  E272
-	CAL   X1080                   ; 5319  F080       X := a
+	CAL   FY_VAR_Y                ; 530D  E48C       Y := sum x (Y)
+	CAL   MUL_CORE                ; 530F  F048       X := b * sum x
+	CAL   FY_VAR_V                ; 5311  E480       Y := sum y (V)
+	CAL   SUB_CORE                ; 5313  EFE0       X := sum y - b sum x
+	CAL   FY_VAR_Z                ; 5315  E490       Y := n (Z)
+	CAL   EX_X_Y_SGN              ; 5317  E272
+	CAL   DIV_CORE                ; 5319  F080       X := a
 L531B:
 	RTN                           ; 531B  37
 
@@ -3889,16 +3889,16 @@ STAT_B:
 ;------------------------------------------------------------------------------
 STAT_R:
 	CALL  STAT_SXX                ; 5320  785299     X := Sxx
-	CAL   X020F                   ; 5323  E20F       W := Sxx
+	CAL   MV_X_TO_W               ; 5323  E20F       W := Sxx
 	CALL  STAT_SYY                ; 5325  7852AD     X := Syy
-	CAL   X01BC                   ; 5328  E1BC       Y := Sxx
-	CAL   X1048                   ; 532A  F048       X := Sxx * Syy
-	CALL  FAR08_10                ; 532C  7840A0     B08:FN_SQR: X := sqrt(X)
-	CAL   X020F                   ; 532F  E20F       W := the root
+	CAL   MV_W_TO_Y               ; 5328  E1BC       Y := Sxx
+	CAL   MUL_CORE                ; 532A  F048       X := Sxx * Syy
+	CALL  FAR_FN_SQR              ; 532C  7840A0     B08:FN_SQR: X := sqrt(X)
+	CAL   MV_X_TO_W               ; 532F  E20F       W := the root
 	CALL  STAT_SXY                ; 5331  7852E5     X := Sxy
-	CAL   X01E6                   ; 5334  E1E6       Y := Sxy
-	CAL   X01D8                   ; 5336  E1D8       X := the root
-	CAL   X1080                   ; 5338  F080       X := r
+	CAL   MV_X_TO_Y               ; 5334  E1E6       Y := Sxy
+	CAL   MV_W_TO_X               ; 5336  E1D8       X := the root
+	CAL   DIV_CORE                ; 5338  F080       X := r
 	RTN                           ; 533A  37
 
 
@@ -3909,14 +3909,14 @@ STAT_R:
 ;------------------------------------------------------------------------------
 STAT_XEST:
 	CALL  CAL_ENTEND              ; 533B  784DF5     finish the entry: X := y
-	CAL   X0414                   ; 533E  E414       3080 := y
+	CAL   FX_TO_3080              ; 533E  E414       3080 := y
 	CALL  STAT_A                  ; 5340  7852F8     X := a
-	CAL   X0447                   ; 5343  E447       Y := y
-	CAL   X0FE0                   ; 5345  EFE0       X := y - a
-	CAL   X0414                   ; 5347  E414       3080 := y - a
+	CAL   FY_FROM_3080            ; 5343  E447       Y := y
+	CAL   SUB_CORE                ; 5345  EFE0       X := y - a
+	CAL   FX_TO_3080              ; 5347  E414       3080 := y - a
 	CALL  STAT_B                  ; 5349  78531C     X := b
-	CAL   X0447                   ; 534C  E447       Y := y - a
-	CAL   X1080                   ; 534E  F080       X := x' = (y - a) / b
+	CAL   FY_FROM_3080            ; 534C  E447       Y := y - a
+	CAL   DIV_CORE                ; 534E  F080       X := x' = (y - a) / b
 	RTN                           ; 5350  37
 
 
@@ -3927,36 +3927,36 @@ STAT_XEST:
 ;------------------------------------------------------------------------------
 STAT_YEST:
 	CALL  CAL_ENTEND              ; 5351  784DF5     finish the entry: X := x
-	CAL   X0414                   ; 5354  E414       3080 := x
+	CAL   FX_TO_3080              ; 5354  E414       3080 := x
 	CALL  STAT_B                  ; 5356  78531C     X := b
-	CAL   X0447                   ; 5359  E447       Y := x
-	CAL   X1048                   ; 535B  F048       X := b * x
-	CAL   X0414                   ; 535D  E414       3080 := b x
+	CAL   FY_FROM_3080            ; 5359  E447       Y := x
+	CAL   MUL_CORE                ; 535B  F048       X := b * x
+	CAL   FX_TO_3080              ; 535D  E414       3080 := b x
 	CALL  STAT_A                  ; 535F  7852F8     X := a
-	CAL   X0447                   ; 5362  E447       Y := b x
-	CAL   X0FE2                   ; 5364  EFE2       X := y' = a + b x
+	CAL   FY_FROM_3080            ; 5362  E447       Y := b x
+	CAL   ADD_CORE                ; 5364  EFE2       X := y' = a + b x
 	RTN                           ; 5366  37
 
 ; STAT_RCLSUM cases: Y := the sum, then X := Y.
 L5367:
-	CAL   X0490                   ; 5367  E490       (: n (Z)
+	CAL   FY_VAR_Z                ; 5367  E490       (: n (Z)
 	JRP   L537D                   ; 5369  2C13
 L536B:
-	CAL   X048C                   ; 536B  E48C       ): sum of x (Y)
+	CAL   FY_VAR_Y                ; 536B  E48C       ): sum of x (Y)
 	JRP   L537D                   ; 536D  2C0F
 L536F:
-	CAL   X0488                   ; 536F  E488       SHIFT ): sum of x^2 (X)
+	CAL   FY_VAR_X                ; 536F  E488       SHIFT ): sum of x^2 (X)
 	JRP   L537D                   ; 5371  2C0B
 L5373:
-	CAL   X0484                   ; 5373  E484       SHIFT (: sum of xy (W)
+	CAL   FY_VAR_W                ; 5373  E484       SHIFT (: sum of xy (W)
 	JRP   L537D                   ; 5375  2C07
 L5377:
-	CAL   X0480                   ; 5377  E480       x->M: sum of y (V)
+	CAL   FY_VAR_V                ; 5377  E480       x->M: sum of y (V)
 	JRP   L537D                   ; 5379  2C03
 L537B:
-	CAL   X047C                   ; 537B  E47C       SHIFT x->M: sum of y^2 (U)
+	CAL   FY_VAR_U                ; 537B  E47C       SHIFT x->M: sum of y^2 (U)
 L537D:
-	CAL   X01CA                   ; 537D  E1CA       X := the sum
+	CAL   MV_Y_TO_X               ; 537D  E1CA       X := the sum
 	RTN                           ; 537F  37
 
 
@@ -3965,7 +3965,7 @@ L537D:
 ; $5380 - Statistics key 7: mean of y = sum y / n
 ;------------------------------------------------------------------------------
 STAT_YMEAN:
-	CAL   X0480                   ; 5380  E480       Y := sum y (V)
+	CAL   FY_VAR_V                ; 5380  E480       Y := sum y (V)
 	JRP   L5386                   ; 5382  2C03
 
 
@@ -3974,12 +3974,12 @@ STAT_YMEAN:
 ; $5384 - Statistics key 4: mean of x = sum x / n
 ;------------------------------------------------------------------------------
 STAT_XMEAN:
-	CAL   X048C                   ; 5384  E48C       Y := sum x (Y)
+	CAL   FY_VAR_Y                ; 5384  E48C       Y := sum x (Y)
 L5386:
-	CAL   X01CA                   ; 5386  E1CA       X := the sum
-	CAL   X0490                   ; 5388  E490       Y := n (Z)
-	CAL   X0272                   ; 538A  E272       X := n, Y := the sum
-	CAL   X1080                   ; 538C  F080       X := sum / n
+	CAL   MV_Y_TO_X               ; 5386  E1CA       X := the sum
+	CAL   FY_VAR_Z                ; 5388  E490       Y := n (Z)
+	CAL   EX_X_Y_SGN              ; 538A  E272       X := n, Y := the sum
+	CAL   DIV_CORE                ; 538C  F080       X := sum / n
 	RTN                           ; 538E  37
 
 
@@ -4398,10 +4398,10 @@ L5580:
 
 ; Power switch OFF during the operation: power down.
 L558C:
-	CAL   X04C6                   ; 558C  E4C6       PWRSW_OFF
+	CAL   PWRSW_OFF               ; 558C  E4C6       PWRSW_OFF
 L558E:
 	LIA   $08                     ; 558E  0208
-	CAL   X04BA                   ; 5590  E4BA       control port := 08 (OFF), forever
+	CAL   SET_CTRL                ; 5590  E4BA       control port := 08 (OFF), forever
 	JRM   L558E                   ; 5592  2D05
 
 
@@ -4499,7 +4499,7 @@ L55F7:
 
 ; Voicing mark (18): a lone N or M in the romaji buffer becomes the kana N.
 L55FB:
-	CAL   X0FD1                   ; 55FB  EFD1       DP := FF(FF70) - 1, A = (FF70)
+	CAL   LDX_FF70                ; 55FB  EFD1       DP := FF(FF70) - 1, A = (FF70)
 	CPIA  $C9                     ; 55FD  67C9       one letter in FFC8?
 	JRNZP L560A                   ; 55FF  280A
 	LDD                           ; 5601  57         A := that letter
@@ -4524,7 +4524,7 @@ L5619:
 
 ; N or M + voicing mark: the kana N replaces the letter on the line.
 L561F:
-	CAL   X0870                   ; 561F  E870       DP := FF3F (cursor)
+	CAL   DP_FF3F                 ; 561F  E870       DP := FF3F (cursor)
 	LDD                           ; 5621  57         cursor one back, onto the letter
 	DECA                          ; 5622  43
 	STD                           ; 5623  52
@@ -4559,7 +4559,7 @@ L562E:
 	LII   $CA                     ; 563B  00CA
 	SBM                           ; 563D  45
 	LIB   $FF                     ; 563E  03FF
-	CAL   X03AE                   ; 5640  E3AE
+	CAL   LD_Y_BA1                ; 5640  E3AE
 	POP                           ; 5642  5B
 	IYS                           ; 5643  26         stored at FF(FF70)
 	IY                            ; 5644  06
@@ -4567,7 +4567,7 @@ L562E:
 	FILD                          ; 5647  1F
 	RTN                           ; 5648  37
 L5649:
-	CAL   X0F59                   ; 5649  EF59       out of range: FF70 := C8, FFC8-FFCB := 0
+	CAL   EDIT_RESET              ; 5649  EF59       out of range: FF70 := C8, FFC8-FFCB := 0
 	JRM   L562E                   ; 564B  2D1E
 
 
@@ -4643,10 +4643,10 @@ ROMA_ADD:
 L567C:
 	LIA   $C8                     ; 567C  02C8       X := FFC8
 	LIB   $FF                     ; 567E  03FF
-	CAL   X039D                   ; 5680  E39D
-	CAL   X03AE                   ; 5682  E3AE       Y := FFC7
+	CAL   LD_X_BA                 ; 5680  E39D
+	CAL   LD_Y_BA1                ; 5682  E3AE       Y := FFC7
 	LIB   $03                     ; 5684  0303       3 bytes down one place
-	CAL   X0E0F                   ; 5686  EE0F
+	CAL   COPY_XY_B               ; 5686  EE0F
 	LIA   $00                     ; 5688  0200       FFCB := 00
 	IYS                           ; 568A  26
 L568B:
@@ -4684,10 +4684,10 @@ L5695:
 ; Modified registers: FFC2; A, B, X, P, Q, DP
 ;------------------------------------------------------------------------------
 KANA_SMALL:
-	CAL   X0893                   ; 5699  E893       DP := 303C
+	CAL   DP_STAT3C               ; 5699  E893       DP := 303C
 	TSID  $02                     ; 569B  D602       small symbol on (303C b1)?
 	JRZP  L56BF                   ; 569D  3821
-	CAL   X0F8F                   ; 569F  EF8F       X := FFBF
+	CAL   LDX_FFBF                ; 569F  EF8F       X := FFBF
 	IXL                           ; 56A1  24         A := FFC0: one kana (2 bytes)?
 	CPIA  $02                     ; 56A2  6702
 	JRNZP L56BF                   ; 56A4  281A
@@ -4745,12 +4745,12 @@ ROMA_PAIR:
 	TSID  $04                     ; 56CF  D604       two pending (b2)?
 	JRNZP L570E                   ; 56D1  283C
 	PUSH                          ; 56D3  34
-	CAL   X0FD1                   ; 56D4  EFD1       X := FF(FF70) - 1
+	CAL   LDX_FF70                ; 56D4  EFD1       X := FF(FF70) - 1
 	LDD                           ; 56D6  57         B := the last pending letter
 	EXAB                          ; 56D7  DA
 	POP                           ; 56D8  5B
 	LP    $03                     ; 56D9  83         P := B; the key a letter A-Z?
-	CAL   X0FA9                   ; 56DA  EFA9
+	CAL   IS_UPPER                ; 56DA  EFA9
 	JRNCP L56ED                   ; 56DC  2A10       no: only M/N + key gives a kana
 	CPMA                          ; 56DE  C7         the same letter twice?
 	JRZP  L570C                   ; 56DF  382C       yes: C, a doubled consonant
@@ -4772,16 +4772,16 @@ L56ED:
 ; onto the pending letter (two characters after a digraph).
 L56F5:
 	CALL  ROMA_DROP               ; 56F5  78568D     oldest letter out
-	CAL   X0FB3                   ; 56F8  EFB3       X := FE(FF3F) - 1
-	CAL   X1B4C                   ; 56FA  FB4C       X -> the character before the cursor
+	CAL   LDX_INPOS               ; 56F8  EFB3       X := FE(FF3F) - 1
+	CAL   BACK_TO_PREFIX          ; 56FA  FB4C       X -> the character before the cursor
 	LIDP  $FF6B                   ; 56FC  10FF6B
 	TSID  $04                     ; 56FF  D604       digraph pending (b2)?
 	JRZP  L5708                   ; 5701  3806
 	ANID  $FB                     ; 5703  D4FB       yes: b2 := 0, one character more
 	DX                            ; 5705  05
-	CAL   X1B4C                   ; 5706  FB4C
+	CAL   BACK_TO_PREFIX          ; 5706  FB4C
 L5708:
-	CAL   X0EF3                   ; 5708  EEF3       cursor := X low
+	CAL   XL_TO_FF3F              ; 5708  EEF3       cursor := X low
 L570A:
 	RC                            ; 570A  D1         NC
 	RTN                           ; 570B  37
@@ -4793,8 +4793,8 @@ L570C:
 ; (before the cursor) from the line, then as above.
 L570E:
 	CALL  ROMA_DROP               ; 570E  78568D     oldest letter out
-	CAL   X0FB3                   ; 5711  EFB3       X := FE(FF3F) - 1
-	CAL   X1111                   ; 5713  F111       delete the character before the cursor
+	CAL   LDX_INPOS               ; 5711  EFB3       X := FE(FF3F) - 1
+	CAL   BUF_DEL_CHAR            ; 5713  F111       delete the character before the cursor
 	JRM   L56F5                   ; 5715  2D21
 
 ; First consonant: only marked pending.
@@ -4813,11 +4813,11 @@ L571D:
 ; Digraph: room for the second letter unless the cursor is at the line end;
 ; b2 := 1.
 L5725:
-	CAL   X0FB3                   ; 5725  EFB3       X := FE(FF3F) - 1
+	CAL   LDX_INPOS               ; 5725  EFB3       X := FE(FF3F) - 1
 	IXL                           ; 5727  24         A := the character at the cursor
 	CPIA  $0D                     ; 5728  670D       line end (CR)?
 	JRZP  L572E                   ; 572A  3803
-	CAL   X1B88                   ; 572C  FB88       no: a blank in at the cursor
+	CAL   BUF_INS_SPACE           ; 572C  FB88       no: a blank in at the cursor
 L572E:
 	LIDP  $FF6B                   ; 572E  10FF6B     b2 := 1: two consonants pending
 	ORID  $04                     ; 5731  D504
@@ -4876,7 +4876,7 @@ L575B:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 ROMA_TO_KANA:
-	CAL   X0F76                   ; 5761  EF76       FFC0-FFC6 := 00
+	CAL   CLR_FFC0                ; 5761  EF76       FFC0-FFC6 := 00
 
 ; Look the buffer up in its first letter's record group.
 L5763:
@@ -4898,14 +4898,14 @@ L5763:
 	EXAM                          ; 577B  DB
 	LIA   $00                     ; 577C  0200       X := 40FF + 2 x index
 	LIB   $41                     ; 577E  0341
-	CAL   X03A6                   ; 5780  E3A6
+	CAL   LD_X_BA1                ; 5780  E3A6
 	POP                           ; 5782  5B
 	LIB   $00                     ; 5783  0300
 	LP    $04                     ; 5785  84
 	ADB                           ; 5786  14
 	LIA   $C0                     ; 5787  02C0       Y := FFBF
 	LIB   $FF                     ; 5789  03FF
-	CAL   X03AE                   ; 578B  E3AE
+	CAL   LD_Y_BA1                ; 578B  E3AE
 	IXL                           ; 578D  24         A := pointer high byte
 	CPIA  $00                     ; 578E  6700       00: no records (X)
 	JRZP  L57D4                   ; 5790  3843
@@ -4971,18 +4971,18 @@ L57CA:
 ; that comes first then is deleted from the line as well.
 L57D4:
 	CALL  ROMA_DROP               ; 57D4  78568D     oldest letter out
-	CAL   X0F96                   ; 57D7  EF96       FF3F - 1: cursor back one place
+	CAL   LDA_INPOS               ; 57D7  EF96       FF3F - 1: cursor back one place
 	DECA                          ; 57D9  43
 	STD                           ; 57DA  52
 	LIA   $C8                     ; 57DB  02C8       X := FFC7
 	LIB   $FF                     ; 57DD  03FF
-	CAL   X03A6                   ; 57DF  E3A6
+	CAL   LD_X_BA1                ; 57DF  E3A6
 	IXL                           ; 57E1  24         A := the new first letter
 	CALL  IS_VOWEL                ; 57E2  78564D     vowel: look up again
 	JRZM  L5763                   ; 57E5  3983
-	CAL   X0FB3                   ; 57E7  EFB3       X := FE(FF3F) - 1
+	CAL   LDX_INPOS               ; 57E7  EFB3       X := FE(FF3F) - 1
 	IX                            ; 57E9  04         X -> the next pending letter
-	CAL   X1111                   ; 57EA  F111       delete it from the line
+	CAL   BUF_DEL_CHAR            ; 57EA  F111       delete it from the line
 	JRM   L57D4                   ; 57EC  2D19
 
 
@@ -5051,7 +5051,7 @@ MXE_DIM_Y:
 ; Modified registers: (10-17), (3C); A, B, I, X, Y, P, Q, DP
 ;------------------------------------------------------------------------------
 MXE_DIMLOAD:
-	CAL   X1383                   ; 5812  F383       find M:N; missing?
+	CAL   FIND_VAR                ; 5812  F383       find M:N; missing?
 	JRCP  L583D                   ; 5814  3A28
 	IX                            ; 5816  04         X+3 -> the dimension bytes
 	IX                            ; 5817  04
@@ -5146,7 +5146,7 @@ L585F:
 ; A dimension of 0: delete the matrix if it exists.
 L5879:
 	CALL  MXE_NAME                ; 5879  785895     M:N := X( or Y(
-	CAL   X1383                   ; 587C  F383       there?
+	CAL   FIND_VAR                ; 587C  F383       there?
 	JRCP  L5883                   ; 587E  3A04
 	CALL  MX_DELARR               ; 5880  7863EC     delete it
 L5883:
@@ -5487,7 +5487,7 @@ L59B7:
 	LP    $0B                     ; 59B9  8B
 	LIA   $80                     ; 59BA  0280
 	EXAM                          ; 59BC  DB
-	CAL   X1383                   ; 59BD  F383       find it; missing: C
+	CAL   FIND_VAR                ; 59BD  F383       find it; missing: C
 	JRCP  L59DB                   ; 59BF  3A1B
 	IX                            ; 59C1  04
 	IX                            ; 59C2  04
@@ -5689,7 +5689,7 @@ MXE_SHOWELEM:
 ;------------------------------------------------------------------------------
 MXE_STOREELEM:
 	CALL  CAL_ENTEND              ; 5A61  784DF5     the keyed value -> floatX?
-	CAL   X033C                   ; 5A64  E33C       round to 10 digits
+	CAL   ROUND_X                 ; 5A64  E33C       round to 10 digits
 	CALL  MXE_ELEMARGS            ; 5A66  785A6D     (08-09), A, B := array, column, row
 	CALL  MX_PUTEL_KL             ; 5A69  786828     element <-> floatX
 	RTN                           ; 5A6C  37
@@ -5931,7 +5931,7 @@ MXS_SCAL_X:
 ;------------------------------------------------------------------------------
 MXS_SCAL_DSP:
 	CALL  CAL_ENTEND              ; 5B18  784DF5     the keyed value -> floatX?
-	CAL   X033C                   ; 5B1B  E33C       round to 10 digits
+	CAL   ROUND_X                 ; 5B1B  E33C       round to 10 digits
 	CALL  MX_SWAP_N               ; 5B1D  786846     FC40 := n (floatX)
 
 
@@ -6256,7 +6256,7 @@ L5C85:
 ; No source: delete the target if there is one.
 L5C89:
 	CALL  MX_NAME2                ; 5C89  785F59     M:N := target name
-	CAL   X1383                   ; 5C8C  F383       FIND_VAR: target there?
+	CAL   FIND_VAR                ; 5C8C  F383       FIND_VAR: target there?
 	JRCM  L5C7E                   ; 5C8E  3B11       no: nothing to do
 	CALL  MX_DELARR               ; 5C90  7863EC     delete the target array
 	JRM   L5C7E                   ; 5C93  2D16
@@ -6585,7 +6585,7 @@ MX_INSTALL:
 	LIDP  $FC3E                   ; 5DC9  10FC3E     K:L := result name
 	LP    $0A                     ; 5DCC  8A         M:N := result name
 	MVBD                          ; 5DCD  1A
-	CAL   X1383                   ; 5DCE  F383       FIND_VAR: old result matrix there?
+	CAL   FIND_VAR                ; 5DCE  F383       FIND_VAR: old result matrix there?
 	JRCP  L5DD5                   ; 5DD0  3A04
 	CALL  MX_DELARR               ; 5DD2  7863EC     delete it
 L5DD5:
@@ -6696,7 +6696,7 @@ MX_HDR_XY:
 ;------------------------------------------------------------------------------
 MX_DET_TO_X:
 	LIDP  $FB20                   ; 5E38  10FB20     DP -> variable X
-	CAL   X03E6                   ; 5E3B  E3E6       FX_SWAP_DP: variable X <-> floatX
+	CAL   FX_SWAP_DP              ; 5E3B  E3E6       FX_SWAP_DP: variable X <-> floatX
 	RTN                           ; 5E3D  37
 
 
@@ -6712,7 +6712,7 @@ MX_DET_TO_X:
 ;------------------------------------------------------------------------------
 MX_SCALAR_X:
 	LIDP  $FB20                   ; 5E3E  10FB20     DP -> variable X
-	CAL   X041C                   ; 5E41  E41C       FX_FROM_DP: floatX := variable X
+	CAL   FX_FROM_DP              ; 5E41  E41C       FX_FROM_DP: floatX := variable X
 	CALL  MX_SWAP_N               ; 5E43  786846     FC40 <-> floatX: FC40 := the number
 	RTN                           ; 5E46  37
 
@@ -6894,7 +6894,7 @@ L5EBE:
 ; Modified registers: NZ = CAL mode; DP = 303D
 ;------------------------------------------------------------------------------
 TST_CALMODE:
-	CAL   X089D                   ; 5EC0  E89D       DP_STAT3D: DP := 303D (status marks)
+	CAL   DP_STAT3D               ; 5EC0  E89D       DP_STAT3D: DP := 303D (status marks)
 	TSID  $40                     ; 5EC2  D640       CAL mark (b6) on?
 	RTN                           ; 5EC4  37
 
@@ -7092,7 +7092,7 @@ MX_WORK2_NM:
 ;------------------------------------------------------------------------------
 MX_FIND1:
 	CALL  MX_NAME1                ; 5F32  785F54     M:N := first name (18-19)
-	CAL   X1383                   ; 5F35  F383       find it (FIND_VAR)
+	CAL   FIND_VAR                ; 5F35  F383       find it (FIND_VAR)
 	JRCP  L5F42                   ; 5F37  3A0A       not there: C
 	IX                            ; 5F39  04         X -> length low byte
 	IX                            ; 5F3A  04
@@ -7117,7 +7117,7 @@ L5F42:
 ;------------------------------------------------------------------------------
 MX_FIND2:
 	CALL  MX_NAME2                ; 5F43  785F59     M:N := second name (1A-1B)
-	CAL   X1383                   ; 5F46  F383       find it (FIND_VAR)
+	CAL   FIND_VAR                ; 5F46  F383       find it (FIND_VAR)
 	JRCP  L5F53                   ; 5F48  3A0A       not there: C
 	IX                            ; 5F4A  04         X -> length low byte
 	IX                            ; 5F4B  04
@@ -7517,7 +7517,7 @@ L6099:
 ;                     (LCD_RENDER); (FF3E)
 ;------------------------------------------------------------------------------
 MX_SHOWOP:
-	CAL   X04B4                   ; 60A9  E4B4       LCD_OFF while the text is built
+	CAL   LCD_OFF                 ; 60A9  E4B4       LCD_OFF while the text is built
 	CALL  SET_BUSY                ; 60AB  786105     BUSY mark on
 	CALL  MX_OPCODE               ; 60AE  785E47     A := operation code
 	CASE1 17,LCD_TEXT18           ; 60B1  7A1160EB   17 codes; return into LCD_TEXT18
@@ -7553,8 +7553,8 @@ LCD_TEXT18:
 	LIA   $18                     ; 60EB  0218       K := 18: draw from internal RAM 18
 	LP    $08                     ; 60ED  88
 	EXAM                          ; 60EE  DB
-	CALL  FAR09_25                ; 60EF  7840E5     B09:LCD_RENDER (V09_25)
-	CAL   X04B8                   ; 60F2  E4B8       LCD_ON (control port := 01)
+	CALL  FAR_LCD_RENDER          ; 60EF  7840E5     B09:LCD_RENDER (V09_25)
+	CAL   LCD_ON                  ; 60F2  E4B8       LCD_ON (control port := 01)
 	CALL  PAUSE_HALF              ; 60F4  7860F8     keep it for about 0.5 s
 	RTN                           ; 60F7  37
 
@@ -7669,7 +7669,7 @@ LCD_TEXT18NP:
 	LIA   $18                     ; 612A  0218       K := 18: draw from internal RAM 18
 	LP    $08                     ; 612C  88
 	EXAM                          ; 612D  DB
-	JP    FAR09_25                ; 612E  7940E5     B09:LCD_RENDER (V09_25)
+	JP    FAR_LCD_RENDER          ; 612E  7940E5     B09:LCD_RENDER (V09_25)
 
 
 
@@ -8042,7 +8042,7 @@ MX_CREATE:
 	LIQ   $0A                     ; 635A  130A       (0E-0F) := name, kept
 	LP    $0E                     ; 635C  8E
 	MVB                           ; 635D  0A
-	CAL   X1383                   ; 635E  F383       FIND_VAR: a variable of that name?
+	CAL   FIND_VAR                ; 635E  F383       FIND_VAR: a variable of that name?
 	JRCP  L637C                   ; 6360  3A1B       no: make it
 	IX                            ; 6362  04         X -> length low byte
 	IX                            ; 6363  04
@@ -8108,7 +8108,7 @@ L63A8:
 	LP    $0A                     ; 63AA  8A
 	MVB                           ; 63AB  0A
 	CALL  MX_NEWHDR               ; 63AC  786446     name, length, dimensions, 08 (6446)
-	CAL   X13BB                   ; 63AF  F3BB       FILL0_KL: elements := 00, KL bytes
+	CAL   FILL0_KL                ; 63AF  F3BB       FILL0_KL: elements := 00, KL bytes
 	RC                            ; 63B1  D1         made: NC
 	RTN                           ; 63B2  37
 
@@ -8119,7 +8119,7 @@ L63B3:
 	EXAM                          ; 63B6  DB
 	LP    $0B                     ; 63B7  8B         N := 00
 	ANIM  $00                     ; 63B8  6000
-	CAL   X1383                   ; 63BA  F383       FIND_VAR: does it exist?
+	CAL   FIND_VAR                ; 63BA  F383       FIND_VAR: does it exist?
 	JRNCP L63C5                   ; 63BC  2A08       yes: error 2
 	LIDP  WAIT_FLAG               ; 63BE  10FF13     no: FF13 b6, b7 (set before the room test)
 	ORID  $C0                     ; 63C1  D5C0
@@ -8233,7 +8233,7 @@ L6413:
 	LIA   $00                     ; 6429  0200
 	EXAM                          ; 642B  DB
 	PUSH                          ; 642C  34
-	CAL   X1383                   ; 642D  F383       find the 40 00 entry
+	CAL   FIND_VAR                ; 642D  F383       find the 40 00 entry
 	LP    $0B                     ; 642F  8B         M:N := name back
 	POP                           ; 6430  5B
 	EXAM                          ; 6431  DB
@@ -8318,17 +8318,17 @@ L644D:
 ;------------------------------------------------------------------------------
 MX_ARRSIZE:
 	LP    $0C                     ; 6467  8C         BA := dim1 + 1
-	CAL   X126F                   ; 6468  F26F
+	CAL   INC_P_TO_BA             ; 6468  F26F
 	LP    $0A                     ; 646A  8A         M:N := dim1 + 1
 	LIQ   $02                     ; 646B  1302
 	MVB                           ; 646D  0A
 	LP    $0D                     ; 646E  8D         BA := dim2 + 1
-	CAL   X126F                   ; 646F  F26F
-	CAL   X17D8                   ; 6471  F7D8       M:N := elements; overflow?
+	CAL   INC_P_TO_BA             ; 646F  F26F
+	CAL   MUL16_MN                ; 6471  F7D8       M:N := elements; overflow?
 	JRCP  L6495                   ; 6473  3A21
 	LIA   $08                     ; 6475  0208       times 8 bytes per element
 	LIB   $00                     ; 6477  0300
-	CAL   X17D8                   ; 6479  F7D8
+	CAL   MUL16_MN                ; 6479  F7D8
 	JRCP  L6495                   ; 647B  3A19       overflow: C
 	LP    $08                     ; 647D  88         K:L := data bytes
 	LIQ   $0A                     ; 647E  130A
@@ -8343,7 +8343,7 @@ MX_ARRSIZE:
 	LP    $06                     ; 648B  86         Y := Y - size, the new entry's start
 	SBB                           ; 648C  15
 	JRCP  L6495                   ; 648D  3A07       below 0000: C
-	CAL   X1757                   ; 648F  F757       still above the program end (FF03)?
+	CAL   ROOM_BELOW_Y            ; 648F  F757       still above the program end (FF03)?
 	JRNCP L6495                   ; 6491  2A03       no: no room, C
 	RC                            ; 6493  D1         room: NC
 	RTN                           ; 6494  37
@@ -8383,12 +8383,12 @@ L64AA:
 	ADB                           ; 64AF  14
 L64B0:
 	IX                            ; 64B0  04         X = DP -> the element
-	CAL   X041C                   ; 64B1  E41C       floatX := element
+	CAL   FX_FROM_DP              ; 64B1  E41C       floatX := element
 	CALL  MX_ROUND                ; 64B3  7864CA     round to 10 digits; overflow?
 	JRCP  L64C7                   ; 64B6  3A10       yes: error 4
 	DX                            ; 64B8  05         DP := X again
 	IX                            ; 64B9  04
-	CAL   X03E6                   ; 64BA  E3E6       element := rounded floatX
+	CAL   FX_SWAP_DP              ; 64BA  E3E6       element := rounded floatX
 	CALL  MX_DECKL                ; 64BC  786504     K:L - 1; more elements?
 	JRNCM L64AA                   ; 64BF  2B16
 	RC                            ; 64C1  D1         all done: NC
@@ -8465,7 +8465,7 @@ MX_COPYELEM:
 	JRCP  L6503                   ; 64EA  3A18       overflow: C
 	IXL                           ; 64EC  24         A := element size
 	LIB   $00                     ; 64ED  0300
-	CAL   X17D8                   ; 64EF  F7D8       M:N := bytes to copy (C not tested)
+	CAL   MUL16_MN                ; 64EF  F7D8       M:N := bytes to copy (C not tested)
 	LIQ   $0A                     ; 64F1  130A       K:L := bytes
 	LP    $08                     ; 64F3  88
 	MVB                           ; 64F4  0A
@@ -8526,7 +8526,7 @@ L6513:
 	JRNCP L651B                   ; 6518  2A02
 	INCB                          ; 651A  C2
 L651B:
-	CAL   X17D8                   ; 651B  F7D8       M:N := elements; overflow?
+	CAL   MUL16_MN                ; 651B  F7D8       M:N := elements; overflow?
 	JRCP  L6527                   ; 651D  3A09
 	LIQ   $0A                     ; 651F  130A       K:L := elements - 1
 	LP    $08                     ; 6521  88
@@ -9301,7 +9301,7 @@ MATA_M_ADD:
 ;   Error conditions: C, A = error code (1-9, F1 power switch OFF)
 ;------------------------------------------------------------------------------
 MAT_END:
-	CAL   X04B4                   ; 66C5  E4B4       LCD off (control port := 00)
+	CAL   LCD_OFF                 ; 66C5  E4B4       LCD off (control port := 00)
 	LP    $35                     ; 66C7  B5
 	JRNCP L66D1                   ; 66C8  2A08       no error: clear (35) b5
 	CPIA  $F2                     ; 66CA  67F2       BRK (F2)? (CPIA leaves NC when equal)
@@ -9331,7 +9331,7 @@ L66D1:
 ;   Error conditions: C, A = 1: exponent 100 or more (overflow)
 ;------------------------------------------------------------------------------
 MX_NORM:
-	CAL   X012F                   ; 66D4  E12F       mantissa zero?
+	CAL   MANT_ZERO_X             ; 66D4  E12F       mantissa zero?
 	JRCP  L6703                   ; 66D6  3A2C       yes: floatX := 0, NC
 	LP    $11                     ; 66D8  91         overflow digit set?
 	TSIM  $0F                     ; 66D9  620F
@@ -9364,7 +9364,7 @@ L66EA:
 	TSIM  $F0                     ; 66FF  62F0
 	JRNZP L6705                   ; 6701  2803
 L6703:
-	CAL   X014F                   ; 6703  E14F       -100 or less: floatX := 0
+	CAL   CLR_X                   ; 6703  E14F       -100 or less: floatX := 0
 L6705:
 	RC                            ; 6705  D1         NC: in range
 	RTN                           ; 6706  37
@@ -9395,7 +9395,7 @@ L6717:
 ; Modified registers: as MX_ADDF
 ;------------------------------------------------------------------------------
 MX_SUBF:
-	CAL   X0355                   ; 671B  E355       X sign flag inverted
+	CAL   SGN_NEG_X               ; 671B  E355       X sign flag inverted
 
 
 
@@ -9419,7 +9419,7 @@ MX_ADDF:
 	LP    $1A                     ; 6722  9A         Y zero?
 	TSIM  $F0                     ; 6723  62F0
 	JRZP  L673C                   ; 6725  3816       yes: result is X
-	CAL   X0192                   ; 6727  E192       Y exponent := Y - X exponent
+	CAL   EXP_SUB_YX              ; 6727  E192       Y exponent := Y - X exponent
 	LIA   $10                     ; 6729  0210
 
 ; Align: while the difference is negative, Y one digit right, + 1.
@@ -9436,7 +9436,7 @@ L6735:
 	ADN                           ; 6737  0C
 	JRM   L672B                   ; 6738  2D0E
 L673A:
-	CAL   X01CA                   ; 673A  E1CA       X := Y (X was zero)
+	CAL   MV_Y_TO_X               ; 673A  E1CA       X := Y (X was zero)
 
 ; Normalize; when digits 1-11 are 0, digit 12 is dropped first.
 L673C:
@@ -9472,24 +9472,24 @@ L6756:
 
 ; Aligned: add or subtract the mantissas by the signs.
 L6763:
-	CAL   X0311                   ; 6763  E311       (31) b0 := X xor Y sign
+	CAL   SGN_XOR_XY              ; 6763  E311       (31) b0 := X xor Y sign
 	LP    $31                     ; 6765  B1
 	TSIM  $01                     ; 6766  6201       signs differ?
 	JRNZP L6772                   ; 6768  2809
-	CAL   X032C                   ; 676A  E32C       same: Y mantissa += X mantissa
+	CAL   MANT_ADD_YX             ; 676A  E32C       same: Y mantissa += X mantissa
 L676C:
-	CAL   X0254                   ; 676C  E254       X mantissa := Y's
-	CAL   X0311                   ; 676E  E311       (31) b0 := result sign (b0 xor b1)
+	CAL   MANT_Y_TO_X             ; 676C  E254       X mantissa := Y's
+	CAL   SGN_XOR_XY              ; 676E  E311       (31) b0 := result sign (b0 xor b1)
 	JRM   L673C                   ; 6770  2D35
 L6772:
-	CAL   X0360                   ; 6772  E360       differ: Y mantissa -= X; X larger?
+	CAL   MANT_SUB_YX             ; 6772  E360       differ: Y mantissa -= X; X larger?
 	JRCP  L677A                   ; 6774  3A05
-	CAL   X0355                   ; 6776  E355       no: sign of Y
+	CAL   SGN_NEG_X               ; 6776  E355       no: sign of Y
 	JRM   L676C                   ; 6778  2D0D
 L677A:
-	CAL   X0254                   ; 677A  E254       yes: X := Y - X (negative), Y := 0
-	CAL   X0159                   ; 677C  E159
-	CAL   X0360                   ; 677E  E360       Y := 0 - that: |X| - |Y|
+	CAL   MANT_Y_TO_X             ; 677A  E254       yes: X := Y - X (negative), Y := 0
+	CAL   CLRMANT_Y               ; 677C  E159
+	CAL   MANT_SUB_YX             ; 677E  E360       Y := 0 - that: |X| - |Y|
 	JRM   L676C                   ; 6780  2D15
 
 
@@ -9499,7 +9499,7 @@ L677A:
 ; floatY := floatX, then MX_MULF. Nothing in the five images reaches it.
 ;------------------------------------------------------------------------------
 MX_SQRF:
-	CAL   X01E6                   ; 6782  E1E6       floatY := floatX
+	CAL   MV_X_TO_Y               ; 6782  E1E6       floatY := floatX
 
 
 
@@ -9515,7 +9515,7 @@ MX_SQRF:
 ;   Error conditions: C, A = 1: overflow (MX_NORM)
 ;------------------------------------------------------------------------------
 MX_MULF:
-	CAL   X0311                   ; 6784  E311       (31) b0 := product sign
+	CAL   SGN_XOR_XY              ; 6784  E311       (31) b0 := product sign
 	LP    $11                     ; 6786  91         exponent X += exponent Y (BCD, 2 bytes)
 	LIQ   $19                     ; 6787  1319
 	LII   $01                     ; 6789  0001
@@ -9524,7 +9524,7 @@ MX_MULF:
 	LIQ   $11                     ; 678D  1311
 	LII   $06                     ; 678F  0006
 	MVW                           ; 6791  08
-	CAL   X02AA                   ; 6792  E2AA       units digits of the exponents -> M
+	CAL   EXPLO_SAVE              ; 6792  E2AA       units digits of the exponents -> M
 	LP    $11                     ; 6794  91         11-17 := 0: the product
 	LIA   $00                     ; 6795  0200
 	FILM                          ; 6797  1E
@@ -9553,7 +9553,7 @@ L67AE:
 	SRW                           ; 67B2  1C
 	JRM   L679C                   ; 67B3  2D18
 L67B5:
-	CAL   X02BC                   ; 67B5  E2BC       exponent units digits back from M
+	CAL   EXPLO_REST              ; 67B5  E2BC       exponent units digits back from M
 	CALL  MX_NORM                 ; 67B7  7866D4     normalize, check the exponent
 	RTN                           ; 67BA  37
 
@@ -9564,7 +9564,7 @@ L67B5:
 ; floatY := 1, then MX_DIVF. Nothing in the five images reaches it.
 ;------------------------------------------------------------------------------
 MX_RECIPF:
-	CAL   X0169                   ; 67BB  E169       floatY := 1
+	CAL   ONE_Y                   ; 67BB  E169       floatY := 1
 
 
 
@@ -9582,8 +9582,8 @@ MX_RECIPF:
 ;   Error conditions: C, A = 0 divisor zero; C, A = 1 overflow
 ;------------------------------------------------------------------------------
 MX_DIVF:
-	CAL   X0311                   ; 67BD  E311       (31) b0 := quotient sign
-	CAL   X0176                   ; 67BF  E176       X exponent + 1: 13-digit quotient
+	CAL   SGN_XOR_XY              ; 67BD  E311       (31) b0 := quotient sign
+	CAL   EXP_INC_X               ; 67BF  E176       X exponent + 1: 13-digit quotient
 	LP    $19                     ; 67C1  99         Y exponent -= X exponent
 	LIQ   $11                     ; 67C2  1311
 	LII   $01                     ; 67C4  0001
@@ -9591,7 +9591,7 @@ MX_DIVF:
 	LP    $10                     ; 67C7  90         X exponent := the difference
 	LIQ   $18                     ; 67C8  1318
 	MVW                           ; 67CA  08
-	CAL   X02AA                   ; 67CB  E2AA       units digits of the exponents -> M
+	CAL   EXPLO_SAVE              ; 67CB  E2AA       units digits of the exponents -> M
 	LP    $21                     ; 67CD  A1         21-27 := 0: the quotient
 	LII   $06                     ; 67CE  0006
 	LIA   $00                     ; 67D0  0200
@@ -9698,7 +9698,7 @@ MX_ELEM_X:
 ;------------------------------------------------------------------------------
 MX_PUTEL_KL:
 	CALL  MX_ELEM_KL              ; 6828  7867FC     X = DP -> the element
-	JP    X03E6                   ; 682B  7903E6     element <-> floatX
+	JP    FX_SWAP_DP              ; 682B  7903E6     element <-> floatX
 
 
 
@@ -9708,7 +9708,7 @@ MX_PUTEL_KL:
 ;------------------------------------------------------------------------------
 MX_PUTEL_X:
 	CALL  MX_ELEM_X               ; 682E  786800     X = DP -> the element
-	JP    X03E6                   ; 6831  7903E6     element <-> floatX
+	JP    FX_SWAP_DP              ; 6831  7903E6     element <-> floatX
 
 
 
@@ -9718,7 +9718,7 @@ MX_PUTEL_X:
 ;------------------------------------------------------------------------------
 MX_GETEL_KL:
 	CALL  MX_ELEM_KL              ; 6834  7867FC     X = DP -> the element
-	JP    X041C                   ; 6837  79041C     floatX := element
+	JP    FX_FROM_DP              ; 6837  79041C     floatX := element
 
 
 
@@ -9728,7 +9728,7 @@ MX_GETEL_KL:
 ;------------------------------------------------------------------------------
 MX_GETEL_X:
 	CALL  MX_ELEM_X               ; 683A  786800     X = DP -> the element
-	JP    X041C                   ; 683D  79041C     floatX := element
+	JP    FX_FROM_DP              ; 683D  79041C     floatX := element
 
 
 
@@ -9740,7 +9740,7 @@ MX_GETEL_X:
 ;------------------------------------------------------------------------------
 MX_GET_N:
 	LIDP  $FC40                   ; 6840  10FC40     FC40-FC47: n or det
-	JP    X041C                   ; 6843  79041C
+	JP    FX_FROM_DP              ; 6843  79041C
 
 
 
@@ -9752,7 +9752,7 @@ MX_GET_N:
 ;------------------------------------------------------------------------------
 MX_SWAP_N:
 	LIDP  $FC40                   ; 6846  10FC40     FC40 <-> floatX (sign into 11 b3)
-	JP    X03E6                   ; 6849  7903E6
+	JP    FX_SWAP_DP              ; 6849  7903E6
 
 
 
@@ -10081,9 +10081,9 @@ L694F:
 ; Modified registers: A, (5F)
 ;------------------------------------------------------------------------------
 MX_LCD_BLINK:
-	CAL   X04B4                   ; 6950  E4B4       control port := 00: LCD off
+	CAL   LCD_OFF                 ; 6950  E4B4       control port := 00: LCD off
 	WAIT  $E0                     ; 6952  4EE0       230 cycles, 0.9 ms
-	CAL   X04B8                   ; 6954  E4B8       control port := 01: LCD on
+	CAL   LCD_ON                  ; 6954  E4B8       control port := 01: LCD on
 	RTN                           ; 6956  37
 
 
@@ -10140,16 +10140,16 @@ L6976:
 ; One element: work := work + second.
 L6979:
 	IY                            ; 6979  06         floatY := element of the second
-	CAL   X0454                   ; 697A  E454
+	CAL   FY_FROM_DP              ; 697A  E454
 	IX                            ; 697C  04         floatX := work element
-	CAL   X041C                   ; 697D  E41C
+	CAL   FX_FROM_DP              ; 697D  E41C
 	CALL  MX_ADDF                 ; 697F  78671D     floatX + floatY
 	JRCM  MX_OVFCHK               ; 6982  3B54       overflow: error 4
 	CALL  MX_BRK_CHK              ; 6984  78693F     BRK?
 	JRCM  MX_RET                  ; 6987  3B30
 	IX                            ; 6989  04         DP := X -> work element
 	DX                            ; 698A  05
-	CAL   X03E6                   ; 698B  E3E6       work element := floatX
+	CAL   FX_SWAP_DP              ; 698B  E3E6       work element := floatX
 	CALL  MX_X_ADD7               ; 698D  787879     next elements (8 bytes on)
 	CALL  MX_Y_ADD7               ; 6990  787880
 	LP    $3F                     ; 6993  BF         next column
@@ -10192,16 +10192,16 @@ L69C8:
 ; One element: work := X - work.
 L69CB:
 	IY                            ; 69CB  06         floatY := element of X
-	CAL   X0454                   ; 69CC  E454
+	CAL   FY_FROM_DP              ; 69CC  E454
 	IX                            ; 69CE  04         floatX := work element (Y)
-	CAL   X041C                   ; 69CF  E41C
+	CAL   FX_FROM_DP              ; 69CF  E41C
 	CALL  MX_SUBF                 ; 69D1  78671B     -floatX + floatY = X - Y
 	JRCM  MX_OVFCHK               ; 69D4  3BA6       overflow: error 4
 	CALL  MX_BRK_CHK              ; 69D6  78693F
 	JRCM  MX_RET                  ; 69D9  3B82
 	IX                            ; 69DB  04
 	DX                            ; 69DC  05
-	CAL   X03E6                   ; 69DD  E3E6       work element := floatX
+	CAL   FX_SWAP_DP              ; 69DD  E3E6       work element := floatX
 	CALL  MX_X_ADD7               ; 69DF  787879
 	CALL  MX_Y_ADD7               ; 69E2  787880
 	LP    $3F                     ; 69E5  BF
@@ -10249,8 +10249,8 @@ L6A03:
 	CALL  MX_SET3C_1              ; 6A03  7877A7     j := 1
 L6A06:
 	CALL  MX_SET3B_1              ; 6A06  7877A2     k := 1
-	CAL   X014F                   ; 6A09  E14F       sum (floatW) := 0
-	CAL   X020F                   ; 6A0B  E20F
+	CAL   CLR_X                   ; 6A09  E14F       sum (floatW) := 0
+	CAL   MV_X_TO_W               ; 6A0B  E20F
 	LP    $3B                     ; 6A0D  BB
 	LDM                           ; 6A0E  59
 	EXAB                          ; 6A0F  DA
@@ -10267,17 +10267,17 @@ L6A06:
 ; One product: sum := sum + X(i, k) * Y(k, j).
 L6A1D:
 	IY                            ; 6A1D  06         floatY := Y(k, j)
-	CAL   X0454                   ; 6A1E  E454
+	CAL   FY_FROM_DP              ; 6A1E  E454
 	IX                            ; 6A20  04         floatX := X(i, k)
-	CAL   X041C                   ; 6A21  E41C
+	CAL   FX_FROM_DP              ; 6A21  E41C
 	CALL  MX_MULF                 ; 6A23  786784     floatX := X(i, k) * Y(k, j)
 	JRCM  MX_OVFCHK               ; 6A26  3BF8       overflow: error 4
 	CALL  MX_BRK_CHK              ; 6A28  78693F     BRK? (F2)
 	JRCM  MX_RET                  ; 6A2B  3BD4
-	CAL   X01BC                   ; 6A2D  E1BC       floatY := sum
+	CAL   MV_W_TO_Y               ; 6A2D  E1BC       floatY := sum
 	CALL  MX_ADDF                 ; 6A2F  78671D     floatX := sum + product
 	JPC   MX_OVFCHK               ; 6A32  7F692F     overflow: error 4
-	CAL   X020F                   ; 6A35  E20F       sum := floatX
+	CAL   MV_X_TO_W               ; 6A35  E20F       sum := floatX
 	CALL  MX_X_ADD7               ; 6A37  787879     X -> X(i, k+1)
 	CALL  MX_Y_ADDSTEP            ; 6A3A  787872     Y -> Y(k+1, j) - 1: + 8 * (37) - 1
 	LP    $3B                     ; 6A3D  BB         k := k + 1
@@ -10289,15 +10289,15 @@ L6A1D:
 	JRCM  MX_RET                  ; 6A49  3BF2
 
 ; Store the sum as work(i, j); the LCD is off meanwhile.
-	CAL   X04B4                   ; 6A4B  E4B4       LCD off (control port := 00)
-	CAL   X01D8                   ; 6A4D  E1D8       floatX := sum
+	CAL   LCD_OFF                 ; 6A4B  E4B4       LCD off (control port := 00)
+	CAL   MV_W_TO_X               ; 6A4D  E1D8       floatX := sum
 	LP    $3A                     ; 6A4F  BA         B = i, A = j
 	LDM                           ; 6A50  59
 	EXAB                          ; 6A51  DA
 	LP    $3C                     ; 6A52  BC
 	LDM                           ; 6A53  59
 	CALL  L771B                   ; 6A54  78771B     work(i, j) := sum
-	CAL   X04B8                   ; 6A57  E4B8       LCD on (control port := 01)
+	CAL   LCD_ON                  ; 6A57  E4B8       LCD on (control port := 01)
 	LP    $3C                     ; 6A59  BC         j := j + 1
 	ADIM  $01                     ; 6A5A  7001
 	CALL  MX_CMP_3C_37            ; 6A5C  78782B     j <= (37), Y's columns?
@@ -10329,8 +10329,8 @@ L6A71:
 	CALL  MX_SET3C_1              ; 6A71  7877A7     j := 1
 L6A74:
 	CALL  MX_SET3B_1              ; 6A74  7877A2     k := 1
-	CAL   X014F                   ; 6A77  E14F       sum (floatW) := 0
-	CAL   X020F                   ; 6A79  E20F
+	CAL   CLR_X                   ; 6A77  E14F       sum (floatW) := 0
+	CAL   MV_X_TO_W               ; 6A79  E20F
 	LP    $3B                     ; 6A7B  BB
 	LDM                           ; 6A7C  59
 	EXAB                          ; 6A7D  DA
@@ -10347,17 +10347,17 @@ L6A74:
 ; One product: sum := sum + X(i, k) * Y^-1(k, j).
 L6A8B:
 	IY                            ; 6A8B  06         floatY := Y^-1(k, j)
-	CAL   X0454                   ; 6A8C  E454
+	CAL   FY_FROM_DP              ; 6A8C  E454
 	IX                            ; 6A8E  04         floatX := X(i, k)
-	CAL   X041C                   ; 6A8F  E41C
+	CAL   FX_FROM_DP              ; 6A8F  E41C
 	CALL  MX_MULF                 ; 6A91  786784     floatX := the product
 	JPC   MX_OVFCHK               ; 6A94  7F692F     overflow: error 4
 	CALL  MX_BRK_CHK              ; 6A97  78693F     BRK? (F2)
 	JPC   MX_RET                  ; 6A9A  7F6958
-	CAL   X01BC                   ; 6A9D  E1BC       floatY := sum
+	CAL   MV_W_TO_Y               ; 6A9D  E1BC       floatY := sum
 	CALL  MX_ADDF                 ; 6A9F  78671D     floatX := sum + product
 	JPC   MX_OVFCHK               ; 6AA2  7F692F     overflow: error 4
-	CAL   X020F                   ; 6AA5  E20F       sum := floatX
+	CAL   MV_X_TO_W               ; 6AA5  E20F       sum := floatX
 	CALL  MX_X_ADD7               ; 6AA7  787879     X -> X(i, k+1)
 	CALL  MX_Y_ADDSTEP            ; 6AAA  787872     Y -> Y^-1(k+1, j)
 	LP    $3B                     ; 6AAD  BB         k := k + 1
@@ -10369,15 +10369,15 @@ L6A8B:
 	JPC   MX_RET                  ; 6AB9  7F6958
 
 ; Store the sum as work(i, j), with the LCD off.
-	CAL   X04B4                   ; 6ABC  E4B4       LCD off (control port := 00)
-	CAL   X01D8                   ; 6ABE  E1D8       floatX := sum
+	CAL   LCD_OFF                 ; 6ABC  E4B4       LCD off (control port := 00)
+	CAL   MV_W_TO_X               ; 6ABE  E1D8       floatX := sum
 	LP    $3A                     ; 6AC0  BA
 	LDM                           ; 6AC1  59
 	EXAB                          ; 6AC2  DA
 	LP    $3C                     ; 6AC3  BC
 	LDM                           ; 6AC4  59
 	CALL  L771B                   ; 6AC5  78771B     work(i, j) := sum
-	CAL   X04B8                   ; 6AC8  E4B8       LCD on (control port := 01)
+	CAL   LCD_ON                  ; 6AC8  E4B8       LCD on (control port := 01)
 	LP    $3C                     ; 6ACA  BC         j := j + 1
 	ADIM  $01                     ; 6ACB  7001
 	CALL  MX_CMP_3C_37            ; 6ACD  78782B     j <= (37)?
@@ -10404,7 +10404,7 @@ L6A8B:
 MX_ADD_N:
 	CALL  MX_DIMS_1               ; 6ADC  787746     (36) rows, (37) columns of X
 	CALL  MX_GET_N                ; 6ADF  786840     floatX := n
-	CAL   X020F                   ; 6AE2  E20F       floatW := n
+	CAL   MV_X_TO_W               ; 6AE2  E20F       floatW := n
 	CALL  MX_LCD_BLINK            ; 6AE4  786950
 	LIA   $01                     ; 6AE7  0201
 	LIB   $01                     ; 6AE9  0301
@@ -10414,15 +10414,15 @@ L6AF1:
 	CALL  MX_COL_1                ; 6AF1  7877BB     c := 1
 L6AF4:
 	IX                            ; 6AF4  04         floatX := work(r, c)
-	CAL   X041C                   ; 6AF5  E41C
-	CAL   X01BC                   ; 6AF7  E1BC       floatY := n
+	CAL   FX_FROM_DP              ; 6AF5  E41C
+	CAL   MV_W_TO_Y               ; 6AF7  E1BC       floatY := n
 	CALL  MX_ADDF                 ; 6AF9  78671D     floatX := element + n
 	JPC   MX_OVFCHK               ; 6AFC  7F692F     overflow: error 4
 	CALL  MX_BRK_CHK              ; 6AFF  78693F     BRK? (F2)
 	JPC   MX_RET                  ; 6B02  7F6958
 	IX                            ; 6B05  04         DP -> work(r, c)
 	DX                            ; 6B06  05
-	CAL   X03E6                   ; 6B07  E3E6       work(r, c) := floatX
+	CAL   FX_SWAP_DP              ; 6B07  E3E6       work(r, c) := floatX
 	CALL  MX_X_ADD7               ; 6B09  787879     X -> next element, minus 1
 	LP    $3F                     ; 6B0C  BF         c := c + 1
 	ADIM  $01                     ; 6B0D  7001
@@ -10455,7 +10455,7 @@ L6AF4:
 MX_N_SUB:
 	CALL  MX_DIMS_1               ; 6B25  787746     (36) rows, (37) columns of X
 	CALL  MX_GET_N                ; 6B28  786840     floatX := n
-	CAL   X020F                   ; 6B2B  E20F       floatW := n
+	CAL   MV_X_TO_W               ; 6B2B  E20F       floatW := n
 	CALL  MX_LCD_BLINK            ; 6B2D  786950
 	LIA   $01                     ; 6B30  0201
 	LIB   $01                     ; 6B32  0301
@@ -10465,15 +10465,15 @@ L6B3A:
 	CALL  MX_COL_1                ; 6B3A  7877BB     c := 1
 L6B3D:
 	IX                            ; 6B3D  04         floatX := work(r, c)
-	CAL   X041C                   ; 6B3E  E41C
-	CAL   X01BC                   ; 6B40  E1BC       floatY := n
+	CAL   FX_FROM_DP              ; 6B3E  E41C
+	CAL   MV_W_TO_Y               ; 6B40  E1BC       floatY := n
 	CALL  MX_SUBF                 ; 6B42  78671B     floatX := n - element
 	JPC   MX_OVFCHK               ; 6B45  7F692F     overflow: error 4
 	CALL  MX_BRK_CHK              ; 6B48  78693F     BRK? (F2)
 	JPC   MX_RET                  ; 6B4B  7F6958
 	IX                            ; 6B4E  04
 	DX                            ; 6B4F  05
-	CAL   X03E6                   ; 6B50  E3E6       work(r, c) := floatX
+	CAL   FX_SWAP_DP              ; 6B50  E3E6       work(r, c) := floatX
 	CALL  MX_X_ADD7               ; 6B52  787879     X -> next element, minus 1
 	LP    $3F                     ; 6B55  BF         c := c + 1
 	ADIM  $01                     ; 6B56  7001
@@ -10505,7 +10505,7 @@ L6B3D:
 MX_MUL_N:
 	CALL  MX_DIMS_1               ; 6B6E  787746     (36) rows, (37) columns of X
 	CALL  MX_GET_N                ; 6B71  786840     floatX := n
-	CAL   X020F                   ; 6B74  E20F       floatW := n
+	CAL   MV_X_TO_W               ; 6B74  E20F       floatW := n
 	CALL  MX_ROW_1                ; 6B76  7877AC     r := 1
 	CALL  MX_LCD_BLINK            ; 6B79  786950
 	LIA   $01                     ; 6B7C  0201
@@ -10515,15 +10515,15 @@ L6B83:
 	CALL  MX_COL_1                ; 6B83  7877BB     c := 1
 L6B86:
 	IX                            ; 6B86  04         floatX := work(r, c)
-	CAL   X041C                   ; 6B87  E41C
-	CAL   X01BC                   ; 6B89  E1BC       floatY := n
+	CAL   FX_FROM_DP              ; 6B87  E41C
+	CAL   MV_W_TO_Y               ; 6B89  E1BC       floatY := n
 	CALL  MX_MULF                 ; 6B8B  786784     floatX := element * n
 	JPC   MX_OVFCHK               ; 6B8E  7F692F     overflow: error 4
 	CALL  MX_BRK_CHK              ; 6B91  78693F     BRK? (F2)
 	JPC   MX_RET                  ; 6B94  7F6958
 	IX                            ; 6B97  04
 	DX                            ; 6B98  05
-	CAL   X03E6                   ; 6B99  E3E6       work(r, c) := floatX
+	CAL   FX_SWAP_DP              ; 6B99  E3E6       work(r, c) := floatX
 	CALL  MX_X_ADD7               ; 6B9B  787879     X -> next element, minus 1
 	LP    $3F                     ; 6B9E  BF         c := c + 1
 	ADIM  $01                     ; 6B9F  7001
@@ -10556,7 +10556,7 @@ L6B86:
 ;------------------------------------------------------------------------------
 MX_SCALE:
 	CALL  MX_DIMS_1               ; 6BB7  787746     (36) rows, (37) columns of X
-	CAL   X020F                   ; 6BBA  E20F       floatW := the factor
+	CAL   MV_X_TO_W               ; 6BBA  E20F       floatW := the factor
 	CALL  MX_ROW_1                ; 6BBC  7877AC     r := 1
 	CALL  MX_LCD_BLINK            ; 6BBF  786950
 	LIA   $01                     ; 6BC2  0201
@@ -10566,15 +10566,15 @@ L6BC9:
 	CALL  MX_COL_1                ; 6BC9  7877BB     c := 1
 L6BCC:
 	IX                            ; 6BCC  04         floatX := work(r, c)
-	CAL   X041C                   ; 6BCD  E41C
-	CAL   X01BC                   ; 6BCF  E1BC       floatY := the factor
+	CAL   FX_FROM_DP              ; 6BCD  E41C
+	CAL   MV_W_TO_Y               ; 6BCF  E1BC       floatY := the factor
 	CALL  MX_MULF                 ; 6BD1  786784     floatX := element * factor
 	JPC   MX_OVFCHK               ; 6BD4  7F692F     overflow: error 4
 	CALL  MX_BRK_CHK              ; 6BD7  78693F     BRK? (F2)
 	JPC   MX_RET                  ; 6BDA  7F6958
 	IX                            ; 6BDD  04
 	DX                            ; 6BDE  05
-	CAL   X03E6                   ; 6BDF  E3E6       work(r, c) := floatX
+	CAL   FX_SWAP_DP              ; 6BDF  E3E6       work(r, c) := floatX
 	CALL  MX_X_ADD7               ; 6BE1  787879     X -> next element, minus 1
 	LP    $3F                     ; 6BE4  BF         c := c + 1
 	ADIM  $01                     ; 6BE5  7001
@@ -10630,9 +10630,9 @@ L6C0B:
 	JPC   MX_RET                  ; 6C22  7F6958
 L6C25:
 	IX                            ; 6C25  04         floatX := X(r, c)
-	CAL   X041C                   ; 6C26  E41C
+	CAL   FX_FROM_DP              ; 6C26  E41C
 	IY                            ; 6C28  06         DP -> work(c, r)
-	CAL   X03E6                   ; 6C29  E3E6       work(c, r) := floatX
+	CAL   FX_SWAP_DP              ; 6C29  E3E6       work(c, r) := floatX
 	CALL  MX_X_ADD7               ; 6C2B  787879     X -> X(r, c+1)
 	CALL  MX_Y_ADDSTEP            ; 6C2E  787872     Y -> work(c+1, r)
 	LP    $3F                     ; 6C31  BF         c := c + 1
@@ -10675,14 +10675,14 @@ L6C5D:
 	CALL  MX_COL_1                ; 6C5D  7877BB     c := 1
 L6C60:
 	IX                            ; 6C60  04         floatX := work(r, c)
-	CAL   X041C                   ; 6C61  E41C
+	CAL   FX_FROM_DP              ; 6C61  E41C
 	CALL  MX_NEG_X                ; 6C63  7876F3     invert the sign flag (31) b0, also of a 0
 	RC                            ; 6C66  D1
 	CALL  MX_BRK_CHK              ; 6C67  78693F     BRK? (F2)
 	JPC   MX_RET                  ; 6C6A  7F6958
 	IX                            ; 6C6D  04
 	DX                            ; 6C6E  05
-	CAL   X03E6                   ; 6C6F  E3E6       work(r, c) := -element
+	CAL   FX_SWAP_DP              ; 6C6F  E3E6       work(r, c) := -element
 	CALL  MX_X_ADD7               ; 6C71  787879     X -> next element, minus 1
 	LP    $3F                     ; 6C74  BF         c := c + 1
 	ADIM  $01                     ; 6C75  7001
@@ -10724,8 +10724,8 @@ L6C97:
 	CALL  MX_SET3C_1              ; 6C97  7877A7     j := 1
 L6C9A:
 	CALL  MX_SET3B_1              ; 6C9A  7877A2     k := 1
-	CAL   X014F                   ; 6C9D  E14F       sum (floatW) := 0
-	CAL   X020F                   ; 6C9F  E20F
+	CAL   CLR_X                   ; 6C9D  E14F       sum (floatW) := 0
+	CAL   MV_X_TO_W               ; 6C9F  E20F
 	LP    $3B                     ; 6CA1  BB
 	LDM                           ; 6CA2  59
 	EXAB                          ; 6CA3  DA
@@ -10742,17 +10742,17 @@ L6C9A:
 ; One product: sum := sum + X(i, k) * X(k, j).
 L6CB1:
 	IY                            ; 6CB1  06         floatY := X(k, j)
-	CAL   X0454                   ; 6CB2  E454
+	CAL   FY_FROM_DP              ; 6CB2  E454
 	IX                            ; 6CB4  04         floatX := X(i, k)
-	CAL   X041C                   ; 6CB5  E41C
+	CAL   FX_FROM_DP              ; 6CB5  E41C
 	CALL  MX_MULF                 ; 6CB7  786784     floatX := the product
 	JPC   MX_OVFCHK               ; 6CBA  7F692F     overflow: error 4
 	CALL  MX_BRK_CHK              ; 6CBD  78693F     BRK? (F2)
 	JPC   MX_RET                  ; 6CC0  7F6958
-	CAL   X01BC                   ; 6CC3  E1BC       floatY := sum
+	CAL   MV_W_TO_Y               ; 6CC3  E1BC       floatY := sum
 	CALL  MX_ADDF                 ; 6CC5  78671D     floatX := sum + product
 	JPC   MX_OVFCHK               ; 6CC8  7F692F     overflow: error 4
-	CAL   X020F                   ; 6CCB  E20F       sum := floatX
+	CAL   MV_X_TO_W               ; 6CCB  E20F       sum := floatX
 	CALL  MX_X_ADD7               ; 6CCD  787879     X -> X(i, k+1)
 	CALL  MX_Y_ADDSTEP            ; 6CD0  787872     Y -> X(k+1, j)
 	LP    $3B                     ; 6CD3  BB         k := k + 1
@@ -10764,15 +10764,15 @@ L6CB1:
 	JPC   MX_RET                  ; 6CDF  7F6958
 
 ; Store the sum as work(i, j), with the LCD off.
-	CAL   X04B4                   ; 6CE2  E4B4       LCD off (control port := 00)
-	CAL   X01D8                   ; 6CE4  E1D8       floatX := sum
+	CAL   LCD_OFF                 ; 6CE2  E4B4       LCD off (control port := 00)
+	CAL   MV_W_TO_X               ; 6CE4  E1D8       floatX := sum
 	LP    $3A                     ; 6CE6  BA
 	LDM                           ; 6CE7  59
 	EXAB                          ; 6CE8  DA
 	LP    $3C                     ; 6CE9  BC
 	LDM                           ; 6CEA  59
 	CALL  L771B                   ; 6CEB  78771B     work(i, j) := sum
-	CAL   X04B8                   ; 6CEE  E4B8       LCD on (control port := 01)
+	CAL   LCD_ON                  ; 6CEE  E4B8       LCD on (control port := 01)
 	LP    $3C                     ; 6CF0  BC         j := j + 1
 	ADIM  $01                     ; 6CF1  7001
 	CALL  MX_CMP_3C_37            ; 6CF3  78782B     j <= (37)?
@@ -10815,14 +10815,14 @@ MX_INVERT:
 ; 2x2: A^-1 = (a22, -a12; -a21, a11) / det, det kept in floatW.
 	CALL  MX_DET2                 ; 6D08  7873EA     floatX := det of the work matrix
 	JPC   MX_RET                  ; 6D0B  7F6958     error (4, F2): return it
-	CAL   X012F                   ; 6D0E  E12F       det = 0?
+	CAL   MANT_ZERO_X             ; 6D0E  E12F       det = 0?
 	JPC   MX_DIV0CHK              ; 6D10  7F693A     yes: error 3
-	CAL   X020F                   ; 6D13  E20F       floatW := det
+	CAL   MV_X_TO_W               ; 6D13  E20F       floatW := det
 	CALL  MX_ROW_2                ; 6D15  7877B1
 	CALL  MX_COL_2                ; 6D18  7877C0
 	CALL  MX_LDW2_RC              ; 6D1B  78770B     floatX := a22
-	CAL   X01E6                   ; 6D1E  E1E6       floatY := a22
-	CAL   X01D8                   ; 6D20  E1D8       floatX := det
+	CAL   MV_X_TO_Y               ; 6D1E  E1E6       floatY := a22
+	CAL   MV_W_TO_X               ; 6D20  E1D8       floatX := det
 	CALL  MX_DIVF                 ; 6D22  7867BD     floatX := a22 / det
 	JPC   MX_ERRADD3              ; 6D25  7F6934     error: code 0 -> 3, 1 -> 4
 	CALL  MX_ROW_1                ; 6D28  7877AC
@@ -10831,11 +10831,11 @@ MX_INVERT:
 	CALL  MX_ROW_1                ; 6D31  7877AC
 	CALL  MX_COL_2                ; 6D34  7877C0
 	CALL  MX_LDW2_RC              ; 6D37  78770B     floatX := a12
-	CAL   X0143                   ; 6D3A  E143       floatY := 0
+	CAL   CLR_Y                   ; 6D3A  E143       floatY := 0
 	CALL  MX_SUBF                 ; 6D3C  78671B     floatX := -a12
 	JPC   MX_OVFCHK               ; 6D3F  7F692F     overflow: error 4
-	CAL   X01E6                   ; 6D42  E1E6       floatY := -a12
-	CAL   X01D8                   ; 6D44  E1D8       floatX := det
+	CAL   MV_X_TO_Y               ; 6D42  E1E6       floatY := -a12
+	CAL   MV_W_TO_X               ; 6D44  E1D8       floatX := det
 	CALL  MX_DIVF                 ; 6D46  7867BD     floatX := -a12 / det
 	JPC   MX_ERRADD3              ; 6D49  7F6934     error: code 0 -> 3, 1 -> 4
 	CALL  MX_ROW_1                ; 6D4C  7877AC
@@ -10844,11 +10844,11 @@ MX_INVERT:
 	CALL  MX_ROW_2                ; 6D55  7877B1
 	CALL  MX_COL_1                ; 6D58  7877BB
 	CALL  MX_LDW2_RC              ; 6D5B  78770B     floatX := a21
-	CAL   X0143                   ; 6D5E  E143       floatY := 0
+	CAL   CLR_Y                   ; 6D5E  E143       floatY := 0
 	CALL  MX_SUBF                 ; 6D60  78671B     floatX := -a21
 	JPC   MX_OVFCHK               ; 6D63  7F692F     overflow: error 4
-	CAL   X01E6                   ; 6D66  E1E6       floatY := -a21
-	CAL   X01D8                   ; 6D68  E1D8       floatX := det
+	CAL   MV_X_TO_Y               ; 6D66  E1E6       floatY := -a21
+	CAL   MV_W_TO_X               ; 6D68  E1D8       floatX := det
 	CALL  MX_DIVF                 ; 6D6A  7867BD     floatX := -a21 / det
 	JPC   MX_ERRADD3              ; 6D6D  7F6934     error: code 0 -> 3, 1 -> 4
 	CALL  MX_ROW_2                ; 6D70  7877B1
@@ -10860,8 +10860,8 @@ MX_INVERT:
 	CALL  MX_ROW_1                ; 6D80  7877AC
 	CALL  MX_COL_1                ; 6D83  7877BB
 	CALL  MX_LDW2_RC              ; 6D86  78770B     floatX := a11
-	CAL   X01E6                   ; 6D89  E1E6       floatY := a11
-	CAL   X01D8                   ; 6D8B  E1D8       floatX := det
+	CAL   MV_X_TO_Y               ; 6D89  E1E6       floatY := a11
+	CAL   MV_W_TO_X               ; 6D8B  E1D8       floatX := det
 	CALL  MX_DIVF                 ; 6D8D  7867BD     floatX := a11 / det
 	JPC   MX_ERRADD3              ; 6D90  7F6934     error: code 0 -> 3, 1 -> 4
 	CALL  MX_ROW_2                ; 6D93  7877B1
@@ -10880,7 +10880,7 @@ L6D9E:
 	JPNZ  MX_INV_GAUSS            ; 6DA2  7C709D     no (1x1, 4x4 up): MX_INV_GAUSS
 	CALL  MX_DET3                 ; 6DA5  787431     floatX := det of the work matrix
 	JPC   MX_RET                  ; 6DA8  7F6958     error (4, F2): return it
-	CAL   X012F                   ; 6DAB  E12F       det = 0?
+	CAL   MANT_ZERO_X             ; 6DAB  E12F       det = 0?
 	JPC   MX_DIV0CHK              ; 6DAD  7F693A     yes: error 3
 	CALL  MX_ROW_3                ; 6DB0  7877B6
 	CALL  MX_COL_3                ; 6DB3  7877C5
@@ -10890,25 +10890,25 @@ L6D9E:
 	CALL  MX_ROW_2                ; 6DB9  7877B1
 	CALL  MX_COL_2                ; 6DBC  7877C0
 	CALL  MX_LDW2_RC              ; 6DBF  78770B     floatX := a22
-	CAL   X01E6                   ; 6DC2  E1E6       floatY := a22
+	CAL   MV_X_TO_Y               ; 6DC2  E1E6       floatY := a22
 	CALL  MX_ROW_3                ; 6DC4  7877B6
 	CALL  MX_COL_3                ; 6DC7  7877C5
 	CALL  MX_LDW2_RC              ; 6DCA  78770B     floatX := a33
 	CALL  MX_MULF                 ; 6DCD  786784     floatX := a22 * a33
 	JPC   MX_OVFCHK               ; 6DD0  7F692F     overflow: error 4
-	CAL   X020F                   ; 6DD3  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6DD3  E20F       floatW := first product
 	CALL  MX_ROW_3                ; 6DD5  7877B6
 	CALL  MX_COL_2                ; 6DD8  7877C0
 	CALL  MX_LDW2_RC              ; 6DDB  78770B     floatX := a32
-	CAL   X01E6                   ; 6DDE  E1E6       floatY := a32
+	CAL   MV_X_TO_Y               ; 6DDE  E1E6       floatY := a32
 	CALL  MX_ROW_2                ; 6DE0  7877B1
 	CALL  MX_COL_3                ; 6DE3  7877C5
 	CALL  MX_LDW2_RC              ; 6DE6  78770B     floatX := a23
 	CALL  MX_MULF                 ; 6DE9  786784     floatX := a32 * a23
 	JPC   MX_OVFCHK               ; 6DEC  7F692F     overflow: error 4
-	CAL   X01E6                   ; 6DEF  E1E6       floatY := second product
-	CAL   X01D8                   ; 6DF1  E1D8       floatX := first product
-	CAL   X0272                   ; 6DF3  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 6DEF  E1E6       floatY := second product
+	CAL   MV_W_TO_X               ; 6DF1  E1D8       floatX := first product
+	CAL   EX_X_Y_SGN              ; 6DF3  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 6DF5  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 6DF8  7F692F     overflow: error 4
 	CALL  MX_ROW_1                ; 6DFB  7877AC
@@ -10919,25 +10919,25 @@ L6D9E:
 	CALL  MX_ROW_3                ; 6E04  7877B6
 	CALL  MX_COL_2                ; 6E07  7877C0
 	CALL  MX_LDW2_RC              ; 6E0A  78770B     floatX := a32
-	CAL   X01E6                   ; 6E0D  E1E6
+	CAL   MV_X_TO_Y               ; 6E0D  E1E6
 	CALL  MX_ROW_1                ; 6E0F  7877AC
 	CALL  MX_COL_3                ; 6E12  7877C5
 	CALL  MX_LDW2_RC              ; 6E15  78770B     floatX := a13
 	CALL  MX_MULF                 ; 6E18  786784     floatX := a32 * a13
 	JPC   MX_OVFCHK               ; 6E1B  7F692F
-	CAL   X020F                   ; 6E1E  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6E1E  E20F       floatW := first product
 	CALL  MX_ROW_1                ; 6E20  7877AC
 	CALL  MX_COL_2                ; 6E23  7877C0
 	CALL  MX_LDW2_RC              ; 6E26  78770B     floatX := a12
-	CAL   X01E6                   ; 6E29  E1E6
+	CAL   MV_X_TO_Y               ; 6E29  E1E6
 	CALL  MX_ROW_3                ; 6E2B  7877B6
 	CALL  MX_COL_3                ; 6E2E  7877C5
 	CALL  MX_LDW2_RC              ; 6E31  78770B     floatX := a33
 	CALL  MX_MULF                 ; 6E34  786784     floatX := a12 * a33
 	JPC   MX_OVFCHK               ; 6E37  7F692F
-	CAL   X01E6                   ; 6E3A  E1E6
-	CAL   X01D8                   ; 6E3C  E1D8
-	CAL   X0272                   ; 6E3E  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 6E3A  E1E6
+	CAL   MV_W_TO_X               ; 6E3C  E1D8
+	CAL   EX_X_Y_SGN              ; 6E3E  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 6E40  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 6E43  7F692F
 	CALL  MX_ROW_1                ; 6E46  7877AC
@@ -10948,25 +10948,25 @@ L6D9E:
 	CALL  MX_ROW_1                ; 6E4F  7877AC
 	CALL  MX_COL_2                ; 6E52  7877C0
 	CALL  MX_LDW2_RC              ; 6E55  78770B     floatX := a12
-	CAL   X01E6                   ; 6E58  E1E6
+	CAL   MV_X_TO_Y               ; 6E58  E1E6
 	CALL  MX_ROW_2                ; 6E5A  7877B1
 	CALL  MX_COL_3                ; 6E5D  7877C5
 	CALL  MX_LDW2_RC              ; 6E60  78770B     floatX := a23
 	CALL  MX_MULF                 ; 6E63  786784     floatX := a12 * a23
 	JPC   MX_OVFCHK               ; 6E66  7F692F
-	CAL   X020F                   ; 6E69  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6E69  E20F       floatW := first product
 	CALL  MX_ROW_2                ; 6E6B  7877B1
 	CALL  MX_COL_2                ; 6E6E  7877C0
 	CALL  MX_LDW2_RC              ; 6E71  78770B     floatX := a22
-	CAL   X01E6                   ; 6E74  E1E6
+	CAL   MV_X_TO_Y               ; 6E74  E1E6
 	CALL  MX_ROW_1                ; 6E76  7877AC
 	CALL  MX_COL_3                ; 6E79  7877C5
 	CALL  MX_LDW2_RC              ; 6E7C  78770B     floatX := a13
 	CALL  MX_MULF                 ; 6E7F  786784     floatX := a22 * a13
 	JPC   MX_OVFCHK               ; 6E82  7F692F
-	CAL   X01E6                   ; 6E85  E1E6
-	CAL   X01D8                   ; 6E87  E1D8
-	CAL   X0272                   ; 6E89  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 6E85  E1E6
+	CAL   MV_W_TO_X               ; 6E87  E1D8
+	CAL   EX_X_Y_SGN              ; 6E89  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 6E8B  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 6E8E  7F692F
 	CALL  MX_ROW_1                ; 6E91  7877AC
@@ -10977,25 +10977,25 @@ L6D9E:
 	CALL  MX_ROW_3                ; 6E9A  7877B6
 	CALL  MX_COL_1                ; 6E9D  7877BB
 	CALL  MX_LDW2_RC              ; 6EA0  78770B     floatX := a31
-	CAL   X01E6                   ; 6EA3  E1E6
+	CAL   MV_X_TO_Y               ; 6EA3  E1E6
 	CALL  MX_ROW_2                ; 6EA5  7877B1
 	CALL  MX_COL_3                ; 6EA8  7877C5
 	CALL  MX_LDW2_RC              ; 6EAB  78770B     floatX := a23
 	CALL  MX_MULF                 ; 6EAE  786784     floatX := a31 * a23
 	JPC   MX_OVFCHK               ; 6EB1  7F692F
-	CAL   X020F                   ; 6EB4  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6EB4  E20F       floatW := first product
 	CALL  MX_ROW_2                ; 6EB6  7877B1
 	CALL  MX_COL_1                ; 6EB9  7877BB
 	CALL  MX_LDW2_RC              ; 6EBC  78770B     floatX := a21
-	CAL   X01E6                   ; 6EBF  E1E6
+	CAL   MV_X_TO_Y               ; 6EBF  E1E6
 	CALL  MX_ROW_3                ; 6EC1  7877B6
 	CALL  MX_COL_3                ; 6EC4  7877C5
 	CALL  MX_LDW2_RC              ; 6EC7  78770B     floatX := a33
 	CALL  MX_MULF                 ; 6ECA  786784     floatX := a21 * a33
 	JPC   MX_OVFCHK               ; 6ECD  7F692F
-	CAL   X01E6                   ; 6ED0  E1E6
-	CAL   X01D8                   ; 6ED2  E1D8
-	CAL   X0272                   ; 6ED4  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 6ED0  E1E6
+	CAL   MV_W_TO_X               ; 6ED2  E1D8
+	CAL   EX_X_Y_SGN              ; 6ED4  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 6ED6  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 6ED9  7F692F
 	CALL  MX_ROW_2                ; 6EDC  7877B1
@@ -11006,25 +11006,25 @@ L6D9E:
 	CALL  MX_ROW_1                ; 6EE5  7877AC
 	CALL  MX_COL_1                ; 6EE8  7877BB
 	CALL  MX_LDW2_RC              ; 6EEB  78770B     floatX := a11
-	CAL   X01E6                   ; 6EEE  E1E6
+	CAL   MV_X_TO_Y               ; 6EEE  E1E6
 	CALL  MX_ROW_3                ; 6EF0  7877B6
 	CALL  MX_COL_3                ; 6EF3  7877C5
 	CALL  MX_LDW2_RC              ; 6EF6  78770B     floatX := a33
 	CALL  MX_MULF                 ; 6EF9  786784     floatX := a11 * a33
 	JPC   MX_OVFCHK               ; 6EFC  7F692F
-	CAL   X020F                   ; 6EFF  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6EFF  E20F       floatW := first product
 	CALL  MX_ROW_1                ; 6F01  7877AC
 	CALL  MX_COL_3                ; 6F04  7877C5
 	CALL  MX_LDW2_RC              ; 6F07  78770B     floatX := a13
-	CAL   X01E6                   ; 6F0A  E1E6
+	CAL   MV_X_TO_Y               ; 6F0A  E1E6
 	CALL  MX_ROW_3                ; 6F0C  7877B6
 	CALL  MX_COL_1                ; 6F0F  7877BB
 	CALL  MX_LDW2_RC              ; 6F12  78770B     floatX := a31
 	CALL  MX_MULF                 ; 6F15  786784     floatX := a13 * a31
 	JPC   MX_OVFCHK               ; 6F18  7F692F
-	CAL   X01E6                   ; 6F1B  E1E6
-	CAL   X01D8                   ; 6F1D  E1D8
-	CAL   X0272                   ; 6F1F  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 6F1B  E1E6
+	CAL   MV_W_TO_X               ; 6F1D  E1D8
+	CAL   EX_X_Y_SGN              ; 6F1F  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 6F21  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 6F24  7F692F
 	CALL  MX_ROW_2                ; 6F27  7877B1
@@ -11035,25 +11035,25 @@ L6D9E:
 	CALL  MX_ROW_1                ; 6F30  7877AC
 	CALL  MX_COL_3                ; 6F33  7877C5
 	CALL  MX_LDW2_RC              ; 6F36  78770B     floatX := a13
-	CAL   X01E6                   ; 6F39  E1E6
+	CAL   MV_X_TO_Y               ; 6F39  E1E6
 	CALL  MX_ROW_2                ; 6F3B  7877B1
 	CALL  MX_COL_1                ; 6F3E  7877BB
 	CALL  MX_LDW2_RC              ; 6F41  78770B     floatX := a21
 	CALL  MX_MULF                 ; 6F44  786784     floatX := a13 * a21
 	JPC   MX_OVFCHK               ; 6F47  7F692F
-	CAL   X020F                   ; 6F4A  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6F4A  E20F       floatW := first product
 	CALL  MX_ROW_1                ; 6F4C  7877AC
 	CALL  MX_COL_1                ; 6F4F  7877BB
 	CALL  MX_LDW2_RC              ; 6F52  78770B     floatX := a11
-	CAL   X01E6                   ; 6F55  E1E6
+	CAL   MV_X_TO_Y               ; 6F55  E1E6
 	CALL  MX_ROW_2                ; 6F57  7877B1
 	CALL  MX_COL_3                ; 6F5A  7877C5
 	CALL  MX_LDW2_RC              ; 6F5D  78770B     floatX := a23
 	CALL  MX_MULF                 ; 6F60  786784     floatX := a11 * a23
 	JPC   MX_OVFCHK               ; 6F63  7F692F
-	CAL   X01E6                   ; 6F66  E1E6
-	CAL   X01D8                   ; 6F68  E1D8
-	CAL   X0272                   ; 6F6A  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 6F66  E1E6
+	CAL   MV_W_TO_X               ; 6F68  E1D8
+	CAL   EX_X_Y_SGN              ; 6F6A  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 6F6C  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 6F6F  7F692F
 	CALL  MX_ROW_2                ; 6F72  7877B1
@@ -11068,25 +11068,25 @@ L6D9E:
 	CALL  MX_ROW_2                ; 6F85  7877B1
 	CALL  MX_COL_1                ; 6F88  7877BB
 	CALL  MX_LDW2_RC              ; 6F8B  78770B     floatX := a21
-	CAL   X01E6                   ; 6F8E  E1E6
+	CAL   MV_X_TO_Y               ; 6F8E  E1E6
 	CALL  MX_ROW_3                ; 6F90  7877B6
 	CALL  MX_COL_2                ; 6F93  7877C0
 	CALL  MX_LDW2_RC              ; 6F96  78770B     floatX := a32
 	CALL  MX_MULF                 ; 6F99  786784     floatX := a21 * a32
 	JPC   MX_OVFCHK               ; 6F9C  7F692F
-	CAL   X020F                   ; 6F9F  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6F9F  E20F       floatW := first product
 	CALL  MX_ROW_2                ; 6FA1  7877B1
 	CALL  MX_COL_2                ; 6FA4  7877C0
 	CALL  MX_LDW2_RC              ; 6FA7  78770B     floatX := a22
-	CAL   X01E6                   ; 6FAA  E1E6
+	CAL   MV_X_TO_Y               ; 6FAA  E1E6
 	CALL  MX_ROW_3                ; 6FAC  7877B6
 	CALL  MX_COL_1                ; 6FAF  7877BB
 	CALL  MX_LDW2_RC              ; 6FB2  78770B     floatX := a31
 	CALL  MX_MULF                 ; 6FB5  786784     floatX := a22 * a31
 	JPC   MX_OVFCHK               ; 6FB8  7F692F
-	CAL   X01E6                   ; 6FBB  E1E6
-	CAL   X01D8                   ; 6FBD  E1D8
-	CAL   X0272                   ; 6FBF  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 6FBB  E1E6
+	CAL   MV_W_TO_X               ; 6FBD  E1D8
+	CAL   EX_X_Y_SGN              ; 6FBF  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 6FC1  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 6FC4  7F692F
 	CALL  MX_ROW_3                ; 6FC7  7877B6
@@ -11097,25 +11097,25 @@ L6D9E:
 	CALL  MX_ROW_1                ; 6FD0  7877AC
 	CALL  MX_COL_2                ; 6FD3  7877C0
 	CALL  MX_LDW2_RC              ; 6FD6  78770B     floatX := a12
-	CAL   X01E6                   ; 6FD9  E1E6
+	CAL   MV_X_TO_Y               ; 6FD9  E1E6
 	CALL  MX_ROW_3                ; 6FDB  7877B6
 	CALL  MX_COL_1                ; 6FDE  7877BB
 	CALL  MX_LDW2_RC              ; 6FE1  78770B     floatX := a31
 	CALL  MX_MULF                 ; 6FE4  786784     floatX := a12 * a31
 	JPC   MX_OVFCHK               ; 6FE7  7F692F
-	CAL   X020F                   ; 6FEA  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 6FEA  E20F       floatW := first product
 	CALL  MX_ROW_1                ; 6FEC  7877AC
 	CALL  MX_COL_1                ; 6FEF  7877BB
 	CALL  MX_LDW2_RC              ; 6FF2  78770B     floatX := a11
-	CAL   X01E6                   ; 6FF5  E1E6
+	CAL   MV_X_TO_Y               ; 6FF5  E1E6
 	CALL  MX_ROW_3                ; 6FF7  7877B6
 	CALL  MX_COL_2                ; 6FFA  7877C0
 	CALL  MX_LDW2_RC              ; 6FFD  78770B     floatX := a32
 	CALL  MX_MULF                 ; 7000  786784     floatX := a11 * a32
 	JPC   MX_OVFCHK               ; 7003  7F692F
-	CAL   X01E6                   ; 7006  E1E6
-	CAL   X01D8                   ; 7008  E1D8
-	CAL   X0272                   ; 700A  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 7006  E1E6
+	CAL   MV_W_TO_X               ; 7008  E1D8
+	CAL   EX_X_Y_SGN              ; 700A  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 700C  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 700F  7F692F
 	CALL  MX_ROW_3                ; 7012  7877B6
@@ -11127,33 +11127,33 @@ L6D9E:
 	CALL  MX_ROW_1                ; 701B  7877AC
 	CALL  MX_COL_1                ; 701E  7877BB
 	CALL  MX_LDW2_RC              ; 7021  78770B     floatX := a11
-	CAL   X01E6                   ; 7024  E1E6
+	CAL   MV_X_TO_Y               ; 7024  E1E6
 	CALL  MX_ROW_2                ; 7026  7877B1
 	CALL  MX_COL_2                ; 7029  7877C0
 	CALL  MX_LDW2_RC              ; 702C  78770B     floatX := a22
 	CALL  MX_MULF                 ; 702F  786784     floatX := a11 * a22
 	JPC   MX_OVFCHK               ; 7032  7F692F
-	CAL   X020F                   ; 7035  E20F       floatW := first product
+	CAL   MV_X_TO_W               ; 7035  E20F       floatW := first product
 	CALL  MX_ROW_1                ; 7037  7877AC
 	CALL  MX_COL_2                ; 703A  7877C0
 	CALL  MX_LDW2_RC              ; 703D  78770B     floatX := a12
-	CAL   X01E6                   ; 7040  E1E6
+	CAL   MV_X_TO_Y               ; 7040  E1E6
 	CALL  MX_ROW_2                ; 7042  7877B1
 	CALL  MX_COL_1                ; 7045  7877BB
 	CALL  MX_LDW2_RC              ; 7048  78770B     floatX := a21
 	CALL  MX_MULF                 ; 704B  786784     floatX := a12 * a21
 	JPC   MX_OVFCHK               ; 704E  7F692F
-	CAL   X01E6                   ; 7051  E1E6
-	CAL   X01D8                   ; 7053  E1D8
-	CAL   X0272                   ; 7055  E272       exchange: floatY = first, floatX = second
+	CAL   MV_X_TO_Y               ; 7051  E1E6
+	CAL   MV_W_TO_X               ; 7053  E1D8
+	CAL   EX_X_Y_SGN              ; 7055  E272       exchange: floatY = first, floatX = second
 	CALL  MX_SUBF                 ; 7057  78671B     floatX := first - second
 	JPC   MX_OVFCHK               ; 705A  7F692F
-	CAL   X01E6                   ; 705D  E1E6       floatY := the cofactor
+	CAL   MV_X_TO_Y               ; 705D  E1E6       floatY := the cofactor
 	CALL  MX_ROW_3                ; 705F  7877B6
 	CALL  MX_COL_3                ; 7062  7877C5
 	CALL  MX_LDWORK_RC            ; 7065  7876FE     floatX := work(3, 3) = det
-	CAL   X020F                   ; 7068  E20F       floatW := det
-	CAL   X01CA                   ; 706A  E1CA       floatX := the cofactor
+	CAL   MV_X_TO_W               ; 7068  E20F       floatW := det
+	CAL   MV_Y_TO_X               ; 706A  E1CA       floatX := the cofactor
 	CALL  MX_ROW_3                ; 706C  7877B6
 	CALL  MX_COL_3                ; 706F  7877C5
 	CALL  MX_STWORK_RC            ; 7072  787718     work(3, 3) := the cofactor
@@ -11164,8 +11164,8 @@ L7078:
 	CALL  MX_COL_1                ; 7078  7877BB     c := 1
 L707B:
 	CALL  MX_LDWORK_RC            ; 707B  7876FE     floatX := work(r, c)
-	CAL   X01E6                   ; 707E  E1E6       floatY := cofactor
-	CAL   X01D8                   ; 7080  E1D8       floatX := det
+	CAL   MV_X_TO_Y               ; 707E  E1E6       floatY := cofactor
+	CAL   MV_W_TO_X               ; 7080  E1D8       floatX := det
 	CALL  MX_DIVF                 ; 7082  7867BD     floatX := cofactor / det
 	JPC   MX_ERRADD3              ; 7085  7F6934     error: code 0 -> 3, 1 -> 4
 	CALL  MX_STWORK_RC            ; 7088  787718     work(r, c) := the quotient
@@ -11227,9 +11227,9 @@ L70B1:
 	CALL  MX_BRK_CHK              ; 70BC  78693F     BRK?
 	JPC   MX_RET                  ; 70BF  7F6958
 L70C2:
-	CAL   X014F                   ; 70C2  E14F       floatX := 0
+	CAL   CLR_X                   ; 70C2  E14F       floatX := 0
 	IY                            ; 70C4  06         element := 0 (DP = Y + 1)
-	CAL   X03E6                   ; 70C5  E3E6
+	CAL   FX_SWAP_DP              ; 70C5  E3E6
 	CALL  MX_Y_ADD7               ; 70C7  787880     Y -> next element - 1
 	LP    $3F                     ; 70CA  BF         next column
 	ADIM  $01                     ; 70CB  7001
@@ -11284,15 +11284,15 @@ L7111:
 	CALL  L770E                   ; 711D  78770E     floatX := a(i,k) from FC4E
 	LP    $31                     ; 7120  B1
 	ANIM  $FE                     ; 7121  60FE       |a(i,k)|
-	CAL   X0203                   ; 7123  E203       floatZ := |a(i,k)|
-	CAL   X01BC                   ; 7125  E1BC       floatY := largest so far
+	CAL   MV_X_TO_Z               ; 7123  E203       floatZ := |a(i,k)|
+	CAL   MV_W_TO_Y               ; 7125  E1BC       floatY := largest so far
 	CALL  MX_SUBF                 ; 7127  78671B     floatX := largest - |a(i,k)|
 	JPC   MX_OVFCHK               ; 712A  7F692F     overflow: error 4
 	LP    $31                     ; 712D  B1
 	TSIM  $01                     ; 712E  6201       negative: a(i,k) is larger?
 	JRZP  L7139                   ; 7130  3808
-	CAL   X01F2                   ; 7132  E1F2       yes: floatW := |a(i,k)|
-	CAL   X020F                   ; 7134  E20F
+	CAL   MV_Z_TO_X               ; 7132  E1F2       yes: floatW := |a(i,k)|
+	CAL   MV_X_TO_W               ; 7134  E20F
 	CALL  MX_3A_TO_39             ; 7136  7877D0     pivot row (39) := i
 L7139:
 	LP    $3A                     ; 7139  BA         next row
@@ -11687,7 +11687,7 @@ MX_WK_TO_W2:
 	CALL  MX_ELEMCNT              ; 7364  786509     M:N := element count of FC4E, C not tested
 	IXL                           ; 7367  24         A := element size (8)
 	LIB   $00                     ; 7368  0300
-	CAL   X17D8                   ; 736A  F7D8       M:N := bytes (count x size)
+	CAL   MUL16_MN                ; 736A  F7D8       M:N := bytes (count x size)
 	LIQ   $0A                     ; 736C  130A       K:L := bytes
 	LP    $08                     ; 736E  88
 	MVB                           ; 736F  0A
@@ -11713,15 +11713,15 @@ L737C:
 ;------------------------------------------------------------------------------
 MX_ELEM_SWAP:
 	IY                            ; 737E  06
-	CAL   X041C                   ; 737F  E41C       floatX := element at Y
+	CAL   FX_FROM_DP              ; 737F  E41C       floatX := element at Y
 	IX                            ; 7381  04
-	CAL   X0454                   ; 7382  E454       floatY := element at X
+	CAL   FY_FROM_DP              ; 7382  E454       floatY := element at X
 	IX                            ; 7384  04         DP := X
 	DX                            ; 7385  05
-	CAL   X03E6                   ; 7386  E3E6       element at X := old element at Y
+	CAL   FX_SWAP_DP              ; 7386  E3E6       element at X := old element at Y
 	IY                            ; 7388  06         DP := Y
 	DY                            ; 7389  07
-	CAL   X03D4                   ; 738A  E3D4       element at Y := old element at X
+	CAL   FY_SWAP_DP              ; 738A  E3D4       element at Y := old element at X
 	RC                            ; 738C  D1
 	RTN                           ; 738D  37
 
@@ -11740,13 +11740,13 @@ MX_ELEM_SWAP:
 ;------------------------------------------------------------------------------
 MX_ELEM_DIVW:
 	IX                            ; 738E  04
-	CAL   X0454                   ; 738F  E454       floatY := element
-	CAL   X01D8                   ; 7391  E1D8       floatX := floatW
+	CAL   FY_FROM_DP              ; 738F  E454       floatY := element
+	CAL   MV_W_TO_X               ; 7391  E1D8       floatX := floatW
 	CALL  MX_DIVF                 ; 7393  7867BD     floatX := floatY / floatX
 	JPC   MX_ERRADD3              ; 7396  7F6934     code 0 -> error 3, 1 -> error 4
 	IX                            ; 7399  04         DP := X -> element
 	DX                            ; 739A  05
-	CAL   X03E6                   ; 739B  E3E6       element := quotient
+	CAL   FX_SWAP_DP              ; 739B  E3E6       element := quotient
 	RC                            ; 739D  D1
 	RTN                           ; 739E  37
 
@@ -11766,18 +11766,18 @@ MX_ELEM_DIVW:
 ;   Error conditions: C and A = 4 (overflow)
 ;------------------------------------------------------------------------------
 MX_ELEM_SUBWY:
-	CAL   X01BC                   ; 739F  E1BC       floatY := factor W
+	CAL   MV_W_TO_Y               ; 739F  E1BC       floatY := factor W
 	IY                            ; 73A1  06
-	CAL   X041C                   ; 73A2  E41C       floatX := element at Y
+	CAL   FX_FROM_DP              ; 73A2  E41C       floatX := element at Y
 	CALL  MX_MULF                 ; 73A4  786784     floatX := W * element
 	JPC   MX_OVFCHK               ; 73A7  7F692F     overflow: error 4
 	IX                            ; 73AA  04
-	CAL   X0454                   ; 73AB  E454       floatY := element at X
+	CAL   FY_FROM_DP              ; 73AB  E454       floatY := element at X
 	CALL  MX_SUBF                 ; 73AD  78671B     floatX := floatY - floatX
 	JPC   MX_OVFCHK               ; 73B0  7F692F     overflow: error 4
 	IX                            ; 73B3  04
 	DX                            ; 73B4  05         DP := X -> element
-	CAL   X03E6                   ; 73B5  E3E6       element := difference
+	CAL   FX_SWAP_DP              ; 73B5  E3E6       element := difference
 	RC                            ; 73B7  D1
 	RTN                           ; 73B8  37
 
@@ -11790,13 +11790,13 @@ MX_ELEM_SUBWY:
 ;------------------------------------------------------------------------------
 MX_ELEM_DIVW2:
 	IX                            ; 73B9  04
-	CAL   X0454                   ; 73BA  E454       floatY := element
-	CAL   X01D8                   ; 73BC  E1D8       floatX := floatW
+	CAL   FY_FROM_DP              ; 73BA  E454       floatY := element
+	CAL   MV_W_TO_X               ; 73BC  E1D8       floatX := floatW
 	CALL  MX_DIVF                 ; 73BE  7867BD     floatX := floatY / floatX
 	JPC   MX_ERRADD3              ; 73C1  7F6934     code 0 -> error 3, 1 -> error 4
 	IX                            ; 73C4  04         DP := X -> element
 	DX                            ; 73C5  05
-	CAL   X03E6                   ; 73C6  E3E6       element := quotient
+	CAL   FX_SWAP_DP              ; 73C6  E3E6       element := quotient
 	RC                            ; 73C8  D1
 	RTN                           ; 73C9  37
 
@@ -11816,17 +11816,17 @@ MX_ELEM_DIVW2:
 ;------------------------------------------------------------------------------
 MX_ELEM_SUBWY2:
 	IY                            ; 73CA  06
-	CAL   X0454                   ; 73CB  E454       floatY := element at Y
-	CAL   X01D8                   ; 73CD  E1D8       floatX := factor W
+	CAL   FY_FROM_DP              ; 73CB  E454       floatY := element at Y
+	CAL   MV_W_TO_X               ; 73CD  E1D8       floatX := factor W
 	CALL  MX_MULF                 ; 73CF  786784     floatX := W * element
 	JPC   MX_OVFCHK               ; 73D2  7F692F     overflow: error 4
 	IX                            ; 73D5  04
-	CAL   X0454                   ; 73D6  E454       floatY := element at X
+	CAL   FY_FROM_DP              ; 73D6  E454       floatY := element at X
 	CALL  MX_SUBF                 ; 73D8  78671B     floatX := floatY - floatX
 	JPC   MX_OVFCHK               ; 73DB  7F692F     overflow: error 4
 	IX                            ; 73DE  04
 	DX                            ; 73DF  05         DP := X -> element
-	CAL   X03E6                   ; 73E0  E3E6       element := difference
+	CAL   FX_SWAP_DP              ; 73E0  E3E6       element := difference
 	RC                            ; 73E2  D1
 	RTN                           ; 73E3  37
 
@@ -11871,23 +11871,23 @@ MX_DET2:
 	CALL  MX_ROW_1                ; 73F1  7877AC     row 1, column 1
 	CALL  MX_COL_1                ; 73F4  7877BB
 	CALL  MX_LDWORK_RC            ; 73F7  7876FE     floatX := a11
-	CAL   X01E6                   ; 73FA  E1E6       floatY := a11
+	CAL   MV_X_TO_Y               ; 73FA  E1E6       floatY := a11
 	CALL  MX_ROW_2                ; 73FC  7877B1     row 2, column 2
 	CALL  MX_COL_2                ; 73FF  7877C0
 	CALL  MX_LDWORK_RC            ; 7402  7876FE     floatX := a22
 	CALL  MX_MULF                 ; 7405  786784     floatX := a11 a22
 	JPC   MX_OVFCHK               ; 7408  7F692F     overflow: error 4
-	CAL   X020F                   ; 740B  E20F       floatW := a11 a22
+	CAL   MV_X_TO_W               ; 740B  E20F       floatW := a11 a22
 	CALL  MX_ROW_1                ; 740D  7877AC     row 1, column 2
 	CALL  MX_COL_2                ; 7410  7877C0
 	CALL  MX_LDWORK_RC            ; 7413  7876FE     floatX := a12
-	CAL   X01E6                   ; 7416  E1E6       floatY := a12
+	CAL   MV_X_TO_Y               ; 7416  E1E6       floatY := a12
 	CALL  MX_ROW_2                ; 7418  7877B1     row 2, column 1
 	CALL  MX_COL_1                ; 741B  7877BB
 	CALL  MX_LDWORK_RC            ; 741E  7876FE     floatX := a21
 	CALL  MX_MULF                 ; 7421  786784     floatX := a12 a21
 	JPC   MX_OVFCHK               ; 7424  7F692F     overflow: error 4
-	CAL   X01BC                   ; 7427  E1BC       floatY := a11 a22
+	CAL   MV_W_TO_Y               ; 7427  E1BC       floatY := a11 a22
 	CALL  MX_SUBF                 ; 7429  78671B     floatX := a11 a22 - a12 a21
 	JPC   MX_OVFCHK               ; 742C  7F692F     overflow: error 4
 	RC                            ; 742F  D1         det: NC
@@ -11918,116 +11918,116 @@ MX_DET3:
 	CALL  MX_ROW_1                ; 7438  7877AC     row 1, column 1
 	CALL  MX_COL_1                ; 743B  7877BB
 	CALL  MX_LDWORK_RC            ; 743E  7876FE     floatX := a11
-	CAL   X01E6                   ; 7441  E1E6       floatY := a11
+	CAL   MV_X_TO_Y               ; 7441  E1E6       floatY := a11
 	CALL  MX_ROW_2                ; 7443  7877B1     row 2, column 2
 	CALL  MX_COL_2                ; 7446  7877C0
 	CALL  MX_LDWORK_RC            ; 7449  7876FE     floatX := a22
 	CALL  MX_MULF                 ; 744C  786784     floatX := a11 a22
 	JPC   MX_OVFCHK               ; 744F  7F692F     overflow: error 4
-	CAL   X01E6                   ; 7452  E1E6       floatY := a11 a22
+	CAL   MV_X_TO_Y               ; 7452  E1E6       floatY := a11 a22
 	CALL  MX_ROW_3                ; 7454  7877B6     row 3, column 3
 	CALL  MX_COL_3                ; 7457  7877C5
 	CALL  MX_LDWORK_RC            ; 745A  7876FE     floatX := a33
 	CALL  MX_MULF                 ; 745D  786784     floatX := a11 a22 a33
 	JPC   MX_OVFCHK               ; 7460  7F692F     overflow: error 4
-	CAL   X020F                   ; 7463  E20F       floatW := a11 a22 a33
+	CAL   MV_X_TO_W               ; 7463  E20F       floatW := a11 a22 a33
 	CALL  MX_ROW_1                ; 7465  7877AC     a13
 	CALL  MX_COL_3                ; 7468  7877C5
 	CALL  MX_LDWORK_RC            ; 746B  7876FE     floatX := a13
-	CAL   X01E6                   ; 746E  E1E6
+	CAL   MV_X_TO_Y               ; 746E  E1E6
 	CALL  MX_ROW_2                ; 7470  7877B1     a21
 	CALL  MX_COL_1                ; 7473  7877BB
 	CALL  MX_LDWORK_RC            ; 7476  7876FE     floatX := a21
 	CALL  MX_MULF                 ; 7479  786784     floatX := a13 a21
 	JPC   MX_OVFCHK               ; 747C  7F692F     overflow: error 4
-	CAL   X01E6                   ; 747F  E1E6
+	CAL   MV_X_TO_Y               ; 747F  E1E6
 	CALL  MX_ROW_3                ; 7481  7877B6     a32
 	CALL  MX_COL_2                ; 7484  7877C0
 	CALL  MX_LDWORK_RC            ; 7487  7876FE     floatX := a32
 	CALL  MX_MULF                 ; 748A  786784     floatX := a13 a21 a32
 	JPC   MX_OVFCHK               ; 748D  7F692F     overflow: error 4
-	CAL   X01BC                   ; 7490  E1BC       floatY := sum so far
+	CAL   MV_W_TO_Y               ; 7490  E1BC       floatY := sum so far
 	CALL  MX_ADDF                 ; 7492  78671D     floatX := sum + a13 a21 a32
 	JPC   MX_OVFCHK               ; 7495  7F692F     overflow: error 4
-	CAL   X020F                   ; 7498  E20F       floatW := sum
+	CAL   MV_X_TO_W               ; 7498  E20F       floatW := sum
 	CALL  MX_ROW_1                ; 749A  7877AC     a12
 	CALL  MX_COL_2                ; 749D  7877C0
 	CALL  MX_LDWORK_RC            ; 74A0  7876FE     floatX := a12
-	CAL   X01E6                   ; 74A3  E1E6
+	CAL   MV_X_TO_Y               ; 74A3  E1E6
 	CALL  MX_ROW_2                ; 74A5  7877B1     a23
 	CALL  MX_COL_3                ; 74A8  7877C5
 	CALL  MX_LDWORK_RC            ; 74AB  7876FE     floatX := a23
 	CALL  MX_MULF                 ; 74AE  786784     floatX := a12 a23
 	JPC   MX_OVFCHK               ; 74B1  7F692F     overflow: error 4
-	CAL   X01E6                   ; 74B4  E1E6
+	CAL   MV_X_TO_Y               ; 74B4  E1E6
 	CALL  MX_ROW_3                ; 74B6  7877B6     a31
 	CALL  MX_COL_1                ; 74B9  7877BB
 	CALL  MX_LDWORK_RC            ; 74BC  7876FE     floatX := a31
 	CALL  MX_MULF                 ; 74BF  786784     floatX := a12 a23 a31
 	JPC   MX_OVFCHK               ; 74C2  7F692F     overflow: error 4
-	CAL   X01BC                   ; 74C5  E1BC       floatY := sum so far
+	CAL   MV_W_TO_Y               ; 74C5  E1BC       floatY := sum so far
 	CALL  MX_ADDF                 ; 74C7  78671D     floatX := sum + a12 a23 a31
 	JPC   MX_OVFCHK               ; 74CA  7F692F     overflow: error 4
-	CAL   X020F                   ; 74CD  E20F       floatW := sum of the positive terms
+	CAL   MV_X_TO_W               ; 74CD  E20F       floatW := sum of the positive terms
 
 ; Negative terms, each subtracted from the sum.
 	CALL  MX_ROW_1                ; 74CF  7877AC     a11
 	CALL  MX_COL_1                ; 74D2  7877BB
 	CALL  MX_LDWORK_RC            ; 74D5  7876FE     floatX := a11
-	CAL   X01E6                   ; 74D8  E1E6
+	CAL   MV_X_TO_Y               ; 74D8  E1E6
 	CALL  MX_ROW_2                ; 74DA  7877B1     a23
 	CALL  MX_COL_3                ; 74DD  7877C5
 	CALL  MX_LDWORK_RC            ; 74E0  7876FE     floatX := a23
 	CALL  MX_MULF                 ; 74E3  786784     floatX := a11 a23
 	JPC   MX_OVFCHK               ; 74E6  7F692F     overflow: error 4
-	CAL   X01E6                   ; 74E9  E1E6
+	CAL   MV_X_TO_Y               ; 74E9  E1E6
 	CALL  MX_ROW_3                ; 74EB  7877B6     a32
 	CALL  MX_COL_2                ; 74EE  7877C0
 	CALL  MX_LDWORK_RC            ; 74F1  7876FE     floatX := a32
 	CALL  MX_MULF                 ; 74F4  786784     floatX := a11 a23 a32
 	JPC   MX_OVFCHK               ; 74F7  7F692F     overflow: error 4
-	CAL   X01BC                   ; 74FA  E1BC       floatY := sum so far
+	CAL   MV_W_TO_Y               ; 74FA  E1BC       floatY := sum so far
 	CALL  MX_SUBF                 ; 74FC  78671B     floatX := sum - a11 a23 a32
 	JPC   MX_OVFCHK               ; 74FF  7F692F     overflow: error 4
-	CAL   X020F                   ; 7502  E20F       floatW := sum
+	CAL   MV_X_TO_W               ; 7502  E20F       floatW := sum
 	RC                            ; 7504  D1
 	CALL  MX_BRK_CHK              ; 7505  78693F     BRK?
 	JPC   MX_RET                  ; 7508  7F6958
 	CALL  MX_ROW_1                ; 750B  7877AC     a12
 	CALL  MX_COL_2                ; 750E  7877C0
 	CALL  MX_LDWORK_RC            ; 7511  7876FE     floatX := a12
-	CAL   X01E6                   ; 7514  E1E6
+	CAL   MV_X_TO_Y               ; 7514  E1E6
 	CALL  MX_ROW_2                ; 7516  7877B1     a21
 	CALL  MX_COL_1                ; 7519  7877BB
 	CALL  MX_LDWORK_RC            ; 751C  7876FE     floatX := a21
 	CALL  MX_MULF                 ; 751F  786784     floatX := a12 a21
 	JPC   MX_OVFCHK               ; 7522  7F692F     overflow: error 4
-	CAL   X01E6                   ; 7525  E1E6
+	CAL   MV_X_TO_Y               ; 7525  E1E6
 	CALL  MX_ROW_3                ; 7527  7877B6     a33
 	CALL  MX_COL_3                ; 752A  7877C5
 	CALL  MX_LDWORK_RC            ; 752D  7876FE     floatX := a33
 	CALL  MX_MULF                 ; 7530  786784     floatX := a12 a21 a33
 	JPC   MX_OVFCHK               ; 7533  7F692F     overflow: error 4
-	CAL   X01BC                   ; 7536  E1BC       floatY := sum so far
+	CAL   MV_W_TO_Y               ; 7536  E1BC       floatY := sum so far
 	CALL  MX_SUBF                 ; 7538  78671B     floatX := sum - a12 a21 a33
 	JPC   MX_OVFCHK               ; 753B  7F692F     overflow: error 4
-	CAL   X020F                   ; 753E  E20F       floatW := sum
+	CAL   MV_X_TO_W               ; 753E  E20F       floatW := sum
 	CALL  MX_ROW_1                ; 7540  7877AC     a13
 	CALL  MX_COL_3                ; 7543  7877C5
 	CALL  MX_LDWORK_RC            ; 7546  7876FE     floatX := a13
-	CAL   X01E6                   ; 7549  E1E6
+	CAL   MV_X_TO_Y               ; 7549  E1E6
 	CALL  MX_ROW_2                ; 754B  7877B1     a22
 	CALL  MX_COL_2                ; 754E  7877C0
 	CALL  MX_LDWORK_RC            ; 7551  7876FE     floatX := a22
 	CALL  MX_MULF                 ; 7554  786784     floatX := a13 a22
 	JPC   MX_OVFCHK               ; 7557  7F692F     overflow: error 4
-	CAL   X01E6                   ; 755A  E1E6
+	CAL   MV_X_TO_Y               ; 755A  E1E6
 	CALL  MX_ROW_3                ; 755C  7877B6     a31
 	CALL  MX_COL_1                ; 755F  7877BB
 	CALL  MX_LDWORK_RC            ; 7562  7876FE     floatX := a31
 	CALL  MX_MULF                 ; 7565  786784     floatX := a13 a22 a31
 	JPC   MX_OVFCHK               ; 7568  7F692F     overflow: error 4
-	CAL   X01BC                   ; 756B  E1BC       floatY := sum so far
+	CAL   MV_W_TO_Y               ; 756B  E1BC       floatY := sum so far
 	CALL  MX_SUBF                 ; 756D  78671B     floatX := det
 	JPC   MX_OVFCHK               ; 7570  7F692F     overflow: error 4
 	RC                            ; 7573  D1         det: NC
@@ -12069,7 +12069,7 @@ L757E:
 	CALL  MX_LDWORK               ; 7589  787701     floatX := a(k,k)
 	LP    $31                     ; 758C  B1
 	ANIM  $FE                     ; 758D  60FE       |a(k,k)|
-	CAL   X020F                   ; 758F  E20F       floatW := |a(k,k)|, the largest so far
+	CAL   MV_X_TO_W               ; 758F  E20F       floatW := |a(k,k)|, the largest so far
 	RC                            ; 7591  D1
 	CALL  MX_PWR_CHK              ; 7592  786947     power switch OFF?
 	JPC   MX_RET                  ; 7595  7F6958
@@ -12093,23 +12093,23 @@ L75A0:
 	CALL  MX_LDWORK               ; 75AC  787701     floatX := a(i,k)
 	LP    $31                     ; 75AF  B1
 	ANIM  $FE                     ; 75B0  60FE       |a(i,k)|
-	CAL   X0203                   ; 75B2  E203       floatZ := |a(i,k)|
-	CAL   X01BC                   ; 75B4  E1BC       floatY := largest so far
+	CAL   MV_X_TO_Z               ; 75B2  E203       floatZ := |a(i,k)|
+	CAL   MV_W_TO_Y               ; 75B4  E1BC       floatY := largest so far
 	CALL  MX_SUBF                 ; 75B6  78671B     floatX := largest - |a(i,k)|
 	JPC   MX_OVFCHK               ; 75B9  7F692F     overflow: error 4
 	LP    $31                     ; 75BC  B1
 	TSIM  $01                     ; 75BD  6201       negative: a(i,k) is larger?
 	JRZP  L75C8                   ; 75BF  3808
-	CAL   X01F2                   ; 75C1  E1F2       yes: floatW := |a(i,k)|
-	CAL   X020F                   ; 75C3  E20F
+	CAL   MV_Z_TO_X               ; 75C1  E1F2       yes: floatW := |a(i,k)|
+	CAL   MV_X_TO_W               ; 75C3  E20F
 	CALL  MX_3A_TO_39             ; 75C5  7877D0     pivot row (39) := i
 L75C8:
 	LP    $3A                     ; 75C8  BA         next row
 	ADIM  $01                     ; 75C9  7001
 	CALL  MX_CMP_3A_37            ; 75CB  787807     i <= n?
 	JRNCM L75A0                   ; 75CE  2B2F
-	CAL   X01D8                   ; 75D0  E1D8       floatX := largest |a(i,k)|
-	CAL   X012F                   ; 75D2  E12F       zero: the column is zero
+	CAL   MV_W_TO_X               ; 75D0  E1D8       floatX := largest |a(i,k)|
+	CAL   MANT_ZERO_X             ; 75D2  E12F       zero: the column is zero
 	JRCP  L76B4                   ; 75D4  3ADF       det = 0: return floatX = 0, NC
 	CALL  MX_CMP_38_39            ; 75D6  787811     pivot row (39) = k?
 	JRZP  L7610                   ; 75D9  3836       yes: no swap
@@ -12168,7 +12168,7 @@ L7618:
 	LP    $38                     ; 7627  B8
 	LDM                           ; 7628  59
 	CALL  MX_LDWORK               ; 7629  787701     floatX := a(i,k)
-	CAL   X01E6                   ; 762C  E1E6       floatY := a(i,k)
+	CAL   MV_X_TO_Y               ; 762C  E1E6       floatY := a(i,k)
 	LP    $38                     ; 762E  B8         B = A = k
 	LDM                           ; 762F  59
 	EXAB                          ; 7630  DA
@@ -12176,7 +12176,7 @@ L7618:
 	CALL  MX_LDWORK               ; 7632  787701     floatX := pivot a(k,k)
 	CALL  MX_DIVF                 ; 7635  7867BD     floatX := a(i,k) / a(k,k)
 	JPC   MX_ERRADD3              ; 7638  7F6934     error 4 (the pivot is not 0)
-	CAL   X020F                   ; 763B  E20F       floatW := factor
+	CAL   MV_X_TO_W               ; 763B  E20F       floatW := factor
 	LP    $3A                     ; 763D  BA         B = i, A = j
 	LDM                           ; 763E  59
 	EXAB                          ; 763F  DA
@@ -12265,18 +12265,18 @@ L76B4:
 ;   Error conditions: C and A = 4 (overflow)
 ;------------------------------------------------------------------------------
 MX_ELIM_ELEM:
-	CAL   X01BC                   ; 76B6  E1BC       floatY := f
+	CAL   MV_W_TO_Y               ; 76B6  E1BC       floatY := f
 	IX                            ; 76B8  04         floatX := a(k,j)
-	CAL   X041C                   ; 76B9  E41C
+	CAL   FX_FROM_DP              ; 76B9  E41C
 	CALL  MX_MULF                 ; 76BB  786784     f * a(k,j)
 	JPC   MX_OVFCHK               ; 76BE  7F692F     overflow: error 4
 	IY                            ; 76C1  06         floatY := a(i,j)
-	CAL   X0454                   ; 76C2  E454
+	CAL   FY_FROM_DP              ; 76C2  E454
 	CALL  MX_SUBF                 ; 76C4  78671B     a(i,j) - f * a(k,j)
 	JPC   MX_OVFCHK               ; 76C7  7F692F     overflow: error 4
 	IY                            ; 76CA  06         DP -> a(i,j) again
 	DY                            ; 76CB  07
-	CAL   X03E6                   ; 76CC  E3E6       a(i,j) := the result
+	CAL   FX_SWAP_DP              ; 76CC  E3E6       a(i,j) := the result
 	RC                            ; 76CE  D1         NC
 	RTN                           ; 76CF  37
 
@@ -12292,9 +12292,9 @@ MX_ELIM_ELEM:
 ;   Error conditions: C and A = 4 (overflow)
 ;------------------------------------------------------------------------------
 MX_DIAG_MUL:
-	CAL   X01E6                   ; 76D0  E1E6       floatY := the product so far
+	CAL   MV_X_TO_Y               ; 76D0  E1E6       floatY := the product so far
 	IX                            ; 76D2  04         floatX := a(k,k)
-	CAL   X041C                   ; 76D3  E41C
+	CAL   FX_FROM_DP              ; 76D3  E41C
 	CALL  MX_MULF                 ; 76D5  786784     product * a(k,k)
 	JPC   MX_OVFCHK               ; 76D8  7F692F     overflow: error 4
 	RC                            ; 76DB  D1
@@ -12705,7 +12705,7 @@ MX_COL_3:
 ; Modified registers: floatX = +1, (31) b0 = 0; A = 00, I = 07, P
 ;------------------------------------------------------------------------------
 MX_X_ONE:
-	CAL   X014F                   ; 77CA  E14F       floatX := 0
+	CAL   CLR_X                   ; 77CA  E14F       floatX := 0
 	LP    $12                     ; 77CC  92         mantissa 1.0: floatX = 1
 	ORIM  $10                     ; 77CD  6110
 	RTN                           ; 77CF  37
@@ -13138,19 +13138,19 @@ MX_Y_ADD7:
 ;   Error conditions: C and (34) = error code; X -> the PASS token
 ;------------------------------------------------------------------------------
 PASS_STMT:
-	CAL   X0D4A                   ; 7887  ED4A       text pointer -> (38-39)
+	CAL   EX_X_R38                ; 7887  ED4A       text pointer -> (38-39)
 	LP    $08                     ; 7889  88         K := 7: at most 7 characters
 	LIA   $07                     ; 788A  0207
 	EXAM                          ; 788C  DB
-	CAL   X15AB                   ; 788D  F5AB       X := (FF01): the FF before the program
+	CAL   LDX_BASSTART            ; 788D  F5AB       X := (FF01): the FF before the program
 	IXL                           ; 788F  24         program empty (end mark FF)?
 	CPIA  $FF                     ; 7890  67FF
 	JRZP  L78CD                   ; 7892  383A       yes: ERROR 1
-	CAL   X1580                   ; 7894  F580       X := text pointer
+	CAL   LD_X_R38                ; 7894  F580       X := text pointer
 	IXL                           ; 7896  24         '"' must follow
 	CPIA  $22                     ; 7897  6722
 	JRNZP L78CD                   ; 7899  2833       no: ERROR 1
-	CAL   X083E                   ; 789B  E83E       password set (FF14 b5)?
+	CAL   TST_PASS                ; 789B  E83E       password set (FF14 b5)?
 	LIA   $09                     ; 789D  0209       BA := FF09, before the password
 	LIB   $FF                     ; 789F  03FF
 	JRZP  L78F1                   ; 78A1  384F       no: store a new one (78F1)
@@ -13160,12 +13160,12 @@ PASS_STMT:
 
 ; Unlock: compare the text with the stored password.
 L78A7:
-	CAL   X159E                   ; 78A7  F59E       X := password pointer
+	CAL   EX_X_R0C                ; 78A7  F59E       X := password pointer
 	IXL                           ; 78A9  24         stored password ended (00)?
 	CPIA  $00                     ; 78AA  6700
 	JRZP  L78DD                   ; 78AC  3830
 	EXAB                          ; 78AE  DA         B := stored character
-	CAL   X159E                   ; 78AF  F59E       X := text pointer
+	CAL   EX_X_R0C                ; 78AF  F59E       X := text pointer
 	IXL                           ; 78B1  24         the same in the text?
 	LP    $03                     ; 78B2  83
 	CPMA                          ; 78B3  C7
@@ -13192,25 +13192,25 @@ L78C2:
 
 ; Error exits: C and (34) = error code, X back at the PASS token.
 L78CD:
-	CAL   X0D77                   ; 78CD  ED77       ERROR 1
+	CAL   ERR_1                   ; 78CD  ED77       ERROR 1
 L78CF:
-	CAL   X0D4A                   ; 78CF  ED4A       X := the PASS token again
+	CAL   EX_X_R38                ; 78CF  ED4A       X := the PASS token again
 	RTN                           ; 78D1  37
 
 ; A token prefix (EF/FE) in 7th place counts as matched: a password
 ; set with it lost that prefix (7907) and ends after 6 characters.
 L78D2:
-	CAL   X1B81                   ; 78D2  FB81       token prefix EF/FE?
+	CAL   IS_PREFIX               ; 78D2  FB81       token prefix EF/FE?
 	JRNZP L78D9                   ; 78D4  2804       no: ERROR 9
 	DECK                          ; 78D6  49         in 7th place: skip to the end
 	JRZM  L78B9                   ; 78D7  391F
 L78D9:
-	CAL   X0D93                   ; 78D9  ED93       ERROR 9
+	CAL   ERR_9                   ; 78D9  ED93       ERROR 9
 	JRM   L78CF                   ; 78DB  2D0D
 
 ; The stored password ended before 7 characters: the text must too.
 L78DD:
-	CAL   X159E                   ; 78DD  F59E       X := text pointer
+	CAL   EX_X_R0C                ; 78DD  F59E       X := text pointer
 	IXL                           ; 78DF  24         closing quote?
 	CPIA  $22                     ; 78E0  6722
 	JRZM  L78C2                   ; 78E2  3921       yes: check what follows
@@ -13219,15 +13219,15 @@ L78DD:
 
 ; Match: unlock, unless PASS "..."; locked for good (FF00 b0).
 L78E8:
-	CAL   X08BD                   ; 78E8  E8BD       locked for good (FF00 b0)?
+	CAL   TST_FF00_B0             ; 78E8  E8BD       locked for good (FF00 b0)?
 	JRNZM L78D9                   ; 78EA  2912       yes: ERROR 9
 	DX                            ; 78EC  05         X -> the last character
-	CAL   X0907                   ; 78ED  E907       FF14 b5 := 0: password off
+	CAL   CLR_PASS                ; 78ED  E907       FF14 b5 := 0: password off
 	JRP   L791C                   ; 78EF  2C2C       save the system RAM, NC
 
 ; No password yet: F5 at FF09, then up to 7 characters from FF0A.
 L78F1:
-	CAL   X03AE                   ; 78F1  E3AE       Y := FF08
+	CAL   LD_Y_BA1                ; 78F1  E3AE       Y := FF08
 	LIA   $F5                     ; 78F3  02F5       FF09 := F5: password marker
 	IYS                           ; 78F5  26
 L78F6:
@@ -13239,7 +13239,7 @@ L78F6:
 	IYS                           ; 78FF  26         store at FF0A on
 	DECK                          ; 7900  49         7 characters?
 	JRNZM L78F6                   ; 7901  290C
-	CAL   X1B81                   ; 7903  FB81       7th character a token prefix?
+	CAL   IS_PREFIX               ; 7903  FB81       7th character a token prefix?
 	JRNZP L790A                   ; 7905  2804       no: keep it
 	LIA   $00                     ; 7907  0200       yes: drop the cut token (FF10 := 00)
 	STD                           ; 7909  52
@@ -13255,17 +13255,17 @@ L790A:
 ; Ordinary lock: FF00 b0 := 0, then FF14 b5 := 1.
 L7913:
 	DX                            ; 7913  05         X -> the last character
-	CAL   X0826                   ; 7914  E826       FF00 b0 := 0
+	CAL   DP_FF00                 ; 7914  E826       FF00 b0 := 0
 	ANID  $FE                     ; 7916  D4FE
 L7918:
-	CAL   X083A                   ; 7918  E83A       FF14 b5 := 1: password on
+	CAL   DP_FF14                 ; 7918  E83A       FF14 b5 := 1: password on
 	ORID  $20                     ; 791A  D520
 
 ; Common end: FF00-FF1F into the system copy at RAM base+06.
 L791C:
-	CAL   X0D4A                   ; 791C  ED4A       X <-> (38-39) around the copy
-	CAL   X11E0                   ; 791E  F1E0       FF00-FF1F -> RAM base+06..25
-	CAL   X0D4A                   ; 7920  ED4A       X := the statement end again
+	CAL   EX_X_R38                ; 791C  ED4A       X <-> (38-39) around the copy
+	CAL   SYSRAM_SAVE             ; 791E  F1E0       FF00-FF1F -> RAM base+06..25
+	CAL   EX_X_R38                ; 7920  ED4A       X := the statement end again
 	RC                            ; 7922  D1         NC: done
 	RTN                           ; 7923  37
 L7924:
@@ -13281,7 +13281,7 @@ L792C:
 	JRNZM L7913                   ; 792F  291D       no: ordinary lock (other text not checked)
 
 ; PASS "...";: FF00 b0 := 1, a lock that PASS cannot lift (78E8).
-	CAL   X0826                   ; 7931  E826       FF00 b0 := 1: locked for good
+	CAL   DP_FF00                 ; 7931  E826       FF00 b0 := 1: locked for good
 	ORID  $01                     ; 7933  D501
 	JRM   L7918                   ; 7935  2D1E
 
@@ -13302,21 +13302,21 @@ L792C:
 ;   Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 CALL_STMT:
-	CAL   X0B28                   ; 7937  EB28       address expression
+	CAL   EVAL_EXPR               ; 7937  EB28       address expression
 	JRCP  L794F                   ; 7939  3A15       error: return C
-	CAL   X1609                   ; 793B  F609       -> (18-19), 0-65535
+	CAL   BCD_TO_W16              ; 793B  F609       -> (18-19), 0-65535
 	JRCP  L794F                   ; 793D  3A11
-	CAL   X1277                   ; 793F  F277       FF60 := 79 (JP), Y = FF60
+	CAL   MK_CALL_JP              ; 793F  F277       FF60 := 79 (JP), Y = FF60
 	LP    $19                     ; 7941  99         FF61 := address high byte
 	EXAM                          ; 7942  DB
 	IYS                           ; 7943  26
 	LP    $18                     ; 7944  98         FF62 := address low byte
 	EXAM                          ; 7945  DB
 	IYS                           ; 7946  26
-	CAL   X13D5                   ; 7947  F3D5       FF2A := X: text pointer
+	CAL   ST_X_FF2A               ; 7947  F3D5       FF2A := X: text pointer
 	CALL  CALL_JP                 ; 7949  78FF60     run the machine code
 	RC                            ; 794C  D1         its carry is ignored
-	CAL   X13DA                   ; 794D  F3DA       X := text pointer again
+	CAL   LD_X_FF2A               ; 794D  F3DA       X := text pointer again
 L794F:
 	RTN                           ; 794F  37
 
@@ -13339,25 +13339,25 @@ L794F:
 ;   Error conditions: C and (34) = error code
 ;------------------------------------------------------------------------------
 POKE_STMT:
-	CAL   X0B28                   ; 7950  EB28       address expression
+	CAL   EVAL_EXPR               ; 7950  EB28       address expression
 	JRCP  L7986                   ; 7952  3A33       error: return C
-	CAL   X1609                   ; 7954  F609       -> (18-19), 0-65535
+	CAL   BCD_TO_W16              ; 7954  F609       -> (18-19), 0-65535
 	JRCP  L7986                   ; 7956  3A2F
 	LP    $18                     ; 7958  98
 	LIDP  LAST_VAR                ; 7959  10FF2E
 	EXBD                          ; 795C  1B         LAST_VAR := address
 	IXL                           ; 795D  24         ',' must follow
 	CPIA  $2C                     ; 795E  672C
-	JPNZ  X0D77                   ; 7960  7C0D77     no: ERROR 1
+	JPNZ  ERR_1                   ; 7960  7C0D77     no: ERROR 1
 
 ; Each value: 0-255, stored at the running address.
 L7963:
-	CAL   X0B28                   ; 7963  EB28       next value
+	CAL   EVAL_EXPR               ; 7963  EB28       next value
 	JRCP  L7986                   ; 7965  3A20       error: return C
 	LP    $32                     ; 7967  B2         range mode 0C: 0-255
 	ANIM  $F0                     ; 7968  60F0
 	ORIM  $0C                     ; 796A  610C
-	CAL   X160F                   ; 796C  F60F       -> (18), else ERROR 3
+	CAL   BCD_TO_WMODE            ; 796C  F60F       -> (18), else ERROR 3
 	JRCP  L7986                   ; 796E  3A17
 	LIDP  LAST_VAR                ; 7970  10FF2E     Y := running address
 	LP    $06                     ; 7973  86
@@ -13405,7 +13405,7 @@ DIM_STMT:
 	LP    $33                     ; 7987  B3         (33) b1 create, b5 fetch := 0
 	ANIM  $9D                     ; 7988  609D
 	ORIM  $40                     ; 798A  6140       (33) b6 := 1: DIM
-	CAL   X19DE                   ; 798C  F9DE       name -> M:N, dimensions -> FF4F-50
+	CAL   VAR_ADDR_Y              ; 798C  F9DE       name -> M:N, dimensions -> FF4F-50
 	JRCP  L7A0A                   ; 798E  3A7B       error (array exists ...): return C
 	LP    $0A                     ; 7990  8A         30BE-30BF := name M:N
 	LIDP  $30BE                   ; 7991  1030BE
@@ -13416,9 +13416,9 @@ DIM_STMT:
 	IXL                           ; 799A  24         '*' length given?
 	CPIA  $2A                     ; 799B  672A
 	JRNZP L7A0B                   ; 799D  286D       no: length 16 (7A0B)
-	CAL   X0B28                   ; 799F  EB28       length expression
+	CAL   EVAL_EXPR               ; 799F  EB28       length expression
 	JRCP  L7A0A                   ; 79A1  3A68       error: return C
-	CAL   X15EE                   ; 79A3  F5EE       -> (18), 1-80, else ERROR 3
+	CAL   BCD_TO_W06              ; 79A3  F5EE       -> (18), 1-80, else ERROR 3
 	JRCP  L7A0A                   ; 79A5  3A64       error: return C
 
 ; Size: (FF4F + 1) * (FF50 + 1) elements of (18) bytes, + 7 bytes.
@@ -13427,19 +13427,19 @@ L79A7:
 	LP    $0C                     ; 79AA  8C
 	MVBD                          ; 79AB  1A
 	LP    $0C                     ; 79AC  8C         BA := columns: FF4F + 1
-	CAL   X126F                   ; 79AD  F26F
+	CAL   INC_P_TO_BA             ; 79AD  F26F
 	LP    $0A                     ; 79AF  8A         M:N := it
 	LIQ   $02                     ; 79B0  1302
 	MVB                           ; 79B2  0A
 	LP    $0D                     ; 79B3  8D         BA := rows: FF50 + 1
-	CAL   X126F                   ; 79B4  F26F
-	CAL   X17D8                   ; 79B6  F7D8       M:N := number of elements
-	JPC   X0D87                   ; 79B8  7F0D87     overflow: ERROR 6
+	CAL   INC_P_TO_BA             ; 79B4  F26F
+	CAL   MUL16_MN                ; 79B6  F7D8       M:N := number of elements
+	JPC   ERR_6                   ; 79B8  7F0D87     overflow: ERROR 6
 	LP    $18                     ; 79BB  98         BA := element size
 	LDM                           ; 79BC  59
 	LIB   $00                     ; 79BD  0300
-	CAL   X17D8                   ; 79BF  F7D8       M:N := data bytes
-	JPC   X0D87                   ; 79C1  7F0D87     overflow: ERROR 6
+	CAL   MUL16_MN                ; 79BF  F7D8       M:N := data bytes
+	JPC   ERR_6                   ; 79C1  7F0D87     overflow: ERROR 6
 	LP    $08                     ; 79C4  88         K:L := data bytes
 	LIQ   $0A                     ; 79C5  130A
 	MVB                           ; 79C7  0A
@@ -13455,15 +13455,15 @@ L79A7:
 	MVB                           ; 79D6  0A
 	LP    $06                     ; 79D7  86         Y := start of the new entry
 	SBB                           ; 79D8  15
-	JPC   X0D87                   ; 79D9  7F0D87     below 0000: ERROR 6
-	CAL   X1757                   ; 79DC  F757       room above the program end?
-	JPNC  X0D87                   ; 79DE  7D0D87     no: ERROR 6
+	JPC   ERR_6                   ; 79D9  7F0D87     below 0000: ERROR 6
+	CAL   ROOM_BELOW_Y            ; 79DC  F757       room above the program end?
+	JPNC  ERR_6                   ; 79DE  7D0D87     no: ERROR 6
 
 ; Write the entry: name, length, dimensions, size, data 00.
 	LIDP  $30BE                   ; 79E1  1030BE     M:N := name from 30BE-30BF
 	LP    $0A                     ; 79E4  8A
 	MVBD                          ; 79E5  1A
-	CAL   X173E                   ; 79E6  F73E       VAR_PTR := Y; name M N stored
+	CAL   VAR_SET_HEAD            ; 79E6  F73E       VAR_PTR := Y; name M N stored
 	LP    $0A                     ; 79E8  8A         M:N := data bytes
 	LIQ   $08                     ; 79E9  1308
 	MVB                           ; 79EB  0A
@@ -13486,7 +13486,7 @@ L79A7:
 	LP    $18                     ; 79FE  98         element size
 	LDM                           ; 79FF  59
 	IYS                           ; 7A00  26
-	CAL   X13BB                   ; 7A01  F3BB       data := 00, K:L bytes
+	CAL   FILL0_KL                ; 7A01  F3BB       data := 00, K:L bytes
 	IXL                           ; 7A03  24         ',': another array
 	CPIA  $2C                     ; 7A04  672C
 	JRZM  DIM_STMT                ; 7A06  3980
@@ -13536,10 +13536,10 @@ SHOW_COPYRIGHT:
 	LIA   $10                     ; 7A23  0210       K := 10: draw from internal RAM 10
 	LP    $08                     ; 7A25  88
 	EXAM                          ; 7A26  DB
-	CALL  FAR09_25                ; 7A27  7840E5     B09:LCD_RENDER, 24 characters
-	CAL   X04B8                   ; 7A2A  E4B8       LCD on
+	CALL  FAR_LCD_RENDER          ; 7A27  7840E5     B09:LCD_RENDER, 24 characters
+	CAL   LCD_ON                  ; 7A2A  E4B8       LCD on
 L7A2C:
-	CAL   X149A                   ; 7A2C  F49A       wait for a key
+	CAL   KEY_WAIT                ; 7A2C  F49A       wait for a key
 	CPIA  $54                     ; 7A2E  6754       BRK (matrix code 54)?
 	JRZP  L7A36                   ; 7A30  3805       yes: return
 	CPIA  $06                     ; 7A32  6706       C-CE (matrix code 06)?

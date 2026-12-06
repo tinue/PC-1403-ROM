@@ -2143,7 +2143,7 @@ PWRSW_OFF:
 	CAL   STAT_E_OFF              ; 04C6  F5E8       307C b0 := 0: E mark off
 	CAL   EDIT_RESET2             ; 04C8  EF5E       FF6B b0-b3, FF70 := C8, FFC8-FFCB := 0
 	CAL   SMALL_OFF               ; 04CA  E897       303C b1 := 0: small-kana mark off
-	CAL   FAR0A_2F                ; 04CC  FD6A       B0A:7C5D (J 8D): serial off, CE-140F 45
+	CAL   FAR_FDD_SEND45          ; 04CC  FD6A       B0A:7C5D (J 8D): serial off, CE-140F 45
 	LIDP  SAVED_R                 ; 04CE  10FF1E     FF1E := A5: switched off by the switch
 	LIA   $A5                     ; 04D1  02A5
 	STD                           ; 04D3  52
@@ -2207,7 +2207,7 @@ OFF_UNLESS_BRK:
 	CAL   FILL_Z_A5               ; 04E3  E4BF       (20-27) := A5
 	TEST  $08                     ; 04E5  6B08       ON/BRK held (TEST 08)?
 	JRNZM L04E2                   ; 04E7  2906       yes: return without switching off
-	CAL   FAR0A_2F                ; 04E9  FD6A       B0A:7C5D (J 8D): serial off, CE-140F 45
+	CAL   FAR_FDD_SEND45          ; 04E9  FD6A       B0A:7C5D (J 8D): serial off, CE-140F 45
 	LIDP  SAVED_R                 ; 04EB  10FF1E     FF1E := 5A: auto power-off marker
 	LIA   $5A                     ; 04EE  025A
 	STD                           ; 04F0  52
@@ -4270,7 +4270,7 @@ CHK_BRK:
 ;  Modified registers: C = 0, (35) b5 = 1, X = (FF49-FF4A), J = 1, R, Y, A, B
 ;------------------------------------------------------------------------------
 TAPE_BREAK:
-	CAL   JT0A_05                 ; 0A96  FF28       bank 0A DEV_OFF: 11-pin code 00 (deselect)
+	CAL   JT_DEV_OFF              ; 0A96  FF28       bank 0A DEV_OFF: 11-pin code 00 (deselect)
 
 
 
@@ -4579,7 +4579,7 @@ L0B36:
 	STD                           ; 0B54  52
 	LP    $33                     ; 0B55  B3
 	ANIM  $FE                     ; 0B56  60FE       (33) b0 := 0
-	JP    FAR08_02                ; 0B58  791D3A     bank 08 evaluator, tail call
+	JP    FAR_EVAL_LOOP           ; 0B58  791D3A     bank 08 evaluator, tail call
 
 
 
@@ -5133,7 +5133,7 @@ CHK_FF13B4:
 	JRZP  L0D5F                   ; 0D55  3809
 	ANID  $EF                     ; 0D57  D4EF       yes: clear it
 	CAL   EX_X_R38                ; 0D59  ED4A       X <-> (38-39)
-	CAL   FAR08_04                ; 0D5B  FD3E       bank 08 400C (4AB6)
+	CAL   FAR_DO_DECI             ; 0D5B  FD3E       bank 08 400C (4AB6)
 	CAL   EX_X_R38                ; 0D5D  ED4A       X back
 L0D5F:
 	RTN                           ; 0D5F  37
@@ -5511,7 +5511,7 @@ SHOW_PROMPT:
 	LIA   $20                     ; 0E2D  0220
 	LII   $16                     ; 0E2F  0016
 	FILM                          ; 0E31  1E
-	JP    FAR09_02                ; 0E32  791D58     bank 09 4006: show the line (tail call)
+	JP    FAR_PROMPT_LCD          ; 0E32  791D58     bank 09 4006: show the line (tail call)
 
 
 
@@ -6561,7 +6561,7 @@ BCD_DIV:
 	JRM   L10E5                   ; 10EE  2D0A       ARITH_POST at 10E5
 
 ; Unreferenced, not traced: F3 45 E2 CE FD 36 2D 12 = CAL VPOP_TO_Y; CAL ARITH_PRE;
-; CAL FAR08_00 (V08_00 -> B08:5466); JRM 10E5 (ARITH_POST). The same sequence as B08:4A50,
+; CAL FAR_FN_POWER (V08_00 -> B08:5466); JRM 10E5 (ARITH_POST). The same sequence as B08:4A50,
 ; the default entry of the B08:4A34 operator table (^?), which calls 5466 directly; no table
 ; or call points here.
 	DB    $F3,$45,$E2,$CE,$FD,$36,$2D,$12     ; 10F0  .E...6-.
@@ -7377,7 +7377,7 @@ L130A:
 ; handshake. Without ACK it gives up quietly. Falls into PORTS_RESET.
 ;------------------------------------------------------------------------------
 DEVSEL0_PORTRST:
-	CAL   JT0A_05                 ; 130C  FF28       B0A:DEV_OFF: device code 00 (deselect?)
+	CAL   JT_DEV_OFF              ; 130C  FF28       B0A:DEV_OFF: device code 00 (deselect?)
 
 
 
@@ -8001,7 +8001,7 @@ L14F7:
 	JRZM  KEY_WAIT                ; 14F9  3960       no: wait on
 	TSID  $04                     ; 14FB  D604       cursor blink wanted (FF54 b2)?
 	JRZM  KEY_WAIT                ; 14FD  3964
-	CAL   FAR09_00                ; 14FF  FD54       draw the cursor (B09:4000)
+	CAL   FAR_LCD_CURSOR          ; 14FF  FD54       draw the cursor (B09:4000)
 	JRM   KEY_WAIT                ; 1501  2D68
 L1503:
 	INCA                          ; 1503  42         counter + 1
@@ -8074,7 +8074,7 @@ L1551:
 	LIDP  $FF34                   ; 1559  10FF34     FF34 := B0 (tested by B08:5A4E)
 	LIA   $B0                     ; 155C  02B0
 	STD                           ; 155E  52
-	CAL   FAR08_25                ; 155F  FD46       B08:406F (5A4E): release handler?
+	CAL   FAR_LINE_CLEAR          ; 155F  FD46       B08:406F (5A4E): release handler?
 	CAL   DP_KEYFLAGS             ; 1561  E82E       FF54 b1-b4 := 0
 	ANID  $E1                     ; 1563  D4E1
 	JRM   L14A6                   ; 1565  2DC0
@@ -8089,7 +8089,7 @@ L156D:
 	CAL   KEY_HALT                ; 1573  E4A7       halt until a key or the 512 ms timer
 	JRM   L14A8                   ; 1575  2DCE
 L1577:
-	CAL   FAR09_00                ; 1577  FD54       draw the cursor (B09:4000)
+	CAL   FAR_LCD_CURSOR          ; 1577  FD54       draw the cursor (B09:4000)
 	JRM   L14A8                   ; 1579  2DD2
 
 
@@ -8749,7 +8749,7 @@ TST_PRT_OUT:
 
 ;------------------------------------------------------------------------------
 ; $1732 - Tests FF12 b6 (NZ = set); unreferenced
-; Not called by the ROM or the banks. FF12 b6 is only ever cleared (B09:4FC0, 4FCE);
+; Not called by the ROM or the banks. FF12 b6 is only ever cleared (B09:ITEM_FORMAT, 4FCE);
 ; nothing sets or tests it. Kept as an entry: a complete routine like its neighbours.
 ;  Modified registers: NZ = FF12 b6 set; DP = FF12
 ;------------------------------------------------------------------------------
@@ -9732,7 +9732,7 @@ L1AF0:
 ; Called from bank 08 (613E, 64B4, 6904) and bank 09 (4EF5, 4F0C,
 ; 5788). A string (descriptor D0 in (14)) goes only to LAST_CALC.
 ; With FF13 b4 set the number is first passed through B08:4AAF
-; (FAR08_0A); ANSWER and LAST_CALC then get that result and floatX
+; (FAR_DECI_PLAIN); ANSWER and LAST_CALC then get that result and floatX
 ; keeps the original value (meaning of b4 not traced).
 ;
 ;   Entry parameters: floatX = the value
@@ -9751,7 +9751,7 @@ STORE_ANSWER:
 	TSID  $10                     ; 1B06  D610
 	JRZP  L1B17                   ; 1B08  380E       clear: LAST_CALC := the number
 	CAL   EX_X_R38                ; 1B0A  ED4A       text pointer X -> (38-39)
-	CAL   FAR08_0A                ; 1B0C  FD42       floatX through B08:4AAF (V08_0A)
+	CAL   FAR_DECI_PLAIN          ; 1B0C  FD42       floatX through B08:4AAF (V08_0A)
 	CAL   EX_X_R38                ; 1B0E  ED4A       text pointer back to X
 	CAL   L01EF                   ; 1B10  E1EF       floatY := the result
 	LIDP  ANSWER                  ; 1B12  10FFF8     ANSWER := result, floatX := the original
@@ -9794,7 +9794,7 @@ FMT_PLAIN:
 	ORIM  $02                     ; 1B27  6102
 	CAL   DP_FF53                 ; 1B29  E864       FF53 := 0: column 0 of the line
 	ANID  $00                     ; 1B2B  D400
-	CAL   FAR09_0B                ; 1B2D  FD5C       B09:4021 FMT_VALUE (V09_0B)
+	CAL   FAR_FMT_VALUE           ; 1B2D  FD5C       B09:4021 FMT_VALUE (V09_0B)
 
 
 
@@ -10473,11 +10473,11 @@ PEEK_BANK_B:
 ; ====
 
 ;------------------------------------------------------------------------------
-; $1D36 - Far call B08:5466 (V08_00)
+; $1D36 - Far call B08:FN_POWER (V08_00)
 ; Called from B0B:459B. The FAR08/09/0A stubs set J := low byte of
 ; the vector address 40jj and continue in FARCALL_08, _09 or _0A.
 ;------------------------------------------------------------------------------
-FAR08_00:
+FAR_FN_POWER:
 	LIJ   $00                     ; 1D36  0100       J := 00: vector 4000
 	JRP   FARCALL_08              ; 1D38  2C0F
 
@@ -10487,37 +10487,37 @@ FAR08_00:
 ; $1D3A - Far call B08:EVAL_LOOP (V08_02), the expression evaluator
 ; Called from 0B58.
 ;------------------------------------------------------------------------------
-FAR08_02:
+FAR_EVAL_LOOP:
 	LIJ   $06                     ; 1D3A  0106       J := 06: vector 4006
 	JRP   FARCALL_08              ; 1D3C  2C0B
 
 
 
 ;------------------------------------------------------------------------------
-; $1D3E - Far call B08:4AB6 (V08_04)
+; $1D3E - Far call B08:DO_DECI (V08_04)
 ; Called from 0D5B.
 ;------------------------------------------------------------------------------
-FAR08_04:
+FAR_DO_DECI:
 	LIJ   $0C                     ; 1D3E  010C       J := 0C: vector 400C
 	JRP   FARCALL_08              ; 1D40  2C07
 
 
 
 ;------------------------------------------------------------------------------
-; $1D42 - Far call B08:4AAF (V08_0A)
+; $1D42 - Far call B08:DECI_PLAIN (V08_0A)
 ; Called from STORE_ANSWER (1B0C).
 ;------------------------------------------------------------------------------
-FAR08_0A:
+FAR_DECI_PLAIN:
 	LIJ   $1E                     ; 1D42  011E       J := 1E: vector 401E
 	JRP   FARCALL_08              ; 1D44  2C03
 
 
 
 ;------------------------------------------------------------------------------
-; $1D46 - Far call B08:5A4E (V08_25)
+; $1D46 - Far call B08:LINE_CLEAR (V08_25)
 ; Called from 155F.
 ;------------------------------------------------------------------------------
-FAR08_25:
+FAR_LINE_CLEAR:
 	LIJ   $6F                     ; 1D46  016F       J := 6F: vector 406F
 
 
@@ -10551,17 +10551,17 @@ FARCALL_08:
 ; $1D54 - Far call B09:LCD_DRAW_CURSOR (V09_00)
 ; Called from 14FF and 1577.
 ;------------------------------------------------------------------------------
-FAR09_00:
+FAR_LCD_CURSOR:
 	LIJ   $00                     ; 1D54  0100       J := 00: vector 4000
 	JRP   FARCALL_09              ; 1D56  2C07
 
 
 
 ;------------------------------------------------------------------------------
-; $1D58 - Far call B09:457A (V09_02)
+; $1D58 - Far call B09:PROMPT_LCD (V09_02)
 ; Called from 0E32.
 ;------------------------------------------------------------------------------
-FAR09_02:
+FAR_PROMPT_LCD:
 	LIJ   $06                     ; 1D58  0106       J := 06: vector 4006
 	JRP   FARCALL_09              ; 1D5A  2C03
 
@@ -10571,14 +10571,14 @@ FAR09_02:
 ; $1D5C - Far call B09:FMT_VALUE (V09_0B)
 ; Called from FMT_PLAIN (1B2D).
 ;------------------------------------------------------------------------------
-FAR09_0B:
+FAR_FMT_VALUE:
 	LIJ   $21                     ; 1D5C  0121       J := 21: vector 4021
 
 
 
 ;------------------------------------------------------------------------------
 ; $1D5E - Far call into bank 09: calls 40jj there and returns to the caller's bank
-; Jumped to by FAR09_00-0B, the bank 09 slots (1F10) and the stubs
+; Jumped to by the stubs FAR_LCD_CURSOR-FAR_FMT_VALUE (1D54-1D5C), the bank 09 slots (1F10) and
 ; B08:416B, B0A:40F3, B0B:40E7. As FARCALL_08 with BANK_NEXT := 09.
 ;------------------------------------------------------------------------------
 FARCALL_09:
@@ -10596,7 +10596,7 @@ FARCALL_09:
 ; Called from the power-off path (04CC, 04E9): serial port off,
 ; 11-pin code 45 for the CE-140F.
 ;------------------------------------------------------------------------------
-FAR0A_2F:
+FAR_FDD_SEND45:
 	LIJ   $8D                     ; 1D6A  018D       J := 8D: vector 408D
 	JRP   FARCALL_0A              ; 1D6C  2C01
 
@@ -10604,7 +10604,7 @@ FAR0A_2F:
 
 ;------------------------------------------------------------------------------
 ; $1D6E - Far call into bank 0A: calls 40jj there and returns to the caller's bank
-; Jumped to by FAR0A_2F, the bank 0A slots (1F20) and the stubs
+; Jumped to by FAR_FDD_SEND45, the bank 0A slots (1F20) and the stubs
 ; B08:41E0, B09:40DB, B0B:40EC. As FARCALL_08 with BANK_NEXT := 0A.
 ;------------------------------------------------------------------------------
 FARCALL_0A:
@@ -10757,7 +10757,7 @@ FARJUMP_09:
 
 ;------------------------------------------------------------------------------
 ; $1E05 - Far jump into bank 0A, vector 40(J)
-; Used by B08:40E0 (J = 06, B0A:WARM_RESTART). As FARJUMP_08 with
+; Used by B08:FARJP_WARMSTART (J = 06, B0A:WARM_RESTART). As FARJUMP_08 with
 ; BANK_NEXT := 0A.
 ;------------------------------------------------------------------------------
 FARJUMP_0A:
@@ -10772,7 +10772,7 @@ FARJUMP_0A:
 
 ;------------------------------------------------------------------------------
 ; $1E11 - Far jump into bank 0B, vector 40(J)
-; Used by B0A:FARJP0B_06 (40F6, J = 12, B0B:499B). As FARJUMP_08
+; Used by B0A:FARJP_CAL_ENTER (40F6, J = 12, B0B:CAL_ENTER). As FARJUMP_08
 ; with BANK_NEXT := 0B.
 ;------------------------------------------------------------------------------
 FARJUMP_0B:
@@ -10788,7 +10788,7 @@ FARJUMP_0B:
 ; $1E1B - Far-jump core: switches to BANK_NEXT and jumps to 40jj there
 ; No bank frame: the target's RTN uses whatever return address is on
 ; the CPU stack, in the new bank. The two users are one-way
-; transfers (B08 -> B0A:WARM_RESTART, B0A -> B0B:499B).
+; transfers (B08 -> B0A:WARM_RESTART, B0A -> B0B:CAL_ENTER).
 ;
 ;   Entry parameters: BANK_NEXT = bank; 30B9 = A for the target; J = jj; P
 ; Modified registers: J := 1, DP, Q; 3C00 = the new bank
@@ -10936,8 +10936,8 @@ JT_BCD_MUL:
 JT_BCD_DIV:
 	JP    BCD_DIV                 ; 1E8C  7910EA     BCD_DIV: Y / X -> X
 	DB    $4D                                 ; 1E8F  M
-JT08_40:
-	LIJ   $C0                     ; 1E90  01C0       J := C0: B08:4A52 (V08_40)
+JT_DO_POWER:
+	LIJ   $C0                     ; 1E90  01C0       J := C0: B08:DO_POWER (V08_40)
 	JRP   JT_FAR08                ; 1E92  2C1D
 JT_LCD_ON:
 	JP    LCD_ON                  ; 1E94  7904B8     LCD_ON: display on
@@ -10965,224 +10965,224 @@ JT_POWER_OFF:
 JT_FAR08:
 	JP    FARCALL_08              ; 1EB0  791D48     FARCALL_08: bank 08, vector 40(J)
 	DB    $4D                                 ; 1EB3  M
-JT08_2A:
-	LIJ   $7E                     ; 1EB4  017E       B08:4CD6 (V08_2A)
+JT_OP_AND:
+	LIJ   $7E                     ; 1EB4  017E       Far call B08:OP_AND (V08_2A)
 	JRM   JT_FAR08                ; 1EB6  2D07
-JT08_2B:
-	LIJ   $81                     ; 1EB8  0181       B08:4CD1 (V08_2B)
+JT_OP_OR:
+	LIJ   $81                     ; 1EB8  0181       Far call B08:OP_OR (V08_2B)
 	JRM   JT_FAR08                ; 1EBA  2D0B
-JT08_2C:
-	LIJ   $84                     ; 1EBC  0184       B08:4CBF (V08_2C)
+JT_DO_NOT:
+	LIJ   $84                     ; 1EBC  0184       Far call B08:DO_NOT (V08_2C)
 	JRM   JT_FAR08                ; 1EBE  2D0F
-JT08_2D:
-	LIJ   $87                     ; 1EC0  0187       B08:4A70 (V08_2D)
+JT_DO_EXP:
+	LIJ   $87                     ; 1EC0  0187       Far call B08:DO_EXP (V08_2D)
 	JRM   JT_FAR08                ; 1EC2  2D13
-JT08_2E:
-	LIJ   $8A                     ; 1EC4  018A       B08:4A7E (V08_2E)
+JT_DO_SIN:
+	LIJ   $8A                     ; 1EC4  018A       Far call B08:DO_SIN (V08_2E)
 	JRM   JT_FAR08                ; 1EC6  2D17
-JT08_2F:
-	LIJ   $8D                     ; 1EC8  018D       B08:4A85 (V08_2F)
+JT_DO_COS:
+	LIJ   $8D                     ; 1EC8  018D       Far call B08:DO_COS (V08_2F)
 	JRM   JT_FAR08                ; 1ECA  2D1B
-JT08_30:
-	LIJ   $90                     ; 1ECC  0190       B08:4A8C (V08_30)
+JT_DO_TAN:
+	LIJ   $90                     ; 1ECC  0190       Far call B08:DO_TAN (V08_30)
 	JRM   JT_FAR08                ; 1ECE  2D1F
-JT08_31:
-	LIJ   $93                     ; 1ED0  0193       B08:4A93 (V08_31)
+JT_DO_ASN:
+	LIJ   $93                     ; 1ED0  0193       Far call B08:DO_ASN (V08_31)
 	JRM   JT_FAR08                ; 1ED2  2D23
-JT08_32:
-	LIJ   $96                     ; 1ED4  0196       B08:4A9A (V08_32)
+JT_DO_ACS:
+	LIJ   $96                     ; 1ED4  0196       Far call B08:DO_ACS (V08_32)
 	JRM   JT_FAR08                ; 1ED6  2D27
-JT08_33:
-	LIJ   $99                     ; 1ED8  0199       B08:4AA1 (V08_33)
+JT_DO_ATN:
+	LIJ   $99                     ; 1ED8  0199       Far call B08:DO_ATN (V08_33)
 	JRM   JT_FAR08                ; 1EDA  2D2B
-JT08_34:
-	LIJ   $9C                     ; 1EDC  019C       B08:KW_DEG (V08_34)
+JT_KW_DEG:
+	LIJ   $9C                     ; 1EDC  019C       Far call B08:KW_DEG (V08_34)
 	JRM   JT_FAR08                ; 1EDE  2D2F
-JT08_35:
-	LIJ   $9F                     ; 1EE0  019F       B08:KW_DMS (V08_35)
+JT_KW_DMS:
+	LIJ   $9F                     ; 1EE0  019F       Far call B08:KW_DMS (V08_35)
 	JRM   JT_FAR08                ; 1EE2  2D33
-JT08_36:
-	LIJ   $A2                     ; 1EE4  01A2       B08:5177 (V08_36)
+JT_FN_ABS:
+	LIJ   $A2                     ; 1EE4  01A2       Far call B08:FN_ABS (V08_36)
 	JRM   JT_FAR08                ; 1EE6  2D37
-JT08_05:
-	LIJ   $0F                     ; 1EE8  010F       B08:5154 (V08_05), INT of floatX
+JT_FN_INT:
+	LIJ   $0F                     ; 1EE8  010F       Far call B08:FN_INT (V08_05), INT of floatX
 	JRM   JT_FAR08                ; 1EEA  2D3B
-JT08_37:
-	LIJ   $A5                     ; 1EEC  01A5       B08:4B9D (V08_37)
+JT_DO_SGN:
+	LIJ   $A5                     ; 1EEC  01A5       Far call B08:DO_SGN (V08_37)
 	JRM   JT_FAR08                ; 1EEE  2D3F
-JT08_38:
-	LIJ   $A8                     ; 1EF0  01A8       B08:4B07 (V08_38)
+JT_DO_RND:
+	LIJ   $A8                     ; 1EF0  01A8       Far call B08:DO_RND (V08_38)
 	JRM   JT_FAR08                ; 1EF2  2D43
-JT08_39:
-	LIJ   $AB                     ; 1EF4  01AB       B08:4A77 (V08_39)
+JT_DO_SQR:
+	LIJ   $AB                     ; 1EF4  01AB       Far call B08:DO_SQR (V08_39)
 	JRM   JT_FAR08                ; 1EF6  2D47
-JT08_3A:
-	LIJ   $AE                     ; 1EF8  01AE       B08:4A69 (V08_3A)
+JT_DO_LOG:
+	LIJ   $AE                     ; 1EF8  01AE       Far call B08:DO_LOG (V08_3A)
 	JRM   JT_FAR08                ; 1EFA  2D4B
-JT08_3B:
-	LIJ   $B1                     ; 1EFC  01B1       B08:4A5A (V08_3B)
+JT_DO_LN:
+	LIJ   $B1                     ; 1EFC  01B1       Far call B08:DO_LN (V08_3B)
 	JRM   JT_FAR08                ; 1EFE  2D4F
-JT08_3C:
-	LIJ   $B4                     ; 1F00  01B4       B08:4D4E (V08_3C)
+JT_FN_ASC:
+	LIJ   $B4                     ; 1F00  01B4       Far call B08:FN_ASC (V08_3C)
 	JRM   JT_FAR08                ; 1F02  2D53
-JT08_3D:
-	LIJ   $B7                     ; 1F04  01B7       B08:4D73 (V08_3D)
+JT_FN_CHRS:
+	LIJ   $B7                     ; 1F04  01B7       Far call B08:FN_CHRS (V08_3D)
 	JRM   JT_FAR08                ; 1F06  2D57
-JT08_3E:
-	LIJ   $BA                     ; 1F08  01BA       B08:4DCC (V08_3E)
+JT_FN_STRS:
+	LIJ   $BA                     ; 1F08  01BA       Far call B08:FN_STRS (V08_3E)
 	JRM   JT_FAR08                ; 1F0A  2D5B
-JT08_3F:
-	LIJ   $BD                     ; 1F0C  01BD       B08:4E1C (V08_3F)
+JT_FN_VAL:
+	LIJ   $BD                     ; 1F0C  01BD       Far call B08:FN_VAL (V08_3F)
 	JRM   JT_FAR08                ; 1F0E  2D5F
 
 ; Bank 09 slots.
 JT_FAR09:
 	JP    FARCALL_09              ; 1F10  791D5E     FARCALL_09: bank 09, vector 40(J)
 	DB    $4D                                 ; 1F13  M
-JT09_23:
-	LIJ   $69                     ; 1F14  0169       B09:SIO_SEND_PBUF (V09_23)
+JT_SIO_SEND_PBUF:
+	LIJ   $69                     ; 1F14  0169       Far call B09:SIO_SEND_PBUF (V09_23)
 	JRM   JT_FAR09                ; 1F16  2D07
-JT09_21:
-	LIJ   $63                     ; 1F18  0163       B09:PRT_INIT (V09_21)
+JT_PRT_INIT:
+	LIJ   $63                     ; 1F18  0163       Far call B09:PRT_INIT (V09_21)
 	JRM   JT_FAR09                ; 1F1A  2D0B
-JT09_28:
-	LIJ   $78                     ; 1F1C  0178       B09:PRT_LINE (V09_28)
+JT_PRT_LINE:
+	LIJ   $78                     ; 1F1C  0178       Far call B09:PRT_LINE (V09_28)
 	JRM   JT_FAR09                ; 1F1E  2D0F
 
 ; Bank 0A slots.
 JT_FAR0A:
 	JP    FARCALL_0A              ; 1F20  791D6E     FARCALL_0A: bank 0A, vector 40(J)
 	DB    $4D                                 ; 1F23  M
-JT0A_30:
-	LIJ   $90                     ; 1F24  0190       B0A:DEV_TAPEON (V0A_30), 11-pin code 10
+JT_DEV_TAPEON:
+	LIJ   $90                     ; 1F24  0190       Far call B0A:DEV_TAPEON (V0A_30), 11-pin code 10
 	JRM   JT_FAR0A                ; 1F26  2D07
-JT0A_05:
-	LIJ   $0F                     ; 1F28  010F       B0A:DEV_OFF (V0A_05), 11-pin code 00
+JT_DEV_OFF:
+	LIJ   $0F                     ; 1F28  010F       Far call B0A:DEV_OFF (V0A_05), 11-pin code 00
 	JRM   JT_FAR0A                ; 1F2A  2D0B
-JT0A_31:
-	LIJ   $93                     ; 1F2C  0193       B0A:SIO_OPENCMD (V0A_31)
+JT_SIO_OPENCMD:
+	LIJ   $93                     ; 1F2C  0193       Far call B0A:SIO_OPENCMD (V0A_31)
 	JRM   JT_FAR0A                ; 1F2E  2D0F
-JT0A_04:
-	LIJ   $0C                     ; 1F30  010C       B0A:SIO_CLOSE (V0A_04)
+JT_SIO_CLOSE:
+	LIJ   $0C                     ; 1F30  010C       Far call B0A:SIO_CLOSE (V0A_04)
 	JRM   JT_FAR0A                ; 1F32  2D13
-JT0A_1D:
-	LIJ   $57                     ; 1F34  0157       B0A:SIO_PUTBYTE (V0A_1D)
+JT_SIO_PUTBYTE:
+	LIJ   $57                     ; 1F34  0157       Far call B0A:SIO_PUTBYTE (V0A_1D)
 	JRM   JT_FAR0A                ; 1F36  2D17
-JT0A_1B:
-	LIJ   $51                     ; 1F38  0151       B0A:SIO_GETBYTE (V0A_1B)
+JT_SIO_GETBYTE:
+	LIJ   $51                     ; 1F38  0151       Far call B0A:SIO_GETBYTE (V0A_1B)
 	JRM   JT_FAR0A                ; 1F3A  2D1B
-JT0A_20:
-	LIJ   $60                     ; 1F3C  0160       B0A:SIO_SENDEOL (V0A_20)
+JT_SIO_SENDEOL:
+	LIJ   $60                     ; 1F3C  0160       Far call B0A:SIO_SENDEOL (V0A_20)
 	JRM   JT_FAR0A                ; 1F3E  2D1F
-JT0A_32:
-	LIJ   $96                     ; 1F40  0196       B0A:NUM_TO_ETEXT (V0A_32)
+JT_NUM_TO_ETEXT:
+	LIJ   $96                     ; 1F40  0196       Far call B0A:NUM_TO_ETEXT (V0A_32)
 	JRM   JT_FAR0A                ; 1F42  2D23
 
 ; Bank 0B slots.
 JT_FAR0B:
 	JP    FARCALL_0B              ; 1F44  791D7A     FARCALL_0B: bank 0B, vector 40(J)
 	DB    $4D                                 ; 1F47  M
-JT0B_08:
-	LIJ   $18                     ; 1F48  0118       B0B:MAT_ADD (V0B_08)
+JT_MAT_ADD:
+	LIJ   $18                     ; 1F48  0118       Far call B0B:MAT_ADD (V0B_08)
 	JRM   JT_FAR0B                ; 1F4A  2D07
-JT0B_09:
-	LIJ   $1B                     ; 1F4C  011B       B0B:MAT_SUB (V0B_09)
+JT_MAT_SUB:
+	LIJ   $1B                     ; 1F4C  011B       Far call B0B:MAT_SUB (V0B_09)
 	JRM   JT_FAR0B                ; 1F4E  2D0B
-JT0B_0A:
-	LIJ   $1E                     ; 1F50  011E       B0B:MAT_MUL (V0B_0A)
+JT_MAT_MUL:
+	LIJ   $1E                     ; 1F50  011E       Far call B0B:MAT_MUL (V0B_0A)
 	JRM   JT_FAR0B                ; 1F52  2D0F
-JT0B_0B:
-	LIJ   $21                     ; 1F54  0121       B0B:660C (V0B_0B)
+JT_MAT_DIV:
+	LIJ   $21                     ; 1F54  0121       Far call B0B:MAT_DIV (V0B_0B)
 	JRM   JT_FAR0B                ; 1F56  2D13
-JT0B_0C:
-	LIJ   $24                     ; 1F58  0124       B0B:MAT_INV (V0B_0C)
+JT_MAT_INV:
+	LIJ   $24                     ; 1F58  0124       Far call B0B:MAT_INV (V0B_0C)
 	JRM   JT_FAR0B                ; 1F5A  2D17
-JT0B_0D:
-	LIJ   $27                     ; 1F5C  0127       B0B:661C (V0B_0D)
+JT_MAT_N_ADD:
+	LIJ   $27                     ; 1F5C  0127       Far call B0B:MAT_N_ADD (V0B_0D)
 	JRM   JT_FAR0B                ; 1F5E  2D1B
-JT0B_0E:
-	LIJ   $2A                     ; 1F60  012A       B0B:6624 (V0B_0E)
+JT_MAT_N_SUB:
+	LIJ   $2A                     ; 1F60  012A       Far call B0B:MAT_N_SUB (V0B_0E)
 	JRM   JT_FAR0B                ; 1F62  2D1F
-JT0B_0F:
-	LIJ   $2D                     ; 1F64  012D       B0B:6629 (V0B_0F)
+JT_MAT_N_MUL:
+	LIJ   $2D                     ; 1F64  012D       Far call B0B:MAT_N_MUL (V0B_0F)
 	JRM   JT_FAR0B                ; 1F66  2D23
-JT0B_10:
-	LIJ   $30                     ; 1F68  0130       B0B:662E (V0B_10)
+JT_MAT_N_DIV:
+	LIJ   $30                     ; 1F68  0130       Far call B0B:MAT_N_DIV (V0B_10)
 	JRM   JT_FAR0B                ; 1F6A  2D27
-JT0B_11:
-	LIJ   $33                     ; 1F6C  0133       B0B:MAT_SWAP (V0B_11)
+JT_MAT_SWAP:
+	LIJ   $33                     ; 1F6C  0133       Far call B0B:MAT_SWAP (V0B_11)
 	JRM   JT_FAR0B                ; 1F6E  2D2B
-JT0B_12:
-	LIJ   $36                     ; 1F70  0136       B0B:MAT_TRN (V0B_12)
+JT_MAT_TRN:
+	LIJ   $36                     ; 1F70  0136       Far call B0B:MAT_TRN (V0B_12)
 	JRM   JT_FAR0B                ; 1F72  2D2F
-JT0B_13:
-	LIJ   $39                     ; 1F74  0139       B0B:MAT_DET (V0B_13)
+JT_MAT_DET:
+	LIJ   $39                     ; 1F74  0139       Far call B0B:MAT_DET (V0B_13)
 	JRM   JT_FAR0B                ; 1F76  2D33
-JT0B_14:
-	LIJ   $3C                     ; 1F78  013C       B0B:6645 (V0B_14)
+JT_MAT_NEG:
+	LIJ   $3C                     ; 1F78  013C       Far call B0B:MAT_NEG (V0B_14)
 	JRM   JT_FAR0B                ; 1F7A  2D37
-JT0B_15:
-	LIJ   $3F                     ; 1F7C  013F       B0B:664A (V0B_15)
+JT_MAT_SQR:
+	LIJ   $3F                     ; 1F7C  013F       Far call B0B:MAT_SQR (V0B_15)
 	JRM   JT_FAR0B                ; 1F7E  2D3B
-JT0B_16:
-	LIJ   $42                     ; 1F80  0142       B0B:MAT_X_TO_M (V0B_16)
+JT_MAT_X_TO_M:
+	LIJ   $42                     ; 1F80  0142       Far call B0B:MAT_X_TO_M (V0B_16)
 	JRM   JT_FAR0B                ; 1F82  2D3F
-JT0B_17:
-	LIJ   $45                     ; 1F84  0145       B0B:MAT_M_TO_X (V0B_17)
+JT_MAT_M_TO_X:
+	LIJ   $45                     ; 1F84  0145       Far call B0B:MAT_M_TO_X (V0B_17)
 	JRM   JT_FAR0B                ; 1F86  2D43
-JT0B_18:
-	LIJ   $48                     ; 1F88  0148       B0B:665C (V0B_18)
+JT_MAT_M_ADD:
+	LIJ   $48                     ; 1F88  0148       Far call B0B:MAT_M_ADD (V0B_18)
 	JRM   JT_FAR0B                ; 1F8A  2D47
-JT0B_19:
-	LIJ   $4B                     ; 1F8C  014B       B0B:6661 (V0B_19)
+JT_MATA_ADD:
+	LIJ   $4B                     ; 1F8C  014B       Far call B0B:MATA_ADD (V0B_19)
 	JRM   JT_FAR0B                ; 1F8E  2D4B
-JT0B_1A:
-	LIJ   $4E                     ; 1F90  014E       B0B:6666 (V0B_1A)
+JT_MATA_SUB:
+	LIJ   $4E                     ; 1F90  014E       Far call B0B:MATA_SUB (V0B_1A)
 	JRM   JT_FAR0B                ; 1F92  2D4F
-JT0B_1B:
-	LIJ   $51                     ; 1F94  0151       B0B:666B (V0B_1B)
+JT_MATA_MUL:
+	LIJ   $51                     ; 1F94  0151       Far call B0B:MATA_MUL (V0B_1B)
 	JRM   JT_FAR0B                ; 1F96  2D53
-JT0B_1C:
-	LIJ   $54                     ; 1F98  0154       B0B:6670 (V0B_1C)
+JT_MATA_DIV:
+	LIJ   $54                     ; 1F98  0154       Far call B0B:MATA_DIV (V0B_1C)
 	JRM   JT_FAR0B                ; 1F9A  2D57
-JT0B_1D:
-	LIJ   $57                     ; 1F9C  0157       B0B:6678 (V0B_1D)
+JT_MATA_INV:
+	LIJ   $57                     ; 1F9C  0157       Far call B0B:MATA_INV (V0B_1D)
 	JRM   JT_FAR0B                ; 1F9E  2D5B
-JT0B_1E:
-	LIJ   $5A                     ; 1FA0  015A       B0B:6680 (V0B_1E)
+JT_MATA_N_ADD:
+	LIJ   $5A                     ; 1FA0  015A       Far call B0B:MATA_N_ADD (V0B_1E)
 	JRM   JT_FAR0B                ; 1FA2  2D5F
-JT0B_1F:
-	LIJ   $5D                     ; 1FA4  015D       B0B:6688 (V0B_1F)
+JT_MATA_N_SUB:
+	LIJ   $5D                     ; 1FA4  015D       Far call B0B:MATA_N_SUB (V0B_1F)
 	JRM   JT_FAR0B                ; 1FA6  2D63
-JT0B_20:
-	LIJ   $60                     ; 1FA8  0160       B0B:668D (V0B_20)
+JT_MATA_N_MUL:
+	LIJ   $60                     ; 1FA8  0160       Far call B0B:MATA_N_MUL (V0B_20)
 	JRM   JT_FAR0B                ; 1FAA  2D67
-JT0B_21:
-	LIJ   $63                     ; 1FAC  0163       B0B:6692 (V0B_21)
+JT_MATA_N_DIV:
+	LIJ   $63                     ; 1FAC  0163       Far call B0B:MATA_N_DIV (V0B_21)
 	JRM   JT_FAR0B                ; 1FAE  2D6B
-JT0B_22:
-	LIJ   $66                     ; 1FB0  0166       B0B:6697 (V0B_22)
+JT_MATA_SWAP:
+	LIJ   $66                     ; 1FB0  0166       Far call B0B:MATA_SWAP (V0B_22)
 	JRM   JT_FAR0B                ; 1FB2  2D6F
-JT0B_23:
-	LIJ   $69                     ; 1FB4  0169       B0B:669F (V0B_23)
+JT_MATA_TRN:
+	LIJ   $69                     ; 1FB4  0169       Far call B0B:MATA_TRN (V0B_23)
 	JRM   JT_FAR0B                ; 1FB6  2D73
-JT0B_24:
-	LIJ   $6C                     ; 1FB8  016C       B0B:66A4 (V0B_24)
+JT_MATA_DET:
+	LIJ   $6C                     ; 1FB8  016C       Far call B0B:MATA_DET (V0B_24)
 	JRM   JT_FAR0B                ; 1FBA  2D77
-JT0B_25:
-	LIJ   $6F                     ; 1FBC  016F       B0B:66A9 (V0B_25)
+JT_MATA_NEG:
+	LIJ   $6F                     ; 1FBC  016F       Far call B0B:MATA_NEG (V0B_25)
 	JRM   JT_FAR0B                ; 1FBE  2D7B
-JT0B_26:
-	LIJ   $72                     ; 1FC0  0172       B0B:66AE (V0B_26)
+JT_MATA_SQR:
+	LIJ   $72                     ; 1FC0  0172       Far call B0B:MATA_SQR (V0B_26)
 	JRM   JT_FAR0B                ; 1FC2  2D7F
-JT0B_27:
-	LIJ   $75                     ; 1FC4  0175       B0B:66B3 (V0B_27)
+JT_MATA_COPY:
+	LIJ   $75                     ; 1FC4  0175       Far call B0B:MATA_COPY (V0B_27)
 	JRM   JT_FAR0B                ; 1FC6  2D83
-JT0B_28:
-	LIJ   $78                     ; 1FC8  0178       B0B:66BB (V0B_28)
+JT_MATA_COPY2:
+	LIJ   $78                     ; 1FC8  0178       Far call B0B:MATA_COPY2 (V0B_28)
 	JRM   JT_FAR0B                ; 1FCA  2D87
-JT0B_29:
-	LIJ   $7B                     ; 1FCC  017B       B0B:66C0 (V0B_29)
+JT_MATA_M_ADD:
+	LIJ   $7B                     ; 1FCC  017B       Far call B0B:MATA_M_ADD (V0B_29)
 	JRM   JT_FAR0B                ; 1FCE  2D8B
 
 

@@ -3,122 +3,122 @@
 ; Assembler: SC61 cross assembler (disasm/tools/build-sc61.sh): sc61 <file> /b
 
 X0152            EQU $0152
-X0159            EQU $0159
-X015F            EQU $015F
+CLRMANT_Y        EQU $0159   ; in PC1403-INTROM
+CLRMANT_X        EQU $015F   ; in PC1403-INTROM
 X01EF            EQU $01EF
-X0200            EQU $0200
-X0398            EQU $0398
-X039D            EQU $039D
-X03A2            EQU $03A2
-X03A6            EQU $03A6
-X03AA            EQU $03AA
-X03AE            EQU $03AE
-X03B2            EQU $03B2
-X03B9            EQU $03B9
-X04B4            EQU $04B4
-X04B8            EQU $04B8
-X04BA            EQU $04BA
-X0826            EQU $0826
-X082E            EQU $082E
-X0832            EQU $0832
-X0836            EQU $0836
-X083A            EQU $083A
-X083E            EQU $083E
-X0844            EQU $0844
-X084E            EQU $084E
-X0854            EQU $0854
-X085E            EQU $085E
-X0864            EQU $0864
-X086C            EQU $086C
-X0874            EQU $0874
-X0878            EQU $0878
-X087D            EQU $087D
-X0881            EQU $0881
-X0885            EQU $0885
-X088B            EQU $088B
-X089D            EQU $089D
-X08A7            EQU $08A7
-X08B7            EQU $08B7
-X08C3            EQU $08C3
+MV_Y_TO_Z        EQU $0200   ; in PC1403-INTROM
+LD_Y_BA          EQU $0398   ; in PC1403-INTROM
+LD_X_BA          EQU $039D   ; in PC1403-INTROM
+LD_X_FEAF        EQU $03A2   ; in PC1403-INTROM
+LD_X_BA1         EQU $03A6   ; in PC1403-INTROM
+LD_Y_FEAF        EQU $03AA   ; in PC1403-INTROM
+LD_Y_BA1         EQU $03AE   ; in PC1403-INTROM
+LD_X_FCFF        EQU $03B2   ; in PC1403-INTROM
+LD_Y_FCFF        EQU $03B9   ; in PC1403-INTROM
+LCD_OFF          EQU $04B4   ; in PC1403-INTROM
+LCD_ON           EQU $04B8   ; in PC1403-INTROM
+SET_CTRL         EQU $04BA   ; in PC1403-INTROM
+DP_FF00          EQU $0826   ; in PC1403-INTROM
+DP_KEYFLAGS      EQU $082E   ; in PC1403-INTROM
+DP_FF12          EQU $0832   ; in PC1403-INTROM
+DP_FF13          EQU $0836   ; in PC1403-INTROM
+DP_FF14          EQU $083A   ; in PC1403-INTROM
+TST_PASS         EQU $083E   ; in PC1403-INTROM
+DP_FF55          EQU $0844   ; in PC1403-INTROM
+TST_FF55_B5      EQU $084E   ; in PC1403-INTROM
+DP_FF16          EQU $0854   ; in PC1403-INTROM
+TST_TEXT         EQU $085E   ; in PC1403-INTROM
+DP_FF53          EQU $0864   ; in PC1403-INTROM
+DP_FF56          EQU $086C   ; in PC1403-INTROM
+DP_FF57          EQU $0874   ; in PC1403-INTROM
+TST_SIO_ERR      EQU $0878   ; in PC1403-INTROM
+DP_FF6B          EQU $087D   ; in PC1403-INTROM
+DP_SIO_OPEN      EQU $0881   ; in PC1403-INTROM
+TST_SIO_OPEN     EQU $0885   ; in PC1403-INTROM
+DP_FFA0          EQU $088B   ; in PC1403-INTROM
+DP_STAT3D        EQU $089D   ; in PC1403-INTROM
+TST_PRO          EQU $08A7   ; in PC1403-INTROM
+TST_PRINT        EQU $08B7   ; in PC1403-INTROM
+TST_BRK          EQU $08C3   ; in PC1403-INTROM
 X092A            EQU $092A
-X0938            EQU $0938
-X0A68            EQU $0A68
-X0A79            EQU $0A79
-X0A88            EQU $0A88
-X0AA3            EQU $0AA3
-X0AAC            EQU $0AAC
-X0AB1            EQU $0AB1
-X0AC9            EQU $0AC9
-X0AD3            EQU $0AD3
-X0AE0            EQU $0AE0
-X0AEF            EQU $0AEF
-X0B28            EQU $0B28
-X0B31            EQU $0B31
-X0D4A            EQU $0D4A
-X0D77            EQU $0D77
-X0D7B            EQU $0D7B
-X0D7F            EQU $0D7F
-X0D87            EQU $0D87
-X0D8B            EQU $0D8B
-X0D8F            EQU $0D8F
-X0D93            EQU $0D93
-X0E0F            EQU $0E0F
-X0E15            EQU $0E15
-X0E35            EQU $0E35
-X0ECB            EQU $0ECB
-X0ED7            EQU $0ED7
-X0EE3            EQU $0EE3
-X0EE8            EQU $0EE8
-X0EED            EQU $0EED
-X0EFE            EQU $0EFE
-X0F16            EQU $0F16
-X0F1F            EQU $0F1F
-X0F96            EQU $0F96
-X0FA0            EQU $0FA0
-X10D8            EQU $10D8
-X1150            EQU $1150
-X1226            EQU $1226
-X1234            EQU $1234
-X129D            EQU $129D
-X12AA            EQU $12AA
-X12B0            EQU $12B0
-X12B7            EQU $12B7
-X12EC            EQU $12EC
-X12F3            EQU $12F3
-X130E            EQU $130E
+CLR_10_27        EQU $0938   ; in PC1403-INTROM
+TST_ACK_HI       EQU $0A68   ; in PC1403-INTROM
+TST_ACK_LO       EQU $0A79   ; in PC1403-INTROM
+CHK_BRK          EQU $0A88   ; in PC1403-INTROM
+REST_X_FF12      EQU $0AA3   ; in PC1403-INTROM
+WAIT_ACK_LO2     EQU $0AAC   ; in PC1403-INTROM
+WAIT_TICK3       EQU $0AB1   ; in PC1403-INTROM
+SAVE_ABORT       EQU $0AC9   ; in PC1403-INTROM
+SAVE_X           EQU $0AD3   ; in PC1403-INTROM
+REST_X           EQU $0AE0   ; in PC1403-INTROM
+CLR_FF12B2       EQU $0AEF   ; in PC1403-INTROM
+EVAL_EXPR        EQU $0B28   ; in PC1403-INTROM
+EVAL_EXPR2       EQU $0B31   ; in PC1403-INTROM
+EX_X_R38         EQU $0D4A   ; in PC1403-INTROM
+ERR_1            EQU $0D77   ; in PC1403-INTROM
+ERR_3            EQU $0D7B   ; in PC1403-INTROM
+ERR_4            EQU $0D7F   ; in PC1403-INTROM
+ERR_6            EQU $0D87   ; in PC1403-INTROM
+ERR_7            EQU $0D8B   ; in PC1403-INTROM
+ERR_8            EQU $0D8F   ; in PC1403-INTROM
+ERR_9            EQU $0D93   ; in PC1403-INTROM
+COPY_XY_B        EQU $0E0F   ; in PC1403-INTROM
+TST_NUM_B4       EQU $0E15   ; in PC1403-INTROM
+BIN8_TO_BCD      EQU $0E35   ; in PC1403-INTROM
+X_MINUS_BA       EQU $0ECB   ; in PC1403-INTROM
+CMP_X_DISPEND    EQU $0ED7   ; in PC1403-INTROM
+X_TO_R3A         EQU $0EE3   ; in PC1403-INTROM
+R3A_TO_X         EQU $0EE8   ; in PC1403-INTROM
+SET_FF14B3       EQU $0EED   ; in PC1403-INTROM
+K_SET_10         EQU $0EFE   ; in PC1403-INTROM
+END_LINE_CR      EQU $0F16   ; in PC1403-INTROM
+TST_33_FLAGS     EQU $0F1F   ; in PC1403-INTROM
+LDA_INPOS        EQU $0F96   ; in PC1403-INTROM
+INBUF_CR         EQU $0FA0   ; in PC1403-INTROM
+BCD_SUB          EQU $10D8   ; in PC1403-INTROM
+CLR_KL           EQU $1150   ; in PC1403-INTROM
+DISPBUF_CLR      EQU $1226   ; in PC1403-INTROM
+PRTBUF_CLR       EQU $1234   ; in PC1403-INTROM
+LDX_LCD_AA       EQU $129D   ; in PC1403-INTROM
+SUB_A_M          EQU $12AA   ; in PC1403-INTROM
+TAKE_DIGIT       EQU $12B0   ; in PC1403-INTROM
+DIGITS_TO_DOT    EQU $12B7   ; in PC1403-INTROM
+LDX_FFF5         EQU $12EC   ; in PC1403-INTROM
+LDX_FFF5_OFS     EQU $12F3   ; in PC1403-INTROM
+PORTS_RESET      EQU $130E   ; in PC1403-INTROM
 X1313            EQU $1313
 X1321            EQU $1321
-X1379            EQU $1379
-X137E            EQU $137E
-X13F3            EQU $13F3
-X13FB            EQU $13FB
-X1424            EQU $1424
-X142A            EQU $142A
-X1430            EQU $1430
-X1436            EQU $1436
-X1580            EQU $1580
-X1585            EQU $1585
-X1589            EQU $1589
-X158E            EQU $158E
-X1593            EQU $1593
-X15A3            EQU $15A3
-X15B7            EQU $15B7
-X1609            EQU $1609
-X16D5            EQU $16D5
-X16DD            EQU $16DD
-X16E2            EQU $16E2
-X16E8            EQU $16E8
-X171A            EQU $171A
-X172C            EQU $172C
-X1738            EQU $1738
-X1AF7            EQU $1AF7
-X1B2F            EQU $1B2F
-X1B3C            EQU $1B3C
-X1B80            EQU $1B80
-X1B81            EQU $1B81
-X1D48            EQU $1D48
-X1D6E            EQU $1D6E
-X1E47            EQU $1E47
+X_TO_R0C         EQU $1379   ; in PC1403-INTROM
+Y_TO_R0C         EQU $137E   ; in PC1403-INTROM
+SIO_PARM_LD      EQU $13F3   ; in PC1403-INTROM
+SIO_WAIT_CS      EQU $13FB   ; in PC1403-INTROM
+SIO_RS_ON        EQU $1424   ; in PC1403-INTROM
+SIO_RS_OFF       EQU $142A   ; in PC1403-INTROM
+SIO_RR_OFF       EQU $1430   ; in PC1403-INTROM
+SIO_IDLE         EQU $1436   ; in PC1403-INTROM
+LD_X_R38         EQU $1580   ; in PC1403-INTROM
+IS_STRING        EQU $1585   ; in PC1403-INTROM
+CP_X_TO_Y        EQU $1589   ; in PC1403-INTROM
+CP_Y_TO_X        EQU $158E   ; in PC1403-INTROM
+ST_X_R38         EQU $1593   ; in PC1403-INTROM
+LDX_MERGEPTR     EQU $15A3   ; in PC1403-INTROM
+LDBA_BASEND      EQU $15B7   ; in PC1403-INTROM
+BCD_TO_W16       EQU $1609   ; in PC1403-INTROM
+DIGITS_TO_TEXT   EQU $16D5   ; in PC1403-INTROM
+SET_M_YLOW       EQU $16DD   ; in PC1403-INTROM
+SET_N_YLOW       EQU $16E2   ; in PC1403-INTROM
+FMT_SIGN_POS     EQU $16E8   ; in PC1403-INTROM
+DIGIT_TO_TEXT    EQU $171A   ; in PC1403-INTROM
+TST_PRT_OUT      EQU $172C   ; in PC1403-INTROM
+TST_126P_RDY     EQU $1738   ; in PC1403-INTROM
+STORE_ANSWER     EQU $1AF7   ; in PC1403-INTROM
+USING_RESTORE    EQU $1B2F   ; in PC1403-INTROM
+USING_SAVE       EQU $1B3C   ; in PC1403-INTROM
+NEXT_IS_PREFIX   EQU $1B80   ; in PC1403-INTROM
+IS_PREFIX        EQU $1B81   ; in PC1403-INTROM
+FARCALL_08       EQU $1D48   ; in PC1403-INTROM
+FARCALL_0A       EQU $1D6E   ; in PC1403-INTROM
+PEEK08_RET09     EQU $1E47   ; in PC1403-INTROM
 LCD_RAM          EQU $3000   ; display LSI RAM 3000-30BF (mirrored at 31xx)
 LCD_STAT_3C      EQU $303C   ; status: b0 kana b1 small b2 SML b3 STAT b4 MATRIX b5/b6 bars (see PC-1403-Ref/PC-140x/PC-140x-Display.md)
 LCD_STAT_3D      EQU $303D   ; status: b0 BUSY b1 DEF b2 SHIFT b3 HYP b4 PRO b5 RUN b6 CAL
@@ -176,22 +176,22 @@ ANSWER           EQU $FFF8
 ;------------------------------------------------------------------------------
 ; $4000 - Bank 09 jump vectors V09_00-V09_2B
 ; Other code reaches bank 09 with J = the low byte of the vector
-; address and a far call through ROM:1D5E (FARCALL_09): the internal
+; address and a far call through ROM:FARCALL_09: the internal
 ; ROM stubs 1D54 (J 00, cursor blink from the key wait 14FF/1577),
 ; 1D58 (J 06, from 0E32) and 1D5C (J 21, from 1B2D); the bank 08
 ; keyword stubs 40ED-410B (BEEP ... WAIT -> V09_03-V09_0A) and its
 ; stubs 40E5-4169 (40E5 J 03, 40E9 J 75, 410D J 21, 4141-4169 J 48-66);
-; bank 0A FAR09_18-FAR09_2B (40CD-40F1); bank 0B 40E1 (J 63), 40E5 (J 6F).
+; bank 0A FAR_LINENO_ASCII-FAR_SIO_ESC_A (40CD-40F1); bank 0B 40E1 (J 63), 40E5 (J 6F).
 ; V09_0C-V09_17 lead to twelve RC/RTN stubs at 6000-6023 (return NC);
 ; their bank 08 stubs 4111-4140 are untraced. V09_26 is called directly by
 ; ROM:CALL_09_4072 (1E5F) with 3C00 = 09, from B0A:4688.
 ;------------------------------------------------------------------------------
 V09_00:
-	JP    LCD_DRAW_CURSOR         ; 4000  79450E     cursor blink (LCD_DRAW_CURSOR), ROM:1D54
+	JP    LCD_DRAW_CURSOR         ; 4000  79450E     cursor blink (LCD_DRAW_CURSOR), ROM:FAR_LCD_CURSOR
 V09_01:
-	JP    SHOW_BUF_X              ; 4003  794584     SHOW_BUF_X, from B08:40E5 (5B6B)
+	JP    SHOW_BUF_X              ; 4003  794584     SHOW_BUF_X, from B08:FAR_SHOW_BUF_X (5B6B)
 V09_02:
-	JP    PROMPT_LCD              ; 4006  79457A     PROMPT_LCD ("<" in TEXT), ROM:1D58 from 0E32
+	JP    PROMPT_LCD              ; 4006  79457A     PROMPT_LCD ("<" in TEXT), ROM:FAR_PROMPT_LCD from 0E32
 V09_03:
 	JP    BEEP_STMT               ; 4009  795AFE     BEEP, from B08:KW_BEEP
 V09_04:
@@ -209,7 +209,7 @@ V09_09:
 V09_0A:
 	JP    WAIT_STMT               ; 401E  795ADD     WAIT, from B08:KW_WAIT
 V09_0B:
-	JP    FMT_VALUE               ; 4021  794FD4     FMT_VALUE, B08:410D and ROM:1D5C
+	JP    FMT_VALUE               ; 4021  794FD4     FMT_VALUE, B08:FAR_FMT_VALUE and ROM:FAR_FMT_VALUE
 V09_0C:
 	JP    UNUSED_V09_0C           ; 4024  796009     6009 RC RTN; B08 stub 4111 untraced
 V09_0D:
@@ -235,45 +235,45 @@ V09_16:
 V09_17:
 	JP    UNUSED_V09_17           ; 4045  796018     6018 RC RTN; B08 stub 413D untraced
 V09_18:
-	JP    LINENO_ASCII            ; 4048  794867     LINENO_ASCII, B08:4141, B0A:FAR09_18
+	JP    LINENO_ASCII            ; 4048  794867     LINENO_ASCII, B08:FAR_LINENO_ASCII, B0A:FAR_LINENO_ASCII
 V09_19:
-	JP    SHOW_INBUF_TXT          ; 404B  794677     SHOW_INBUF_TXT, from B08:4145
+	JP    SHOW_INBUF_TXT          ; 404B  794677     SHOW_INBUF_TXT, from B08:FAR_INBUF_TXT
 V09_1A:
-	JP    RESULT_OUT              ; 404E  795235     RESULT_OUT, B08:4149 (614A, 6910, 692D)
+	JP    RESULT_OUT              ; 404E  795235     RESULT_OUT, B08:FAR_RESULT_OUT (614A, 6910, 692D)
 V09_1B:
-	JP    SHOW_PRGLINE            ; 4051  794657     SHOW_PRGLINE, from B08:414D
+	JP    SHOW_PRGLINE            ; 4051  794657     SHOW_PRGLINE, from B08:FAR_SHOW_PRGLINE
 V09_1C:
-	JP    SHOW_INBUF              ; 4054  79466B     SHOW_INBUF, from B08:4151 (7616)
+	JP    SHOW_INBUF              ; 4054  79466B     SHOW_INBUF, from B08:FAR_SHOW_INBUF (7616)
 V09_1D:
-	JP    LINE_TO_BUF             ; 4057  79465D     LINE_TO_BUF, from B08:4155 (5BB3)
+	JP    LINE_TO_BUF             ; 4057  79465D     LINE_TO_BUF, from B08:FAR_LINE_TO_BUF (5BB3)
 V09_1E:
-	JP    LINENO_IOBUF            ; 405A  794863     LINENO_IOBUF, from B08:4159 (5B9D)
+	JP    LINENO_IOBUF            ; 405A  794863     LINENO_IOBUF, from B08:FAR_LINENO_IOBUF (5B9D)
 V09_1F:
-	JP    PRT_OR_SIO              ; 405D  7947A1     PRT_OR_SIO, from B08:415D
+	JP    PRT_OR_SIO              ; 405D  7947A1     PRT_OR_SIO, from B08:FAR_PRT_OR_SIO
 V09_20:
-	JP    EXP_TO_BIN              ; 4060  79542D     EXP_TO_BIN, from B08:4161 (5072)
+	JP    EXP_TO_BIN              ; 4060  79542D     EXP_TO_BIN, from B08:FAR_EXP_TO_BIN (5072)
 V09_21:
-	JP    PRT_INIT                ; 4063  794B43     PRT_INIT, B08:4165, B0A:FAR09_21, B0B:40E1
+	JP    PRT_INIT                ; 4063  794B43     PRT_INIT, B08:FAR_PRT_INIT, B0A:FAR_PRT_INIT, B0B:FAR_PRT_INIT
 V09_22:
-	JP    SIO_PROBE               ; 4066  794BA8     SIO_PROBE, B08:4169, B0A:FAR09_22
+	JP    SIO_PROBE               ; 4066  794BA8     SIO_PROBE, B08:FAR_SIO_PROBE, B0A:FAR_SIO_PROBE
 V09_23:
-	JP    SIO_SEND_PBUF           ; 4069  79587E     SIO_SEND_PBUF, from B0A:FAR09_23
+	JP    SIO_SEND_PBUF           ; 4069  79587E     SIO_SEND_PBUF, from B0A:FAR_SIO_SENDBUF
 V09_24:
-	JP    NEXT_LINE               ; 406C  795412     NEXT_LINE, from B0A:FAR09_24
+	JP    NEXT_LINE               ; 406C  795412     NEXT_LINE, from B0A:FAR_NEXT_LINE
 V09_25:
-	JP    LCD_RENDER              ; 406F  7945B1     LCD_RENDER (from K), B0B:40E5
+	JP    LCD_RENDER              ; 406F  7945B1     LCD_RENDER (from K), B0B:FAR_LCD_RENDER
 V09_26:
 	JP    LCD_RENDER_LIN          ; 4072  79453F     LCD_RENDER_LIN, from ROM:CALL_09_4072 (B0A:4688)
 V09_27:
-	JP    LCD_TEXT10              ; 4075  7945AD     LCD_TEXT10, B08:40E9, B0A:FAR09_27
+	JP    LCD_TEXT10              ; 4075  7945AD     LCD_TEXT10, B08:FAR_LCD_TEXT10, B0A:FAR_LCD_TEXT10
 V09_28:
-	JP    PRT_LINE                ; 4078  794C63     PRT_LINE, from B0A:FAR09_28
+	JP    PRT_LINE                ; 4078  794C63     PRT_LINE, from B0A:FAR_PRT_LINE
 V09_29:
-	JP    SIO_SETTINGS            ; 407B  79545C     SIO_SETTINGS, from B0A:FAR09_29
+	JP    SIO_SETTINGS            ; 407B  79545C     SIO_SETTINGS, from B0A:FAR_SIO_SETTINGS
 V09_2A:
-	JP    SIO_SENDBYTE            ; 407E  795484     SIO_SENDBYTE, send A, from B0A:FAR09_2A
+	JP    SIO_SENDBYTE            ; 407E  795484     SIO_SENDBYTE, send A, from B0A:FAR_SIO_SENDBYTE
 V09_2B:
-	JP    SIO_ESC_A               ; 4081  79547B     SIO_ESC_A, send ESC "a", B0A:FAR09_2B
+	JP    SIO_ESC_A               ; 4081  79547B     SIO_ESC_A, send ESC "a", B0A:FAR_SIO_ESC_A
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 4084  ........ unused (FF up to 409F)
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 408C  ........
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 4094  ........
@@ -283,135 +283,142 @@ V09_2B:
 
 ;------------------------------------------------------------------------------
 ; $40A0 - Far-call stubs into banks 08 and 0A
-; J := low byte of the vector address, then ROM:1D48 (FARCALL_08,
-; 40A0-40C2) or ROM:1D6E (FARCALL_0A, 40C5-40DB). The far call saves
+; J := low byte of the vector address, then ROM:FARCALL_08
+; (40A0-40C2) or ROM:FARCALL_0A (40C5-40DB). The far call saves
 ; the bank, selects the target bank through 3C00 and calls 40(J) there.
-; This one: B08:6AF6 (V08_06), expand X+1 to CR; called by SHOW_BUF_X.
+; This one: B08:DETOK_CR (V08_06), expand X+1 to CR; called by SHOW_BUF_X.
 ;------------------------------------------------------------------------------
-CALL08_06:
-	LIJ   $12                     ; 40A0  0112       B08:6AF6 (V08_06), expand X+1 to CR
+FAR_DETOK_CR:
+	LIJ   $12                     ; 40A0  0112       B08:DETOK_CR (V08_06), expand X+1 to CR
 	JRP   L40C2                   ; 40A2  2C1F
 
 
 
 ;------------------------------------------------------------------------------
-; $40A4 - B08:6AFA (V08_08), expand the next item; called from 4809
+; $40A4 - B08:DETOK_NEXT (V08_08), expand the next item; called from 4809
 ;------------------------------------------------------------------------------
-CALL08_08:
-	LIJ   $18                     ; 40A4  0118       B08:6AFA (V08_08), next item, FF6B as is
+FAR_DETOK_NEXT:
+	LIJ   $18                     ; 40A4  0118       B08:DETOK_NEXT (V08_08), next item, FF6B as is
 	JRP   L40C2                   ; 40A6  2C1B
 
 
 
 ;------------------------------------------------------------------------------
-; $40A8 - B08:6AF0 (V08_09), expand to FF6C; called from 52B2, 580E
+; $40A8 - B08:DETOK_DISPEND (V08_09), expand to FF6C; called from 52B2, 580E
 ;------------------------------------------------------------------------------
-CALL08_09:
-	LIJ   $1B                     ; 40A8  011B       B08:6AF0 (V08_09), expand X+1 to FF6C
+FAR_DETOK_DEND:
+	LIJ   $1B                     ; 40A8  011B       B08:DETOK_DISPEND (V08_09), expand X+1 to FF6C
 	JRP   L40C2                   ; 40AA  2C17
-	DB    $01,$21,$2C,$13                     ; 40AC  .!,. unreferenced stub: LIJ 21 (B08:5A09)
 
 
 
 ;------------------------------------------------------------------------------
-; $40B0 - B08:59FA (V08_0C), keyword of EF token; called from 473A, 569D
+; $40AC - Far call B08:TOKNAME_N (V08_0B)
 ;------------------------------------------------------------------------------
-CALL08_0C:
-	LIJ   $24                     ; 40B0  0124       B08:59FA (V08_0C), keyword of EF token
+FAR_TOKNAME_N:
+	DB    $01,$21,$2C,$13                     ; 40AC  .!,. unreferenced stub: LIJ 21 (B08:TOKNAME_N (V08_0B))
+
+
+
+;------------------------------------------------------------------------------
+; $40B0 - B08:TOKNAME_EF (V08_0C), keyword of EF token; called from 473A, 569D
+;------------------------------------------------------------------------------
+FAR_TOKNAME_EF:
+	LIJ   $24                     ; 40B0  0124       B08:TOKNAME_EF (V08_0C), keyword of EF token
 	JRP   L40C2                   ; 40B2  2C0F
 
 
 
 ;------------------------------------------------------------------------------
-; $40B4 - B08:6FB6 (V08_22), FIND_LINE; from 48F4, 4993, 49CB, 58EA, 592A
+; $40B4 - B08:FIND_LINE (V08_22), FIND_LINE; from 48F4, 4993, 49CB, 58EA, 592A
 ;------------------------------------------------------------------------------
-CALL08_22:
-	LIJ   $66                     ; 40B4  0166       B08:6FB6 (V08_22), FIND_LINE
+FAR_FIND_LINE:
+	LIJ   $66                     ; 40B4  0166       B08:FIND_LINE (V08_22), FIND_LINE
 	JRP   L40C2                   ; 40B6  2C0B
 
 
 
 ;------------------------------------------------------------------------------
-; $40B8 - B08:72F3 (V08_23), KW_AREAD_DATA; called from 4E2A
+; $40B8 - B08:KW_AREAD_DATA (V08_23), KW_AREAD_DATA; called from 4E2A
 ;------------------------------------------------------------------------------
-CALL08_23:
-	LIJ   $69                     ; 40B8  0169       B08:72F3 (V08_23), KW_AREAD_DATA
+FAR_AREAD_DATA:
+	LIJ   $69                     ; 40B8  0169       B08:KW_AREAD_DATA (V08_23), KW_AREAD_DATA
 	JRP   L40C2                   ; 40BA  2C07
 
 
 
 ;------------------------------------------------------------------------------
-; $40BC - B08:5A0B (V08_24), keyword of a token; called from 4728, 5678
+; $40BC - B08:TOKNAME (V08_24), keyword of a token; called from 4728, 5678
 ;------------------------------------------------------------------------------
-CALL08_24:
-	LIJ   $6C                     ; 40BC  016C       B08:5A0B (V08_24), keyword of token 80-EE
+FAR_TOKNAME:
+	LIJ   $6C                     ; 40BC  016C       B08:TOKNAME (V08_24), keyword of token 80-EE
 	JRP   L40C2                   ; 40BE  2C03
 
 
 
 ;------------------------------------------------------------------------------
-; $40C0 - B08:4E6A (V08_26); called from 5040
+; $40C0 - B08:STR_CHARCNT (V08_26); called from 5040
 ;------------------------------------------------------------------------------
-CALL08_26:
-	LIJ   $72                     ; 40C0  0172       B08:4E6A (V08_26)
+FAR_STR_CHARCNT:
+	LIJ   $72                     ; 40C0  0172       B08:STR_CHARCNT (V08_26)
 L40C2:
-	JP    X1D48                   ; 40C2  791D48     FARCALL_08: bank 08, vector 40(J)
+	JP    FARCALL_08              ; 40C2  791D48     FARCALL_08: bank 08, vector 40(J)
 
 
 
 ;------------------------------------------------------------------------------
-; $40C5 - B0A:V0A_1C, end a transfer after an error; called from 4C0B
+; $40C5 - B0A:SIO_RXFAIL (V0A_1C), end a transfer after an error; called from 4C0B
 ;------------------------------------------------------------------------------
-CALL0A_1C:
-	LIJ   $54                     ; 40C5  0154       B0A:V0A_1C, end transfer after error/BRK
+FAR_SIO_RXFAIL:
+	LIJ   $54                     ; 40C5  0154       B0A:SIO_RXFAIL (V0A_1C), end transfer after error/BRK
 	JRP   L40DB                   ; 40C7  2C13
 
 
 
 ;------------------------------------------------------------------------------
-; $40C9 - B0A:V0A_1D, send A on the serial port
+; $40C9 - B0A:SIO_PUTBYTE (V0A_1D), send A on the serial port
 ; Called from 4C2C, 548A, 589C, 5A08, 5A20, 5A2E, 5A3A, 5A43.
 ;------------------------------------------------------------------------------
-CALL0A_1D:
-	LIJ   $57                     ; 40C9  0157       B0A:V0A_1D, send A on the serial port
+FAR_SIO_PUTBYTE:
+	LIJ   $57                     ; 40C9  0157       B0A:SIO_PUTBYTE (V0A_1D), send A on the serial port
 	JRP   L40DB                   ; 40CB  2C0F
 
 
 
 ;------------------------------------------------------------------------------
-; $40CD - B0A:V0A_1E, end of SAVE; called from 4C2F
+; $40CD - B0A:SAVE_END (V0A_1E), end of SAVE; called from 4C2F
 ;------------------------------------------------------------------------------
-CALL0A_1E:
-	LIJ   $5A                     ; 40CD  015A       B0A:V0A_1E, end of SAVE
+FAR_SAVE_END:
+	LIJ   $5A                     ; 40CD  015A       B0A:SAVE_END (V0A_1E), end of SAVE
 	JRP   L40DB                   ; 40CF  2C0B
 
 
 
 ;------------------------------------------------------------------------------
-; $40D1 - B0A:V0A_1F, X back, clear FD00, NC; called from 4C56
+; $40D1 - B0A:SIO_ENDOK (V0A_1F), X back, clear FD00, NC; called from 4C56
 ;------------------------------------------------------------------------------
-CALL0A_1F:
-	LIJ   $5D                     ; 40D1  015D       B0A:V0A_1F, X back, clear FD00, NC
+FAR_SIO_ENDOK:
+	LIJ   $5D                     ; 40D1  015D       B0A:SIO_ENDOK (V0A_1F), X back, clear FD00, NC
 	JRP   L40DB                   ; 40D3  2C07
 
 
 
 ;------------------------------------------------------------------------------
-; $40D5 - B0A:V0A_20, send CR, LF or CR LF; called from 56E2, 5970, 5A5B
+; $40D5 - B0A:SIO_SENDEOL (V0A_20), send CR, LF or CR LF; called from 56E2, 5970, 5A5B
 ;------------------------------------------------------------------------------
-CALL0A_20:
-	LIJ   $60                     ; 40D5  0160       B0A:V0A_20, send CR, LF or CR LF
+FAR_SIO_SENDEOL:
+	LIJ   $60                     ; 40D5  0160       B0A:SIO_SENDEOL (V0A_20), send CR, LF or CR LF
 	JRP   L40DB                   ; 40D7  2C03
 
 
 
 ;------------------------------------------------------------------------------
-; $40D9 - B0A:V0A_21, PRINT# (CE-140F); reached from 4D2C (JPZ)
+; $40D9 - B0A:K_PRINTN (V0A_21), PRINT# (CE-140F); reached from 4D2C (JPZ)
 ;------------------------------------------------------------------------------
-CALL0A_21:
-	LIJ   $63                     ; 40D9  0163       B0A:V0A_21, PRINT# (CE-140F)
+FAR_K_PRINTN:
+	LIJ   $63                     ; 40D9  0163       B0A:K_PRINTN (V0A_21), PRINT# (CE-140F)
 L40DB:
-	JP    X1D6E                   ; 40DB  791D6E     FARCALL_0A: bank 0A, vector 40(J)
+	JP    FARCALL_0A              ; 40DB  791D6E     FARCALL_0A: bank 0A, vector 40(J)
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 40DE  ........ unused (FF up to 40FF)
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 40E6  ........
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 40EE  ........
@@ -579,7 +586,7 @@ GLYPH_ADDR:
 	PUSH                          ; 4489  34         keep the code
 	LIA   $00                     ; 448A  0200       X := CHARGEN 4100
 	LIB   $41                     ; 448C  0341
-	CAL   X039D                   ; 448E  E39D
+	CAL   LD_X_BA                 ; 448E  E39D
 	POP                           ; 4490  5B         A := code
 	LIB   $00                     ; 4491  0300       B := 0 for the 16-bit sums
 	CPIA  $20                     ; 4493  6720       below 20: blank
@@ -638,7 +645,7 @@ L44E1:
 	LIA   $84                     ; 44E1  0284       BA := 4484 (backslash glyph)
 	LIB   $44                     ; 44E3  0344
 L44E5:
-	CAL   X039D                   ; 44E5  E39D       X := BA + 5, the end + 1
+	CAL   LD_X_BA                 ; 44E5  E39D       X := BA + 5, the end + 1
 	LIA   $05                     ; 44E7  0205
 	LIB   $00                     ; 44E9  0300
 	JRM   L44C4                   ; 44EB  2D28
@@ -647,7 +654,7 @@ L44ED:
 	LIB   $44                     ; 44EF  0344
 	JRM   L44E5                   ; 44F1  2D0D
 L44F3:
-	CAL   X089D                   ; 44F3  E89D       DP := 303D
+	CAL   DP_STAT3D               ; 44F3  E89D       DP := 303D
 	TSID  $40                     ; 44F5  D640       303D b6: CAL mode?
 	JRZM  L44B3                   ; 44F7  3945       no: blank
 	ADIA  $4D                     ; 44F9  744D       80-87 -> CD-D4, slots AD-B4 at 4461
@@ -708,7 +715,7 @@ L451B:
 	LDD                           ; 4521  57
 	INCA                          ; 4522  42
 	LIB   $30                     ; 4523  0330       Y := 30(FF3E)
-	CAL   X03AE                   ; 4525  E3AE
+	CAL   LD_Y_BA1                ; 4525  E3AE
 	CPIA  $40                     ; 4527  6740       positions 13-24 (3040-307B)?
 	LIB   $05                     ; 4529  0305       5 columns
 	JRNCP L4533                   ; 452B  2A07
@@ -744,7 +751,7 @@ L4539:
 LCD_RENDER_LIN:
 	LIA   $00                     ; 453F  0200       Y := 2FFF, before display RAM 3000
 	LIB   $30                     ; 4541  0330
-	CAL   X03AE                   ; 4543  E3AE
+	CAL   LD_Y_BA1                ; 4543  E3AE
 	LIA   $10                     ; 4545  0210       K := 10
 	LP    $08                     ; 4547  88
 	EXAM                          ; 4548  DB
@@ -799,7 +806,7 @@ L4570:
 ;  Modified registers: as LCD_TEXT10
 ;------------------------------------------------------------------------------
 PROMPT_LCD:
-	CAL   X085E                   ; 457A  E85E       FF16 b6: TEXT mode?
+	CAL   TST_TEXT                ; 457A  E85E       FF16 b6: TEXT mode?
 	JRZP  LCD_TEXT10              ; 457C  3830       no: keep ">"
 	LP    $10                     ; 457E  90         (10) := "<"
 	LIA   $3C                     ; 457F  023C
@@ -810,17 +817,17 @@ PROMPT_LCD:
 
 ;------------------------------------------------------------------------------
 ; $4584 - Expands the text at X+1 into internal RAM from K and shows 10-27
-; Reached through V09_01 (B08:40E5 from 5B6B) and from 46DB and 4750,
+; Reached through V09_01 (B08:FAR_SHOW_BUF_X from 5B6B) and from 46DB and 4750,
 ; the end of the edit-line display. B08:6AF6 writes the display text of
 ; the tokens up to CR into (K)..(27) (keywords spelled out, cursor
-; address into FF3E through ROM:1300); then LCD_PRINT.
+; address into FF3E through ROM:CURS_IF_XL); then LCD_PRINT.
 ;
 ;   Entry parameters: X = text - 1, K = first free internal-RAM address;
 ;                     (FF3F) = cursor (low byte in the buffer)
 ; Modified registers: as LCD_PRINT
 ;------------------------------------------------------------------------------
 SHOW_BUF_X:
-	CALL  CALL08_06               ; 4584  7840A0     B08:6AF6: text at X+1 -> (K..27), to CR
+	CALL  FAR_DETOK_CR            ; 4584  7840A0     B08:6AF6: text at X+1 -> (K..27), to CR
 
 
 
@@ -840,7 +847,7 @@ SHOW_BUF_X:
 ;   Error conditions: None
 ;------------------------------------------------------------------------------
 LCD_PRINT:
-	CAL   X0844                   ; 4587  E844       DP := FF55
+	CAL   DP_FF55                 ; 4587  E844       DP := FF55
 	TSID  $01                     ; 4589  D601       FF55 b0 set: no cursor
 	JRNZP L464A                   ; 458B  28BE
 	TSID  $20                     ; 458D  D620       FF55 b5 clear: no cursor
@@ -850,7 +857,7 @@ LCD_PRINT:
 	MVMD                          ; 4595  55
 	LDM                           ; 4596  59         P -> the character under the cursor
 	STP                           ; 4597  30         P := the cursor's character
-	CAL   X082E                   ; 4598  E82E       DP := FF54
+	CAL   DP_KEYFLAGS             ; 4598  E82E       DP := FF54
 	ORID  $10                     ; 459A  D510       FF54 b4 := 1 (cursor drawn)
 	ANID  $FB                     ; 459C  D4FB       FF54 b2 := 0 (no blink yet)
 	CPIM  $00                     ; 459E  6300       empty position?
@@ -867,7 +874,7 @@ L45AC:
 
 ;------------------------------------------------------------------------------
 ; $45AD - Draws internal RAM 10-27 on the LCD, no cursor handling
-; Reached through V09_27 (B08:40E9 from 5B2D and 6802; B0A:FAR09_27), from
+; Reached through V09_27 (B08:FAR_LCD_TEXT10 from 5B2D and 6802; B0A:FAR_LCD_TEXT10), from
 ; PROMPT_LCD, 464E and 526F, and by fall-through from LCD_PRINT.
 ;  Modified registers: as LCD_RENDER
 ;------------------------------------------------------------------------------
@@ -895,7 +902,7 @@ LCD_TEXT10:
 LCD_RENDER:
 	LIA   $00                     ; 45B1  0200       Y := 2FFF, before 3000 (position 1)
 	LIB   $30                     ; 45B3  0330
-	CAL   X03AE                   ; 45B5  E3AE
+	CAL   LD_Y_BA1                ; 45B5  E3AE
 	LIA   $06                     ; 45B7  0206       L := 6 characters
 	LP    $09                     ; 45B9  89
 	EXAM                          ; 45BA  DB
@@ -1023,7 +1030,7 @@ L4638:
 
 ; No cursor: FF54 b2 := 0 (nothing to blink), draw 10-27 as they are.
 L464A:
-	CAL   X082E                   ; 464A  E82E       FF54 b2 := 0
+	CAL   DP_KEYFLAGS             ; 464A  E82E       FF54 b2 := 0
 	ANID  $FB                     ; 464C  D4FB
 	JRM   LCD_TEXT10              ; 464E  2DA2
 
@@ -1039,7 +1046,7 @@ L4650:
 
 ;------------------------------------------------------------------------------
 ; $4657 - Shows the program line at (3A-3B) as an edit line (or prints it)
-; Reached through V09_1B (B08:414D from 6D5E, 7591, 77B7) and from the
+; Reached through V09_1B (B08:FAR_SHOW_PRGLINE from 6D5E, 7591, 77B7) and from the
 ; LIST/LLIST code (48FF, 4960, 49A9, 49F0). The input buffer FEB0 gets the
 ; line number in ASCII and the tokenized text up to CR (at most 80 bytes,
 ; 0D-terminated); then SHOW_INBUF formats and shows or prints it.
@@ -1048,7 +1055,7 @@ L4650:
 ; Modified registers: input buffer FEB0-FEFF, FF5F; as SHOW_INBUF
 ;------------------------------------------------------------------------------
 SHOW_PRGLINE:
-	CAL   X0EE8                   ; 4657  EEE8       X := (3A-3B)
+	CAL   R3A_TO_X                ; 4657  EEE8       X := (3A-3B)
 	DX                            ; 4659  05         X := line - 1
 	CALL  LINENO_IOBUF            ; 465A  784863     FEB0 := 80 x 0D, then the line number
 
@@ -1056,7 +1063,7 @@ SHOW_PRGLINE:
 
 ;------------------------------------------------------------------------------
 ; $465D - Copies the text at X+1 to Y+1 up to CR, then shows the input buffer
-; Reached through V09_1D (B08:4155 from 5BB3). The copy stops at the end of
+; Reached through V09_1D (B08:FAR_LINE_TO_BUF from 5BB3). The copy stops at the end of
 ; the input buffer: FEFF := 0D, a prefix EF/FE at FEFE := 0D (4650).
 ;
 ;   Entry parameters: X = text - 1, Y = input buffer position - 1
@@ -1078,7 +1085,7 @@ L466A:
 
 ;------------------------------------------------------------------------------
 ; $466B - Shows (or prints) the input buffer FEB0 as an edit line
-; Reached through V09_1C (B08:4151 from 7616) and from LINE_TO_BUF. A buffer
+; Reached through V09_1C (B08:FAR_SHOW_INBUF from 7616) and from LINE_TO_BUF. A buffer
 ; that starts with a digit is a program line: the line number goes into
 ; 10.. as it is, then ":" (FF14 b3 set) or a blank, nothing in TEXT mode
 ; (FF16 b6); with FF12 b2 (output to the printer) the line goes to
@@ -1092,7 +1099,7 @@ L466A:
 ;                     A, B, P, Q, DP; FF3E, FF54 (LCD_PRINT)
 ;------------------------------------------------------------------------------
 SHOW_INBUF:
-	CAL   X03A2                   ; 466B  E3A2       X := FEAF
+	CAL   LD_X_FEAF               ; 466B  E3A2       X := FEAF
 	IXL                           ; 466D  24         A := first buffer byte
 	DX                            ; 466E  05         X back to FEAF
 	CPIA  $30                     ; 466F  6730       not a digit: plain text
@@ -1104,7 +1111,7 @@ SHOW_INBUF:
 
 ;------------------------------------------------------------------------------
 ; $4677 - Shows the input buffer from FEB0 in 24 columns, the cursor kept in view
-; Reached through V09_19 (B08:4145 from 5A84, 753D, 760E, 7648) and from
+; Reached through V09_19 (B08:FAR_INBUF_TXT from 5A84, 753D, 760E, 7648) and from
 ; SHOW_INBUF for text without a line number.
 ;  Modified registers: as SHOW_AT_CURSOR
 ;------------------------------------------------------------------------------
@@ -1112,8 +1119,8 @@ SHOW_INBUF_TXT:
 	LIA   $18                     ; 4677  0218       L := 24 columns
 	LP    $09                     ; 4679  89
 	EXAM                          ; 467A  DB
-	CAL   X0EFE                   ; 467B  EEFE       K := 10
-	CAL   X03A2                   ; 467D  E3A2       X := FEAF
+	CAL   K_SET_10                ; 467B  EEFE       K := 10
+	CAL   LD_X_FEAF               ; 467D  E3A2       X := FEAF
 	CALL  SHOW_AT_CURSOR          ; 467F  7846DE     show it with the cursor in view
 	RTN                           ; 4682  37
 
@@ -1130,12 +1137,12 @@ L4688:
 
 ; Program line: copy the line number digits to 10.., noting the cursor.
 L468C:
-	CAL   X0938                   ; 468C  E938       clear 10-27
-	CAL   X0EFE                   ; 468E  EEFE       K := 10
+	CAL   CLR_10_27               ; 468C  E938       clear 10-27
+	CAL   K_SET_10                ; 468E  EEFE       K := 10
 	LP    $09                     ; 4690  89         L := 5 (digits at most)
 	LIA   $05                     ; 4691  0205
 	EXAM                          ; 4693  DB
-	CAL   X0F96                   ; 4694  EF96       B := cursor - 1 (FF3F)
+	CAL   LDA_INPOS               ; 4694  EF96       B := cursor - 1 (FF3F)
 	DECA                          ; 4696  43
 	EXAB                          ; 4697  DA
 L4698:
@@ -1170,9 +1177,9 @@ L46BB:
 	STP                           ; 46BD  30
 	IX                            ; 46BE  04         past it (the DX at 46D2 undoes this)
 L46BF:
-	CAL   X085E                   ; 46BF  E85E       FF16 b6: TEXT mode?
+	CAL   TST_TEXT                ; 46BF  E85E       FF16 b6: TEXT mode?
 	JRNZM L4688                   ; 46C1  293A       TEXT: no separator
-	CAL   X083A                   ; 46C3  E83A       FF14 b3: stored line?
+	CAL   DP_FF14                 ; 46C3  E83A       FF14 b3: stored line?
 	TSID  $08                     ; 46C5  D608       ":" after the line number
 	LIA   $3A                     ; 46C7  023A
 	JRNZP L46CD                   ; 46C9  2803
@@ -1184,10 +1191,10 @@ L46CE:
 	ADIM  $12                     ; 46CF  7012
 	INCK                          ; 46D1  48
 	DX                            ; 46D2  05         X back before the first text byte
-	CAL   X0832                   ; 46D3  E832       FF12 b2: output to the printer?
+	CAL   DP_FF12                 ; 46D3  E832       FF12 b2: output to the printer?
 	TSID  $04                     ; 46D5  D604
 	JRNZM L4683                   ; 46D7  2955       yes: LLIST format
-	CAL   X084E                   ; 46D9  E84E       FF55 b5 clear: no cursor window
+	CAL   TST_FF55_B5             ; 46D9  E84E       FF55 b5 clear: no cursor window
 	JPZ   SHOW_BUF_X              ; 46DB  7E4584     show from X+1 as it is
 
 
@@ -1198,8 +1205,8 @@ L46CE:
 ; subtracting each item's display width from L, and starts the display at
 ; the leftmost item that still fits (or at the start of the text). Widths:
 ; a character 1, or 2 when a keyword of the blank-before class follows it
-; ((33) b0 clear, as in B08:6AFA); a keyword its length + 1 (bank 08 lookup
-; through CALL08_24 / CALL08_0C), 2 if the lookup returns C. A two-byte
+; ((33) b0 clear, as in B08:DETOK_NEXT); a keyword its length + 1 (bank 08 lookup
+; through FAR_TOKNAME / FAR_TOKNAME_EF), 2 if the lookup returns C. A two-byte
 ; code (EF xx, FE xx) is one item.
 ;
 ;   Entry parameters: X = text - 1 (FEAF or after the line number), K = first
@@ -1209,12 +1216,12 @@ L46CE:
 SHOW_AT_CURSOR:
 	LP    $33                     ; 46DE  B3         (33) b0 := 1
 	ORIM  $01                     ; 46DF  6101
-	CAL   X0F96                   ; 46E1  EF96       A := cursor - 1 (FF3F)
+	CAL   LDA_INPOS               ; 46E1  EF96       A := cursor - 1 (FF3F)
 	DECA                          ; 46E3  43
 	LP    $04                     ; 46E4  84         cursor at the start of the text?
 	CPMA                          ; 46E5  C7
 	JRNCP L4750                   ; 46E6  2A69       yes: show from X+1
-	CAL   X1379                   ; 46E8  F379       (0C-0D) := X, text - 1
+	CAL   X_TO_R0C                ; 46E8  F379       (0C-0D) := X, text - 1
 	LP    $04                     ; 46EA  84
 	EXAM                          ; 46EB  DB         X := cursor - 1
 
@@ -1261,8 +1268,8 @@ L4709:
 L4724:
 	ORIM  $01                     ; 4724  6101       (33) b0 := 1
 L4726:
-	CAL   X1589                   ; 4726  F589       Y := X
-	CALL  CALL08_24               ; 4728  7840BC     B08:5A0B: keyword of the token
+	CAL   CP_X_TO_Y               ; 4726  F589       Y := X
+	CALL  FAR_TOKNAME             ; 4728  7840BC     B08:TOKNAME: keyword of the token
 	JRP   L473D                   ; 472B  2C11
 
 ; Two-byte token EF xx: (33) b0 := 1 for xx below A1.
@@ -1275,10 +1282,10 @@ L472D:
 	JRNCP L4738                   ; 4734  2A03
 	ORIM  $01                     ; 4736  6101       (33) b0 := 1
 L4738:
-	CAL   X1589                   ; 4738  F589       Y := X
-	CALL  CALL08_0C               ; 473A  7840B0     B08:59FA: keyword of the EF token
+	CAL   CP_X_TO_Y               ; 4738  F589       Y := X
+	CALL  FAR_TOKNAME_EF          ; 473A  7840B0     B08:TOKNAME_EF: keyword of the EF token
 L473D:
-	CAL   X158E                   ; 473D  F58E       X := Y
+	CAL   CP_Y_TO_X               ; 473D  F58E       X := Y
 	JRCP  L4754                   ; 473F  3A14       C: width 2
 	INCA                          ; 4741  42         width = A + 1 (keyword + blank?)
 
@@ -1317,7 +1324,7 @@ L4758:
 ; The item does not fit: start the display at the item after it.
 L4764:
 	DX                            ; 4764  05         X := before the item
-	CAL   X1B80                   ; 4765  FB80       X := item; EF or FE prefix?
+	CAL   NEXT_IS_PREFIX          ; 4765  FB80       X := item; EF or FE prefix?
 	JRNZM L4750                   ; 4767  2918       no: show from the next byte
 	IX                            ; 4769  04         yes: skip its second byte
 	JRM   L4750                   ; 476A  2D1B
@@ -1352,14 +1359,14 @@ SIO_LPRT:
 	JRCP  L478D                   ; 4781  3A0B       C: stop, restore FF9C
 	CALL  SIO_ESC_A               ; 4783  78547B     send ESC "a" (1B 61)
 	JRCP  L478D                   ; 4786  3A06       C: stop, restore FF9C
-	CAL   X142A                   ; 4788  F42A       RS off
+	CAL   SIO_RS_OFF              ; 4788  F42A       RS off
 	CALL  LINE_FMT_AT             ; 478A  785592     send the line (5592)
 L478D:
 	LIDP  $FFA6                   ; 478D  10FFA6     FF9C := saved value (FFA6)
 	LDD                           ; 4790  57
 	LIDL  $9C                     ; 4791  119C
 	STD                           ; 4793  52
-	CAL   X142A                   ; 4794  F42A       RS off
+	CAL   SIO_RS_OFF              ; 4794  F42A       RS off
 	JRNCP L47A0                   ; 4796  2A09       NC: done
 
 
@@ -1374,7 +1381,7 @@ SIO_ERR8_CHK:
 	LP    $35                     ; 4799  B5         (35) b5: BREAK?
 	TSIM  $20                     ; 479A  6220
 	JRNZP L47A0                   ; 479C  2803       yes: return NC
-	CAL   X0D8F                   ; 479E  ED8F       ERROR 8
+	CAL   ERR_8                   ; 479E  ED8F       ERROR 8
 L47A0:
 	RTN                           ; 47A0  37
 
@@ -1382,7 +1389,7 @@ L47A0:
 
 ;------------------------------------------------------------------------------
 ; $47A1 - Prints the text at X+1 on the CE-126P or else on the serial port
-; Reached through V09_1F (B08:415D from 685B and 68CF, when FF57 b2 or b3
+; Reached through V09_1F (B08:FAR_PRT_OR_SIO from 685B and 68CF, when FF57 b2 or b3
 ; says a printer or serial device answered). CE-126P ready (FF57 b2):
 ; LPRT_ITEMS. Else the serial port, unless the device reported an error
 ; (FF57 b5) or the line width FFA0 is below 7 (ERROR 3).
@@ -1393,17 +1400,17 @@ L47A0:
 ;                     after a serial device error (FF57 b5)
 ;------------------------------------------------------------------------------
 PRT_OR_SIO:
-	CAL   X1738                   ; 47A1  F738       FF57 b2: CE-126P ready?
+	CAL   TST_126P_RDY            ; 47A1  F738       FF57 b2: CE-126P ready?
 	JRNZP LPRT_ITEMS              ; 47A3  2846       yes: print on the CE-126P
-	CAL   X0878                   ; 47A5  E878       FF57 b5: serial device error?
+	CAL   TST_SIO_ERR             ; 47A5  E878       FF57 b5: serial device error?
 	JRNZP L47B2                   ; 47A7  280A       yes: C, X = FEB0
-	CAL   X088B                   ; 47A9  E88B       A := serial line width (FFA0)
+	CAL   DP_FFA0                 ; 47A9  E88B       A := serial line width (FFA0)
 	LDD                           ; 47AB  57
 	CPIA  $07                     ; 47AC  6707       7 or more: serial port
 	JRNCM SIO_LPRT                ; 47AE  2B43
-	CAL   X0D7B                   ; 47B0  ED7B       ERROR 3
+	CAL   ERR_3                   ; 47B0  ED7B       ERROR 3
 L47B2:
-	CAL   X03A2                   ; 47B2  E3A2       X := FEB0
+	CAL   LD_X_FEAF               ; 47B2  E3A2       X := FEB0
 	IX                            ; 47B4  04
 	SC                            ; 47B5  D0         C
 	RTN                           ; 47B6  37
@@ -1420,9 +1427,9 @@ L47B2:
 ; Modified registers: FF6B b7 := 0, FF55 b7; as LPRT_ITEMS
 ;------------------------------------------------------------------------------
 LLIST_LINENO:
-	CAL   X087D                   ; 47B7  E87D       FF6B b7 := 0, text ends at CR
+	CAL   DP_FF6B                 ; 47B7  E87D       FF6B b7 := 0, text ends at CR
 	ANID  $7F                     ; 47B9  D47F
-	CAL   X0844                   ; 47BB  E844       FF55 b7 := 1, wide number field
+	CAL   DP_FF55                 ; 47BB  E844       FF55 b7 := 1, wide number field
 	ORID  $80                     ; 47BD  D580
 	LP    $08                     ; 47BF  88         4 or 5 digits (K >= 15)?
 	CPIM  $15                     ; 47C0  6315
@@ -1446,7 +1453,7 @@ L47CE:
 	INCP                          ; 47D7  50         P := 10
 	LIA   $20                     ; 47D8  0220       (10) := blank
 	EXAM                          ; 47DA  DB
-	CAL   X0844                   ; 47DB  E844       FF55 b7 set (5-column field)?
+	CAL   DP_FF55                 ; 47DB  E844       FF55 b7 set (5-column field)?
 	TSID  $80                     ; 47DD  D680
 	JRZM  L47C6                   ; 47DF  391A       until the 3-column field is full
 	JRP   L4809                   ; 47E1  2C27
@@ -1461,7 +1468,7 @@ L47E3:
 ;------------------------------------------------------------------------------
 ; $47EA - Prints the text at X+1 on the CE-126P, 24 columns per line
 ; Reached from PRT_OR_SIO; 4850 loops back to 47F1 for each further line,
-; LPRT_ITEMS_F6B enters at 47EE, LLIST_LINENO at 4809. B08:6AFA expands
+; LPRT_ITEMS_F6B enters at 47EE, LLIST_LINENO at 4809. B08:DETOK_NEXT expands
 ; the text into (10..) until the line is full; an item that does not fit
 ; is moved to the next line. With FF12 b4 set (only by 4683, LLIST) each
 ; line from 47F1 on starts with 4 blanks, 6 with FF55 b7; LPRINT lines get
@@ -1478,7 +1485,7 @@ L47E3:
 ;   Error conditions: C after a printer error; (35) b5 after BRK
 ;------------------------------------------------------------------------------
 LPRT_ITEMS:
-	CAL   X087D                   ; 47EA  E87D       FF6B b7 := 0, text ends at CR
+	CAL   DP_FF6B                 ; 47EA  E87D       FF6B b7 := 0, text ends at CR
 	ANID  $7F                     ; 47EC  D47F
 
 ; Entry of LPRT_ITEMS_F6B (FF6B b7 already set).
@@ -1493,7 +1500,7 @@ L47F1:
 	LP    $10                     ; 47F6  90
 	JRZP  L4806                   ; 47F7  380E       no: K := 10, no indent
 	LII   $03                     ; 47F9  0003       4 blanks
-	CAL   X0844                   ; 47FB  E844       FF55 b7: 6 blanks?
+	CAL   DP_FF55                 ; 47FB  E844       FF55 b7: 6 blanks?
 	TSID  $80                     ; 47FD  D680
 	JRZP  L4803                   ; 47FF  3803       no: 4 blanks
 	LII   $05                     ; 4801  0005       FF55 b7: 6 blanks instead of 4
@@ -1505,7 +1512,7 @@ L4806:
 	LP    $08                     ; 4807  88
 	EXAM                          ; 4808  DB         K := start column of this item
 L4809:
-	CALL  CALL08_08               ; 4809  7840A4     08:6AFA puts the next item at (P..); A = end
+	CALL  FAR_DETOK_NEXT          ; 4809  7840A4     08:6AFA puts the next item at (P..); A = end
 	CPIA  $29                     ; 480C  6729       past column 24 (28)?
 	JRCP  L4818                   ; 480E  3A09       no: the item fits
 	JRNZP L4832                   ; 4810  2821       past 29: does not fit
@@ -1518,7 +1525,7 @@ L4809:
 ; next line.
 L4818:
 	IXL                           ; 4818  24         A := next program character
-	CAL   X087D                   ; 4819  E87D
+	CAL   DP_FF6B                 ; 4819  E87D
 	TSID  $80                     ; 481B  D680       FF6B b7: end test through 0ED7
 	JRNZP L482C                   ; 481D  280E
 	CPIA  $0D                     ; 481F  670D       CR or 00: last item
@@ -1529,7 +1536,7 @@ L4827:
 	CALL  PRT_LINE                ; 4827  784C63     print 10-27 as a printer line
 	JRP   L4854                   ; 482A  2C29
 L482C:
-	CAL   X0ED7                   ; 482C  EED7       0ED7: end of the display string?
+	CAL   CMP_X_DISPEND           ; 482C  EED7       0ED7: end of the display string?
 	JRNZP L4843                   ; 482E  2814
 	JRM   L4827                   ; 4830  2D0A
 
@@ -1562,9 +1569,9 @@ L4844:
 
 ; Common exit: FF12 b4 := 0, FF55 b7 := 0.
 L4854:
-	CAL   X0832                   ; 4854  E832
+	CAL   DP_FF12                 ; 4854  E832
 	ANID  $EF                     ; 4856  D4EF       FF12 b4 := 0
-	CAL   X0844                   ; 4858  E844
+	CAL   DP_FF55                 ; 4858  E844
 	ANID  $7F                     ; 485A  D47F       FF55 b7 := 0
 	RTN                           ; 485C  37
 
@@ -1576,7 +1583,7 @@ L4854:
 ; tested through 0ED7 (4819).
 ;------------------------------------------------------------------------------
 LPRT_ITEMS_F6B:
-	CAL   X087D                   ; 485D  E87D
+	CAL   DP_FF6B                 ; 485D  E87D
 	ORID  $80                     ; 485F  D580       FF6B b7 := 1
 	JRM   L47EE                   ; 4861  2D74       continue at 47EE
 
@@ -1588,8 +1595,8 @@ LPRT_ITEMS_F6B:
 ;  Modified registers: as LINENO_ASCII; FF5F = digit count + 0F
 ;------------------------------------------------------------------------------
 LINENO_IOBUF:
-	CAL   X0FA0                   ; 4863  EFA0       IO_BUF := 80 x 0D
-	CAL   X03AA                   ; 4865  E3AA       Y := FEAF
+	CAL   INBUF_CR                ; 4863  EFA0       IO_BUF := 80 x 0D
+	CAL   LD_Y_FEAF               ; 4865  E3AA       Y := FEAF
 
 
 
@@ -1608,15 +1615,15 @@ LINENO_ASCII:
 	LP    $0E                     ; 486B  8E
 	EXAM                          ; 486C  DB
 	IX                            ; 486D  04         X := X+3, past the line number
-	CAL   X015F                   ; 486E  E15F       float X mantissa := 0
-	CAL   X0159                   ; 4870  E159       float Y mantissa := 0
+	CAL   CLRMANT_X               ; 486E  E15F       float X mantissa := 0
+	CAL   CLRMANT_Y               ; 4870  E159       float Y mantissa := 0
 	LP    $08                     ; 4872  88
 	LIA   $07                     ; 4873  0207
 	EXAM                          ; 4875  DB
 	LP    $1C                     ; 4876  9C
 	ORIM  $10                     ; 4877  6110
-	CAL   X0200                   ; 4879  E200
-	CAL   X0E35                   ; 487B  EE35       low byte (0E) to BCD first
+	CAL   MV_Y_TO_Z               ; 4879  E200
+	CAL   BIN8_TO_BCD             ; 487B  EE35       low byte (0E) to BCD first
 	LP    $08                     ; 487D  88
 	LIA   $07                     ; 487E  0207
 	EXAM                          ; 4880  DB
@@ -1624,7 +1631,7 @@ LINENO_ASCII:
 	LDM                           ; 4882  59
 	LP    $0E                     ; 4883  8E
 	EXAM                          ; 4884  DB
-	CAL   X0E35                   ; 4885  EE35       then the low byte: BCD in 12-14
+	CAL   BIN8_TO_BCD             ; 4885  EE35       then the low byte: BCD in 12-14
 	SC                            ; 4887  D0         C = suppress leading zeros
 	LP    $12                     ; 4888  92         ten-thousands digit
 	LDM                           ; 4889  59
@@ -1685,45 +1692,45 @@ L48B5:
 ; Errors: 9 not in PRO mode, 1 syntax; with a password the statement is skipped.
 ;------------------------------------------------------------------------------
 LIST_BODY:
-	CAL   X08A7                   ; 48C6  E8A7       303D b4 (PRO mode?) set?
-	JPZ   X0D93                   ; 48C8  7E0D93     no: ERROR 9
-	CAL   X0EED                   ; 48CB  EEED       FF14 b3 := 1
+	CAL   TST_PRO                 ; 48C6  E8A7       303D b4 (PRO mode?) set?
+	JPZ   ERR_9                   ; 48C8  7E0D93     no: ERROR 9
+	CAL   SET_FF14B3              ; 48CB  EEED       FF14 b3 := 1
 	TSID  $20                     ; 48CD  D620       password set (FF14 b5)?
 	JPNZ  SKIP_STMT               ; 48CF  7C4E2A     yes: skip the statement
 	IXL                           ; 48D2  24
 	DX                            ; 48D3  05
 	CPIA  $0D                     ; 48D4  670D       LIST alone?
 	JRZP  L48E6                   ; 48D6  380F
-	CAL   X0B28                   ; 48D8  EB28       n -> float X
+	CAL   EVAL_EXPR               ; 48D8  EB28       n -> float X
 	JRCP  L48E5                   ; 48DA  3A0A       C: error from the evaluator
-	CAL   X1593                   ; 48DC  F593       X -> 38/39
+	CAL   ST_X_R38                ; 48DC  F593       X -> 38/39
 	IXL                           ; 48DE  24
 	CPIA  $0D                     ; 48DF  670D       CR must follow
 	JRZP  L48ED                   ; 48E1  380B
-	CAL   X0D77                   ; 48E3  ED77       else ERROR 1
+	CAL   ERR_1                   ; 48E3  ED77       else ERROR 1
 L48E5:
 	RTN                           ; 48E5  37
 L48E6:
 	CAL   X0152                   ; 48E6  E152       no n: float X := 0
 	LP    $12                     ; 48E8  92
 	ORIM  $10                     ; 48E9  6110       float X := 1: from the first line
-	CAL   X1593                   ; 48EB  F593
+	CAL   ST_X_R38                ; 48EB  F593
 L48ED:
-	CAL   X15A3                   ; 48ED  F5A3       X := start of the program
+	CAL   LDX_MERGEPTR            ; 48ED  F5A3       X := start of the program
 	IXL                           ; 48EF  24
 	CPIA  $FF                     ; 48F0  67FF       FF: no program
 	JRZP  L4902                   ; 48F2  380F
-	CALL  CALL08_22               ; 48F4  7840B4     08:FIND_LINE n -> 3A/3B
+	CALL  FAR_FIND_LINE           ; 48F4  7840B4     08:FIND_LINE n -> 3A/3B
 	JRCP  L490A                   ; 48F7  3A12       C: see 490A
 L48F9:
-	CAL   X0844                   ; 48F9  E844       FF55 b5 := 0
+	CAL   DP_FF55                 ; 48F9  E844       FF55 b5 := 0
 	ANID  $DF                     ; 48FB  D4DF
 	ORID  $04                     ; 48FD  D504       FF55 b2 := 1
 	CALL  SHOW_PRGLINE            ; 48FF  784657     list the line on the display
 L4902:
 	LIA   $FF                     ; 4902  02FF       X := FEFE
 	LIB   $FE                     ; 4904  03FE
-	CAL   X03A6                   ; 4906  E3A6
+	CAL   LD_X_BA1                ; 4906  E3A6
 	RC                            ; 4908  D1         NC: done
 	RTN                           ; 4909  37
 L490A:
@@ -1734,7 +1741,7 @@ L490A:
 	CPIM  $00                     ; 4910  6300
 	JRNZM L48F9                   ; 4912  291A
 	SC                            ; 4914  D0         none: C, X := 38/39
-	CAL   X1580                   ; 4915  F580
+	CAL   LD_X_R38                ; 4915  F580
 	RTN                           ; 4917  37
 
 
@@ -1752,42 +1759,42 @@ LLIST_BODY:
 	CALL  PRT_INIT                ; 4918  784B43     printer: select 0F and 20, data 0F
 	CALL  SIO_PROBE               ; 491B  784BA8     probe the serial device
 	RC                            ; 491E  D1
-	CAL   X083E                   ; 491F  E83E       password (FF14 b5)?
+	CAL   TST_PASS                ; 491F  E83E       password (FF14 b5)?
 	JPNZ  SKIP_STMT               ; 4921  7C4E2A     yes: skip the statement
-	CAL   X0D4A                   ; 4924  ED4A
-	CAL   X15A3                   ; 4926  F5A3       X := start of the program
+	CAL   EX_X_R38                ; 4924  ED4A
+	CAL   LDX_MERGEPTR            ; 4926  F5A3       X := start of the program
 	IXL                           ; 4928  24
-	CAL   X086C                   ; 4929  E86C
+	CAL   DP_FF56                 ; 4929  E86C
 	ANID  $00                     ; 492B  D400       FF56 := 0
-	CAL   X0EE3                   ; 492D  EEE3
-	CAL   X0D4A                   ; 492F  ED4A
+	CAL   X_TO_R3A                ; 492D  EEE3
+	CAL   EX_X_R38                ; 492F  ED4A
 	CPIA  $FF                     ; 4931  67FF       FF: empty program
 	JPZ   SKIP_STMT               ; 4933  7E4E2A
-	CAL   X0885                   ; 4936  E885       serial line open (FF9C b7)?
+	CAL   TST_SIO_OPEN            ; 4936  E885       serial line open (FF9C b7)?
 	JPNZ  LLIST_SIO               ; 4938  7C58A1     yes: serial LLIST at 58A1?
-	CAL   X1738                   ; 493B  F738       printer ready (FF57 b2)?
+	CAL   TST_126P_RDY            ; 493B  F738       printer ready (FF57 b2)?
 	JRNZP L494C                   ; 493D  280E       yes: print on it
 	TSID  $08                     ; 493F  D608       FF57 b3: serial device answered?
 	JPNZ  LLIST_SIO               ; 4941  7C58A1
-	CAL   X0878                   ; 4944  E878       FF57 b5: serial device error?
-	JPNZ  X0D8F                   ; 4946  7C0D8F     yes: ERROR 8
+	CAL   TST_SIO_ERR             ; 4944  E878       FF57 b5: serial device error?
+	JPNZ  ERR_8                   ; 4946  7C0D8F     yes: ERROR 8
 	JP    SKIP_STMT               ; 4949  794E2A     no device: skip the statement
 
 ; LLIST on the printer. FF12 b2 marks printer output for the line formatter.
 L494C:
-	CAL   X0AC9                   ; 494C  EAC9       save X and the stack level (FF49-FF51)
+	CAL   SAVE_ABORT              ; 494C  EAC9       save X and the stack level (FF49-FF51)
 	LIDP  PRT_EQ_LPRT             ; 494E  10FF12     FF12 b2 := 1: printer output
 	ORID  $04                     ; 4951  D504
-	CAL   X0EED                   ; 4953  EEED       FF14 b3 := 1
+	CAL   SET_FF14B3              ; 4953  EEED       FF14 b3 := 1
 	IXL                           ; 4955  24
 	CPIA  $0D                     ; 4956  670D       LLIST alone?
 	JRNZP L4981                   ; 4958  2828
 
 ; List from the line at (3A,3B) to the end of the program.
 L495A:
-	CAL   X0AD3                   ; 495A  EAD3
+	CAL   SAVE_X                  ; 495A  EAD3
 L495C:
-	CAL   X0844                   ; 495C  E844
+	CAL   DP_FF55                 ; 495C  E844
 	ANID  $DF                     ; 495E  D4DF       FF55 b5 := 0
 	CALL  SHOW_PRGLINE            ; 4960  784657     list one line to the printer
 	JRCP  L497A                   ; 4963  3A16       C: ERROR 8
@@ -1796,9 +1803,9 @@ L495C:
 
 ; Done: wait until the printer has finished (ACK low), release the port.
 L496A:
-	CAL   X0AAC                   ; 496A  EAAC       wait for ACK low; BRK aborts
-	CAL   X130E                   ; 496C  F30E       all port lines low, XOUT off
-	CAL   X0AEF                   ; 496E  EAEF       FF12 b2 := 0
+	CAL   WAIT_ACK_LO2            ; 496A  EAAC       wait for ACK low; BRK aborts
+	CAL   PORTS_RESET             ; 496C  F30E       all port lines low, XOUT off
+	CAL   CLR_FF12B2              ; 496E  EAEF       FF12 b2 := 0
 	LP    $04                     ; 4970  84         X := FEFE
 	LIA   $FE                     ; 4971  02FE
 	EXAM                          ; 4973  DB
@@ -1810,9 +1817,9 @@ L496A:
 
 ; Printer failure: ERROR 8.
 L497A:
-	CAL   X0AE0                   ; 497A  EAE0       X := (FF49/FF4A)
-	CAL   X130E                   ; 497C  F30E       all port lines low, XOUT off
-	CAL   X0D8F                   ; 497E  ED8F       ERROR 8
+	CAL   REST_X                  ; 497A  EAE0       X := (FF49/FF4A)
+	CAL   PORTS_RESET             ; 497C  F30E       all port lines low, XOUT off
+	CAL   ERR_8                   ; 497E  ED8F       ERROR 8
 	RTN                           ; 4980  37
 
 ; Arguments: ",m" (from the first line), "n", "n,", "n,m".
@@ -1825,11 +1832,11 @@ L4981:
 	JRP   L49BF                   ; 498A  2C34       ",m"
 L498C:
 	DX                            ; 498C  05
-	CAL   X0B28                   ; 498D  EB28       n -> float X
+	CAL   EVAL_EXPR               ; 498D  EB28       n -> float X
 	JRCP  L49B2                   ; 498F  3A22       C: error exit
-	CAL   X0AD3                   ; 4991  EAD3
-	CALL  CALL08_22               ; 4993  7840B4     08:FIND_LINE n -> 3A/3B
-	CAL   X0AE0                   ; 4996  EAE0
+	CAL   SAVE_X                  ; 4991  EAD3
+	CALL  FAR_FIND_LINE           ; 4993  7840B4     08:FIND_LINE n -> 3A/3B
+	CAL   REST_X                  ; 4996  EAE0
 	LP    $3D                     ; 4998  BD         no line n ((3C,3D) = 0)?
 	CPIM  $00                     ; 4999  6300
 	JRNZP L49A2                   ; 499B  2806
@@ -1840,16 +1847,16 @@ L49A2:
 	IXL                           ; 49A2  24         LLIST n?
 	CPIA  $0D                     ; 49A3  670D
 	JRNZP L49B6                   ; 49A5  2810
-	CAL   X0AD3                   ; 49A7  EAD3
+	CAL   SAVE_X                  ; 49A7  EAD3
 	CALL  SHOW_PRGLINE            ; 49A9  784657     print line n only
 	JRCM  L497A                   ; 49AC  3B33       C: ERROR 8
 	JRM   L496A                   ; 49AE  2D45
 L49B0:
-	CAL   X0D7F                   ; 49B0  ED7F       ERROR 4
+	CAL   ERR_4                   ; 49B0  ED7F       ERROR 4
 
 ; Error exit: FF12 b2 := 0, C.
 L49B2:
-	CAL   X0AEF                   ; 49B2  EAEF       FF12 b2 := 0
+	CAL   CLR_FF12B2              ; 49B2  EAEF       FF12 b2 := 0
 	SC                            ; 49B4  D0
 	RTN                           ; 49B5  37
 L49B6:
@@ -1862,14 +1869,14 @@ L49B6:
 ; Second number m: print from (3A,3B) while below the address FIND_LINE gives for m.
 L49BF:
 	DX                            ; 49BF  05
-	CAL   X0B28                   ; 49C0  EB28       m -> float X
+	CAL   EVAL_EXPR               ; 49C0  EB28       m -> float X
 	JRCM  L49B2                   ; 49C2  3B11
-	CAL   X0AD3                   ; 49C4  EAD3
+	CAL   SAVE_X                  ; 49C4  EAD3
 	LIDP  $FF44                   ; 49C6  10FF44     start address <-> FF44
 	LP    $3A                     ; 49C9  BA
 	EXBD                          ; 49CA  1B
-	CALL  CALL08_22               ; 49CB  7840B4     08:FIND_LINE m -> 3A/3B
-	CAL   X0AE0                   ; 49CE  EAE0
+	CALL  FAR_FIND_LINE           ; 49CB  7840B4     08:FIND_LINE m -> 3A/3B
+	CAL   REST_X                  ; 49CE  EAE0
 	LP    $3D                     ; 49D0  BD         no line m: ERROR 4
 	CPIM  $00                     ; 49D1  6300
 	JRNZP L49DA                   ; 49D3  2806
@@ -1881,14 +1888,14 @@ L49DA:
 	CPIA  $0D                     ; 49DB  670D
 	JRNZP L49FF                   ; 49DD  2821
 	DX                            ; 49DF  05
-	CAL   X0AD3                   ; 49E0  EAD3
+	CAL   SAVE_X                  ; 49E0  EAD3
 	LIDP  $FF44                   ; 49E2  10FF44     swap back: 3A = start, FF44 = end
 	LP    $3A                     ; 49E5  BA
 	EXBD                          ; 49E6  1B
 	CALL  LINE_BELOW_END          ; 49E7  784A03     start below the end?
 	JRNCP L49FF                   ; 49EA  2A14       no: ERROR 1
 L49EC:
-	CAL   X0844                   ; 49EC  E844
+	CAL   DP_FF55                 ; 49EC  E844
 	ANID  $DF                     ; 49EE  D4DF       FF55 b5 := 0
 	CALL  SHOW_PRGLINE            ; 49F0  784657     print one line
 	JRCM  L497A                   ; 49F3  3B7A       C: ERROR 8
@@ -1897,7 +1904,7 @@ L49EC:
 	CALL  BRK_NEXT_LINE           ; 49FA  785410     BRK test, next line
 	JRM   L49EC                   ; 49FD  2D12
 L49FF:
-	CAL   X0D77                   ; 49FF  ED77       ERROR 1
+	CAL   ERR_1                   ; 49FF  ED77       ERROR 1
 	JRM   L49B2                   ; 4A01  2D50
 
 
@@ -1966,7 +1973,7 @@ L4A21:
 L4A34:
 	LIB   $05                     ; 4A34  0305       timeout: 6 ticks of 512 ms
 L4A36:
-	CAL   X0A79                   ; 4A36  EA79       ACK (3C00 b7, pin 9) low?
+	CAL   TST_ACK_LO              ; 4A36  EA79       ACK (3C00 b7, pin 9) low?
 	JRNCP L4A50                   ; 4A38  2A17
 	INB                           ; 4A3A  CC         DIN (IB b7, pin 8): printer error?
 	TSIA  $80                     ; 4A3B  6680
@@ -1982,9 +1989,9 @@ L4A46:
 L4A47:
 	POP                           ; 4A47  5B         own return address
 	POP                           ; 4A48  5B
-	CAL   X130E                   ; 4A49  F30E       all port lines low, XOUT off
-	CAL   X0D8F                   ; 4A4B  ED8F       ERROR 8
-	JP    X0AA3                   ; 4A4D  790AA3     X := (FF49), FF12 b2/b5 := 0, return
+	CAL   PORTS_RESET             ; 4A49  F30E       all port lines low, XOUT off
+	CAL   ERR_8                   ; 4A4B  ED8F       ERROR 8
+	JP    REST_X_FF12             ; 4A4D  790AA3     X := (FF49), FF12 b2/b5 := 0, return
 
 ; BUSY high, then wait for ACK high (printer took the bit), at most 6 ticks of 512 ms.
 L4A50:
@@ -1993,7 +2000,7 @@ L4A50:
 	OUTF                          ; 4A54  5F
 	LIB   $05                     ; 4A55  0305
 L4A57:
-	CAL   X0A68                   ; 4A57  EA68       ACK high?
+	CAL   TST_ACK_HI              ; 4A57  EA68       ACK high?
 	JRNCP L4A64                   ; 4A59  2A0A
 	TEST  $01                     ; 4A5B  6B01       512 ms tick?
 	JRZM  L4A57                   ; 4A5D  3907
@@ -2057,9 +2064,9 @@ DEV_SELECT:
 	LIDP  PRT_STATE               ; 4A87  10FF52     code -> FF52 (shift register)
 	STD                           ; 4A8A  52
 	CAL   X1313                   ; 4A8B  F313       BUSY low, EXT lines low, IB b7 input
-	CAL   X0AB1                   ; 4A8D  EAB1       idle 3 x 0AB1
-	CAL   X0AB1                   ; 4A8F  EAB1
-	CAL   X0AB1                   ; 4A91  EAB1
+	CAL   WAIT_TICK3              ; 4A8D  EAB1       idle 3 x 0AB1
+	CAL   WAIT_TICK3              ; 4A8F  EAB1
+	CAL   WAIT_TICK3              ; 4A91  EAB1
 	LIP   $5F                     ; 4A93  125F       XOUT (5F b4, pin 7) high, tone off
 	ANIM  $01                     ; 4A95  6001
 	ORIM  $10                     ; 4A97  6110
@@ -2069,16 +2076,16 @@ DEV_SELECT:
 	STD                           ; 4A9F  52
 	LIB   $07                     ; 4AA0  0307       hold 7 x 0AB1
 L4AA2:
-	CAL   X0AB1                   ; 4AA2  EAB1
+	CAL   WAIT_TICK3              ; 4AA2  EAB1
 	DECB                          ; 4AA4  C3
 	JRNZM L4AA2                   ; 4AA5  2904
 
 ; A device must answer XOUT with ACK high: 6 polls, 0AB1 apart.
 	LIB   $05                     ; 4AA7  0305
 L4AA9:
-	CAL   X0A68                   ; 4AA9  EA68       ACK high?
+	CAL   TST_ACK_HI              ; 4AA9  EA68       ACK high?
 	JRNCP L4AB4                   ; 4AAB  2A08
-	CAL   X0AB1                   ; 4AAD  EAB1
+	CAL   WAIT_TICK3              ; 4AAD  EAB1
 	DECB                          ; 4AAF  C3
 	JRNCM L4AA9                   ; 4AB0  2B08
 	JRP   L4AE0                   ; 4AB2  2C2D       none: error exit
@@ -2088,7 +2095,7 @@ L4AB4:
 	LIP   $5D                     ; 4AB4  125D       IB b7 and b0-b3 inputs, b4-b6 kept
 	ANIM  $70                     ; 4AB6  6070
 	OUTB                          ; 4AB8  DD
-	CAL   X1430                   ; 4AB9  F430       FO b1 := 0 (serial RR low)
+	CAL   SIO_RR_OFF              ; 4AB9  F430       FO b1 := 0 (serial RR low)
 	LIA   $07                     ; 4ABB  0207       8 bits
 	PUSH                          ; 4ABD  34
 L4ABE:
@@ -2104,9 +2111,9 @@ L4ABE:
 L4ACF:
 	STD                           ; 4ACF  52
 	LIB   $05                     ; 4AD0  0305       timeout 6 ticks of 512 ms
-	CAL   X0AB1                   ; 4AD2  EAB1       0AB1 after DOUT changed
+	CAL   WAIT_TICK3              ; 4AD2  EAB1       0AB1 after DOUT changed
 L4AD4:
-	CAL   X0A68                   ; 4AD4  EA68       ACK high (device ready)?
+	CAL   TST_ACK_HI              ; 4AD4  EA68       ACK high (device ready)?
 	JRNCP L4AF6                   ; 4AD6  2A1F
 	TEST  $01                     ; 4AD8  6B01       512 ms tick?
 	JRZM  L4AD4                   ; 4ADA  3907
@@ -2126,9 +2133,9 @@ L4AE0:
 	STD                           ; 4AEC  52
 	POP                           ; 4AED  5B         own return address
 	POP                           ; 4AEE  5B
-	CAL   X130E                   ; 4AEF  F30E       all port lines low, XOUT off
-	CAL   X0D8F                   ; 4AF1  ED8F       ERROR 8
-	JP    X0AA3                   ; 4AF3  790AA3     X := (FF49), FF12 b2/b5 := 0, C
+	CAL   PORTS_RESET             ; 4AEF  F30E       all port lines low, XOUT off
+	CAL   ERR_8                   ; 4AF1  ED8F       ERROR 8
+	JP    REST_X_FF12             ; 4AF3  790AA3     X := (FF49), FF12 b2/b5 := 0, C
 
 ; BUSY high, then wait for ACK low (device took the bit).
 L4AF6:
@@ -2137,7 +2144,7 @@ L4AF6:
 	OUTF                          ; 4AFA  5F
 	LIB   $05                     ; 4AFB  0305
 L4AFD:
-	CAL   X0A79                   ; 4AFD  EA79       ACK low?
+	CAL   TST_ACK_LO              ; 4AFD  EA79       ACK low?
 	JRNCP L4B0A                   ; 4AFF  2A0A
 	TEST  $01                     ; 4B01  6B01       512 ms tick?
 	JRZM  L4AFD                   ; 4B03  3907
@@ -2166,16 +2173,16 @@ L4B1E:
 	TSID  $01                     ; 4B26  D601
 	JRNZP L4B36                   ; 4B28  280D
 	RC                            ; 4B2A  D1         no: NC
-	CAL   X0AB1                   ; 4B2B  EAB1       pause 5 x 0AB1
-	CAL   X0AB1                   ; 4B2D  EAB1
-	CAL   X0AB1                   ; 4B2F  EAB1
-	CAL   X0AB1                   ; 4B31  EAB1
-	CAL   X0AB1                   ; 4B33  EAB1
+	CAL   WAIT_TICK3              ; 4B2B  EAB1       pause 5 x 0AB1
+	CAL   WAIT_TICK3              ; 4B2D  EAB1
+	CAL   WAIT_TICK3              ; 4B2F  EAB1
+	CAL   WAIT_TICK3              ; 4B31  EAB1
+	CAL   WAIT_TICK3              ; 4B33  EAB1
 	RTN                           ; 4B35  37
 L4B36:
 	LIA   $C8                     ; 4B36  02C8       200 polls of 49 cycles: about 38 ms
 L4B38:
-	CAL   X0A68                   ; 4B38  EA68       ACK high: device present?
+	CAL   TST_ACK_HI              ; 4B38  EA68       ACK high: device present?
 	JRNCP L4B41                   ; 4B3A  2A06
 	DECA                          ; 4B3C  43
 	JRNZM L4B38                   ; 4B3D  2906
@@ -2196,14 +2203,14 @@ L4B41:
 ;  Modified registers: C = 1 no printer; A, B, P, DP, FF52, FF57 b2, (34); X kept; ports reset
 ;------------------------------------------------------------------------------
 PRT_INIT:
-	CAL   X0874                   ; 4B43  E874       FF57 b2 := 0: no printer
+	CAL   DP_FF57                 ; 4B43  E874       FF57 b2 := 0: no printer
 	ANID  $FB                     ; 4B45  D4FB
 	CALL  PRT_PROBE               ; 4B47  784B54     select 0F, then 20
 	JRCP  L4B51                   ; 4B4A  3A06       C: no printer
-	CAL   X0AB1                   ; 4B4C  EAB1       pause 4-6 ms
+	CAL   WAIT_TICK3              ; 4B4C  EAB1       pause 4-6 ms
 	CALL  PRT_SEND_0F             ; 4B4E  784B63     data byte 0F, FF57 b2 := 1
 L4B51:
-	CAL   X130E                   ; 4B51  F30E       all port lines low, XOUT off
+	CAL   PORTS_RESET             ; 4B51  F30E       all port lines low, XOUT off
 	RTN                           ; 4B53  37
 
 
@@ -2215,12 +2222,12 @@ L4B51:
 ;  Modified registers: C = 1 failed ((34) = 8); A, B, P, DP, FF52, FF94 b0
 ;------------------------------------------------------------------------------
 PRT_PROBE:
-	CAL   X0AC9                   ; 4B54  EAC9       save X and the stack level
+	CAL   SAVE_ABORT              ; 4B54  EAC9       save X and the stack level
 	CALL  SEL_DEV_0F              ; 4B56  784A72     select 0F, answer required
-	CAL   X0AB1                   ; 4B59  EAB1       pause 2 x 0AB1
-	CAL   X0AB1                   ; 4B5B  EAB1
+	CAL   WAIT_TICK3              ; 4B59  EAB1       pause 2 x 0AB1
+	CAL   WAIT_TICK3              ; 4B5B  EAB1
 	CALL  SEL_DEV_20              ; 4B5D  784A7B     select 20 (printer)
-	CAL   X0AE0                   ; 4B60  EAE0
+	CAL   REST_X                  ; 4B60  EAE0
 	RTN                           ; 4B62  37
 
 
@@ -2231,12 +2238,12 @@ PRT_PROBE:
 ; known (init?). FF57 b2 = printer ready, tested by LLIST, LPRINT and PRINT=LPRINT.
 ;------------------------------------------------------------------------------
 PRT_SEND_0F:
-	CAL   X0AC9                   ; 4B63  EAC9       save X and the stack level
+	CAL   SAVE_ABORT              ; 4B63  EAC9       save X and the stack level
 	LIA   $0F                     ; 4B65  020F       data byte 0F, XOUT low
 	CALL  LPRINT_BYTE             ; 4B67  784A13
 	LIDP  $FF57                   ; 4B6A  10FF57     FF57 b2 := 1: printer ready
 	ORID  $04                     ; 4B6D  D504
-	CAL   X0AE0                   ; 4B6F  EAE0
+	CAL   REST_X                  ; 4B6F  EAE0
 	RTN                           ; 4B71  37
 
 
@@ -2265,13 +2272,13 @@ L4B8B:
 	LIA   $00                     ; 4B8B  0200       FA -> 00
 	JP    L4CBA                   ; 4B8D  794CBA
 L4B90:
-	CAL   X0854                   ; 4B90  E854       "\": Japanese printer mode (FF16 b7)?
+	CAL   DP_FF16                 ; 4B90  E854       "\": Japanese printer mode (FF16 b7)?
 	TSID  $80                     ; 4B92  D680
 	JPNZ  L4CBA                   ; 4B94  7C4CBA     yes: 5C
 	LIA   $0B                     ; 4B97  020B       no: 0B
 	JP    L4CBA                   ; 4B99  794CBA
 L4B9C:
-	CAL   X0854                   ; 4B9C  E854       "~": Japanese printer mode?
+	CAL   DP_FF16                 ; 4B9C  E854       "~": Japanese printer mode?
 	TSID  $80                     ; 4B9E  D680
 	JPZ   L4CBA                   ; 4BA0  7E4CBA     no: 7E
 	LIA   $9F                     ; 4BA3  029F       yes: 9F
@@ -2294,8 +2301,8 @@ L4B9C:
 SIO_PROBE:
 	CAL   X1321                   ; 4BA8  F321       IA := 0, key strobes off
 	WAIT  $FF                     ; 4BAA  4EFF       261 cycles (1 ms)
-	CAL   X0AD3                   ; 4BAC  EAD3       FF49/FF4A := X
-	CAL   X1436                   ; 4BAE  F436       serial open: RS, RR low, ER high
+	CAL   SAVE_X                  ; 4BAC  EAD3       FF49/FF4A := X
+	CAL   SIO_IDLE                ; 4BAE  F436       serial open: RS, RR low, ER high
 	LP    $35                     ; 4BB0  B5         (35) b5 := 0: no BREAK
 	ANIM  $DF                     ; 4BB1  60DF
 	LIP   $5E                     ; 4BB3  125E       BUSY and SD (FO b3) low
@@ -2312,13 +2319,13 @@ SIO_PROBE:
 	INA                           ; 4BC7  4C
 	TSIA  $80                     ; 4BC8  6680
 	JRZP  L4C45                   ; 4BCA  387A
-	CAL   X03B9                   ; 4BCC  E3B9       Y := FCFF (buffer FD00)
+	CAL   LD_Y_FCFF               ; 4BCC  E3B9       Y := FCFF (buffer FD00)
 	CALL  SIO_DEFAULTS            ; 4BCE  785463     (0D-0F): end 1A, 1200 baud, 8 bits, CR
 
 ; Receive the reply into FD00, up to a byte with b6 set (at most to FDFF).
 L4BD1:
 	CALL  SIO_RECV                ; 4BD1  785B7C     receive one byte (IB b3) -> A
-	CAL   X1430                   ; 4BD4  F430       RR (FO b1) off
+	CAL   SIO_RR_OFF              ; 4BD4  F430       RR (FO b1) off
 	JRCP  L4C45                   ; 4BD6  3A6E       C: BRK, parity or stop-bit error
 	IYS                           ; 4BD8  26
 	TSIA  $40                     ; 4BD9  6640       b6 set: last byte
@@ -2330,8 +2337,8 @@ L4BD1:
 
 ; The reply must start with "!" and a letter.
 L4BE4:
-	CAL   X1430                   ; 4BE4  F430       RR (FO b1) off
-	CAL   X03B2                   ; 4BE6  E3B2       X := FCFF
+	CAL   SIO_RR_OFF              ; 4BE4  F430       RR (FO b1) off
+	CAL   LD_X_FCFF               ; 4BE6  E3B2       X := FCFF
 	IXL                           ; 4BE8  24
 	CPIA  $21                     ; 4BE9  6721       "!"?
 	JRNZP L4C5C                   ; 4BEB  2870
@@ -2342,7 +2349,7 @@ L4BE4:
 	JRZP  L4C17                   ; 4BF4  3822
 	LIA   $61                     ; 4BF6  0261       other letter: answer "a"
 	CALL  SIO_SENDBYTE            ; 4BF8  785484     RS on, wait for CS, send on SD
-	CAL   X0874                   ; 4BFB  E874       FF57 b3-b5 := 0
+	CAL   DP_FF57                 ; 4BFB  E874       FF57 b3-b5 := 0
 	ANID  $C7                     ; 4BFD  D4C7
 	LIP   $5E                     ; 4BFF  125E       BUSY and SD (FO b3) low
 	ANIM  $F3                     ; 4C01  60F3
@@ -2350,29 +2357,29 @@ L4BE4:
 	LIDP  GA_EXT                  ; 4C04  103A00     DOUT and the other EXT lines low
 	ANID  $00                     ; 4C07  D400
 	CAL   X1321                   ; 4C09  F321       IA, key strobes := 0
-	CALL  CALL0A_1C               ; 4C0B  7840C5     0A:4DE5 RR off, X back; ERROR 8 unless BRK
+	CALL  FAR_SIO_RXFAIL          ; 4C0B  7840C5     0A:4DE5 RR off, X back; ERROR 8 unless BRK
 	JRNCP L4C14                   ; 4C0E  2A05       NC: BRK was pressed
-	CAL   X0874                   ; 4C10  E874       FF57 b5 := 1: serial device error
+	CAL   DP_FF57                 ; 4C10  E874       FF57 b5 := 1: serial device error
 	ORID  $20                     ; 4C12  D520
 L4C14:
-	CAL   X142A                   ; 4C14  F42A       RS (IB b1) off
+	CAL   SIO_RS_OFF              ; 4C14  F42A       RS (IB b1) off
 	RTN                           ; 4C16  37
 
 ; Reply "!{": answer "b" when the serial line is open, else "a".
 L4C17:
-	CAL   X1424                   ; 4C17  F424       RS (IB b1) on
-	CAL   X0874                   ; 4C19  E874       FF57 b3-b5 := 0
+	CAL   SIO_RS_ON               ; 4C17  F424       RS (IB b1) on
+	CAL   DP_FF57                 ; 4C19  E874       FF57 b3-b5 := 0
 	ANID  $C7                     ; 4C1B  D4C7
-	CAL   X13FB                   ; 4C1D  F3FB       wait for CS (IB b2); BRK: C
+	CAL   SIO_WAIT_CS             ; 4C1D  F3FB       wait for CS (IB b2); BRK: C
 	JRCP  L4C41                   ; 4C1F  3A21       BREAK: answer "a"
-	CAL   X0885                   ; 4C21  E885       serial line open?
+	CAL   TST_SIO_OPEN            ; 4C21  E885       serial line open?
 	LIDP  $FF57                   ; 4C23  10FF57
 	JRZP  L4C3F                   ; 4C26  3818       no: FF57 b3 := 1
 	ORID  $10                     ; 4C28  D510       yes: FF57 b4 := 1
 	LIA   $62                     ; 4C2A  0262       "b"
 L4C2C:
-	CALL  CALL0A_1D               ; 4C2C  7840C9     0A:4A19 sends A on SD (FO b3)
-	CALL  CALL0A_1E               ; 4C2F  7840CD     0A:4D50 X back, RS off, FD00 blank, NC
+	CALL  FAR_SIO_PUTBYTE         ; 4C2C  7840C9     0A:4A19 sends A on SD (FO b3)
+	CALL  FAR_SAVE_END            ; 4C2F  7840CD     0A:4D50 X back, RS off, FD00 blank, NC
 	LIP   $5E                     ; 4C32  125E       BUSY and SD (FO b3) low
 	ANIM  $F3                     ; 4C34  60F3
 	OUTF                          ; 4C36  5F
@@ -2394,11 +2401,11 @@ L4C45:
 	LIDP  GA_EXT                  ; 4C4A  103A00     DOUT and all EXT lines low
 	ANID  $00                     ; 4C4D  D400
 	CAL   X1321                   ; 4C4F  F321       IA, key strobes := 0
-	CAL   X0874                   ; 4C51  E874       FF57 b3-b5 := 0
+	CAL   DP_FF57                 ; 4C51  E874       FF57 b3-b5 := 0
 	ANID  $C7                     ; 4C53  D4C7
 	RC                            ; 4C55  D1
-	CALL  CALL0A_1F               ; 4C56  7840D1     0A:4DD6 restore X, blank FD00-FD5F
-	CAL   X142A                   ; 4C59  F42A       RS (IB b1) off
+	CALL  FAR_SIO_ENDOK           ; 4C56  7840D1     0A:4DD6 restore X, blank FD00-FD5F
+	CAL   SIO_RS_OFF              ; 4C59  F42A       RS (IB b1) off
 	RTN                           ; 4C5B  37
 L4C5C:
 	LIA   $61                     ; 4C5C  0261       wrong reply: answer "a"
@@ -2420,13 +2427,13 @@ PRT_LINE:
 	LIDP  PRT_EQ_LPRT             ; 4C63  10FF12     X already saved (FF12 b2 or b5)?
 	TSID  $24                     ; 4C66  D624
 	JRNZP L4C6C                   ; 4C68  2803
-	CAL   X0AC9                   ; 4C6A  EAC9       no: save X and the stack level
+	CAL   SAVE_ABORT              ; 4C6A  EAC9       no: save X and the stack level
 L4C6C:
 	LIDP  $FF63                   ; 4C6C  10FF63     X <-> FF63
 	LP    $04                     ; 4C6F  84
 	EXBD                          ; 4C70  1B
 	CALL  SEL_DEV_20              ; 4C71  784A7B     select the printer (code 20)
-	CAL   X0AB1                   ; 4C74  EAB1       pause 4-6 ms
+	CAL   WAIT_TICK3              ; 4C74  EAB1       pause 4-6 ms
 	LIA   $17                     ; 4C76  0217       K := 17: 24 characters
 	LP    $08                     ; 4C78  88
 	EXAM                          ; 4C79  DB
@@ -2491,7 +2498,7 @@ L4CD2:
 	CPIA  $F5                     ; 4CE0  67F5       F5-FF: special codes
 	JRNCM L4C8A                   ; 4CE2  2B59
 L4CE4:
-	CAL   X0854                   ; 4CE4  E854       Japanese printer mode (FF16 b7)?
+	CAL   DP_FF16                 ; 4CE4  E854       Japanese printer mode (FF16 b7)?
 	TSID  $80                     ; 4CE6  D680
 	JRNZM L4C8A                   ; 4CE8  295F       yes: printable
 	JP    L4B86                   ; 4CEA  794B86     no: blank
@@ -2528,21 +2535,21 @@ PAUSE_BODY:
 	CALL  PRINT_FMT               ; 4D00  784E87     format the items
 	JRCP  L4D28                   ; 4D03  3A24       C: error
 	DY                            ; 4D05  07
-	CAL   X0F16                   ; 4D06  EF16       end mark 0D, Y <-> FF6C
+	CAL   END_LINE_CR             ; 4D06  EF16       end mark 0D, Y <-> FF6C
 	CALL  DISPBUF_TO_IRAM         ; 4D08  784CED     FD60.. -> 10-27
 	CALL  LCD_PRINT               ; 4D0B  784587     show it
-	CAL   X0D4A                   ; 4D0E  ED4A
+	CAL   EX_X_R38                ; 4D0E  ED4A
 	LIA   $CE                     ; 4D10  02CE       K,L := CE,FF: 50 counts
 	LIB   $FF                     ; 4D12  03FF
 	LP    $08                     ; 4D14  88
 	LIQ   $02                     ; 4D15  1302
 	MVB                           ; 4D17  0A
-	CAL   X089D                   ; 4D18  E89D
+	CAL   DP_STAT3D               ; 4D18  E89D
 	ORID  $01                     ; 4D1A  D501       303D b0 := 1
-	CAL   X04B8                   ; 4D1C  E4B8       LCD_ON (control port := 01)
+	CAL   LCD_ON                  ; 4D1C  E4B8       LCD_ON (control port := 01)
 	CALL  WAIT_TICKS              ; 4D1E  785B37     wait, ~17 ms per count
-	CAL   X04B4                   ; 4D21  E4B4       LCD_OFF (control port := 00)
-	CAL   X089D                   ; 4D23  E89D
+	CAL   LCD_OFF                 ; 4D21  E4B4       LCD_OFF (control port := 00)
+	CAL   DP_STAT3D               ; 4D23  E89D
 	ANID  $FE                     ; 4D25  D4FE
 	RC                            ; 4D27  D1
 L4D28:
@@ -2560,13 +2567,13 @@ L4D28:
 PRINT_BODY:
 	IXL                           ; 4D29  24         PRINT # ?
 	CPIA  $23                     ; 4D2A  6723
-	JPZ   CALL0A_21               ; 4D2C  7E40D9     yes: 0A:6173
+	JPZ   FAR_K_PRINTN            ; 4D2C  7E40D9     yes: 0A:6173
 	CPIA  $3D                     ; 4D2F  673D       PRINT = ?
 	JRZP  L4D8E                   ; 4D31  385C
 	DX                            ; 4D33  05
 	LP    $36                     ; 4D34  B6         (36) b1 set?
 	TSIM  $02                     ; 4D35  6202
-	JPNZ  X0D77                   ; 4D37  7C0D77     yes: ERROR 1
+	JPNZ  ERR_1                   ; 4D37  7C0D77     yes: ERROR 1
 	LIDP  PRT_EQ_LPRT             ; 4D3A  10FF12     PRINT=LPRINT (FF12 b3)?
 	TSID  $08                     ; 4D3D  D608
 	JRNZP LPRINT_BODY             ; 4D3F  28C6       yes: as LPRINT
@@ -2583,12 +2590,12 @@ PRINT_BODY:
 PRINT_OUT:
 	JRCP  L4D88                   ; 4D44  3A43       C: error from the formatter
 	DY                            ; 4D46  07         end mark 0D, Y <-> FF6C
-	CAL   X0F16                   ; 4D47  EF16
-	CAL   X172C                   ; 4D49  F72C       printer output (FF12 b2)?
+	CAL   END_LINE_CR             ; 4D47  EF16
+	CAL   TST_PRT_OUT             ; 4D49  F72C       printer output (FF12 b2)?
 	JRZP  L4DB7                   ; 4D4B  386B       no: display
 	LIA   $60                     ; 4D4D  0260       X := FD5F
 	LIB   $FD                     ; 4D4F  03FD
-	CAL   X03A6                   ; 4D51  E3A6
+	CAL   LD_X_BA1                ; 4D51  E3A6
 
 ; Next 24 characters to 10-27; the chunk that reaches the end of the text is printed at 4D89.
 L4D53:
@@ -2623,8 +2630,8 @@ L4D53:
 L4D7F:
 	CALL  L4854                   ; 4D7F  784854     FF12 b4, FF55 b7 := 0
 L4D82:
-	CAL   X0D4A                   ; 4D82  ED4A
-	CAL   X0832                   ; 4D84  E832
+	CAL   EX_X_R38                ; 4D82  ED4A
+	CAL   DP_FF12                 ; 4D84  E832
 	ANID  $DF                     ; 4D86  D4DF       FF12 b5 := 0
 L4D88:
 	RTN                           ; 4D88  37
@@ -2640,22 +2647,22 @@ L4D8E:
 	CPIA  $DE                     ; 4D92  67DE       PRINT (DE)?
 	JRZP  L4DAB                   ; 4D94  3816
 	CPIA  $E2                     ; 4D96  67E2       LPRINT (E2)?
-	JPNZ  X0D77                   ; 4D98  7C0D77     else ERROR 1
+	JPNZ  ERR_1                   ; 4D98  7C0D77     else ERROR 1
 	CALL  SIO_PROBE               ; 4D9B  784BA8     probe the serial device
 	RC                            ; 4D9E  D1
-	CAL   X0885                   ; 4D9F  E885       serial line open?
+	CAL   TST_SIO_OPEN            ; 4D9F  E885       serial line open?
 	JRNZP L4DB1                   ; 4DA1  280F
-	CAL   X1738                   ; 4DA3  F738       printer ready (FF57 b2)?
+	CAL   TST_126P_RDY            ; 4DA3  F738       printer ready (FF57 b2)?
 	JRNZP L4DB1                   ; 4DA5  280B
 	TSID  $08                     ; 4DA7  D608       FF57 b3: serial device?
 	JRNZP L4DB1                   ; 4DA9  2807
 L4DAB:
-	CAL   X0832                   ; 4DAB  E832       FF12 b3 := 0: PRINT to the display
+	CAL   DP_FF12                 ; 4DAB  E832       FF12 b3 := 0: PRINT to the display
 	ANID  $F7                     ; 4DAD  D4F7
 	RC                            ; 4DAF  D1
 	RTN                           ; 4DB0  37
 L4DB1:
-	CAL   X0832                   ; 4DB1  E832       FF12 b3 := 1: PRINT = LPRINT
+	CAL   DP_FF12                 ; 4DB1  E832       FF12 b3 := 1: PRINT = LPRINT
 	ORID  $08                     ; 4DB3  D508
 	RC                            ; 4DB5  D1
 	RTN                           ; 4DB6  37
@@ -2664,20 +2671,20 @@ L4DB1:
 L4DB7:
 	CALL  DISPBUF_TO_IRAM         ; 4DB7  784CED     FD60.. -> 10-27
 	CALL  LCD_PRINT               ; 4DBA  784587     show it
-	CAL   X0D4A                   ; 4DBD  ED4A
-	CAL   X0836                   ; 4DBF  E836       WAIT without a time (FF13 b2)?
+	CAL   EX_X_R38                ; 4DBD  ED4A
+	CAL   DP_FF13                 ; 4DBF  E836       WAIT without a time (FF13 b2)?
 	TSID  $04                     ; 4DC1  D604
 	JRZP  L4DCD                   ; 4DC3  3809
 	LP    $35                     ; 4DC5  B5         yes: (35) b3 := 1, stop
 	ORIM  $08                     ; 4DC6  6108
-	CAL   X0844                   ; 4DC8  E844       FF55 b0 := 1
+	CAL   DP_FF55                 ; 4DC8  E844       FF55 b0 := 1
 	ORID  $01                     ; 4DCA  D501
 	RTN                           ; 4DCC  37
 L4DCD:
-	CAL   X1150                   ; 4DCD  F150       K,L := 0
-	CAL   X089D                   ; 4DCF  E89D
+	CAL   CLR_KL                  ; 4DCD  F150       K,L := 0
+	CAL   DP_STAT3D               ; 4DCF  E89D
 	ORID  $01                     ; 4DD1  D501       303D b0 := 1
-	CAL   X04B8                   ; 4DD3  E4B8       LCD_ON (control port := 01)
+	CAL   LCD_ON                  ; 4DD3  E4B8       LCD_ON (control port := 01)
 	LIDP  WAIT_TIME               ; 4DD5  10FF47     BA := WAIT time (FF47)
 	LP    $02                     ; 4DD8  82
 	MVBD                          ; 4DD9  1A
@@ -2686,9 +2693,9 @@ L4DCD:
 	JRZP  L4DE1                   ; 4DDC  3804       WAIT 0: no pause
 	CALL  WAIT_TICKS              ; 4DDE  785B37     count up, ~17 ms per count
 L4DE1:
-	CAL   X089D                   ; 4DE1  E89D
+	CAL   DP_STAT3D               ; 4DE1  E89D
 	ANID  $FE                     ; 4DE3  D4FE
-	CAL   X04B4                   ; 4DE5  E4B4       LCD_OFF (control port := 00)
+	CAL   LCD_OFF                 ; 4DE5  E4B4       LCD_OFF (control port := 00)
 	RC                            ; 4DE7  D1
 	RTN                           ; 4DE8  37
 
@@ -2704,16 +2711,16 @@ USING_BODY:
 	IXL                           ; 4DE9  24         USING alone (":" or CR)?
 	DX                            ; 4DEA  05
 	CPIA  $3A                     ; 4DEB  673A
-	JPZ   X1B3C                   ; 4DED  7E1B3C     yes: reset the format
+	JPZ   USING_SAVE              ; 4DED  7E1B3C     yes: reset the format
 	CPIA  $0D                     ; 4DF0  670D
-	JPZ   X1B3C                   ; 4DF2  7E1B3C
-	CAL   X0B28                   ; 4DF5  EB28       format -> float X
+	JPZ   USING_SAVE              ; 4DF2  7E1B3C
+	CAL   EVAL_EXPR               ; 4DF5  EB28       format -> float X
 	JRCP  L4E05                   ; 4DF7  3A0D       C: error
-	CAL   X1585                   ; 4DF9  F585       a number: ERROR 9
-	JPC   X0D93                   ; 4DFB  7F0D93
-	CAL   X0D4A                   ; 4DFE  ED4A
+	CAL   IS_STRING               ; 4DF9  F585       a number: ERROR 9
+	JPC   ERR_9                   ; 4DFB  7F0D93
+	CAL   EX_X_R38                ; 4DFE  ED4A
 	CALL  USING_PARSE             ; 4E00  7852C4     set the format from the string
-	CAL   X0D4A                   ; 4E03  ED4A
+	CAL   EX_X_R38                ; 4E03  ED4A
 L4E05:
 	RTN                           ; 4E05  37
 
@@ -2728,7 +2735,7 @@ L4E05:
 ; Errors: 8 printer error or serial device error (FF57 b5), 1 syntax.
 ;------------------------------------------------------------------------------
 LPRINT_BODY:
-	CAL   X0885                   ; 4E06  E885       serial line open?
+	CAL   TST_SIO_OPEN            ; 4E06  E885       serial line open?
 	JRNZP L4E17                   ; 4E08  280E       yes: probe it
 	LP    $36                     ; 4E0A  B6         (36) b1 (direct command?)
 	TSIM  $02                     ; 4E0B  6202
@@ -2736,16 +2743,16 @@ LPRINT_BODY:
 	CALL  PRT_INIT                ; 4E0F  784B43     yes: initialise the printer first
 	RC                            ; 4E12  D1
 L4E13:
-	CAL   X1738                   ; 4E13  F738       printer ready (FF57 b2)?
+	CAL   TST_126P_RDY            ; 4E13  F738       printer ready (FF57 b2)?
 	JRNZP L4E36                   ; 4E15  2820       yes: print on it
 L4E17:
 	CALL  SIO_PROBE               ; 4E17  784BA8     probe the serial device
 	JRCP  L4E2F                   ; 4E1A  3A14       C: see 4E2F
-	CAL   X08C3                   ; 4E1C  E8C3       BREAK seen ((35) b5)?
+	CAL   TST_BRK                 ; 4E1C  E8C3       BREAK seen ((35) b5)?
 	JRNZP L4E2E                   ; 4E1E  280F
-	CAL   X0885                   ; 4E20  E885       serial line open?
+	CAL   TST_SIO_OPEN            ; 4E20  E885       serial line open?
 	JRNZP L4E33                   ; 4E22  2810
-	CAL   X0874                   ; 4E24  E874       FF57 b3: serial device answered?
+	CAL   DP_FF57                 ; 4E24  E874       FF57 b3: serial device answered?
 	TSID  $08                     ; 4E26  D608
 	JRNZP L4E33                   ; 4E28  280A       yes: serial LPRINT
 
@@ -2758,42 +2765,42 @@ L4E17:
 ;  Modified registers: X, A, P, (32) b7; C = 0
 ;------------------------------------------------------------------------------
 SKIP_STMT:
-	CALL  CALL08_23               ; 4E2A  7840B8     08:72F3: X -> ":" or CR
+	CALL  FAR_AREAD_DATA          ; 4E2A  7840B8     08:72F3: X -> ":" or CR
 	RC                            ; 4E2D  D1
 L4E2E:
 	RTN                           ; 4E2E  37
 L4E2F:
-	CAL   X0878                   ; 4E2F  E878       FF57 b5: serial device error?
+	CAL   TST_SIO_ERR             ; 4E2F  E878       FF57 b5: serial device error?
 	JRNZM L4E2E                   ; 4E31  2904       yes: return
 L4E33:
 	JP    LPRINT_SIO              ; 4E33  795965     serial LPRINT at 5965
 
 ; LPRINT on the printer.
 L4E36:
-	CAL   X0832                   ; 4E36  E832       FF12 b2 := 1: printer output
+	CAL   DP_FF12                 ; 4E36  E832       FF12 b2 := 1: printer output
 	ORID  $04                     ; 4E38  D504
-	CAL   X0AC9                   ; 4E3A  EAC9       save X and the stack level
+	CAL   SAVE_ABORT              ; 4E3A  EAC9       save X and the stack level
 	LP    $36                     ; 4E3C  B6         statement in the input buffer ((36) b1)?
 	TSIM  $02                     ; 4E3D  6202
 	JRNZP L4E4E                   ; 4E3F  280E
 	CALL  PRINT_FMT               ; 4E41  784E87     format the items
 	CALL  PRINT_OUT               ; 4E44  784D44     print them
 L4E47:
-	CAL   X0832                   ; 4E47  E832       FF12 b2 := 0
+	CAL   DP_FF12                 ; 4E47  E832       FF12 b2 := 0
 	ANID  $FB                     ; 4E49  D4FB
-	JP    X130E                   ; 4E4B  79130E     all port lines low, return
+	JP    PORTS_RESET             ; 4E4B  79130E     all port lines low, return
 
 ; Direct command: the input buffer is needed for the output, so the statement runs from a copy
 ; at FD00.
 L4E4E:
 	LP    $04                     ; 4E4E  84         X must be at FEB0
 	CPIM  $B0                     ; 4E4F  63B0
-	JPNZ  X0D77                   ; 4E51  7C0D77     else ERROR 1
-	CAL   X03A2                   ; 4E54  E3A2
-	CAL   X03B9                   ; 4E56  E3B9
+	JPNZ  ERR_1                   ; 4E51  7C0D77     else ERROR 1
+	CAL   LD_X_FEAF               ; 4E54  E3A2
+	CAL   LD_Y_FCFF               ; 4E56  E3B9
 	LIB   $50                     ; 4E58  0350       80 bytes FEB0 -> FD00
-	CAL   X0E0F                   ; 4E5A  EE0F
-	CAL   X03B2                   ; 4E5C  E3B2
+	CAL   COPY_XY_B               ; 4E5A  EE0F
+	CAL   LD_X_FCFF               ; 4E5C  E3B2
 	IX                            ; 4E5E  04
 	CALL  PRINT_FMT               ; 4E5F  784E87
 	CALL  PRINT_OUT               ; 4E62  784D44
@@ -2815,17 +2822,17 @@ L4E6D:
 ;  Modified registers: X (FDxx -> FExx + B0), Y, B, P, Q, (38,39)
 ;------------------------------------------------------------------------------
 IOBUF_RESTORE:
-	CAL   X1593                   ; 4E73  F593       X -> 38/39
-	CAL   X03B2                   ; 4E75  E3B2
-	CAL   X03AA                   ; 4E77  E3AA
+	CAL   ST_X_R38                ; 4E73  F593       X -> 38/39
+	CAL   LD_X_FCFF               ; 4E75  E3B2
+	CAL   LD_Y_FEAF               ; 4E77  E3AA
 	LIB   $50                     ; 4E79  0350       80 bytes FD00 -> FEB0
-	CAL   X0E0F                   ; 4E7B  EE0F
+	CAL   COPY_XY_B               ; 4E7B  EE0F
 	LP    $38                     ; 4E7D  B8         (38) += B0
 	ADIM  $B0                     ; 4E7E  70B0
 	INCP                          ; 4E80  50
 	LIA   $FE                     ; 4E81  02FE       (39) := FE
 	EXAM                          ; 4E83  DB
-	CAL   X1580                   ; 4E84  F580       X := 38/39
+	CAL   LD_X_R38                ; 4E84  F580       X := 38/39
 	RTN                           ; 4E86  37
 
 
@@ -2842,7 +2849,7 @@ IOBUF_RESTORE:
 ; string.
 ;------------------------------------------------------------------------------
 PRINT_FMT:
-	CAL   X1226                   ; 4E87  F226       FF67 := FD60, FD60-FDBF := blanks
+	CAL   DISPBUF_CLR             ; 4E87  F226       FF67 := FD60, FD60-FDBF := blanks
 	LP    $33                     ; 4E89  B3         (33) := 04
 	LIA   $04                     ; 4E8A  0204
 	EXAM                          ; 4E8C  DB
@@ -2853,7 +2860,7 @@ L4E8D:
 	LIA   $20                     ; 4E90  0220
 	LII   $4F                     ; 4E92  004F
 	FILD                          ; 4E94  1F
-	CAL   X0864                   ; 4E95  E864       FF53 := 0: column
+	CAL   DP_FF53                 ; 4E95  E864       FF53 := 0: column
 	ANID  $00                     ; 4E97  D400
 	LIDL  $6E                     ; 4E99  116E
 	ANID  $FE                     ; 4E9B  D4FE       FF6E b0 := 0
@@ -2867,25 +2874,25 @@ L4E8D:
 	LP    $33                     ; 4EA8  B3
 	LDM                           ; 4EA9  59
 	PUSH                          ; 4EAA  34
-	CAL   X0B28                   ; 4EAB  EB28       format -> float X
+	CAL   EVAL_EXPR               ; 4EAB  EB28       format -> float X
 	POP                           ; 4EAD  5B
 	JRCP  L4EFD                   ; 4EAE  3A4E       C: error
-	CAL   X1585                   ; 4EB0  F585       a number: ERROR 9
-	JPC   X0D93                   ; 4EB2  7F0D93
+	CAL   IS_STRING               ; 4EB0  F585       a number: ERROR 9
+	JPC   ERR_9                   ; 4EB2  7F0D93
 	PUSH                          ; 4EB5  34
-	CAL   X0D4A                   ; 4EB6  ED4A
+	CAL   EX_X_R38                ; 4EB6  ED4A
 	CALL  USING_PARSE             ; 4EB8  7852C4     set the format
 	POP                           ; 4EBB  5B
 	LP    $33                     ; 4EBC  B3
 	EXAM                          ; 4EBD  DB
-	CAL   X0D4A                   ; 4EBE  ED4A
+	CAL   EX_X_R38                ; 4EBE  ED4A
 	JRCP  L4EFD                   ; 4EC0  3A3C       C: error
 	IXL                           ; 4EC2  24
 	CPIA  $3B                     ; 4EC3  673B       ";" must follow
 	JRNZP L4F2E                   ; 4EC5  2868       else ERROR 1
 	JRP   L4ECE                   ; 4EC7  2C06
 L4EC9:
-	CAL   X1B3C                   ; 4EC9  FB3C
+	CAL   USING_SAVE              ; 4EC9  FB3C
 	JRP   L4ECE                   ; 4ECB  2C02
 L4ECD:
 	DX                            ; 4ECD  05         no USING: X back
@@ -2895,12 +2902,12 @@ L4ECE:
 	LP    $33                     ; 4ECE  B3
 	LDM                           ; 4ECF  59
 	PUSH                          ; 4ED0  34
-	CAL   X0864                   ; 4ED1  E864
+	CAL   DP_FF53                 ; 4ED1  E864
 	LDD                           ; 4ED3  57
 	PUSH                          ; 4ED4  34
-	CAL   X0B31                   ; 4ED5  EB31       item -> float X
+	CAL   EVAL_EXPR2              ; 4ED5  EB31       item -> float X
 	POP                           ; 4ED7  5B
-	CAL   X0864                   ; 4ED8  E864
+	CAL   DP_FF53                 ; 4ED8  E864
 	STD                           ; 4EDA  52
 	POP                           ; 4EDB  5B
 	JRCP  L4EFD                   ; 4EDC  3A20       C: error
@@ -2919,7 +2926,7 @@ L4EE9:
 	CPIA  $D0                     ; 4EF1  67D0
 	JRNZP L4EF7                   ; 4EF3  2803
 L4EF5:
-	CAL   X1AF7                   ; 4EF5  FAF7       1AF7 (format the number?)
+	CAL   STORE_ANSWER            ; 4EF5  FAF7       1AF7 (format the number?)
 L4EF7:
 	LP    $33                     ; 4EF7  B3         (33) b4 := 1: last item
 	ORIM  $10                     ; 4EF8  6110
@@ -2934,7 +2941,7 @@ L4EFE:
 	TSIM  $04                     ; 4F06  6204       (33) b2 set?
 	JRZP  L4F0F                   ; 4F08  3806
 	ANIM  $FB                     ; 4F0A  60FB
-	CAL   X1AF7                   ; 4F0C  FAF7
+	CAL   STORE_ANSWER            ; 4F0C  FAF7
 	LP    $33                     ; 4F0E  B3
 L4F0F:
 	ORIM  $02                     ; 4F0F  6102       (33) b1 := 1: ";" seen
@@ -2947,14 +2954,14 @@ L4F11:
 	JRZP  L4F2E                   ; 4F1A  3813
 	CPIA  $3A                     ; 4F1C  673A
 	JRZP  L4F2E                   ; 4F1E  380F
-	CAL   X0AD3                   ; 4F20  EAD3
+	CAL   SAVE_X                  ; 4F20  EAD3
 	CALL  ITEM_NUM_FLAG           ; 4F22  7857EA     number: FF6E b0 := 1
 	CALL  ITEM_APPEND             ; 4F25  7857FD     append to the display buffer
 	JRCM  L4EFD                   ; 4F28  3B2C       C: error
-	CAL   X0AE0                   ; 4F2A  EAE0
+	CAL   REST_X                  ; 4F2A  EAE0
 	JRM   L4E8D                   ; 4F2C  2DA0       next item
 L4F2E:
-	CAL   X0D77                   ; 4F2E  ED77       ERROR 1
+	CAL   ERR_1                   ; 4F2E  ED77       ERROR 1
 	RTN                           ; 4F30  37
 L4F31:
 	CPIA  $2C                     ; 4F31  672C       ","?
@@ -2978,7 +2985,7 @@ IOBUF_APPEND:
 	LP    $33                     ; 4F3D  B3         (33) b7: copy to 3080 instead
 	TSIM  $80                     ; 4F3E  6280
 	JRNZP L4F80                   ; 4F40  283F
-	CAL   X0864                   ; 4F42  E864       A := column (FF53)
+	CAL   DP_FF53                 ; 4F42  E864       A := column (FF53)
 	LDD                           ; 4F44  57
 	CPIA  $4F                     ; 4F45  674F       column 4F or more: full, NC
 	JRNCP L4F94                   ; 4F47  2A4C
@@ -2986,7 +2993,7 @@ IOBUF_APPEND:
 	EXAB                          ; 4F4A  DA         M := count (from B)
 	LP    $0A                     ; 4F4B  8A
 	EXAM                          ; 4F4C  DB
-	CAL   X03AA                   ; 4F4D  E3AA
+	CAL   LD_Y_FEAF               ; 4F4D  E3AA
 	LIB   $00                     ; 4F4F  0300
 	POP                           ; 4F51  5B
 	LP    $06                     ; 4F52  86         Y -> column
@@ -3008,7 +3015,7 @@ L4F65:
 	LDD                           ; 4F66  57         B := byte it overwrites
 	EXAB                          ; 4F67  DA
 	DY                            ; 4F68  07
-	CAL   X1B80                   ; 4F69  FB80       A := next character; EF/FE prefix?
+	CAL   NEXT_IS_PREFIX          ; 4F69  FB80       A := next character; EF/FE prefix?
 	IYS                           ; 4F6B  26         store it
 	JRNZP L4F74                   ; 4F6C  2807       one-byte code
 	IY                            ; 4F6E  06
@@ -3023,14 +3030,14 @@ L4F74:
 	DECK                          ; 4F77  49         room left?
 	JRNZM L4F65                   ; 4F78  2914
 	LIA   $4F                     ; 4F7A  024F       full: column := 4F, NC
-	CAL   X0864                   ; 4F7C  E864
+	CAL   DP_FF53                 ; 4F7C  E864
 	STD                           ; 4F7E  52
 	RTN                           ; 4F7F  37
 L4F80:
 	LP    $03                     ; 4F80  83
 	CPIM  $00                     ; 4F81  6300
 	JRZP  L4F93                   ; 4F83  380F
-	CAL   X0864                   ; 4F85  E864       YL := 80 + column
+	CAL   DP_FF53                 ; 4F85  E864       YL := 80 + column
 	LDD                           ; 4F87  57
 	ADIA  $80                     ; 4F88  7480
 	LP    $06                     ; 4F8A  86
@@ -3039,7 +3046,7 @@ L4F80:
 	LIA   $30                     ; 4F8D  0230       YH := 30
 	EXAM                          ; 4F8F  DB
 	DY                            ; 4F90  07
-	CAL   X0E0F                   ; 4F91  EE0F       copy B bytes from X+1
+	CAL   COPY_XY_B               ; 4F91  EE0F       copy B bytes from X+1
 L4F93:
 	SC                            ; 4F93  D0
 L4F94:
@@ -3050,12 +3057,12 @@ L4F94:
 L4F95:
 	DECK                          ; 4F95  49
 	EXAB                          ; 4F96  DA         A := the overwritten byte
-	CAL   X1B81                   ; 4F97  FB81       EF/FE prefix?
+	CAL   IS_PREFIX               ; 4F97  FB81       EF/FE prefix?
 	JRNZP L4FB6                   ; 4F99  281C       no: done
 	LP    $06                     ; 4F9B  86
 	LIDP  $FF6F                   ; 4F9C  10FF6F     FF6F := Y
 	MVDM                          ; 4F9F  53
-	CAL   X158E                   ; 4FA0  F58E
+	CAL   CP_Y_TO_X               ; 4FA0  F58E
 	IX                            ; 4FA2  04
 	LP    $04                     ; 4FA3  84         at the buffer end (XL = FF)?
 	CPIM  $FF                     ; 4FA4  63FF
@@ -3076,7 +3083,7 @@ L4FB6:
 	LP    $08                     ; 4FB8  88
 	EXAM                          ; 4FB9  DB
 	SBM                           ; 4FBA  45
-	CAL   X0864                   ; 4FBB  E864
+	CAL   DP_FF53                 ; 4FBB  E864
 	MVDM                          ; 4FBD  53
 	SC                            ; 4FBE  D0         C: copied
 	RTN                           ; 4FBF  37
@@ -3107,7 +3114,7 @@ L4FCB:
 ; at 30A0) and copied by IOBUF_APPEND to the input buffer FEB0 at column FF53, or to
 ; 3080 + FF53 with (33) b7 set (RESULT_OUT). A number goes to FMT_EXP or FMT_FIXED, a
 ; string on at 5040. Called by ITEM_FORMAT (4FCB) and RESULT_OUT (524C); through V09_0B
-; by B08:410D (from 4DE0, 7731, 7746) and ROM:FAR09_0B (FMT_PLAIN, 1B2D).
+; by B08:FAR_FMT_VALUE (from 4DE0, 7731, 7746) and ROM:FAR_FMT_VALUE (FMT_PLAIN, 1B2D).
 ;
 ;   Entry parameters: floatX = the number, or a string ((14) = D0, (15-16) address,
 ;                     (17) length); FF40-FF43 = USING format (all 0: none); FF53 =
@@ -3118,14 +3125,14 @@ L4FCB:
 ;                     FF13 b4)
 ;------------------------------------------------------------------------------
 FMT_VALUE:
-	CAL   X0D4A                   ; 4FD4  ED4A       X <-> (38-39): X parked
+	CAL   EX_X_R38                ; 4FD4  ED4A       X <-> (38-39): X parked
 	LIDP  $FF40                   ; 4FD6  10FF40     (0E,0F) := FF40/FF41
 	LP    $0E                     ; 4FD9  8E
 	MVBD                          ; 4FDA  1A
 	LIDL  $42                     ; 4FDB  1142       (3C,3D) := FF42/FF43 (USING)
 	LP    $3C                     ; 4FDD  BC
 	MVBD                          ; 4FDE  1A
-	CAL   X0E15                   ; 4FDF  EE15       a number?
+	CAL   TST_NUM_B4              ; 4FDF  EE15       a number?
 	JRNCP L5040                   ; 4FE1  2A5E       no: string at 5040
 	LIDP  $30A0                   ; 4FE3  1030A0     30A0-30B8 := blanks
 	LIA   $20                     ; 4FE6  0220
@@ -3155,7 +3162,7 @@ L5003:
 
 ; Common exit: X back from (38-39); C = error.
 L500D:
-	CAL   X0D4A                   ; 500D  ED4A       X := (38-39) (swapped at entry)
+	CAL   EX_X_R38                ; 500D  ED4A       X := (38-39) (swapped at entry)
 	RTN                           ; 500F  37
 
 ; USING with a numeric field ((0F) = FF41 columns, not 0).
@@ -3169,7 +3176,7 @@ L5010:
 	CPIA  $0A                     ; 501A  670A       |exponent| < 10: fits the field?
 	JRCP  L503B                   ; 501C  3A1E       yes: fixed point
 L501E:
-	CAL   X0D8B                   ; 501E  ED8B       11 or more integer digits: ERROR 7
+	CAL   ERR_7                   ; 501E  ED8B       11 or more integer digits: ERROR 7
 	JRM   L500D                   ; 5020  2D14
 
 ; No USING, value < 1: count the significant digits n of the mantissa (shift a copy right
@@ -3201,7 +3208,7 @@ L503B:
 ; A string: B characters from (15-16), cut to 12 after "," (two-column PRINT) and to the
 ; "&" width of the USING mask, padded with blanks to that width.
 L5040:
-	CALL  CALL08_26               ; 5040  7840C0     (17) := characters to the 00 (B08:4E6A)
+	CALL  FAR_STR_CHARCNT         ; 5040  7840C0     (17) := characters to the 00 (B08:STR_CHARCNT)
 	LP    $17                     ; 5043  97         B := length
 	LDM                           ; 5044  59
 	EXAB                          ; 5045  DA
@@ -3209,7 +3216,7 @@ L5040:
 	LIQ   $15                     ; 5047  1315
 	MVB                           ; 5049  0A
 	DX                            ; 504A  05
-	CAL   X0F1F                   ; 504B  EF1F       "," form ((33) b0, serial: b0-b2)?
+	CAL   TST_33_FLAGS            ; 504B  EF1F       "," form ((33) b0, serial: b0-b2)?
 	JRZP  L5057                   ; 504D  3809
 	EXAB                          ; 504F  DA
 	CPIA  $0D                     ; 5050  670D       yes: longer than 12?
@@ -3295,13 +3302,13 @@ FMT_EXP:
 	JRNCP L50C6                   ; 50A0  2A25
 	LIA   $A9                     ; 50A2  02A9       no: Y := 30A8, mark (0A) := A8
 	LIB   $30                     ; 50A4  0330
-	CAL   X03AE                   ; 50A6  E3AE
-	CAL   X16DD                   ; 50A8  F6DD
+	CAL   LD_Y_BA1                ; 50A6  E3AE
+	CAL   SET_M_YLOW              ; 50A8  F6DD
 L50AA:
-	CAL   X16E8                   ; 50AA  F6E8       sign: "-", or a blank sign column
-	CAL   X12B0                   ; 50AC  F2B0       (19) := 0, K := its flags (b6 exp. neg.)
+	CAL   FMT_SIGN_POS            ; 50AA  F6E8       sign: "-", or a blank sign column
+	CAL   TAKE_DIGIT              ; 50AC  F2B0       (19) := 0, K := its flags (b6 exp. neg.)
 	LIB   $01                     ; 50AE  0301       first digit
-	CAL   X16D5                   ; 50B0  F6D5
+	CAL   DIGITS_TO_TEXT          ; 50B0  F6D5
 	LP    $0F                     ; 50B2  8F         USING?
 	CPIM  $00                     ; 50B3  6300
 	JRZP  L50DA                   ; 50B5  3824       no: 9 decimals at 50DA
@@ -3313,7 +3320,7 @@ L50AA:
 	DECA                          ; 50BE  43
 	JRZP  L50EA                   ; 50BF  382A       none: the point only
 	EXAB                          ; 50C1  DA
-	CAL   X16D5                   ; 50C2  F6D5       the decimals
+	CAL   DIGITS_TO_TEXT          ; 50C2  F6D5       the decimals
 	JRP   L50EA                   ; 50C4  2C25
 
 ; USING with (0F) columns: mark (0A) := AA - (0F), the field ends at 30AA; the sign and the
@@ -3325,29 +3332,29 @@ L50C6:
 	SBM                           ; 50CA  45
 	EXAB                          ; 50CB  DA
 	LIB   $30                     ; 50CC  0330
-	CAL   X03AE                   ; 50CE  E3AE
-	CAL   X16DD                   ; 50D0  F6DD
+	CAL   LD_Y_BA1                ; 50CE  E3AE
+	CAL   SET_M_YLOW              ; 50D0  F6DD
 	LIA   $A9                     ; 50D2  02A9       Y := 30A8
 	LIB   $30                     ; 50D4  0330
-	CAL   X03AE                   ; 50D6  E3AE
+	CAL   LD_Y_BA1                ; 50D6  E3AE
 	JRM   L50AA                   ; 50D8  2D2F
 L50DA:
 	IY                            ; 50DA  06         no USING: step over ".", 9 decimals
 	LIB   $09                     ; 50DB  0309
-	CAL   X16D5                   ; 50DD  F6D5
-	CAL   X158E                   ; 50DF  F58E       X -> last digit
+	CAL   DIGITS_TO_TEXT          ; 50DD  F6D5
+	CAL   CP_Y_TO_X               ; 50DF  F58E       X -> last digit
 L50E1:
 	CPIA  $30                     ; 50E1  6730       drop trailing zeros (stops at ".")
 	JRNZP L50E8                   ; 50E3  2804
 	DXL                           ; 50E5  25
 	JRZM  L50E1                   ; 50E6  3906
 L50E8:
-	CAL   X1589                   ; 50E8  F589       Y -> last character kept
+	CAL   CP_X_TO_Y               ; 50E8  F589       Y -> last character kept
 
 ; After "," the text up to here may take 8 columns: cut it to sign, digit, "." and 5
 ; decimals.
 L50EA:
-	CAL   X0F1F                   ; 50EA  EF1F       "," form?
+	CAL   TST_33_FLAGS            ; 50EA  EF1F       "," form?
 	JRZP  L5106                   ; 50EC  3819
 	LP    $06                     ; 50EE  86         B := YL - mark: length so far
 	LDM                           ; 50EF  59
@@ -3361,8 +3368,8 @@ L50EA:
 	JRCP  L5106                   ; 50F8  3A0D
 	LIA   $A9                     ; 50FA  02A9       yes: Y := 30A8, mark := A8
 	LIB   $30                     ; 50FC  0330
-	CAL   X03AE                   ; 50FE  E3AE
-	CAL   X16DD                   ; 5100  F6DD
+	CAL   LD_Y_BA1                ; 50FE  E3AE
+	CAL   SET_M_YLOW              ; 5100  F6DD
 	LIA   $08                     ; 5102  0208       Y := 30B0: 8 characters kept
 	LP    $06                     ; 5104  86
 	ADM                           ; 5105  44
@@ -3385,10 +3392,10 @@ L5112:
 	LIB   $02                     ; 5119  0302
 L511B:
 	LP    $18                     ; 511B  98         next exponent digit to ++Y
-	CAL   X171A                   ; 511C  F71A
+	CAL   DIGIT_TO_TEXT           ; 511C  F71A
 	JRNZM L511B                   ; 511E  2904
-	CAL   X16E2                   ; 5120  F6E2       (0B) := YL: end of the text
-	CAL   X12AA                   ; 5122  F2AA       B := YL - mark: length
+	CAL   SET_N_YLOW              ; 5120  F6E2       (0B) := YL: end of the text
+	CAL   SUB_A_M                 ; 5122  F2AA       B := YL - mark: length
 
 
 
@@ -3411,8 +3418,8 @@ FMT_PLACE:
 	LIA   $30                     ; 5128  0230
 	LP    $05                     ; 512A  85
 	EXAM                          ; 512B  DB
-	CAL   X0F1F                   ; 512C  EF1F       "," form?
-	CAL   X0864                   ; 512E  E864       DP -> FF53 (column)
+	CAL   TST_33_FLAGS            ; 512C  EF1F       "," form?
+	CAL   DP_FF53                 ; 512E  E864       DP -> FF53 (column)
 	JRZP  L5142                   ; 5130  3811       no: 5142
 	LDD                           ; 5132  57         A := column + 12
 	ADIA  $0C                     ; 5133  740C
@@ -3424,7 +3431,7 @@ L5138:
 	STD                           ; 5139  52
 L513A:
 	CALL  IOBUF_APPEND            ; 513A  784F3D     append B characters at FF53
-	JPNC  X0D87                   ; 513D  7D0D87     buffer full: ERROR 6
+	JPNC  ERR_6                   ; 513D  7D0D87     buffer full: ERROR 6
 	RC                            ; 5140  D1         NC: placed
 	RTN                           ; 5141  37
 L5142:
@@ -3437,12 +3444,12 @@ L514A:
 L514C:
 	JRNZM L513A                   ; 514C  2913       yes: append at the current column
 	LIA   $18                     ; 514E  0218       right-align in 24 columns
-	CAL   X0864                   ; 5150  E864
+	CAL   DP_FF53                 ; 5150  E864
 	LP    $03                     ; 5152  83         B := 24 - length
 	EXAB                          ; 5153  DA
 	SBM                           ; 5154  45
 	JRNCM L5138                   ; 5155  2B1E       fits: FF53 := 24 - length
-	CAL   X0D8B                   ; 5157  ED8B       longer than 24: ERROR 7
+	CAL   ERR_7                   ; 5157  ED8B       longer than 24: ERROR 7
 	RTN                           ; 5159  37
 
 
@@ -3461,14 +3468,14 @@ L514C:
 ;   Error conditions: C and (34) = 7 (does not fit), 6 (buffer full)
 ;------------------------------------------------------------------------------
 FMT_FIXED:
-	CAL   X12B0                   ; 515A  F2B0       (19) := 0, K := its flags (b6 exp. neg.)
+	CAL   TAKE_DIGIT              ; 515A  F2B0       (19) := 0, K := its flags (b6 exp. neg.)
 	LP    $0F                     ; 515C  8F         USING?
 	CPIM  $00                     ; 515D  6300
 	JRZP  L51D6                   ; 515F  3876       no: 51D6
 	CPIM  $01                     ; 5161  6301       only the sign column?
 	JRNZP L5168                   ; 5163  2804
 L5165:
-	CAL   X0D8B                   ; 5165  ED8B       ERROR 7: does not fit
+	CAL   ERR_7                   ; 5165  ED8B       ERROR 7: does not fit
 	RTN                           ; 5167  37
 
 ; USING: mark (0A) := AA - (0F), one before the field.
@@ -3485,18 +3492,18 @@ L5168:
 	LP    $08                     ; 5172  88         value < 1?
 	TSIM  $40                     ; 5173  6240
 	JRNZP L5196                   ; 5175  2820       yes: 5196
-	CAL   X129D                   ; 5177  F29D       X := 30:(A9 - exponent): sign position
+	CAL   LDX_LCD_AA              ; 5177  F29D       X := 30:(A9 - exponent): sign position
 	DX                            ; 5179  05         one before the sign
 	LP    $0A                     ; 517A  8A
 	LDM                           ; 517B  59
 	LP    $04                     ; 517C  84
 	CPMA                          ; 517D  C7         before the field start?
 	JRCM  L5165                   ; 517E  3B1A       yes: ERROR 7
-	CAL   X1589                   ; 5180  F589       Y := X
-	CAL   X16E8                   ; 5182  F6E8       sign: "-" or blank
+	CAL   CP_X_TO_Y               ; 5180  F589       Y := X
+	CAL   FMT_SIGN_POS            ; 5182  F6E8       sign: "-" or blank
 	IX                            ; 5184  04         X -> first integer digit
 	IX                            ; 5185  04
-	CAL   X12B7                   ; 5186  F2B7       integer digits up to the "."
+	CAL   DIGITS_TO_DOT           ; 5186  F2B7       integer digits up to the "."
 	LP    $3C                     ; 5188  BC         FF42: point and decimals?
 	CPIM  $00                     ; 5189  6300
 	JRZP  L51B9                   ; 518B  382D       none: drop the "."
@@ -3505,7 +3512,7 @@ L5168:
 	JRZP  L51BA                   ; 518F  382A       none: the point only
 	EXAB                          ; 5191  DA
 L5192:
-	CAL   X16D5                   ; 5192  F6D5       B digits
+	CAL   DIGITS_TO_TEXT          ; 5192  F6D5       B digits
 	JRP   L51BA                   ; 5194  2C25
 
 ; USING, value < 1: "0", ".", |exponent| - 1 zeros, then the digits; FF42 - 1 decimals in
@@ -3513,12 +3520,12 @@ L5192:
 L5196:
 	LIA   $A9                     ; 5196  02A9       Y := 30A8
 	LIB   $30                     ; 5198  0330
-	CAL   X03AE                   ; 519A  E3AE
+	CAL   LD_Y_BA1                ; 519A  E3AE
 	LP    $0D                     ; 519C  8D         K := |exponent|
 	LDM                           ; 519D  59
 	LP    $08                     ; 519E  88
 	EXAM                          ; 519F  DB
-	CAL   X16E8                   ; 51A0  F6E8       sign at 30A9 or blank
+	CAL   FMT_SIGN_POS            ; 51A0  F6E8       sign at 30A9 or blank
 	LP    $3C                     ; 51A2  BC         B := FF42 + 1
 	LDM                           ; 51A3  59
 	EXAB                          ; 51A4  DA
@@ -3543,10 +3550,10 @@ L51B9:
 ; End of the text; after "," it is cut to 12 characters. A cut left of the point is
 ; ERROR 7.
 L51BA:
-	CAL   X16E2                   ; 51BA  F6E2       (0B) := YL: end
+	CAL   SET_N_YLOW              ; 51BA  F6E2       (0B) := YL: end
 L51BC:
-	CAL   X12AA                   ; 51BC  F2AA       B := length
-	CAL   X0F1F                   ; 51BE  EF1F       "," form?
+	CAL   SUB_A_M                 ; 51BC  F2AA       B := length
+	CAL   TST_33_FLAGS            ; 51BE  EF1F       "," form?
 	JRZP  L5216                   ; 51C0  3855
 	LP    $03                     ; 51C2  83
 	LIA   $0D                     ; 51C3  020D       longer than 12?
@@ -3572,28 +3579,28 @@ L51D6:
 	LP    $08                     ; 51DB  88         value < 1?
 	TSIM  $40                     ; 51DC  6240
 	JRNZP L521A                   ; 51DE  283B       yes: 521A
-	CAL   X129D                   ; 51E0  F29D       X := 30:(A9 - exponent): sign position
+	CAL   LDX_LCD_AA              ; 51E0  F29D       X := 30:(A9 - exponent): sign position
 	DX                            ; 51E2  05         one before the sign
-	CAL   X1589                   ; 51E3  F589
-	CAL   X16DD                   ; 51E5  F6DD       mark (0A) := YL, before the sign
-	CAL   X16E8                   ; 51E7  F6E8       sign: "-" or blank
+	CAL   CP_X_TO_Y               ; 51E3  F589
+	CAL   SET_M_YLOW              ; 51E5  F6DD       mark (0A) := YL, before the sign
+	CAL   FMT_SIGN_POS            ; 51E7  F6E8       sign: "-" or blank
 	IX                            ; 51E9  04         X -> first integer digit
 	IX                            ; 51EA  04
-	CAL   X12B7                   ; 51EB  F2B7       integer digits up to the "."
+	CAL   DIGITS_TO_DOT           ; 51EB  F2B7       integer digits up to the "."
 	LIB   $09                     ; 51ED  0309       9 decimals
 L51EF:
-	CAL   X16D5                   ; 51EF  F6D5
-	CAL   X158E                   ; 51F1  F58E       X -> last digit
+	CAL   DIGITS_TO_TEXT          ; 51EF  F6D5
+	CAL   CP_Y_TO_X               ; 51F1  F58E       X -> last digit
 L51F3:
 	CPIA  $30                     ; 51F3  6730       drop trailing zeros (stops at ".")
 	JRNZP L51FA                   ; 51F5  2804
 	DXL                           ; 51F7  25
 	JRM   L51F3                   ; 51F8  2D06
 L51FA:
-	CAL   X1589                   ; 51FA  F589       Y -> last character kept
-	CAL   X16E2                   ; 51FC  F6E2       (0B) := YL: end
-	CAL   X12AA                   ; 51FE  F2AA       B := length
-	CAL   X0F1F                   ; 5200  EF1F       "," form?
+	CAL   CP_X_TO_Y               ; 51FA  F589       Y -> last character kept
+	CAL   SET_N_YLOW              ; 51FC  F6E2       (0B) := YL: end
+	CAL   SUB_A_M                 ; 51FE  F2AA       B := length
+	CAL   TST_33_FLAGS            ; 5200  EF1F       "," form?
 	JRZP  L5216                   ; 5202  3813
 	LP    $03                     ; 5204  83
 	LIA   $0D                     ; 5205  020D       longer than 12?
@@ -3616,9 +3623,9 @@ L5216:
 L521A:
 	LIA   $A9                     ; 521A  02A9       Y := 30A8
 	LIB   $30                     ; 521C  0330
-	CAL   X03AE                   ; 521E  E3AE
-	CAL   X16DD                   ; 5220  F6DD       mark (0A) := A8
-	CAL   X16E8                   ; 5222  F6E8       sign at 30A9 or blank
+	CAL   LD_Y_BA1                ; 521E  E3AE
+	CAL   SET_M_YLOW              ; 5220  F6DD       mark (0A) := A8
+	CAL   FMT_SIGN_POS            ; 5222  F6E8       sign at 30A9 or blank
 	LP    $0D                     ; 5224  8D         K := |exponent|
 	LDM                           ; 5225  59
 	LP    $08                     ; 5226  88
@@ -3638,8 +3645,8 @@ L522E:
 
 ;------------------------------------------------------------------------------
 ; $5235 - Prints and shows the result in float X in the standard format
-; Reached through V09_1A, from B08:4149 (called at 614A, 6910, 692D; 690B sets FF55 b0
-; first) and B0B:40C8. The USING format is saved to FF4B-FF4E and cleared (1B3C) and put
+; Reached through V09_1A, from B08:FAR_RESULT_OUT (called at 614A, 6910, 692D; 690B sets FF55 b0
+; first). (Not from B0B:FAR_FN_ATN: its J = 4E is V08_1A.) The USING format is saved to FF4B-FF4E and cleared (1B3C) and put
 ; back at the end (1B2F). A number is formatted by FMT_VALUE into 3080-3097 ((33) b7),
 ; right-aligned in 24 columns, and swapped into 10-27. With the PRINT symbol on (307C b6)
 ; it goes to the CE-126P (FF57 b2, PRT_LINE) or to a serial device (FF57 b3, 54BB);
@@ -3650,8 +3657,8 @@ L522E:
 ;   Error conditions: C and (34) = error code (format, printer)
 ;------------------------------------------------------------------------------
 RESULT_OUT:
-	CAL   X1B3C                   ; 5235  FB3C       save the USING format, clear it
-	CAL   X0E15                   ; 5237  EE15       a number?
+	CAL   USING_SAVE              ; 5235  FB3C       save the USING format, clear it
+	CAL   TST_NUM_B4              ; 5237  EE15       a number?
 	JRNCP L527D                   ; 5239  2A43       no: string at 527D
 	LIDP  $3080                   ; 523B  103080     3080-3097 := 24 blanks
 	LIA   $20                     ; 523E  0220
@@ -3660,16 +3667,16 @@ RESULT_OUT:
 	LP    $33                     ; 5243  B3         (33) b0, b1, b5 := 0
 	ANIM  $DC                     ; 5244  60DC
 	ORIM  $80                     ; 5246  6180       (33) b7 := 1: FMT output to 3080
-	CAL   X0864                   ; 5248  E864
+	CAL   DP_FF53                 ; 5248  E864
 	ANID  $00                     ; 524A  D400       FF53 := 0
 	CALL  FMT_VALUE               ; 524C  784FD4     format the number
 	LIDP  $3080                   ; 524F  103080     (10-27) <-> 3080-3097: the line
 	LP    $10                     ; 5252  90
 	LII   $17                     ; 5253  0017
 	EXWD                          ; 5255  19
-	CAL   X08B7                   ; 5256  E8B7       PRINT symbol (307C b6)?
+	CAL   TST_PRINT               ; 5256  E8B7       PRINT symbol (307C b6)?
 	JRZP  L5267                   ; 5258  380E       no: display only
-	CAL   X1738                   ; 525A  F738       CE-126P ready (FF57 b2)?
+	CAL   TST_126P_RDY            ; 525A  F738       CE-126P ready (FF57 b2)?
 	JRNZP L5278                   ; 525C  281B       yes: print the line
 	TSID  $08                     ; 525E  D608       serial device (FF57 b3)?
 	JRZP  L5267                   ; 5260  3806       no: display only
@@ -3677,16 +3684,16 @@ RESULT_OUT:
 L5265:
 	JRCP  L5275                   ; 5265  3A0F       C: error
 L5267:
-	CAL   X0844                   ; 5267  E844       show it (FF55 b0)?
+	CAL   DP_FF55                 ; 5267  E844       show it (FF55 b0)?
 	TSID  $01                     ; 5269  D601       no: done
 	JRZP  L5275                   ; 526B  3809
-	CAL   X1593                   ; 526D  F593       save X in (38-39)
+	CAL   ST_X_R38                ; 526D  F593       save X in (38-39)
 	CALL  LCD_TEXT10              ; 526F  7845AD     show (10-27)
 L5272:
 	RC                            ; 5272  D1         NC
-	CAL   X1580                   ; 5273  F580       X := (38-39)
+	CAL   LD_X_R38                ; 5273  F580       X := (38-39)
 L5275:
-	CAL   X1B2F                   ; 5275  FB2F       put the USING format back
+	CAL   USING_RESTORE           ; 5275  FB2F       put the USING format back
 	RTN                           ; 5277  37
 
 ; CE-126P: print internal RAM 10-27 as one line.
@@ -3697,8 +3704,8 @@ L5278:
 ; A string: the text at (FFF5-FFF6), length (FFF7), is terminated with 0D for the output
 ; and its last byte put back at the end.
 L527D:
-	CAL   X1593                   ; 527D  F593       save X in (38-39)
-	CAL   X12F3                   ; 527F  F2F3       X := last character of the string
+	CAL   ST_X_R38                ; 527D  F593       save X in (38-39)
+	CAL   LDX_FFF5_OFS            ; 527F  F2F3       X := last character of the string
 	IXL                           ; 5281  24         A := the byte after it
 	PUSH                          ; 5282  34         kept on the stack
 	LIA   $0D                     ; 5283  020D       0D after the string
@@ -3706,32 +3713,32 @@ L527D:
 	LIDP  DISP_END                ; 5286  10FF6C     FF6C := address of the 0D
 	LP    $04                     ; 5289  84
 	EXBD                          ; 528A  1B
-	CAL   X08B7                   ; 528B  E8B7       PRINT symbol (307C b6)?
+	CAL   TST_PRINT               ; 528B  E8B7       PRINT symbol (307C b6)?
 	JRZP  L52A8                   ; 528D  381A       no: display only
-	CAL   X1738                   ; 528F  F738       CE-126P ready (FF57 b2)?
+	CAL   TST_126P_RDY            ; 528F  F738       CE-126P ready (FF57 b2)?
 	JRNZP L5297                   ; 5291  2805       yes: print
 	TSID  $08                     ; 5293  D608       serial device (FF57 b3)?
 	JRZP  L52A8                   ; 5295  3812       no: display only
 L5297:
-	CAL   X0EFE                   ; 5297  EEFE       K := $10
-	CAL   X12EC                   ; 5299  F2EC       X := string start - 1
-	CAL   X1738                   ; 529B  F738       CE-126P ready?
+	CAL   K_SET_10                ; 5297  EEFE       K := $10
+	CAL   LDX_FFF5                ; 5299  F2EC       X := string start - 1
+	CAL   TST_126P_RDY            ; 529B  F738       CE-126P ready?
 	JRZP  L52BF                   ; 529D  3821       no: serial at 52BF
 	CALL  LPRT_ITEMS_F6B          ; 529F  78485D     print the string
 L52A2:
 	JRCP  L52B8                   ; 52A2  3A15       C: error
-	CAL   X08C3                   ; 52A4  E8C3       BRK ((35) b5)?
+	CAL   TST_BRK                 ; 52A4  E8C3       BRK ((35) b5)?
 	JRNZP L52B8                   ; 52A6  2811       yes: not shown
 L52A8:
-	CAL   X0844                   ; 52A8  E844       show it (FF55 b0)?
+	CAL   DP_FF55                 ; 52A8  E844       show it (FF55 b0)?
 	TSID  $01                     ; 52AA  D601
 	JRZP  L52B8                   ; 52AC  380B
-	CAL   X0EFE                   ; 52AE  EEFE       K := $10
-	CAL   X12EC                   ; 52B0  F2EC       X := string start - 1
-	CALL  CALL08_09               ; 52B2  7840A8     B08 J = 1B: text -> (10-27)?
+	CAL   K_SET_10                ; 52AE  EEFE       K := $10
+	CAL   LDX_FFF5                ; 52B0  F2EC       X := string start - 1
+	CALL  FAR_DETOK_DEND          ; 52B2  7840A8     B08 J = 1B: text -> (10-27)?
 	CALL  LCD_PRINT               ; 52B5  784587     show (10-27)
 L52B8:
-	CAL   X12F3                   ; 52B8  F2F3       X := last character
+	CAL   LDX_FFF5_OFS            ; 52B8  F2F3       X := last character
 	POP                           ; 52BA  5B
 	IX                            ; 52BB  04         put back the byte after it
 	STD                           ; 52BC  52
@@ -3794,7 +3801,7 @@ L52E5:
 	DL    $26,L53A2
 	DL    $5E,L53D7
 	DL    $2E,L535B
-	DW    X0D77          ; default
+	DW    ERR_1          ; default
 L52FA:
 	JRCP  L534C                   ; 52FA  3A51       C: ERROR 1
 	DECK                          ; 52FC  49         more characters?
@@ -3913,7 +3920,7 @@ L538C:
 	TSIM  $10                     ; 538C  6210       '^' seen ((33) b4)?
 	JRZM  L5382                   ; 538E  390D       no: one more digit, L := L + 1
 L5390:
-	CAL   X0D77                   ; 5390  ED77       ERROR 1: bad USING mask
+	CAL   ERR_1                   ; 5390  ED77       ERROR 1: bad USING mask
 	RTN                           ; 5392  37
 
 ; Switch from '&' to '#': the '&' count becomes the string width.
@@ -4034,7 +4041,7 @@ L540A:
 ;  Modified registers: as NEXT_LINE
 ;------------------------------------------------------------------------------
 BRK_NEXT_LINE:
-	CAL   X0A88                   ; 5410  EA88       BRK: abort through TAPE_ABORT
+	CAL   CHK_BRK                 ; 5410  EA88       BRK: abort through TAPE_ABORT
 
 
 
@@ -4051,7 +4058,7 @@ BRK_NEXT_LINE:
 ;                      (0A,0B)
 ;------------------------------------------------------------------------------
 NEXT_LINE:
-	CAL   X0EE8                   ; 5412  EEE8       X := (3A,3B), the current line
+	CAL   R3A_TO_X                ; 5412  EEE8       X := (3A,3B), the current line
 	IX                            ; 5414  04         A := length byte
 	IXL                           ; 5415  24
 	LIB   $00                     ; 5416  0300       X -> the CR at the end of the line
@@ -4060,14 +4067,14 @@ NEXT_LINE:
 	IXL                           ; 541A  24         A := first byte of the next line
 	CPIA  $FF                     ; 541B  67FF       FF: end marker?
 	JRNZP L5426                   ; 541D  2808       no: another line, NC
-	CAL   X15B7                   ; 541F  F5B7       BA := BASIC end (FF03)
-	CAL   X0ECB                   ; 5421  EECB       (0A,0B) := X - BA: at the BASIC end?
+	CAL   LDBA_BASEND             ; 541F  F5B7       BA := BASIC end (FF03)
+	CAL   X_MINUS_BA              ; 5421  EECB       (0A,0B) := X - BA: at the BASIC end?
 	JRZP  L542A                   ; 5423  3806       yes: end of the program, C
 	IX                            ; 5425  04         no: skip the FF (block end?), NC
 L5426:
 	RC                            ; 5426  D1
 L5427:
-	CAL   X0EE3                   ; 5427  EEE3       (3A,3B) := X
+	CAL   X_TO_R3A                ; 5427  EEE3       (3A,3B) := X
 	RTN                           ; 5429  37
 L542A:
 	SC                            ; 542A  D0
@@ -4141,9 +4148,9 @@ L5458:
 ;  Modified registers: (0D) = text end code, (0E) = baud, (0F) = word format; A, I, P, DP
 ;------------------------------------------------------------------------------
 SIO_SETTINGS:
-	CAL   X0885                   ; 545C  E885       serial port open (FF9C b7)?
+	CAL   TST_SIO_OPEN            ; 545C  E885       serial port open (FF9C b7)?
 	JRZP  SIO_DEFAULTS            ; 545E  3804       no: defaults
-	CAL   X13F3                   ; 5460  F3F3       (0D-0F) := FF9D-FF9F
+	CAL   SIO_PARM_LD             ; 5460  F3F3       (0D-0F) := FF9D-FF9F
 	RTN                           ; 5462  37
 
 
@@ -4214,10 +4221,10 @@ SIO_ESC_A:
 ;  Modified registers: C = BRK ((35) b5 := 1), else NC; A, B, I, N, P
 ;------------------------------------------------------------------------------
 SIO_SENDBYTE:
-	CAL   X1424                   ; 5484  F424       RS (IB b1) on: request to send
-	CAL   X13FB                   ; 5486  F3FB       wait for CS (IB b2) high
+	CAL   SIO_RS_ON               ; 5484  F424       RS (IB b1) on: request to send
+	CAL   SIO_WAIT_CS             ; 5486  F3FB       wait for CS (IB b2) high
 	JRCP  L548D                   ; 5488  3A04       BRK: C, nothing sent
-	CALL  CALL0A_1D               ; 548A  7840C9     B0A:SIO_PUTBYTE: SD (FO b3) bits
+	CALL  FAR_SIO_PUTBYTE         ; 548A  7840C9     B0A:SIO_PUTBYTE: SD (FO b3) bits
 L548D:
 	RTN                           ; 548D  37
 
@@ -4274,14 +4281,14 @@ L54BA:
 ;                      (4798) returns NC and its ERROR 8 is never raised here
 ;------------------------------------------------------------------------------
 SIO_PRT_DISP:
-	CAL   X1436                   ; 54BB  F436       serial lines idle if the port is open
+	CAL   SIO_IDLE                ; 54BB  F436       serial lines idle if the port is open
 	CALL  SIO_DEFAULTS            ; 54BD  785463     (0D-0F) := defaults
-	CAL   X1593                   ; 54C0  F593       (38,39) := X
+	CAL   ST_X_R38                ; 54C0  F593       (38,39) := X
 	CALL  SIO_ESC_A               ; 54C2  78547B     ESC a
 	JRCP  L5509                   ; 54C5  3A43       BRK: exit
-	CAL   X142A                   ; 54C7  F42A       RS (IB b1) off
-	CAL   X03B2                   ; 54C9  E3B2       X := FCFF, then Y := X
-	CAL   X1589                   ; 54CB  F589
+	CAL   SIO_RS_OFF              ; 54C7  F42A       RS (IB b1) off
+	CAL   LD_X_FCFF               ; 54C9  E3B2       X := FCFF, then Y := X
+	CAL   CP_X_TO_Y               ; 54CB  F589
 	LIA   $18                     ; 54CD  0218       K := 24 characters
 	LP    $08                     ; 54CF  88
 	EXAM                          ; 54D0  DB
@@ -4309,7 +4316,7 @@ L54DC:
 	LDM                           ; 54E6  59
 	LP    $03                     ; 54E7  83         B := YL - XL: text length
 	SBM                           ; 54E8  45
-	CAL   X088B                   ; 54E9  E88B       DP := FFA0, the line width
+	CAL   DP_FFA0                 ; 54E9  E88B       DP := FFA0, the line width
 	LDD                           ; 54EB  57
 	EXAB                          ; 54EC  DA         A := length, B := width
 	SBM                           ; 54ED  45         B := width - length
@@ -4335,14 +4342,14 @@ L54FF:
 
 ; Exit after BRK: RS off, X back, then 4798 (NC with (35) b5 set, else ERROR 8).
 L5509:
-	CAL   X142A                   ; 5509  F42A       RS (IB b1) off
-	CAL   X1580                   ; 550B  F580       X := (38,39)
+	CAL   SIO_RS_OFF              ; 5509  F42A       RS (IB b1) off
+	CAL   LD_X_R38                ; 550B  F580       X := (38,39)
 	CALL  SIO_ERR8_CHK            ; 550D  784798     (35) b5: NC, else ERROR 8
 	RTN                           ; 5510  37
 
 ; Longer than a line: pieces of FFA0 characters, each ended by a CR.
 L5511:
-	CAL   X088B                   ; 5511  E88B       K := width
+	CAL   DP_FFA0                 ; 5511  E88B       K := width
 	LP    $08                     ; 5513  88
 	MVMD                          ; 5514  55
 L5515:
@@ -4366,8 +4373,8 @@ L5515:
 L5531:
 	CALL  SIO_SENDBYTE            ; 5531  785484     send the CR
 	JRCM  L5509                   ; 5534  3B2C       BRK: exit
-	CAL   X142A                   ; 5536  F42A       RS (IB b1) off
-	CAL   X1580                   ; 5538  F580       X := (38,39)
+	CAL   SIO_RS_OFF              ; 5536  F42A       RS (IB b1) off
+	CAL   LD_X_R38                ; 5538  F580       X := (38,39)
 	RC                            ; 553A  D1         NC: printed
 	RTN                           ; 553B  37
 
@@ -4387,14 +4394,14 @@ L5531:
 ;                      b4 := 0, (0D-0F), (33) b0; X, Y, A, B, K, L, P, DP
 ;------------------------------------------------------------------------------
 LLIST_LINE:
-	CAL   X0EE8                   ; 553C  EEE8       X := (3A,3B)
+	CAL   R3A_TO_X                ; 553C  EEE8       X := (3A,3B)
 	DX                            ; 553E  05         X -> before the line number
 	CALL  CLR_PRTBUF              ; 553F  78570C     FD00-FD17 := spaces
-	CAL   X03B9                   ; 5542  E3B9       Y := FCFF
+	CAL   LD_Y_FCFF               ; 5542  E3B9       Y := FCFF
 	CALL  LINENO_ASCII            ; 5544  784867     number -> FD00 on, X -> length byte
 	LIA   $3A                     ; 5547  023A       ':' after the number
 	IYS                           ; 5549  26
-	CAL   X03B2                   ; 554A  E3B2       X := FCFF
+	CAL   LD_X_FCFF               ; 554A  E3B2       X := FCFF
 	LP    $08                     ; 554C  88         K := 0
 	ANIM  $00                     ; 554D  6000
 L554F:
@@ -4402,7 +4409,7 @@ L554F:
 	INCK                          ; 5550  48
 	CPIA  $3A                     ; 5551  673A
 	JRNZM L554F                   ; 5553  2905
-	CAL   X0844                   ; 5555  E844       DP := FF55
+	CAL   DP_FF55                 ; 5555  E844       DP := FF55
 	ORID  $80                     ; 5557  D580       FF55 b7 := 1: long line number
 	LP    $08                     ; 5559  88         4 digits ("nnnn:")?
 	CPIM  $05                     ; 555A  6305
@@ -4428,8 +4435,8 @@ L5571:
 	EXAM                          ; 5572  DB
 	EXAB                          ; 5573  DA
 	LIB   $FD                     ; 5574  03FD       X := FD00 + count
-	CAL   X039D                   ; 5576  E39D
-	CAL   X1589                   ; 5578  F589
+	CAL   LD_X_BA                 ; 5576  E39D
+	CAL   CP_X_TO_Y               ; 5578  F589
 	IY                            ; 557A  06
 L557B:
 	DXL                           ; 557B  25         (Y) := (X), downwards
@@ -4439,15 +4446,15 @@ L557B:
 	LIA   $20                     ; 5580  0220       space into FD00
 	DYS                           ; 5582  27
 	INCK                          ; 5583  48
-	CAL   X0844                   ; 5584  E844       FF55 b7: long line number?
+	CAL   DP_FF55                 ; 5584  E844       FF55 b7: long line number?
 	TSID  $80                     ; 5586  D680
 	JRZM  L5568                   ; 5588  3921       no: pad again until 4 columns
 
 ; The text: FF9C b4 := 0 (LLIST: pi and root spelt PI and SQR at 5620).
 L558A:
-	CAL   X0881                   ; 558A  E881       DP := FF9C
+	CAL   DP_SIO_OPEN             ; 558A  E881       DP := FF9C
 	ANID  $EF                     ; 558C  D4EF       FF9C b4 := 0: output to FD00
-	CAL   X0EE8                   ; 558E  EEE8       X := (3A,3B)
+	CAL   R3A_TO_X                ; 558E  EEE8       X := (3A,3B)
 	IX                            ; 5590  04         X -> the length byte, text at X+1
 	IX                            ; 5591  04
 
@@ -4479,7 +4486,7 @@ LINE_FMT_AT:
 ;  Modified registers: as LLIST_LINE
 ;------------------------------------------------------------------------------
 LINE_FMT_NEXT:
-	CAL   X088B                   ; 5596  E88B       DP := FFA0
+	CAL   DP_FFA0                 ; 5596  E88B       DP := FFA0
 	LP    $09                     ; 5598  89         L := line width
 	MVMD                          ; 5599  55
 	LIA   $5F                     ; 559A  025F       FD5F (for FD60)
@@ -4507,7 +4514,7 @@ L55BB:
 	EXAB                          ; 55BD  DA         A := text column - 1
 L55BE:
 	LIB   $FD                     ; 55BE  03FD       Y := FD00 + A
-	CAL   X0398                   ; 55C0  E398
+	CAL   LD_Y_BA                 ; 55C0  E398
 	LP    $04                     ; 55C2  84         X := (28,29)
 	LIQ   $28                     ; 55C3  1328
 	MVB                           ; 55C5  0A
@@ -4549,7 +4556,7 @@ L55EA:
 	LIDP  SIO_OPEN                ; 55ED  10FF9C     FF9C b4: line from 476C?
 	TSID  $10                     ; 55F0  D610
 	JRZP  L55F8                   ; 55F2  3805       no: test the word length
-	CAL   X0885                   ; 55F4  E885       serial port open?
+	CAL   TST_SIO_OPEN            ; 55F4  E885       serial port open?
 	JRZP  L55FF                   ; 55F6  3808       no: character as is
 L55F8:
 	LIDP  $FF9F                   ; 55F8  10FF9F     8-bit words (FF9F b7)?
@@ -4593,7 +4600,7 @@ L5620:
 	LIDP  SIO_OPEN                ; 5624  10FF9C     FF9C b4: line from 476C, not LLIST?
 	TSID  $10                     ; 5627  D610
 	JRZP  L562F                   ; 5629  3805
-	CAL   X0885                   ; 562B  E885       b4 set: serial port open?
+	CAL   TST_SIO_OPEN            ; 562B  E885       b4 set: serial port open?
 	JRZM  L55DA                   ; 562D  3954       closed: keep the character
 L562F:
 	LIA   $AE                     ; 562F  02AE       -> token PI
@@ -4603,7 +4610,7 @@ L5631:
 	LIDP  SIO_OPEN                ; 5635  10FF9C
 	TSID  $10                     ; 5638  D610
 	JRZP  L5640                   ; 563A  3805
-	CAL   X0885                   ; 563C  E885
+	CAL   TST_SIO_OPEN            ; 563C  E885
 	JRZM  L55DA                   ; 563E  3965
 L5640:
 	LIA   $94                     ; 5640  0294       -> token SQR
@@ -4646,7 +4653,7 @@ L566C:
 	LP    $2A                     ; 5674  AA
 	LIQ   $04                     ; 5675  1304
 	MVB                           ; 5677  0A
-	CALL  CALL08_24               ; 5678  7840BC     B08 5A0B: X -> keyword name, A = length
+	CALL  FAR_TOKNAME             ; 5678  7840BC     B08 5A0B: X -> keyword name, A = length
 	JRNCP L56AD                   ; 567B  2A31       known token: copy its name
 L567D:
 	LIA   $7E                     ; 567D  027E       unknown token: character 7E
@@ -4674,7 +4681,7 @@ L5694:
 	LP    $2A                     ; 5699  AA
 	LIQ   $04                     ; 569A  1304
 	MVB                           ; 569C  0A
-	CALL  CALL08_0C               ; 569D  7840B0     B08 59FA: X -> name of EF nn, A = length
+	CALL  FAR_TOKNAME_EF          ; 569D  7840B0     B08 59FA: X -> name of EF nn, A = length
 	JRCM  L567D                   ; 56A0  3B24
 	LP    $09                     ; 56A2  89
 	SBM                           ; 56A3  45         room left -= name length
@@ -4692,7 +4699,7 @@ L56AD:
 ; Copy the keyword name from bank 08 until a byte of 5B or more (the token
 ; byte of the table entry) is reached.
 L56B1:
-	CAL   X1E47                   ; 56B1  FE47       next name byte, read from bank 08
+	CAL   PEEK08_RET09            ; 56B1  FE47       next name byte, read from bank 08
 	CPIA  $5B                     ; 56B3  675B       5B or more: end of the name
 	JRNCM L5681                   ; 56B5  2B35
 	IYS                           ; 56B7  26
@@ -4727,7 +4734,7 @@ L56DD:
 	CALL  SIO_SEND_DBUF           ; 56DD  785876     yes: send FD60.. up to CR (SIO)
 L56E0:
 	JRCP  L56EF                   ; 56E0  3A0E       BRK: C ((35) b5 := 1)
-	CALL  CALL0A_20               ; 56E2  7840D5     B0A 4875: send the end code CR/LF
+	CALL  FAR_SIO_SENDEOL         ; 56E2  7840D5     B0A 4875: send the end code CR/LF
 	JRCP  L56EF                   ; 56E5  3A09
 	LIDP  SIO_OPEN                ; 56E7  10FF9C
 	TSID  $02                     ; 56EA  D602       program line complete?
@@ -4781,7 +4788,7 @@ CLR_PRTBUF:
 ;                     number), errors of the expression evaluator
 ;------------------------------------------------------------------------------
 LPR_SIO_ITEMS:
-	CAL   X1226                   ; 5715  F226       FF67 := FD60, FD60-FDBF := spaces
+	CAL   DISPBUF_CLR             ; 5715  F226       FF67 := FD60, FD60-FDBF := spaces
 	LP    $33                     ; 5717  B3
 	LIA   $20                     ; 5718  0220       (33) := 20: first item
 	EXAM                          ; 571A  DB
@@ -4792,7 +4799,7 @@ L571B:
 	LIA   $20                     ; 571E  0220
 	LII   $4F                     ; 5720  004F
 	FILD                          ; 5722  1F
-	CAL   X0864                   ; 5723  E864       FF53 := 00: column
+	CAL   DP_FF53                 ; 5723  E864       FF53 := 00: column
 	ANID  $00                     ; 5725  D400
 	LIDP  SIO_OPEN                ; 5727  10FF9C
 	TSID  $10                     ; 572A  D610       FF9C b4: last LPRINT ended with ';'?
@@ -4813,25 +4820,25 @@ L5733:
 	LP    $33                     ; 5743  B3
 	LDM                           ; 5744  59
 	PUSH                          ; 5745  34
-	CAL   X0B28                   ; 5746  EB28
+	CAL   EVAL_EXPR               ; 5746  EB28
 	POP                           ; 5748  5B
 	JRCP  L5797                   ; 5749  3A4D
-	CAL   X1585                   ; 574B  F585       number?
-	JPC   X0D93                   ; 574D  7F0D93     yes: ERROR 9
+	CAL   IS_STRING               ; 574B  F585       number?
+	JPC   ERR_9                   ; 574D  7F0D93     yes: ERROR 9
 	PUSH                          ; 5750  34
-	CAL   X0D4A                   ; 5751  ED4A
+	CAL   EX_X_R38                ; 5751  ED4A
 	CALL  USING_PARSE             ; 5753  7852C4     set the USING format from the string?
 	POP                           ; 5756  5B
 	LP    $33                     ; 5757  B3
 	EXAM                          ; 5758  DB
-	CAL   X0D4A                   ; 5759  ED4A
+	CAL   EX_X_R38                ; 5759  ED4A
 	JRCP  L5797                   ; 575B  3A3B
 	IXL                           ; 575D  24
 	CPIA  $3B                     ; 575E  673B       ';' after the format?
 	JRNZP L57D2                   ; 5760  2871       no: ERROR 1
 	JRP   L5769                   ; 5762  2C06
 L5764:
-	CAL   X1B3C                   ; 5764  FB3C       USING without format: reset it?
+	CAL   USING_SAVE              ; 5764  FB3C       USING without format: reset it?
 	JRP   L5769                   ; 5766  2C02
 L5768:
 	DX                            ; 5768  05
@@ -4841,7 +4848,7 @@ L5769:
 	LP    $33                     ; 5769  B3
 	LDM                           ; 576A  59
 	PUSH                          ; 576B  34
-	CAL   X0B31                   ; 576C  EB31       evaluate the item expression
+	CAL   EVAL_EXPR2              ; 576C  EB31       evaluate the item expression
 	POP                           ; 576E  5B
 	JRCP  L5797                   ; 576F  3A27
 	LP    $33                     ; 5771  B3
@@ -4861,7 +4868,7 @@ L577C:
 	CPIA  $D0                     ; 5784  67D0
 	JRNZP L578A                   ; 5786  2803
 L5788:
-	CAL   X1AF7                   ; 5788  FAF7       format the item for output?
+	CAL   STORE_ANSWER            ; 5788  FAF7       format the item for output?
 L578A:
 	LP    $33                     ; 578A  B3
 	ORIM  $10                     ; 578B  6110       (33) b4 := 1: end of statement
@@ -4888,11 +4895,11 @@ L57A2:
 	JRZP  L57D5                   ; 57AB  3829
 	CPIA  $3A                     ; 57AD  673A
 	JRZP  L57D5                   ; 57AF  3825
-	CAL   X0AD3                   ; 57B1  EAD3
+	CAL   SAVE_X                  ; 57B1  EAD3
 	CALL  ITEM_NUM_FLAG           ; 57B3  7857EA     FF6E b0 := 1 for a number
 	CALL  ITEM_APPEND             ; 57B6  7857FD     append the item text to FD60
 	JRCP  L57D4                   ; 57B9  3A1A
-	CAL   X0AE0                   ; 57BB  EAE0
+	CAL   REST_X                  ; 57BB  EAE0
 	JRM   L571B                   ; 57BD  2DA3
 
 ; Separator ',': up to seven commas, not mixed with ';'.
@@ -4908,7 +4915,7 @@ L57BF:
 	ADIM  $01                     ; 57CE  7001       one more ','
 	JRM   L57A2                   ; 57D0  2D2F
 L57D2:
-	CAL   X0D77                   ; 57D2  ED77       ERROR 1
+	CAL   ERR_1                   ; 57D2  ED77       ERROR 1
 L57D4:
 	RTN                           ; 57D4  37
 
@@ -4933,7 +4940,7 @@ L57E3:
 ; $57EA - Sets FF6E b0 when the item is a number
 ;------------------------------------------------------------------------------
 ITEM_NUM_FLAG:
-	CAL   X1585                   ; 57EA  F585       number?
+	CAL   IS_STRING               ; 57EA  F585       number?
 	JRNCP L57F3                   ; 57EC  2A06       string: FF6E unchanged
 	LIDP  $FF6E                   ; 57EE  10FF6E
 	ORID  $01                     ; 57F1  D501       FF6E b0 := 1
@@ -4965,12 +4972,12 @@ ITEM_TO_LINE:
 ;                     (38,39) := X; X, Y; FF00 kept; C = 0
 ;------------------------------------------------------------------------------
 ITEM_APPEND:
-	CAL   X0D4A                   ; 57FD  ED4A       X <-> (38,39): BASIC pointer parked
-	CAL   X0826                   ; 57FF  E826
+	CAL   EX_X_R38                ; 57FD  ED4A       X <-> (38,39): BASIC pointer parked
+	CAL   DP_FF00                 ; 57FF  E826
 	LDD                           ; 5801  57         FF00 saved
 	PUSH                          ; 5802  34
-	CAL   X0F16                   ; 5803  EF16       CR after the text, DISP_END swapped with Y
-	CAL   X03A2                   ; 5805  E3A2       X := FEAF
+	CAL   END_LINE_CR             ; 5803  EF16       CR after the text, DISP_END swapped with Y
+	CAL   LD_X_FEAF               ; 5805  E3A2       X := FEAF
 
 ; Expand up to 16 characters into internal RAM 10-1F.
 L5807:
@@ -4980,7 +4987,7 @@ L5807:
 	LP    $33                     ; 580B  B3
 	LDM                           ; 580C  59
 	PUSH                          ; 580D  34
-	CALL  CALL08_09               ; 580E  7840A8     B08 6AF0: expand text at X to (10..)?
+	CALL  FAR_DETOK_DEND          ; 580E  7840A8     B08 6AF0: expand text at X to (10..)?
 	LII   $10                     ; 5811  0010
 	LP    $00                     ; 5813  80
 	EXAM                          ; 5814  DB
@@ -5031,7 +5038,7 @@ L583C:
 	JRNZM L5807                   ; 5850  294A
 L5852:
 	RC                            ; 5852  D1
-	CAL   X0826                   ; 5853  E826       FF00 restored
+	CAL   DP_FF00                 ; 5853  E826       FF00 restored
 	POP                           ; 5855  5B
 	STD                           ; 5856  52
 L5857:
@@ -5071,7 +5078,7 @@ L5872:
 SIO_SEND_DBUF:
 	LIA   $60                     ; 5876  0260       X := FD5F
 	LIB   $FD                     ; 5878  03FD
-	CAL   X03A6                   ; 587A  E3A6
+	CAL   LD_X_BA1                ; 587A  E3A6
 	JRP   L5883                   ; 587C  2C06
 
 
@@ -5086,14 +5093,14 @@ SIO_SEND_DBUF:
 ;------------------------------------------------------------------------------
 SIO_SEND_PBUF:
 	CALL  SIO_SETTINGS            ; 587E  78545C     (0D-0F) := SIO settings
-	CAL   X03B2                   ; 5881  E3B2       X := FCFF
+	CAL   LD_X_FCFF               ; 5881  E3B2       X := FCFF
 
 ; Send loop, CR ends it.
 L5883:
 	IXL                           ; 5883  24
 	CPIA  $0D                     ; 5884  670D       CR?
 	JRZP  L5891                   ; 5886  380A
-	CAL   X0885                   ; 5888  E885       serial port open (FF9C b7)?
+	CAL   TST_SIO_OPEN            ; 5888  E885       serial port open (FF9C b7)?
 	JRNZP L5892                   ; 588A  2807       yes: send with a double CS check
 	CALL  SIO_SENDBYTE            ; 588C  785484     closed: RS on, wait CS, send A
 	JRNCM L5883                   ; 588F  2B0D
@@ -5102,12 +5109,12 @@ L5891:
 
 ; Port open: RS on, CS tested twice, then the byte.
 L5892:
-	CAL   X1424                   ; 5892  F424       RS on (IB b1)
-	CAL   X13FB                   ; 5894  F3FB       wait for CS high (IB b2); BRK: C
+	CAL   SIO_RS_ON               ; 5892  F424       RS on (IB b1)
+	CAL   SIO_WAIT_CS             ; 5894  F3FB       wait for CS high (IB b2); BRK: C
 	JRCM  L5891                   ; 5896  3B06
-	CAL   X13FB                   ; 5898  F3FB       CS still high?
+	CAL   SIO_WAIT_CS             ; 5898  F3FB       CS still high?
 	JRCM  L5891                   ; 589A  3B0A
-	CALL  CALL0A_1D               ; 589C  7840C9     B0A 4A19: send A on SD (FO b3)
+	CALL  FAR_SIO_PUTBYTE         ; 589C  7840C9     B0A 4A19: send A on SD (FO b3)
 	JRM   L5883                   ; 589F  2D1D
 
 
@@ -5124,12 +5131,12 @@ L5892:
 ;                     line); BRK: NC with (35) b5 := 1
 ;------------------------------------------------------------------------------
 LLIST_SIO:
-	CAL   X088B                   ; 58A1  E88B
+	CAL   DP_FFA0                 ; 58A1  E88B
 	LDD                           ; 58A3  57         A := line width FFA0
 	CPIA  $18                     ; 58A4  6718       less than 24?
-	JPC   X0D7B                   ; 58A6  7F0D7B     yes: ERROR 3
-	CAL   X0878                   ; 58A9  E878       FF57 b5?
-	JPNZ  X0D8F                   ; 58AB  7C0D8F     yes: ERROR 8
+	JPC   ERR_3                   ; 58A6  7F0D7B     yes: ERROR 3
+	CAL   TST_SIO_ERR             ; 58A9  E878       FF57 b5?
+	JPNZ  ERR_8                   ; 58AB  7C0D8F     yes: ERROR 8
 	IXL                           ; 58AE  24
 	CPIA  $0D                     ; 58AF  670D       LLIST alone?
 	JRNZP L58D0                   ; 58B1  281E
@@ -5137,19 +5144,19 @@ LLIST_SIO:
 ; List from the current line to the end of the program.
 L58B3:
 	DX                            ; 58B3  05
-	CAL   X0AD3                   ; 58B4  EAD3       X saved in FF49
-	CAL   X0885                   ; 58B6  E885       serial port open?
+	CAL   SAVE_X                  ; 58B4  EAD3       X saved in FF49
+	CAL   TST_SIO_OPEN            ; 58B6  E885       serial port open?
 	JRNZP L58C1                   ; 58B8  2808
 	CALL  SIO_ESC_A               ; 58BA  78547B     closed: ESC 'a' to the serial printer
 	JRCP  L58CB                   ; 58BD  3A0D
-	CAL   X142A                   ; 58BF  F42A       RS off (IB b1)
+	CAL   SIO_RS_OFF              ; 58BF  F42A       RS off (IB b1)
 L58C1:
 	CALL  LLIST_LINE              ; 58C1  78553C     list one program line
 	JRCP  L58CB                   ; 58C4  3A06
 	CALL  NEXT_LINE               ; 58C6  785412     next program line (5412); C at the end
 	JRNCM L58C1                   ; 58C9  2B09
 L58CB:
-	CAL   X0AE0                   ; 58CB  EAE0
+	CAL   REST_X                  ; 58CB  EAE0
 	RC                            ; 58CD  D1
 	JRP   L58DB                   ; 58CE  2C0C
 L58D0:
@@ -5159,24 +5166,24 @@ L58D0:
 	CPIA  $0D                     ; 58D5  670D       ',' alone?
 	JRNZP L591E                   ; 58D7  2846       no: ,m
 L58D9:
-	CAL   X0D77                   ; 58D9  ED77
+	CAL   ERR_1                   ; 58D9  ED77
 
 ; Common exit: RS off, print buffer cleared.
 L58DB:
 	LIP   $5D                     ; 58DB  125D
 	ANIM  $FD                     ; 58DD  60FD       RS off (IB b1)
 	OUTB                          ; 58DF  DD
-	CAL   X1234                   ; 58E0  F234       FD00-FD5F := spaces
+	CAL   PRTBUF_CLR              ; 58E0  F234       FD00-FD5F := spaces
 	RTN                           ; 58E2  37
 
 ; LLIST n...: find line n.
 L58E3:
 	DX                            ; 58E3  05
-	CAL   X0B28                   ; 58E4  EB28       evaluate n
+	CAL   EVAL_EXPR               ; 58E4  EB28       evaluate n
 	JRCM  L58DB                   ; 58E6  3B0C
-	CAL   X0AD3                   ; 58E8  EAD3
-	CALL  CALL08_22               ; 58EA  7840B4     B08 6FB6 FIND_LINE
-	CAL   X0AE0                   ; 58ED  EAE0
+	CAL   SAVE_X                  ; 58E8  EAD3
+	CALL  FAR_FIND_LINE           ; 58EA  7840B4     B08 6FB6 FIND_LINE
+	CAL   REST_X                  ; 58ED  EAE0
 	LP    $3D                     ; 58EF  BD
 	CPIM  $00                     ; 58F0  6300       (3C,3D) = 0: not found?
 	JRNZP L58F9                   ; 58F2  2806
@@ -5188,17 +5195,17 @@ L58F9:
 	CPIA  $0D                     ; 58FA  670D       LLIST n?
 	JRNZP L5915                   ; 58FC  2818       no: ','
 	DX                            ; 58FE  05
-	CAL   X0AD3                   ; 58FF  EAD3
-	CAL   X0885                   ; 5901  E885       serial port open?
+	CAL   SAVE_X                  ; 58FF  EAD3
+	CAL   TST_SIO_OPEN            ; 5901  E885       serial port open?
 	JRNZP L590C                   ; 5903  2808
 	CALL  SIO_ESC_A               ; 5905  78547B     closed: ESC 'a'
 	JRCM  L58CB                   ; 5908  3B3E
-	CAL   X142A                   ; 590A  F42A
+	CAL   SIO_RS_OFF              ; 590A  F42A
 L590C:
 	CALL  LLIST_LINE              ; 590C  78553C     list line n only
 	JRM   L58CB                   ; 590F  2D45
 L5911:
-	CAL   X0D7F                   ; 5911  ED7F       ERROR 4
+	CAL   ERR_4                   ; 5911  ED7F       ERROR 4
 	JRM   L58DB                   ; 5913  2D39
 
 ; LLIST n, (to the end) or n,m.
@@ -5212,14 +5219,14 @@ L5915:
 ; LLIST ,m or n,m: find line m, keep its address in FF44 as the end.
 L591E:
 	DX                            ; 591E  05
-	CAL   X0B28                   ; 591F  EB28       evaluate m
+	CAL   EVAL_EXPR               ; 591F  EB28       evaluate m
 	JRCM  L58DB                   ; 5921  3B47
-	CAL   X0AD3                   ; 5923  EAD3
+	CAL   SAVE_X                  ; 5923  EAD3
 	LIDP  $FF44                   ; 5925  10FF44     FF44 <-> (3A,3B): start line kept
 	LP    $3A                     ; 5928  BA
 	EXBD                          ; 5929  1B
-	CALL  CALL08_22               ; 592A  7840B4     FIND_LINE m
-	CAL   X0AE0                   ; 592D  EAE0
+	CALL  FAR_FIND_LINE           ; 592A  7840B4     FIND_LINE m
+	CAL   REST_X                  ; 592D  EAE0
 	LP    $3D                     ; 592F  BD
 	CPIM  $00                     ; 5930  6300       (3C,3D) = 0: not found?
 	JRNZP L5939                   ; 5932  2806
@@ -5231,17 +5238,17 @@ L5939:
 	CPIA  $0D                     ; 593A  670D       nothing after m?
 	JRNZM L58D9                   ; 593C  2964       no: ERROR 1
 	DX                            ; 593E  05
-	CAL   X0AD3                   ; 593F  EAD3
+	CAL   SAVE_X                  ; 593F  EAD3
 	LIDP  $FF44                   ; 5941  10FF44     swap back: (3A) start, FF44 end
 	LP    $3A                     ; 5944  BA
 	EXBD                          ; 5945  1B
 	CALL  LINE_BELOW_END          ; 5946  784A03     start before the end?
 	JRNCM L58D9                   ; 5949  2B71       no (n = m too?): ERROR 1
-	CAL   X0885                   ; 594B  E885       serial port open?
+	CAL   TST_SIO_OPEN            ; 594B  E885       serial port open?
 	JRNZP L5956                   ; 594D  2808
 	CALL  SIO_ESC_A               ; 594F  78547B     closed: ESC 'a'
 	JRCM  L58CB                   ; 5952  3B88
-	CAL   X142A                   ; 5954  F42A
+	CAL   SIO_RS_OFF              ; 5954  F42A
 L5956:
 	CALL  LLIST_LINE              ; 5956  78553C     list one program line
 	JRCM  L58CB                   ; 5959  3B8F
@@ -5273,15 +5280,15 @@ LPRINT_SIO:
 
 ; LPRINT alone (or before ':'): send just the end code.
 L596B:
-	CAL   X0D4A                   ; 596B  ED4A
+	CAL   EX_X_R38                ; 596B  ED4A
 	CALL  SIO_SETTINGS            ; 596D  78545C     (0D-0F) := SIO settings
-	CALL  CALL0A_20               ; 5970  7840D5     B0A 4875: send the end code CR/LF
-	CAL   X088B                   ; 5973  E88B
+	CALL  FAR_SIO_SENDEOL         ; 5970  7840D5     B0A 4875: send the end code CR/LF
+	CAL   DP_FFA0                 ; 5973  E88B
 	LDD                           ; 5975  57
 	LIDL  $A1                     ; 5976  11A1       FFA1 := width: new line
 	STD                           ; 5978  52
 L5979:
-	CAL   X0D4A                   ; 5979  ED4A       X restored from (38,39)
+	CAL   EX_X_R38                ; 5979  ED4A       X restored from (38,39)
 	LIP   $5D                     ; 597B  125D
 	ANIM  $FD                     ; 597D  60FD       RS off (IB b1)
 	OUTB                          ; 597F  DD
@@ -5294,12 +5301,12 @@ L5981:
 L5982:
 	LP    $04                     ; 5982  84
 	CPIM  $B0                     ; 5983  63B0       X low must be B0 (X at FEB0)
-	JPNZ  X0D77                   ; 5985  7C0D77     no: ERROR 1
-	CAL   X03A2                   ; 5988  E3A2
-	CAL   X03B9                   ; 598A  E3B9
+	JPNZ  ERR_1                   ; 5985  7C0D77     no: ERROR 1
+	CAL   LD_X_FEAF               ; 5988  E3A2
+	CAL   LD_Y_FCFF               ; 598A  E3B9
 	LIB   $50                     ; 598C  0350       80 bytes
-	CAL   X0E0F                   ; 598E  EE0F       copy FEB0-FEFF -> FD00-FD4F
-	CAL   X03B2                   ; 5990  E3B2
+	CAL   COPY_XY_B               ; 598E  EE0F       copy FEB0-FEFF -> FD00-FD4F
+	CAL   LD_X_FCFF               ; 5990  E3B2
 	IX                            ; 5992  04         X := FD00
 	CALL  LPR_SIO_ITEMS           ; 5993  785715     format the items
 	JRNCP L599E                   ; 5996  2A07
@@ -5307,8 +5314,8 @@ L5982:
 	SC                            ; 599B  D0
 	JRP   L59BC                   ; 599C  2C1F
 L599E:
-	CAL   X0D4A                   ; 599E  ED4A
-	CAL   X137E                   ; 59A0  F37E       (0C,0D) := Y
+	CAL   EX_X_R38                ; 599E  ED4A
+	CAL   Y_TO_R0C                ; 59A0  F37E       (0C,0D) := Y
 	CALL  IOBUF_RESTORE           ; 59A2  784E73
 	LIQ   $0C                     ; 59A5  130C       Y := (0C,0D)
 	LP    $06                     ; 59A7  86
@@ -5318,21 +5325,21 @@ L599E:
 L59AC:
 	CPIA  $3A                     ; 59AC  673A       ':'?
 	JRZM  L596B                   ; 59AE  3944       yes: like LPRINT alone
-	CAL   X0832                   ; 59B0  E832
+	CAL   DP_FF12                 ; 59B0  E832
 	ORID  $04                     ; 59B2  D504       FF12 b2 := 1 while formatting
 	LP    $36                     ; 59B4  B6
 	TSIM  $02                     ; 59B5  6202       (36) b1?
 	JRNZM L5982                   ; 59B7  2936       yes: copy path
 	CALL  LPR_SIO_ITEMS           ; 59B9  785715     format the items into FD60
 L59BC:
-	CAL   X0832                   ; 59BC  E832
+	CAL   DP_FF12                 ; 59BC  E832
 	ANID  $FB                     ; 59BE  D4FB       FF12 b2 := 0
 	JRCM  L5981                   ; 59C0  3B40
 	DY                            ; 59C2  07
 	CALL  LPR_TEXT_END            ; 59C3  785AD0     FFA4 := end of the text (low byte)
 	LIA   $60                     ; 59C6  0260
 	LIB   $FD                     ; 59C8  03FD
-	CAL   X03A6                   ; 59CA  E3A6       X := FD5F, start of the text
+	CAL   LD_X_BA1                ; 59CA  E3A6       X := FD5F, start of the text
 	LP    $33                     ; 59CC  B3
 	TSIM  $0F                     ; 59CD  620F       any ';' or ','?
 	JRNZP L59D9                   ; 59CF  2809       yes: send as it is
@@ -5347,7 +5354,7 @@ L59D9:
 	LP    $08                     ; 59DC  88         K := FFA1
 	MVMD                          ; 59DD  55
 L59DE:
-	CAL   X1424                   ; 59DE  F424       RS on (IB b1)
+	CAL   SIO_RS_ON               ; 59DE  F424       RS on (IB b1)
 	LIDP  SIO_OPEN                ; 59E0  10FF9C
 	ANID  $FB                     ; 59E3  D4FB       FF9C b2 := 0: no rest pending
 	CALL  SIO_SETTINGS            ; 59E5  78545C     (0D-0F) := SIO settings
@@ -5372,9 +5379,9 @@ L59ED:
 ; 7-bit word: SO, then the run of characters 80-FF as code - 80, then SI.
 	DX                            ; 5A01  05
 	LIA   $0E                     ; 5A02  020E       SO
-	CAL   X13FB                   ; 5A04  F3FB       wait for CS high (IB b2); BRK: C
+	CAL   SIO_WAIT_CS             ; 5A04  F3FB       wait for CS high (IB b2); BRK: C
 	JRCP  L5A76                   ; 5A06  3A6F
-	CALL  CALL0A_1D               ; 5A08  7840C9     B0A 4A19: send A on SD (FO b3)
+	CALL  FAR_SIO_PUTBYTE         ; 5A08  7840C9     B0A 4A19: send A on SD (FO b3)
 L5A0B:
 	LP    $04                     ; 5A0B  84
 	CPIM  $BF                     ; 5A0C  63BF       end of the buffer?
@@ -5387,30 +5394,30 @@ L5A0B:
 	CPIA  $80                     ; 5A16  6780       below 80: end of the run
 	JRCP  L5A33                   ; 5A18  3A1A
 	SBIA  $80                     ; 5A1A  7580       7-bit code
-	CAL   X13FB                   ; 5A1C  F3FB
+	CAL   SIO_WAIT_CS             ; 5A1C  F3FB
 	JRCP  L5A76                   ; 5A1E  3A57
-	CALL  CALL0A_1D               ; 5A20  7840C9
+	CALL  FAR_SIO_PUTBYTE         ; 5A20  7840C9
 	DECK                          ; 5A23  49
 	JRZP  L5A28                   ; 5A24  3803       line full: SI and line break
 	JRM   L5A0B                   ; 5A26  2D1C
 L5A28:
 	LIA   $0F                     ; 5A28  020F       SI
-	CAL   X13FB                   ; 5A2A  F3FB
+	CAL   SIO_WAIT_CS             ; 5A2A  F3FB
 	JRCP  L5A76                   ; 5A2C  3A49
-	CALL  CALL0A_1D               ; 5A2E  7840C9
+	CALL  FAR_SIO_PUTBYTE         ; 5A2E  7840C9
 	JRP   L5A49                   ; 5A31  2C17
 L5A33:
 	DX                            ; 5A33  05
 L5A34:
 	LIA   $0F                     ; 5A34  020F       SI
-	CAL   X13FB                   ; 5A36  F3FB
+	CAL   SIO_WAIT_CS             ; 5A36  F3FB
 	JRCP  L5A76                   ; 5A38  3A3D
-	CALL  CALL0A_1D               ; 5A3A  7840C9
+	CALL  FAR_SIO_PUTBYTE         ; 5A3A  7840C9
 	JRM   L59ED                   ; 5A3D  2D51
 L5A3F:
-	CAL   X13FB                   ; 5A3F  F3FB       wait for CS, send the character
+	CAL   SIO_WAIT_CS             ; 5A3F  F3FB       wait for CS, send the character
 	JRCP  L5A76                   ; 5A41  3A34
-	CALL  CALL0A_1D               ; 5A43  7840C9
+	CALL  FAR_SIO_PUTBYTE         ; 5A43  7840C9
 	DECK                          ; 5A46  49         columns left?
 	JRNZM L59ED                   ; 5A47  295B       yes: next character
 
@@ -5427,13 +5434,13 @@ L5A49:
 	ORID  $04                     ; 5A56  D504       no: FF9C b2 := 1, rest follows
 L5A58:
 	CALL  SIO_SETTINGS            ; 5A58  78545C     (0D-0F) := SIO settings
-	CALL  CALL0A_20               ; 5A5B  7840D5     B0A 4875: send the end code CR/LF
+	CALL  FAR_SIO_SENDEOL         ; 5A5B  7840D5     B0A 4875: send the end code CR/LF
 	JRCP  L5A76                   ; 5A5E  3A17
 	LIDP  SIO_OPEN                ; 5A60  10FF9C
 	TSID  $10                     ; 5A63  D610       trailing ';'?
 	JRNZP L5A88                   ; 5A65  2822
 L5A67:
-	CAL   X088B                   ; 5A67  E88B       FFA1 := width: new line
+	CAL   DP_FFA0                 ; 5A67  E88B       FFA1 := width: new line
 	LDD                           ; 5A69  57
 	LIDL  $A1                     ; 5A6A  11A1
 	STD                           ; 5A6C  52
@@ -5480,7 +5487,7 @@ L5AA0:
 	LP    $04                     ; 5AA3  84
 	MVMD                          ; 5AA4  55         X low := FFA3 (start of the number)?
 	SBIM  $50                     ; 5AA5  7150       -50: from FEB0 into FD60?
-	CAL   X0885                   ; 5AA7  E885       serial port open?
+	CAL   TST_SIO_OPEN            ; 5AA7  E885       serial port open?
 	JRNZM L59D9                   ; 5AA9  29D1       yes: no alignment
 	LP    $06                     ; 5AAB  86
 	LDM                           ; 5AAC  59
@@ -5489,7 +5496,7 @@ L5AA0:
 	LDM                           ; 5AAF  59
 	LP    $03                     ; 5AB0  83
 	SBM                           ; 5AB1  45         B := length of the number
-	CAL   X088B                   ; 5AB2  E88B
+	CAL   DP_FFA0                 ; 5AB2  E88B
 	LDD                           ; 5AB4  57
 	EXAB                          ; 5AB5  DA
 	SBM                           ; 5AB6  45         width - length
@@ -5546,15 +5553,15 @@ WAIT_STMT:
 	CPIA  $0D                     ; 5AE3  670D       CR?
 	JRNZP L5AEC                   ; 5AE5  2806       no: WAIT n
 L5AE7:
-	CAL   X0836                   ; 5AE7  E836
+	CAL   DP_FF13                 ; 5AE7  E836
 	ORID  $04                     ; 5AE9  D504       FF13 b2 := 1: wait for ENTER
 	RTN                           ; 5AEB  37
 L5AEC:
-	CAL   X0B28                   ; 5AEC  EB28       evaluate n
+	CAL   EVAL_EXPR               ; 5AEC  EB28       evaluate n
 	JRCP  L5AFD                   ; 5AEE  3A0E
-	CAL   X1609                   ; 5AF0  F609       n -> 16-bit binary in (18,19)
+	CAL   BCD_TO_W16              ; 5AF0  F609       n -> 16-bit binary in (18,19)
 	JRCP  L5AFD                   ; 5AF2  3A0A       ERROR 3 or 9
-	CAL   X0836                   ; 5AF4  E836
+	CAL   DP_FF13                 ; 5AF4  E836
 	ANID  $FB                     ; 5AF6  D4FB       FF13 b2 := 0
 	LIDP  WAIT_TIME               ; 5AF8  10FF47
 	LP    $18                     ; 5AFB  98
@@ -5574,10 +5581,10 @@ L5AFD:
 ;    Error conditions: ERROR 9 (string argument), errors of the expression
 ;------------------------------------------------------------------------------
 BEEP_STMT:
-	CAL   X0B28                   ; 5AFE  EB28       evaluate n into X (10-17)
+	CAL   EVAL_EXPR               ; 5AFE  EB28       evaluate n into X (10-17)
 	JRCP  L5B2F                   ; 5B00  3A2E
-	CAL   X1585                   ; 5B02  F585       number?
-	JPNC  X0D93                   ; 5B04  7D0D93     string: ERROR 9
+	CAL   IS_STRING               ; 5B02  F585       number?
+	JPNC  ERR_9                   ; 5B04  7D0D93     string: ERROR 9
 	CALL  BEEP_DELAY              ; 5B07  785B30     0.2 s pause first
 
 ; Loop: n := n - 1; a negative n ends it.
@@ -5586,16 +5593,16 @@ L5B0A:
 	CAL   X0152                   ; 5B0C  E152       X := 0
 	LP    $12                     ; 5B0E  92
 	ORIM  $10                     ; 5B0F  6110       X := 1 (first mantissa digit)
-	CAL   X10D8                   ; 5B11  F0D8       X := n - 1
+	CAL   BCD_SUB                 ; 5B11  F0D8       X := n - 1
 	LP    $11                     ; 5B13  91
 	TSIM  $08                     ; 5B14  6208       negative (sign digit 8)?
 	JRNZP L5B2F                   ; 5B16  2818       yes: done
 	LIA   $30                     ; 5B18  0230       control port := 30: Xout 4 kHz, LCD off?
-	CAL   X04BA                   ; 5B1A  E4BA
+	CAL   SET_CTRL                ; 5B1A  E4BA
 	CALL  BEEP_DELAY              ; 5B1C  785B30     0.2 s tone
 	JRNCP L5B2F                   ; 5B1F  2A0F       BRK or power off: stop, tone left on?
 	LIA   $00                     ; 5B21  0200       control port := 00: tone off
-	CAL   X04BA                   ; 5B23  E4BA
+	CAL   SET_CTRL                ; 5B23  E4BA
 	LP    $12                     ; 5B25  92
 	CPIM  $00                     ; 5B26  6300       n - 1 = 0?
 	JRZP  L5B2F                   ; 5B28  3806       yes: done, no gap after the last
@@ -5905,7 +5912,7 @@ L5C29:
 L5C41:
 	ORIM  $40                     ; 5C41  6140       (0E) b6 := 1: end code received
 L5C43:
-	CAL   X1430                   ; 5C43  F430       RR off (FO b1)
+	CAL   SIO_RR_OFF              ; 5C43  F430       RR off (FO b1)
 
 ; Stop bit: poll RD for I+1 rounds (I = 1E at 1200 baud, 3C at 600, 78 at
 ; 300; about 3.5 bit times) until it goes low (mark).
@@ -5948,7 +5955,7 @@ L5C71:
 L5C75:
 	LP    $0E                     ; 5C75  8E
 	ORIM  $80                     ; 5C76  6180       (0E) b7 := 1: text end code
-	CAL   X1430                   ; 5C78  F430       RR off (FO b1)
+	CAL   SIO_RR_OFF              ; 5C78  F430       RR off (FO b1)
 	JRM   L5C57                   ; 5C7A  2D24
 
 
@@ -5965,10 +5972,10 @@ L5C75:
 SIO_STATUS:
 	CALL  SIO_PROBE               ; 5C7C  784BA8     probe for a serial device (4BA8)
 	JRCP  L5C98                   ; 5C7F  3A18       probe failed (C)
-	CAL   X08C3                   ; 5C81  E8C3       BREAK flag (35) b5 set?
+	CAL   TST_BRK                 ; 5C81  E8C3       BREAK flag (35) b5 set?
 	LIA   $FE                     ; 5C83  02FE
 	JRNZP L5C96                   ; 5C85  2810       yes: A = FE
-	CAL   X0885                   ; 5C87  E885       serial port open?
+	CAL   TST_SIO_OPEN            ; 5C87  E885       serial port open?
 	LIA   $01                     ; 5C89  0201
 	JRNZP L5C96                   ; 5C8B  280A
 	LIDP  $FF57                   ; 5C8D  10FF57     FF57 b3?
@@ -5979,7 +5986,7 @@ L5C96:
 	RC                            ; 5C96  D1
 	RTN                           ; 5C97  37
 L5C98:
-	CAL   X0878                   ; 5C98  E878       FF57 b5?
+	CAL   TST_SIO_ERR             ; 5C98  E878       FF57 b5?
 	LIA   $01                     ; 5C9A  0201
 	JRZM  L5C96                   ; 5C9C  3907
 	SC                            ; 5C9E  D0         yes: C
@@ -5997,7 +6004,7 @@ L5C98:
 ;  Modified registers: C = BRK ((35) b5 := 1); (0D-0F) := settings; X, K
 ;------------------------------------------------------------------------------
 SIO_SEND_BLK:
-	CAL   X1424                   ; 5CA0  F424       RS on (IB b1)
+	CAL   SIO_RS_ON               ; 5CA0  F424       RS on (IB b1)
 	CALL  SIO_SETTINGS            ; 5CA2  78545C     (0D-0F) := SIO settings
 	LP    $0F                     ; 5CA5  8F
 	TSIM  $80                     ; 5CA6  6280       8-bit word?
@@ -6011,7 +6018,7 @@ L5CAA:
 	JRNZM L5CAA                   ; 5CB3  290A
 	RC                            ; 5CB5  D1
 L5CB6:
-	CAL   X142A                   ; 5CB6  F42A       RS off (IB b1)
+	CAL   SIO_RS_OFF              ; 5CB6  F42A       RS off (IB b1)
 	RTN                           ; 5CB8  37
 L5CB9:
 	IXL                           ; 5CB9  24
@@ -6021,7 +6028,7 @@ L5CB9:
 	JRNZM L5CB9                   ; 5CC0  2908
 	RC                            ; 5CC2  D1
 L5CC3:
-	CAL   X142A                   ; 5CC3  F42A
+	CAL   SIO_RS_OFF              ; 5CC3  F42A
 	RTN                           ; 5CC5  37
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 5CC6  ........
 	DB    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF     ; 5CCE  ........
