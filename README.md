@@ -110,7 +110,7 @@ The PC-1403's own ROM reads its constants that way (internal ROM 0779), and digi
 idea. `romcopy.asm` copies one byte at a time with `MVWP` into a RAM buffer. The banked ROM becomes visible after writing
 the bank number (08–0B; on the PC-1460 00–03) to the latch at 3C00. Before it returns, the copier writes back the
 value it read from the latch at the start, as BASIC's `CALL` requires: 0B on the PC-1403H, 03 on the PC-1460, which
-hangs if 0B is written instead. (The PC-1403H dump was made with an earlier version that wrote a fixed 0B.)
+hangs if 0B is written instead. (The PC-1403H dump was made with a copier that wrote a fixed 0B, the right value there.)
 
 Memory use on the PC-1403H: `CLOAD` puts `dumper.bas` at 8030–8221, the copier sits at 8400 (6-byte parameter block,
 then the code), the buffer at 8500–C4FF (16 KB), below the BASIC variables at the top of RAM. `dumper.bas` contains no

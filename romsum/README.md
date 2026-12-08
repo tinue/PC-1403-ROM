@@ -154,6 +154,6 @@ cuasm --list -D ORIGIN=0x3F71 -D SAVE=0x455C -D TPAGE=0x41 romsum.asm
 Before they were published, the programs were run on Calc-U-1403: the PC-1403H, PC-1403, PC-1401 and PC-1402 versions
 loaded, run, and every line on the display compared with the values computed on a computer; the PC-1460 version on
 an emulated PC-1403, for its flow (there is no PC-1460 emulator). The PC-1421 version is the PC-1401 one at other
-addresses; no emulator has a PC-1421. The previous version, which restored a fixed bank 0B, ran on a real PC-1403H,
-PC-1401 and PC-1402; the PC-1403 version of it ran the `IN` part on a real PC-1460 and then hung it, which this
-version fixes. This version has not run on real machines yet.
+addresses; no emulator has a PC-1421. A variant that restored a fixed bank 0B ran on a real PC-1403H,
+PC-1401 and PC-1402; its PC-1403 version ran the `IN` part on a real PC-1460 and then hung it (0B is the wrong bank
+there). The programs as published, which restore the bank they found, have not run on real machines yet.
