@@ -130,16 +130,26 @@ part.
 |---|---|
 | `romsum-<model>.tap` | the program as a tape image for `sde put` |
 | `romsum-<model>.bas` | the same program as text. Without a CE-126P it can be typed in: PRO mode, `NEW`, then every line |
-| `romsum.s` | the SC61860 assembly source of the machine code, the same for every machine (SC61 assembler; see [`../disasm/README.md`](../disasm/README.md)) |
+| `romsum.asm` | the SC61860 assembly source of the machine code, the same for every machine (cuasm; see [Assembling](#assembling)) |
 | `romsum-<model>.lst` | the assembly listing of each machine's build: the source with that machine's addresses |
 
-| Machine | BASIC program from | Machine code | Tables | Results |
-|---|---|---|---|---|
-| PC-1403H | 8030 | 9000 | 9801–9C03 | 9F00–9FA3 |
-| PC-1403 | E030 | F471 | F601–FA03 | FA04–FAA7 |
-| PC-1460 (8 KB card) | E030 | F471 | F601–FA03 | FA04–FAA7 |
-| PC-1401 (PC-1402) | 3800 (2000) | 3F71 | 4101–4503 | 4504–455B |
-| PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B |
+| Machine | BASIC program from | Machine code | Tables | Results | Saved internal RAM |
+|---|---|---|---|---|---|
+| PC-1403H | 8030 | 9000 | 9801–9C03 | 9F00–9FA3 | 97C0 |
+| PC-1403 | E030 | F471 | F601–FA03 | FA04–FAA7 | FAA8 |
+| PC-1460 (8 KB card) | E030 | F471 | F601–FA03 | FA04–FAA7 | FAA8 |
+| PC-1401 (PC-1402) | 3800 (2000) | 3F71 | 4101–4503 | 4504–455B | 455C |
+| PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B | 40DF |
+
+### Assembling
+
+The assembler is [cuasm](https://github.com/tinue/Calc-U-Asm). `cuasm romsum.asm` builds the PC-1403H version
+(`romsum.bin`, load address 9000). Every other machine's build sets the machine code's address, the saved internal
+RAM and the tables' first page from the table above, for example the PC-1401's:
+
+```sh
+cuasm --list -D ORIGIN=0x3F71 -D SAVE=0x455C -D TPAGE=0x41 romsum.asm
+```
 
 Before they were published, the programs were run on Calc-U-1403: the PC-1403H, PC-1403, PC-1401 and PC-1402 versions
 loaded, run, and every line on the display compared with the values computed on a computer; the PC-1460 version on

@@ -54,8 +54,8 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | `dumps/pc1421/bas-1421.rom` | its BASIC ROM with the financial functions, 8000–FFFF (32 KB) |
 | `dumps/pc1460/introm.bin` | internal ROM of the PC-1460, 0000–1FFF (8 KB) |
 | `dumps/pc1460/extrom00.bin` … `extrom03.bin` | its BASIC ROM banks 00–03 (latch 3C00 := 00 … 03), 4000–7FFF (16 KB each); BASIC's `CALL` handler runs in 03 |
-| `disasm/pc1403h/*.asm` | annotated, reassemblable disassemblies of the five dumps (SC61 dialect); see [`disasm/README.md`](disasm/README.md) for contents and how to reassemble |
-| `dumper/romcopy.s` | SC61860 assembly source of the copier (SC61 dialect; load address 8400, entry 8406) |
+| `disasm/pc1403h/*.asm` | annotated, reassemblable disassemblies of the five dumps (cuasm), each with its debug info `.dbg.json`; see [`disasm/README.md`](disasm/README.md) for contents and how to reassemble |
+| `dumper/romcopy.asm` | SC61860 assembly source of the copier (cuasm: `cuasm romcopy.asm`; load address 8400, entry 8406) |
 | `dumper/romcopy.bin`, `.lst` | the assembled copier (76 bytes) and its listing |
 | `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the PC-1403H |
 | `dumper/dumper-pc1460.bas` | the same for the PC-1460 with a 32 KB card (parts 1–5: internal ROM, banks 00–03) |
@@ -107,7 +107,7 @@ The user's side, step by step, is in [`DUMPING.md`](DUMPING.md). Here is how it 
 
 The internal ROM cannot be read with `PEEK` or any normal load; only `MVWP` (opcode 35, also called `DATA`) reaches it.
 The PC-1403's own ROM reads its constants that way (internal ROM 0779), and digihori dumped a PC-1470U with the same
-idea. `romcopy.s` copies one byte at a time with `MVWP` into a RAM buffer. The banked ROM becomes visible after writing
+idea. `romcopy.asm` copies one byte at a time with `MVWP` into a RAM buffer. The banked ROM becomes visible after writing
 the bank number (08–0B; on the PC-1460 00–03) to the latch at 3C00. Before it returns, the copier writes back the
 value it read from the latch at the start, as BASIC's `CALL` requires: 0B on the PC-1403H, 03 on the PC-1460, which
 hangs if 0B is written instead. (The PC-1403H dump was made with an earlier version that wrote a fixed 0B.)
