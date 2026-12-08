@@ -1,92 +1,96 @@
-cuasm 0.7.0   romcopy.asm   cpu sc61860
+cuasm 0.9.0   romcopy.asm   cpu sc61860
 
   Line  Addr  Bytes        Source
      1                     ; romcopy.asm -- copy a ROM region of the PC-1403H or PC-1460 (32 KB) into RAM, so that CSAVE M can save it to tape.
      2                     ;
-     3                     ; Assemble: cuasm romcopy.asm   (writes romcopy.bin; load address 8400)
-     4                     ;
-     5                     ; Reads every byte with MVWP (opcode 35, a.k.a. DATA), the only instruction that reaches the internal ROM 0000-1FFF;
-     6                     ; the ROM itself reads its constants this way (introm 0779: LIQ 04 / LP 02 / LIJ 01 / MVB / LII n / MVWP).
-     7                     ; For the banked ROM 4000-7FFF it first writes the bank number to the gate-array latch 3C00.
-     8                     ;
-     9                     ; 8400 lies above the BASIC program dumper.bas (which CLOAD puts at 8030), the buffer 8500-C4FF below the variables.
+     3                     ; Assemble: cuasm --raw romcopy.asm   (writes romcopy.bin, the plain bytes make_loader.py POKEs; load address 8400)
+     4                     ;           cuasm romcopy.asm         (writes romcopy.tap, the CSAVE M tape image for CLOAD M: `sde put romcopy.tap`;
+     5                     ;                                      `sde put romcopy.asm` assembles and sends it in one go)
+     6                     ;
+     7                     ; Reads every byte with MVWP (opcode 35, a.k.a. DATA), the only instruction that reaches the internal ROM 0000-1FFF;
+     8                     ; the ROM itself reads its constants this way (introm 0779: LIQ 04 / LP 02 / LIJ 01 / MVB / LII n / MVWP).
+     9                     ; For the banked ROM 4000-7FFF it first writes the bank number to the gate-array latch 3C00.
     10                     ;
-    11                     ; Parameter block at PARAM = 8400 (POKE it before CALL &8406 = CALL 33798):
-    12                     ;   PARAM+0,1  source address, low / high
-    13                     ;   PARAM+2,3  destination address - 1, low / high
-    14                     ;   PARAM+4    number of 256-byte pages (00 = 256 pages)
-    15                     ;   PARAM+5    bank to select (PC-1403H: 08-0B, PC-1460: 00-03), or FF for no bank switch
-    16                     ; Returns with the latch as it read before (AND 0F, without the ACK bit 7): BASIC's CALL handler runs in a bank and
-    17                     ; expects it back, 0B on the PC-1403H and 03 on the PC-1460 (writing 0B there hangs the machine), and with internal
-    18                     ; RAM K (08) and L (09) restored. Clobbers I, J, A, B, X, Y and internal RAM 10 (BASIC restores X 10-17 itself).
-    19                             .cpu    sc61860
-    20  8400                       .org    0x8400
-    21
-    22  8400  00 00        PARAM:  .db     0x00,0x00       ; source
-    23  8402  FF 84                .db     0xFF,0x84       ; destination - 1  (buffer starts at 8500)
-    24  8404  20                   .db     0x20            ; pages
-    25  8405  FF                   .db     0xFF            ; bank (FF: none)
-    26
-    27  8406  02 00        START:  lia     0x00            ; K := 0, old K -> A
-    28  8408  88                   lp      0x08
-    29  8409  DB                   exam
-    30  840A  34                   push                    ; save old K
-    31  840B  10 84 04             lidp    PARAM+4         ; L := pages, old L -> A
-    32  840E  57                   ldd
-    33  840F  89                   lp      0x09
-    34  8410  DB                   exam
-    35  8411  34                   push                    ; save old L
-    36  8412  10 3C 00             lidp    0x3C00          ; save the latch for the way back
-    37  8415  57                   ldd
-    38  8416  64 0F                ania    0x0F
-    39  8418  34                   push
-    40  8419  10 84 00             lidp    PARAM           ; X := source, Y := destination - 1
-    41  841C  84                   lp      0x04
-    42  841D  00 03                lii     0x03
-    43  841F  18                   mvwd
-    44  8420  10 84 05             lidp    PARAM+5         ; bank switch if asked for
-    45  8423  57                   ldd
-    46  8424  67 FF                cpia    0xFF
-    47  8426  38 05                jrzp    PAGE
-    48  8428  10 3C 00             lidp    0x3C00
-    49  842B  52                   std
-    50
-    51  842C               PAGE:
-    52  842C  13 04        BYTE:   liq     0x04            ; BA := X (as the ROM does it)
-    53  842E  82                   lp      0x02
-    54  842F  01 01                lij     0x01
-    55  8431  0A                   mvb
-    56  8432  90                   lp      0x10            ; (10) := (BA), one byte
-    57  8433  00 00                lii     0x00
-    58  8435  35                   data                    ; opcode 35 (MVWP)
-    59  8436  90                   lp      0x10            ; A := (10)
-    60  8437  59                   ldm
-    61  8438  26                   iys                     ; Y := Y + 1, (Y) := A
-    62  8439  04                   ix                      ; X := X + 1
-    63  843A  49                   deck
-    64  843B  29 10                jrnzm   BYTE            ; 256 bytes per page (K runs 00, FF ... 01)
-    65  843D  C9                   decl
-    66  843E  29 13                jrnzm   PAGE
-    67
-    68  8440  5B                   pop                     ; the latch as it was, for BASIC
-    69  8441  10 3C 00             lidp    0x3C00
-    70  8444  52                   std
-    71  8445  5B                   pop                     ; restore L
-    72  8446  89                   lp      0x09
-    73  8447  DB                   exam
-    74  8448  5B                   pop                     ; restore K
-    75  8449  88                   lp      0x08
-    76  844A  DB                   exam
-    77  844B  37                   rtn
+    11                     ; 8400 lies above the BASIC program dumper.bas (which CLOAD puts at 8030), the buffer 8500-C4FF below the variables.
+    12                     ;
+    13                     ; Parameter block at PARAM = 8400 (POKE it before CALL &8406 = CALL 33798):
+    14                     ;   PARAM+0,1  source address, low / high
+    15                     ;   PARAM+2,3  destination address - 1, low / high
+    16                     ;   PARAM+4    number of 256-byte pages (00 = 256 pages)
+    17                     ;   PARAM+5    bank to select (PC-1403H: 08-0B, PC-1460: 00-03), or FF for no bank switch
+    18                     ; Returns with the latch as it read before (AND 0F, without the ACK bit 7): BASIC's CALL handler runs in a bank and
+    19                     ; expects it back, 0B on the PC-1403H and 03 on the PC-1460 (writing 0B there hangs the machine), and with internal
+    20                     ; RAM K (08) and L (09) restored. Clobbers I, J, A, B, X, Y and internal RAM 10 (BASIC restores X 10-17 itself).
+    21                             .cpu    sc61860
+    22                             .machine pc1403
+    23                             .entry  START           ; CALL &8406: metadata for sde's CALL hint
+    24  8400                       .org    0x8400
+    25
+    26  8400  00 00        PARAM:  .db     0x00,0x00       ; source
+    27  8402  FF 84                .db     0xFF,0x84       ; destination - 1  (buffer starts at 8500)
+    28  8404  20                   .db     0x20            ; pages
+    29  8405  FF                   .db     0xFF            ; bank (FF: none)
+    30
+    31  8406  02 00        START:  lia     0x00            ; K := 0, old K -> A
+    32  8408  88                   lp      0x08
+    33  8409  DB                   exam
+    34  840A  34                   push                    ; save old K
+    35  840B  10 84 04             lidp    PARAM+4         ; L := pages, old L -> A
+    36  840E  57                   ldd
+    37  840F  89                   lp      0x09
+    38  8410  DB                   exam
+    39  8411  34                   push                    ; save old L
+    40  8412  10 3C 00             lidp    0x3C00          ; save the latch for the way back
+    41  8415  57                   ldd
+    42  8416  64 0F                ania    0x0F
+    43  8418  34                   push
+    44  8419  10 84 00             lidp    PARAM           ; X := source, Y := destination - 1
+    45  841C  84                   lp      0x04
+    46  841D  00 03                lii     0x03
+    47  841F  18                   mvwd
+    48  8420  10 84 05             lidp    PARAM+5         ; bank switch if asked for
+    49  8423  57                   ldd
+    50  8424  67 FF                cpia    0xFF
+    51  8426  38 05                jrzp    PAGE
+    52  8428  10 3C 00             lidp    0x3C00
+    53  842B  52                   std
+    54
+    55  842C               PAGE:
+    56  842C  13 04        BYTE:   liq     0x04            ; BA := X (as the ROM does it)
+    57  842E  82                   lp      0x02
+    58  842F  01 01                lij     0x01
+    59  8431  0A                   mvb
+    60  8432  90                   lp      0x10            ; (10) := (BA), one byte
+    61  8433  00 00                lii     0x00
+    62  8435  35                   data                    ; opcode 35 (MVWP)
+    63  8436  90                   lp      0x10            ; A := (10)
+    64  8437  59                   ldm
+    65  8438  26                   iys                     ; Y := Y + 1, (Y) := A
+    66  8439  04                   ix                      ; X := X + 1
+    67  843A  49                   deck
+    68  843B  29 10                jrnzm   BYTE            ; 256 bytes per page (K runs 00, FF ... 01)
+    69  843D  C9                   decl
+    70  843E  29 13                jrnzm   PAGE
+    71
+    72  8440  5B                   pop                     ; the latch as it was, for BASIC
+    73  8441  10 3C 00             lidp    0x3C00
+    74  8444  52                   std
+    75  8445  5B                   pop                     ; restore L
+    76  8446  89                   lp      0x09
+    77  8447  DB                   exam
+    78  8448  5B                   pop                     ; restore K
+    79  8449  88                   lp      0x08
+    80  844A  DB                   exam
+    81  844B  37                   rtn
 
 Symbols by name
-  BYTE   842C  label  romcopy.asm:52
-  PAGE   842C  label  romcopy.asm:51
-  PARAM  8400  label  romcopy.asm:22
-  START  8406  label  romcopy.asm:27
+  BYTE   842C  label  romcopy.asm:56
+  PAGE   842C  label  romcopy.asm:55
+  PARAM  8400  label  romcopy.asm:26
+  START  8406  label  romcopy.asm:31
 
 Symbols by value
-  PARAM  8400  label  romcopy.asm:22
-  START  8406  label  romcopy.asm:27
-  BYTE   842C  label  romcopy.asm:52
-  PAGE   842C  label  romcopy.asm:51
+  PARAM  8400  label  romcopy.asm:26
+  START  8406  label  romcopy.asm:31
+  BYTE   842C  label  romcopy.asm:56
+  PAGE   842C  label  romcopy.asm:55

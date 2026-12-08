@@ -143,13 +143,17 @@ part.
 
 ### Assembling
 
-The assembler is [cuasm](https://github.com/tinue/Calc-U-Asm). `cuasm romsum.asm` builds the PC-1403H version
+The assembler is [cuasm](https://github.com/tinue/Calc-U-Asm). `cuasm --raw romsum.asm` builds the PC-1403H version
 (`romsum.bin`, load address 9000). Every other machine's build sets the machine code's address, the saved internal
 RAM and the tables' first page from the table above, for example the PC-1401's:
 
 ```sh
-cuasm --list -D ORIGIN=0x3F71 -D SAVE=0x455C -D TPAGE=0x41 romsum.asm
+cuasm --raw --list -D ORIGIN=0x3F71 -D SAVE=0x455C -D TPAGE=0x41 romsum.asm
 ```
+
+The source declares `.machine pc1403`, so without `--raw` cuasm writes `romsum.tap` instead: the machine code alone
+as a `CSAVE M` tape image, for `CLOAD M` (`sde put romsum.tap`, or `sde put romsum.asm`, which assembles and sends
+it in one go). The programs above do not need it: they POKE the code themselves.
 
 Before they were published, the programs were run on Calc-U-1403: the PC-1403H, PC-1403, PC-1401 and PC-1402 versions
 loaded, run, and every line on the display compared with the values computed on a computer; the PC-1460 version on

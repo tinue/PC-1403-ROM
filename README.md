@@ -55,7 +55,7 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | `dumps/pc1460/introm.bin` | internal ROM of the PC-1460, 0000–1FFF (8 KB) |
 | `dumps/pc1460/extrom00.bin` … `extrom03.bin` | its BASIC ROM banks 00–03 (latch 3C00 := 00 … 03), 4000–7FFF (16 KB each); BASIC's `CALL` handler runs in 03 |
 | `disasm/pc1403h/*.asm` | annotated, reassemblable disassemblies of the five dumps (cuasm), each with its debug info `.dbg.json`; see [`disasm/README.md`](disasm/README.md) for contents and how to reassemble |
-| `dumper/romcopy.asm` | SC61860 assembly source of the copier (cuasm: `cuasm romcopy.asm`; load address 8400, entry 8406) |
+| `dumper/romcopy.asm` | SC61860 assembly source of the copier (cuasm, `.machine pc1403`; load address 8400, entry 8406): `cuasm --raw romcopy.asm` writes `romcopy.bin`, `cuasm romcopy.asm` the tape image `romcopy.tap` for `CLOAD M`, which `sde put romcopy.asm` sends in one go |
 | `dumper/romcopy.bin`, `.lst` | the assembled copier (76 bytes) and its listing |
 | `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the PC-1403H |
 | `dumper/dumper-pc1460.bas` | the same for the PC-1460 with a 32 KB card (parts 1–5: internal ROM, banks 00–03) |

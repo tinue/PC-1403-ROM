@@ -1,7 +1,9 @@
 ; romsum.asm -- checksums of one ROM part of a PC-1403H, PC-1401/1402 or PC-1421, so that a machine can be compared
 ; with known ROM images without dumping it.
 ;
-; Assemble with cuasm: cuasm romsum.asm   (as it stands: the PC-1403H build, load address 9000).
+; Assemble with cuasm: cuasm --raw romsum.asm   (as it stands: the PC-1403H build, load address 9000; romsum.bin).
+; cuasm romsum.asm writes romsum.tap instead, the code alone as a CSAVE M tape image (CLOAD M, `sde put`); the
+; programs that use it are the BASIC ones, romsum-<model>.tap, which POKE the code themselves.
 ; Each machine's build sets ORIGIN, SAVE and TPAGE below with -D (make_romsum.py); romsum-<model>.lst is its listing.
 ;
 ; For one part it computes
@@ -42,6 +44,8 @@
 ;   27      scratch of the XOR
 ;   28, 29  address of the next 16 bytes
         .cpu     sc61860
+        .machine pc1403
+        .entry   START          ; CALL ORIGIN+7: metadata for sde's CALL hint
 ORIGIN  ?=    0x9000            ; PC-1403H build (make_romsum.py sets these per machine)
 SAVE    ?=    0x97C0
 TPAGE   ?=    0x98

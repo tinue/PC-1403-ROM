@@ -1,6 +1,8 @@
 ; romcopy.asm -- copy a ROM region of the PC-1403H or PC-1460 (32 KB) into RAM, so that CSAVE M can save it to tape.
 ;
-; Assemble: cuasm romcopy.asm   (writes romcopy.bin; load address 8400)
+; Assemble: cuasm --raw romcopy.asm   (writes romcopy.bin, the plain bytes make_loader.py POKEs; load address 8400)
+;           cuasm romcopy.asm         (writes romcopy.tap, the CSAVE M tape image for CLOAD M: `sde put romcopy.tap`;
+;                                      `sde put romcopy.asm` assembles and sends it in one go)
 ;
 ; Reads every byte with MVWP (opcode 35, a.k.a. DATA), the only instruction that reaches the internal ROM 0000-1FFF;
 ; the ROM itself reads its constants this way (introm 0779: LIQ 04 / LP 02 / LIJ 01 / MVB / LII n / MVWP).
@@ -17,6 +19,8 @@
 ; expects it back, 0B on the PC-1403H and 03 on the PC-1460 (writing 0B there hangs the machine), and with internal
 ; RAM K (08) and L (09) restored. Clobbers I, J, A, B, X, Y and internal RAM 10 (BASIC restores X 10-17 itself).
         .cpu    sc61860
+        .machine pc1403
+        .entry  START           ; CALL &8406: metadata for sde's CALL hint
         .org    0x8400
 
 PARAM:  .db     0x00,0x00       ; source
