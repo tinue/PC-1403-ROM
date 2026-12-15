@@ -1,10 +1,11 @@
-; romsum.asm -- checksums of one ROM part of a PC-1403H, PC-1401/1402 or PC-1421, so that a machine can be compared
-; with known ROM images without dumping it.
+; romsum.asm -- checksums of one ROM part of a PC-1403H, PC-1401/1402, PC-1421 or PC-1360, so that a machine can be
+; compared with known ROM images without dumping it.
 ;
 ; Assemble with cuasm: cuasm --raw romsum.asm   (as it stands: the PC-1403H build, load address 9000; romsum.bin).
 ; cuasm romsum.asm writes romsum.tap instead, the code alone as a CSAVE M tape image (CLOAD M, `sde put`); the
 ; programs that use it are the BASIC ones, romsum-<model>.tap, which POKE the code themselves.
-; Each machine's build sets ORIGIN, SAVE and TPAGE below with -D (make_romsum.py); romsum-<model>.lst is its listing.
+; Each machine's build sets ORIGIN, SAVE, TPAGE, BANKREG, BANKRD and PC1360 below with -D (make_romsum.py);
+; romsum-<model>.lst is its listing.
 ;
 ; For one part it computes
 ;   - the CRC-32 of the whole part (the zlib/PKZIP CRC: reflected polynomial EDB88320, start and final XOR
@@ -14,13 +15,13 @@
 ;
 ; The SC61860 has no XOR: x XOR y = (x OR y) - (x AND y). The CRC is table-driven, one table per byte of the
 ; 32-bit entries, built on the first call. Bytes are read 16 at a time with MVWP (DATA, opcode 35), the only
-; instruction that reaches the internal ROM 0000-1FFF; for a PC-1403 bank the bank number goes to the latch 3C00
-; first.
+; instruction that reaches the internal ROM 0000-1FFF; for a bank the bank number goes to the bank register
+; BANKREG first: the latch 3C00 on the PC-1403 and PC-1460, "BANK R" 3400 on the PC-1360.
 ;
 ; Parameter block at ORIGIN (POKE it before CALL ORIGIN+7):
 ;   +0,1  start address of the part, low / high
 ;   +2    number of 1 KB blocks (1-255)
-;   +3    bank to write to the latch 3C00 (PC-1403: 08-0B, PC-1460: 00-03), or FF for no bank switch
+;   +3    bank to write to BANKREG (PC-1403: 08-0B, PC-1460: 00-03, PC-1360: 00-07), or FF for no bank switch
 ;   +4,5  result address - 1, low / high; the results are
 ;           +0..3   the CRC-32, high byte first
 ;           +4..    per block s2, s1
@@ -28,11 +29,17 @@
 ;
 ; Tables: Tk (k = 0..3) holds byte k of the table value of i at (TPAGE+k)*256 + i + k + 1, so T0 at TP:01-TP+1:00
 ; up to T3 at TP+3:04-TP+4:03, 1027 bytes in all. From X = TP:i, IXL reads T0[i]; each further "XH := XH + 1, IXL"
-; reads the next table (see LOOKUP). SAVE takes internal RAM 08-29 (34 bytes), all the code uses.
+; reads the next table (see LOOKUP). SAVE takes internal RAM 08-29 (34 bytes), all the code uses; in the PC-1360
+; build 04-29 (38 bytes), X and Y too.
 ;
-; Returns with internal RAM 08-29 as it was and, if it switched a bank, with the latch as it read before (AND 0F,
-; without the ACK bit): BASIC's CALL handler runs in a bank and expects it back. That is 0B on the PC-1403 and 03
-; on the PC-1460, where writing 0B instead hangs the machine [HW:2026-12-05 PC-1460]. Clobbers I, J, A, B, X, Y.
+; Returns with internal RAM 08-29 as it was and, if it switched a bank, with the bank as it was before: BASIC's CALL
+; handler runs in a bank and expects it back. BANKRD tells which: on the PC-1403 and PC-1460 the latch 3C00 itself
+; (AND 0F, without the ACK bit), 0B on the PC-1403 and 03 on the PC-1460, where writing 0B instead hangs the machine
+; [HW:2026-12-05 PC-1460]. The PC-1360's 3400 is write-only; every bank holds its own number at 4000, so BANKRD =
+; 4000 reads it (0 in a CALL). Clobbers I, J, A, B, X, Y.
+; The PC-1360 build (PC1360 = 1) also returns J = 01, which the PC-1360's CALL wants back, and keeps X and Y: its
+; CALL with logical addresses does not reload X (ROM listing, B0:7B00). The other builds leave these out, so their
+; code stays the one tried on the machines (and the PC-1421's still fits above its program).
 ;
 ; Internal RAM while running (saved and restored):
 ;   08 K    chunks of 16 bytes left in the block       0A M  buffer pointer (10-1F)
@@ -40,7 +47,7 @@
 ;   10-1F   16 bytes read from the part
 ;   20-23   CRC, low byte first (table build: the value being built)
 ;   24, 25  s1, s2 (table build: 24 = i)
-;   26      the latch value read before the bank switch, written back at the end; FF: no switch
+;   26      the bank read before the bank switch, written back at the end; FF: no switch
 ;   27      scratch of the XOR
 ;   28, 29  address of the next 16 bytes
         .cpu     sc61860
@@ -49,6 +56,9 @@
 ORIGIN  ?=    0x9000            ; PC-1403H build (make_romsum.py sets these per machine)
 SAVE    ?=    0x97C0
 TPAGE   ?=    0x98
+BANKREG ?=    0x3C00            ; bank register (PC-1360: 3400)
+BANKRD  ?=    0x3C00            ; where the current bank is read (PC-1360: 4000)
+PC1360  ?=    0                 ; 1: J = 01 at the end, X and Y kept
 PARAM   =     ORIGIN
 
         .org    ORIGIN
@@ -59,9 +69,14 @@ PARAM   =     ORIGIN
         .db     0x00,0x00       ; result address - 1
 FLAG:   .db     0x00            ; A5: tables built
 
-START:  lidp    SAVE            ; save internal RAM 08-29 (exchanged back at the end)
+START:  lidp    SAVE            ; save internal RAM 08-29, or 04-29 (exchanged back at the end)
+        .if     PC1360
+        lp      0x04
+        lii     0x25
+        .else
         lp      0x08
         lii     0x21
+        .endif
         exwd
         lidp    FLAG
         ldd
@@ -93,10 +108,13 @@ HAVETAB: lidp   PARAM           ; (28,29) := start address
         cpia    0xFF
         jrzp    NOBANK
         exab                    ; B := the bank
-        lidp    0x3C00
-        ldd                     ; A := the latch as it is (b7 = ACK)
+        lidp    BANKRD
+        ldd                     ; A := the bank as it is (3C00: b7 = ACK)
         ania    0x0F
         exab                    ; A := the bank, B := the old value
+        .if     BANKREG != BANKRD
+        lidp    BANKREG
+        .endif
         std                     ; switch
         exab                    ; A := the old value
 NOBANK: lp      0x26            ; (26) := the old value, or FF
@@ -241,16 +259,23 @@ BYTE:   lp      0x0A            ; A := the byte at M
         lp      0x20
         call    NOTOUT
 
-        lp      0x26            ; a bank was switched: the old latch value back for BASIC
+        lp      0x26            ; a bank was switched: the old bank back for BASIC
         ldm
         cpia    0xFF
         jrzp    RESTORE
-        lidp    0x3C00
+        lidp    BANKREG
         std
-RESTORE: lidp   SAVE            ; internal RAM 08-29 back
+RESTORE: lidp   SAVE            ; internal RAM 08-29, or 04-29, back
+        .if     PC1360
+        lp      0x04
+        lii     0x25
+        exwd
+        lij     0x01            ; J = 01 for the PC-1360's CALL
+        .else
         lp      0x08
         lii     0x21
         exwd
+        .endif
         rtn
 
 ; NOTOUT: store FF - (P), which is (P) XOR FF, through Y. Clobbers A, B, (27).
