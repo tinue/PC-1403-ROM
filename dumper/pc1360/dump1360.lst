@@ -1,0 +1,153 @@
+cuasm 1.0.0   dump1360.asm   cpu sc61860
+
+  Line  Addr  Bytes        Source
+     1                     ; dump1360.asm -- copy a part of the PC-1360's ROM into RAM, so that SAVE M can write it to the CE-140F disk.
+     2                     ;
+     3                     ; Assemble: cuasm --raw dump1360.asm   (dump1360.bin: the plain bytes, load address 9000)
+     4                     ;           cuasm dump1360.asm         (dump1360.tap: a CSAVE M tape image for CLOAD M, `sde put dump1360.tap`)
+     5                     ; DUMP1360.BIN, the same code as a disk file for LOAD M "X:DUMP1360.BIN", is written by the PC-1360 itself
+     6                     ; (SAVE M "X:DUMP1360.BIN",&9000,&9067): see README.md.
+     7                     ;
+     8                     ; Three kinds of part:
+     9                     ;   - the CPU ROM 0000-1FFF: read with DATA (MVWP, opcode 35), the only instruction that reaches the mask ROM;
+    10                     ;   - a bank of the system ROM, 4000-7FFF: DATA as well, after writing the bank to "BANK R" 3400;
+    11                     ;   - the PC-1360K's kanji ROM: read with LDPC (opcode 56) at DP, after writing its page (0-3) to "BANK D" 3600, as
+    12                     ;     bank 6 of the ROM reads its dictionary (B6:4AF8, KROM_PAGE_SET B6:6A3E). The plain PC-1360 has no kanji ROM;
+    13                     ;     what LDPC reads there is what this part shows.
+    14                     ;
+    15                     ; Memory (a 32 KB card in slot 1, 8000-FFFF): BASIC program from 8031, this code 9000-9067, internal RAM saved at
+    16                     ; 9068-9074, the buffer from A000 (16 KB to DFFF), the fixed variables from F9D0.
+    17                     ;
+    18                     ; Parameter block at 9000 (POKE it before CALL &9007):
+    19                     ;   +0,1  source address, low / high
+    20                     ;   +2,3  destination address - 1, low / high
+    21                     ;   +4    number of 256-byte pages (00 = 256 pages)
+    22                     ;   +5    bank 00-07 to write to 3400, or FF for none
+    23                     ;   +6    kanji page 00-03 to write to 3600 and read with LDPC, or FF to read with DATA
+    24                     ; The PC-1360's CALL wants J = 01 and its own X back (with logical addresses it does not reload X, B0:7B00), and the
+    25                     ; bank it runs in: 3400 is write-only, every bank holds its own number at 4000, so that is read first. Internal RAM
+    26                     ; 04-10 (X, Y, K-N, 0C-0F, 10) is saved and restored; I, A, B are clobbered. After a kanji part 3600 is left at 01,
+    27                     ; the page in which bank 6 leaves it (KROM_FONT, B6:6A03).
+    28                             .cpu     sc61860
+    29                             .machine pc1403         ; the PC-1360 reads its tape format (CLOAD M)
+    30                             .entry   START          ; CALL &9007
+    31        =9000        ORIGIN  =       0x9000
+    32        =3400        BANKR   =       0x3400          ; system-ROM bank, write-only
+    33        =3600        BANKD   =       0x3600          ; kanji-ROM page (PC-1360K)
+    34
+    35  9000                       .org    ORIGIN
+    36  9000  00 00        PARAM:  .db     0x00,0x00       ; source
+    37  9002  FF 9F                .db     0xFF,0x9F       ; destination - 1 (buffer at A000)
+    38  9004  20                   .db     0x20            ; pages
+    39  9005  FF                   .db     0xFF            ; bank (FF: none)
+    40  9006  FF                   .db     0xFF            ; kanji page (FF: not the kanji ROM)
+    41
+    42  9007  10 90 7D     START:  lidp    SAVE            ; internal RAM 04-10 out of the way (back at the end)
+    43  900A  84                   lp      0x04
+    44  900B  00 0C                lii     0x0C
+    45  900D  19                   exwd
+    46  900E  10 90 00             lidp    PARAM           ; X := source, Y := destination - 1
+    47  9011  84                   lp      0x04
+    48  9012  00 03                lii     0x03
+    49  9014  18                   mvwd
+    50  9015  10 90 04             lidp    PARAM+4         ; L := pages; K := 00, 256 bytes a page
+    51  9018  57                   ldd
+    52  9019  89                   lp      0x09
+    53  901A  DB                   exam
+    54  901B  02 00                lia     0x00
+    55  901D  88                   lp      0x08
+    56  901E  DB                   exam
+    57  901F  02 FF                lia     0xFF            ; (0C) := FF: no bank switched
+    58  9021  8C                   lp      0x0C
+    59  9022  DB                   exam
+    60  9023  10 90 05             lidp    PARAM+5         ; bank switch if asked for
+    61  9026  57                   ldd
+    62  9027  67 FF                cpia    0xFF
+    63  9029  38 0D                jrzp    NOBANK
+    64  902B  DA                   exab                    ; B := the bank
+    65  902C  10 40 00             lidp    0x4000          ; (0C) := the bank in use
+    66  902F  57                   ldd
+    67  9030  8C                   lp      0x0C
+    68  9031  DB                   exam
+    69  9032  DA                   exab
+    70  9033  10 34 00             lidp    BANKR
+    71  9036  52                   std
+    72  9037  01 01        NOBANK: lij     0x01
+    73  9039  10 90 06             lidp    PARAM+6
+    74  903C  57                   ldd
+    75  903D  67 FF                cpia    0xFF
+    76  903F  28 15                jrnzp   KANJI
+    77
+    78  9041  13 04        BYTE:   liq     0x04            ; BA := X
+    79  9043  82                   lp      0x02
+    80  9044  0A                   mvb
+    81  9045  90                   lp      0x10            ; (10) := (BA), one byte
+    82  9046  00 00                lii     0x00
+    83  9048  35                   data
+    84  9049  90                   lp      0x10            ; A := (10)
+    85  904A  59                   ldm
+    86  904B  26                   iys                     ; Y := Y + 1, (Y) := A
+    87  904C  04                   ix                      ; X := X + 1
+    88  904D  49                   deck
+    89  904E  29 0E                jrnzm   BYTE            ; 256 bytes a page (K runs 00, FF ... 01)
+    90  9050  C9                   decl
+    91  9051  29 11                jrnzm   BYTE
+    92  9053  2C 15                jrp     DONE
+    93
+    94  9055  10 36 00     KANJI:  lidp    BANKD           ; the page
+    95  9058  52                   std
+    96  9059  05                   dx                      ; X := source - 1
+    97  905A  04           KBYTE:  ix                      ; X := X + 1, DP := X
+    98  905B  56                   ldpc                    ; A := (DP) of the kanji ROM
+    99  905C  26                   iys                     ; Y := Y + 1, (Y) := A
+   100  905D  49                   deck
+   101  905E  29 05                jrnzm   KBYTE
+   102  9060  C9                   decl
+   103  9061  29 08                jrnzm   KBYTE
+   104  9063  02 01                lia     0x01            ; page 1, as bank 6 leaves it
+   105  9065  10 36 00             lidp    BANKD
+   106  9068  52                   std
+   107
+   108  9069  8C           DONE:   lp      0x0C            ; the bank back, if one was switched
+   109  906A  59                   ldm
+   110  906B  67 FF                cpia    0xFF
+   111  906D  38 05                jrzp    RESTORE
+   112  906F  10 34 00             lidp    BANKR
+   113  9072  52                   std
+   114  9073  10 90 7D     RESTORE: lidp   SAVE            ; internal RAM 04-10 back
+   115  9076  84                   lp      0x04
+   116  9077  00 0C                lii     0x0C
+   117  9079  19                   exwd
+   118  907A  01 01                lij     0x01            ; J = 01 for the PC-1360's CALL
+   119  907C  37                   rtn
+   120
+   121  907D  FF FF FF FF  SAVE:   .ds     13              ; internal RAM 04-10 while the code runs
+              … 9 more
+
+Symbols by name
+  BANKD    3600  const  dump1360.asm:33
+  BANKR    3400  const  dump1360.asm:32
+  BYTE     9041  label  dump1360.asm:78
+  DONE     9069  label  dump1360.asm:108
+  KANJI    9055  label  dump1360.asm:94
+  KBYTE    905A  label  dump1360.asm:97
+  NOBANK   9037  label  dump1360.asm:72
+  ORIGIN   9000  const  dump1360.asm:31
+  PARAM    9000  label  dump1360.asm:36
+  RESTORE  9073  label  dump1360.asm:114
+  SAVE     907D  label  dump1360.asm:121
+  START    9007  label  dump1360.asm:42
+
+Symbols by value
+  BANKR    3400  const  dump1360.asm:32
+  BANKD    3600  const  dump1360.asm:33
+  ORIGIN   9000  const  dump1360.asm:31
+  PARAM    9000  label  dump1360.asm:36
+  START    9007  label  dump1360.asm:42
+  NOBANK   9037  label  dump1360.asm:72
+  BYTE     9041  label  dump1360.asm:78
+  KANJI    9055  label  dump1360.asm:94
+  KBYTE    905A  label  dump1360.asm:97
+  DONE     9069  label  dump1360.asm:108
+  RESTORE  9073  label  dump1360.asm:114
+  SAVE     907D  label  dump1360.asm:121
