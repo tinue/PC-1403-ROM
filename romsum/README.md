@@ -85,6 +85,7 @@ The results on our machines, as they appear with the known ROM:
 | PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
 | PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
 | PC-1360 (expected, not yet seen on a machine) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK`, `01 83F7E4DD OK`, `02 007CF5A6 OK`, `03 4170849F OK`, `04 0D311E21 OK`, `05 F945F3F7 OK`, `06 AE823112 OK`, `07 BA7384B6 OK` |
+| PC-1360 with ROM version 2 (expected from the dump, not yet seen) | `IN 8FC9BF75 OK`, `00 EE33C089 DIFF`, `01 ABB092DB DIFF`, `02 6010485B DIFF`, `03 F3973D34 DIFF`, `04 516DC804 DIFF`, `05 2915476C DIFF`, `06 AE823112 OK`, `07 FC5CECC9 DIFF` |
 
 The PC-1460 is different: its ROM was dumped from one machine (`../dumps/pc1460/`), not yet in MAME or PockEmul. Christian Becker's PC-1460 (serial
 67009775) showed `IN 01E2D18F OK`, `00 A14FF291`, `01 5DD5597C`, `02 5349BABD`, `03 8A16197B`; the program compares
