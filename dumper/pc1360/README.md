@@ -11,7 +11,7 @@ Reads the ROM of a PC-1360 and writes it to the CE-140F's disks with `SAVE M`, o
 Each file has the CE-140F's 16-byte header (`FF 30 00 00 10 …`) in front of the ROM bytes. Parts 1–9 should be the
 images in [`dumps/pc1360/`](../../dumps/pc1360) (`cpu-1360.rom`, `b0-1360.rom` …).
 
-**Used on a real PC-1360** (2026-12-15): parts 1–9 gave a complete dump of a machine with ROM version 2,
+**Used on a real PC-1360** (2026-12-15): parts 1–9 gave a complete dump of a machine with ROM version 2 (Christian Becker's, serial 67048577),
 [`dumps/pc1360v2/`](../../dumps/pc1360v2) (so on such a machine they differ from `dumps/pc1360/`, which is version 5).
 In Calc-U-1403's PC-1360, parts 1–9 come out byte-identical to `dumps/pc1360/`.
 

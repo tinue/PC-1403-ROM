@@ -12,11 +12,10 @@ unknown. The ROM check in [`romsum/`](romsum/README.md) compares a real machine 
 validated on a PC-1401 and a PC-1402 (see [ROM versions](#rom-version)).
 
 The PC-1360 (ROM version 5) is here, too: the CPU's internal ROM and the eight 16 KB banks of its system ROM. The
-images are identical in PockEmul and in MAME's `pc1360` set; who dumped them originally is unknown. They are not yet
-validated on a real machine: we own no PC-1360; [`romsum/`](romsum/README.md) has a version for it, untried so
-far.
+images are identical in PockEmul and in MAME's `pc1360` set; who dumped them originally is unknown. [`romsum/`](romsum/README.md)
+validated them on a real PC-1360 with ROM version 5 (Christian Becker's, serial 17000362): all nine parts `OK`.
 
-Version 2 of the PC-1360 ROM is our own dump of a real machine, made with [`dumper/pc1360/`](dumper/pc1360/README.md)
+Version 2 of the PC-1360 ROM is our own dump of a real machine (Christian Becker's, serial 67048577), made with [`dumper/pc1360/`](dumper/pc1360/README.md)
 and a CE-140F: the internal ROM and bank 6 are identical to version 5, the other banks differ. What changed from
 version 2 to 5, among it a dozen bugs that version 5 fixes: [`PC1360-V2-V5.md`](PC1360-V2-V5.md).
 
@@ -35,7 +34,7 @@ disassembly of every dump but the PC-1460's.
 | **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Complete (all 5 files), dumped here |
 | **PC-1401, PC-1402** | SC61860A08 | [`dumps/pc1401/`](dumps/pc1401) | Complete (2 files), identical in PockEmul and MAME (`pc1401`), original source unknown; checksums validated with `romsum` on a PC-1401 and a PC-1402 |
 | **PC-1421** | SC61860A12 | [`dumps/pc1421/`](dumps/pc1421) | Complete (2 files), from PockEmul (not in MAME), original source unknown; not yet validated on a real PC-1421 |
-| **PC-1360** | SC61860A23 | [`dumps/pc1360/`](dumps/pc1360) | Complete (9 files), identical in PockEmul and MAME (`pc1360`), original source unknown; ROM version 5 (`PEEK &7FFF` in bank 0); not yet validated on a real machine |
+| **PC-1360** | SC61860A23 | [`dumps/pc1360/`](dumps/pc1360) | Complete (9 files), identical in PockEmul and MAME (`pc1360`), original source unknown; ROM version 5 (`PEEK &7FFF` in bank 0); checksums validated with `romsum` on a PC-1360 |
 | **PC-1360** (version 2) | SC61860A23 | [`dumps/pc1360v2/`](dumps/pc1360v2) | Complete (9 files), dumped here; ROM version 2. The internal ROM and bank 6 equal version 5's; differences: [`PC1360-V2-V5.md`](PC1360-V2-V5.md) |
 | **PC-1460** | SC61860 (mask not read) | [`dumps/pc1460/`](dumps/pc1460) | Complete (all 5 files), dumped here from Christian Becker's machine. No other copy is known |
 
@@ -50,7 +49,8 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | PC-1401/1402 | PC-1401 | 47146648 | `romsum`: identical | 2026-12-05 |
 | PC-1401/1402 | PC-1402 | …05829X (sticker barely legible) | `romsum`: identical | 2026-12-05 |
 | PC-1460 | PC-1460 of Christian Becker | 67009775 | `romsum`: checksums of all five parts, none known before; dumped: all five parts (`dumps/pc1460/`), each CRC-32 as romsum's | 2026-12-05 |
-| PC-1360 version 2 | PC-1360 with CE-140F | (to follow) | dumped: all nine parts (`dumps/pc1360v2/`) | 2026-12-15 |
+| PC-1360 version 2 | PC-1360 of Christian Becker, with CE-140F | 67048577 | dumped: all nine parts (`dumps/pc1360v2/`) | 2026-12-15 |
+| PC-1360 (version 5) | PC-1360 of Christian Becker | 17000362 | `romsum`: identical (all nine `OK`) | 2026-12-16 |
 
 ## Contents
 

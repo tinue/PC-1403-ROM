@@ -84,7 +84,7 @@ The results on our machines, as they appear with the known ROM:
 | PC-1403, PC-1403H | `IN 588C500B OK`, `08 1FA65140 OK`, `09 4A7DA6AB OK`, `0A 9925174F OK`, `0B FA5DF9EC OK` |
 | PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
 | PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
-| PC-1360 (expected, not yet seen on a machine) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK`, `01 83F7E4DD OK`, `02 007CF5A6 OK`, `03 4170849F OK`, `04 0D311E21 OK`, `05 F945F3F7 OK`, `06 AE823112 OK`, `07 BA7384B6 OK` |
+| PC-1360 (seen on a PC-1360, serial 17000362) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK`, `01 83F7E4DD OK`, `02 007CF5A6 OK`, `03 4170849F OK`, `04 0D311E21 OK`, `05 F945F3F7 OK`, `06 AE823112 OK`, `07 BA7384B6 OK` |
 | PC-1360 with ROM version 2 (expected from the dump, not yet seen) | `IN 8FC9BF75 OK`, `00 EE33C089 DIFF`, `01 ABB092DB DIFF`, `02 6010485B DIFF`, `03 F3973D34 DIFF`, `04 516DC804 DIFF`, `05 2915476C DIFF`, `06 AE823112 OK`, `07 FC5CECC9 DIFF` |
 
 The PC-1460 is different: its ROM was dumped from one machine (`../dumps/pc1460/`), not yet in MAME or PockEmul. Christian Becker's PC-1460 (serial
@@ -176,7 +176,6 @@ addresses; no emulator has a PC-1421. A variant that restored a fixed bank 0B ra
 PC-1401 and PC-1402; its PC-1403 version ran the `IN` part on a real PC-1460 and then hung it (0B is the wrong bank
 there). The programs as published, which restore the bank they found, have not run on real machines yet.
 
-The PC-1360 version has not run anywhere yet: no emulator has a working PC-1360. Its tape is in the PC-1403
-format; the PC-1360 should load it as a file of the PC-1350 and convert its keyword codes, which are the same, while
-loading. That comes from reading the PC-1360 ROM and has not been tried either. If `CLOAD` fails, please send the
-message it shows.
+The PC-1360 version ran on a real PC-1360 with ROM version 5 (2026-12-16), every part `OK`. Its tape is in the
+PC-1403 format; the PC-1360 loads it as a file of the PC-1350 and converts its keyword codes, which are the same,
+while loading. If `CLOAD` fails, please send the message it shows.
