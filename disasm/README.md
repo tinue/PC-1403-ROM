@@ -1,6 +1,6 @@
-# Disassemblies of the PC-1403H ROM dump
+# Disassemblies of the ROM dumps
 
-Every dump in [`../dumps/pc1403h/`](../dumps/pc1403h) has an annotated disassembly here, in the matching folder:
+The dumps in [`../dumps/`](../dumps) have annotated disassemblies here, each in the folder of its dump:
 
 | Dump | Listing | Seen at |
 |---|---|---|
@@ -9,19 +9,46 @@ Every dump in [`../dumps/pc1403h/`](../dumps/pc1403h) has an annotated disassemb
 | `dumps/pc1403h/extrom09.bin` | [`pc1403h/PC1403-BANK09.asm`](pc1403h/PC1403-BANK09.asm) | 4000–7FFF, bank 09 |
 | `dumps/pc1403h/extrom0a.bin` | [`pc1403h/PC1403-BANK0A.asm`](pc1403h/PC1403-BANK0A.asm) | 4000–7FFF, bank 0A |
 | `dumps/pc1403h/extrom0b.bin` | [`pc1403h/PC1403-BANK0B.asm`](pc1403h/PC1403-BANK0B.asm) | 4000–7FFF, bank 0B |
+| `dumps/pc1401/sc61860.a08` | [`pc1401/PC1401-CPU.asm`](pc1401/PC1401-CPU.asm) | 0000–1FFF, SC61860A08 internal ROM (PC-1401, PC-1402) |
+| `dumps/pc1401/sc613256.d30` | [`pc1401/PC1401-BAS.asm`](pc1401/PC1401-BAS.asm) | 8000–FFFF, BASIC ROM |
+| `dumps/pc1421/sc61860.a12` | [`pc1421/PC1421-CPU.asm`](pc1421/PC1421-CPU.asm) | 0000–1FFF, SC61860A12 internal ROM |
+| `dumps/pc1421/bas-1421.rom` | [`pc1421/PC1421-BAS.asm`](pc1421/PC1421-BAS.asm) | 8000–FFFF, BASIC ROM |
+| `dumps/pc1360/cpu-1360.rom` | [`pc1360/PC1360-CPU.asm`](pc1360/PC1360-CPU.asm) | 0000–1FFF, SC61860A23 internal ROM (ROM versions 5 and 2) |
+| `dumps/pc1360/b0-1360.rom` | [`pc1360/PC1360-B0.asm`](pc1360/PC1360-B0.asm) | 4000–7FFF, bank 0 (3400 := 0) |
+| `dumps/pc1360/b1-1360.rom` | [`pc1360/PC1360-B1.asm`](pc1360/PC1360-B1.asm) | 4000–7FFF, bank 1 |
+| `dumps/pc1360/b2-1360.rom` | [`pc1360/PC1360-B2.asm`](pc1360/PC1360-B2.asm) | 4000–7FFF, bank 2 |
+| `dumps/pc1360/b3-1360.rom` | [`pc1360/PC1360-B3.asm`](pc1360/PC1360-B3.asm) | 4000–7FFF, bank 3 |
+| `dumps/pc1360/b4-1360.rom` | [`pc1360/PC1360-B4.asm`](pc1360/PC1360-B4.asm) | 4000–7FFF, bank 4 |
+| `dumps/pc1360/b5-1360.rom` | [`pc1360/PC1360-B5.asm`](pc1360/PC1360-B5.asm) | 4000–7FFF, bank 5 |
+| `dumps/pc1360/b6-1360.rom` | [`pc1360/PC1360-B6.asm`](pc1360/PC1360-B6.asm) | 4000–7FFF, bank 6 (ROM versions 5 and 2) |
+| `dumps/pc1360/b7-1360.rom` | [`pc1360/PC1360-B7.asm`](pc1360/PC1360-B7.asm) | 4000–7FFF, bank 7 |
+| `dumps/pc1360v2/b0-1360.rom` | [`pc1360v2/PC1360V2-B0.asm`](pc1360v2/PC1360V2-B0.asm) | 4000–7FFF, bank 0, ROM version 2 |
+| `dumps/pc1360v2/b1-1360.rom` | [`pc1360v2/PC1360V2-B1.asm`](pc1360v2/PC1360V2-B1.asm) | 4000–7FFF, bank 1, ROM version 2 |
+| `dumps/pc1360v2/b2-1360.rom` | [`pc1360v2/PC1360V2-B2.asm`](pc1360v2/PC1360V2-B2.asm) | 4000–7FFF, bank 2, ROM version 2 |
+| `dumps/pc1360v2/b3-1360.rom` | [`pc1360v2/PC1360V2-B3.asm`](pc1360v2/PC1360V2-B3.asm) | 4000–7FFF, bank 3, ROM version 2 |
+| `dumps/pc1360v2/b4-1360.rom` | [`pc1360v2/PC1360V2-B4.asm`](pc1360v2/PC1360V2-B4.asm) | 4000–7FFF, bank 4, ROM version 2 |
+| `dumps/pc1360v2/b5-1360.rom` | [`pc1360v2/PC1360V2-B5.asm`](pc1360v2/PC1360V2-B5.asm) | 4000–7FFF, bank 5, ROM version 2 |
+| `dumps/pc1360v2/b7-1360.rom` | [`pc1360v2/PC1360V2-B7.asm`](pc1360v2/PC1360V2-B7.asm) | 4000–7FFF, bank 7, ROM version 2 |
 
-All five sources reassemble **byte-identical** to their dumps (see [Assembling](#assembling-back-into-bin)). Each
+The PC-1360's version 2 shares its internal ROM and bank 6 with version 5 (`dumps/pc1360v2/cpu-1360.rom` and
+`b6-1360.rom` are the same images as those of `dumps/pc1360/`), so their listings are those of `pc1360/`. The
+PC-1460 has no listing yet.
+
+All sources reassemble **byte-identical** to their dumps (see [Assembling](#assembling-back-into-bin)). Each
 file names its dump and that dump's MD5 in its first lines. Beside each source is its debug info `<name>.dbg.json`
 (what `cuasm --debug` writes: the address of every line and symbol), which Calc-U's debugger reads.
 
 - **Labels and comments.** Every routine has a name and a header comment that describes its interface (inputs,
-  outputs, registers and flags changed). The comments come from the code. The names follow the PC-1403
-  Systemhandbuch and the keyword tables in the ROM where those give one. Lines marked `***` flag suspected ROM bugs
+  outputs, registers and flags changed). The comments come from the code. The names follow the machines' system
+  handbooks and the keyword tables in the ROM where those give one. Lines marked `***` flag suspected ROM bugs
   and quirks. Behaviour that is derived from the code but not yet tested on hardware is marked as a prediction.
 - **Citations.**
   - `[S:SCHULZE-1403-SPB p.…]`: Schulze, *PC-1403/PC-1404 System- und Programmbuch* (Becker & Partner).
   - `[S:LAUE-1403-SH]`: Laue, *Sharp PC-1403 Systemhandbuch* (Fischel, 1987).
-  - `[ROM:pc1403/<file>@<addr>]`: a byte in one of the dumps here (the PC-1403 and PC-1403H have the same ROM).
+  - `[ROM:<folder>/<file>@<addr>]`: a byte in one of the images, by the annotation project's folder and file names
+    (`pc1403/` is `dumps/pc1403h/`, the PC-1403 and PC-1403H having the same ROM; `pc1401/bas-1401.rom` is
+    `dumps/pc1401/sc613256.d30`; `pc1360/B0-1360.rom` is `dumps/pc1360/b0-1360.rom`).
+  - Any other `[S:…]` key: an entry of PC-1403-Ref's bibliography (`sources/Bibliography.md`).
 - **Origin.** The files are generated by a separate annotation project. Lines such as "generated by
   disasm/tools/sc61860.py from ….ann -- do not edit" belong to that project, which does not exist in this
   repository. References to `PC-1403-Ref/…` name [PC-1403-Ref](https://github.com/tinue/PC-1403-Ref), the hardware
@@ -29,7 +56,7 @@ file names its dump and that dump's MD5 in its first lines. Beside each source i
 - **Thanks.** ffxx68's partial disassembly (`ffxx68/sharp-pc-software`) and the books above served as hints. The
   comments themselves were written from the code.
 
-## What the ROMs contain
+## What the PC-1403's ROMs contain
 
 The internal ROM is always mapped. Bank 0B is the bank BASIC normally runs in. The other banks are reached through
 far calls that switch the latch at 3C00 and keep a small bank stack in RAM.
@@ -55,10 +82,11 @@ cuasm PC1403-INTROM.asm              # -> PC1403-INTROM.bin (--list: a .lst, --d
 cmp PC1403-INTROM.bin ../../dumps/pc1403h/introm.bin
 ```
 
-The same works for the four banks (`PC1403-BANK08.asm` → `extrom08.bin`, …).
+The same works for every listing, against the dump the table above names (`PC1403-BANK08.asm` → `extrom08.bin`,
+`PC1401-BAS.asm` → `sc613256.d30`, …).
 
 The mnemonics are PC-1403-Ref's. Opcodes it has no name for, and its alternative encodings (the second NOPs), would
-be written as `.db` with the mnemonic in a comment; none of them occurs in this ROM. Opcode 35 (`data`), which the
+be written as `.db` with the mnemonic in a comment; none of them occurs in the PC-1403's ROM. Opcode 35 (`data`), which the
 ROM uses to read its own constants, assembles normally.
 
 ### Check
