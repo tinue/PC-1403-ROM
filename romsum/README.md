@@ -1,7 +1,7 @@
 # romsum: does your pocket computer have the known ROM?
 
 `romsum` is a small program for your Sharp pocket computer. It reads the machine's ROM, computes a checksum of each
-part and compares it with the ROM images known from MAME and PockEmul. You load it once from your computer and read
+part and compares it with the known ROM images (from MAME and PockEmul, or read from a real machine). You load it once from your computer and read
 the answer off the display: no recording, no decoding, a few minutes in all.
 
 If every part says `OK`, your machine holds exactly the same ROM. If a part says `DIFF`, your machine has a ROM
@@ -18,7 +18,10 @@ The model name is printed on the front of the machine.
 | PC-1460 (with an 8 KB card such as the CE-212M) | [`romsum-pc1460.tap`](romsum-pc1460.tap) | `IN`, `00`, `01`, `02`, `03` (its four banks) | 1½ minutes |
 | PC-1401 or PC-1402 | [`romsum-pc1401.tap`](romsum-pc1401.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
 | PC-1421 | [`romsum-pc1421.tap`](romsum-pc1421.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
+| PC-1261 or PC-1262 | [`romsum-pc1261.tap`](romsum-pc1261.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 1½ minutes |
 | PC-1360 (one RAM card of 8 KB or more in slot 1, slot 2 empty) | [`romsum-pc1360.tap`](romsum-pc1360.tap) | `IN`, `00` … `07` (its eight banks) | 3 minutes (estimate) |
+
+The PC-1260 has too little memory for the program.
 
 ## What you need
 
@@ -48,15 +51,19 @@ The model name is printed on the front of the machine.
    sde put romsum-pc1403h.tap
    ```
 
+   For the PC-1261 and PC-1262 add the tape format: `sde put romsum-pc1261.tap -d pc1403`.
+
    The program plays as a tape for about a minute. When the pocket computer shows its prompt again, the program is
    loaded. If nothing happens or it shows an error, turn the computer's volume up (to about the maximum) and start
    again at step 2.
 
 ## Run it
 
-1. Put the pocket computer in RUN mode (the BASIC key switches between RUN and PRO), type `RUN` and press ENTER.
+1. Put the pocket computer in RUN mode (the BASIC key switches between RUN and PRO; the
+   PC-1261 and PC-1262 have a slide switch), type `RUN` and press ENTER.
 2. Wait. The PC-1401, PC-1402 and PC-1421 first show `LOADING` for about two minutes while they unpack the program;
-   the left half of the display shows a jumble meanwhile, that is normal. Then each machine shows `PART IN` while it
+   the left half of the display shows a jumble meanwhile, that is normal. The PC-1261
+   and PC-1262 show `RUN` for about half a minute. Then each machine shows `PART IN` while it
    checks the first part.
 3. The first result appears, for example:
 
@@ -66,7 +73,7 @@ The model name is printed on the front of the machine.
 
    That is the part, its checksum and `OK` (same as the known ROM) or `DIFF` (different). Write the line down and
    press ENTER for the next part. Each part takes between 15 and 45 seconds.
-4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421: `BLOCKS 0,8?`; PC-1460: `BLOCKS 1-5?`;
+4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421/1261/1262: `BLOCKS 0,8?`; PC-1460: `BLOCKS 1-5?`;
    PC-1360: `BLOCKS 0-7,IN=8?`).
    - **Every part said `OK`:** you are done. Press BRK (the ON key).
    - **A part said `DIFF`:** type the number of that part and press ENTER: `0` for `IN`, `8` for `08` or `80`, and
@@ -84,6 +91,8 @@ The results on our machines, as they appear with the known ROM:
 | PC-1403, PC-1403H | `IN 588C500B OK`, `08 1FA65140 OK`, `09 4A7DA6AB OK`, `0A 9925174F OK`, `0B FA5DF9EC OK` |
 | PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
 | PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
+| PC-1261 with the ROM of serial 47049109 | `IN F46D23D3 OK`, `80 709E4CE8 OK` |
+| PC-1261, PC-1262 with the ROM of MAME and PockEmul (expected, not yet seen) | `IN F46D23D3 OK`, `80 6C7E017D DIFF`, in the block lines only `D4 E4E0` instead of `D4 1966` |
 | PC-1360 (seen on a PC-1360, serial 17000362) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK`, `01 83F7E4DD OK`, `02 007CF5A6 OK`, `03 4170849F OK`, `04 0D311E21 OK`, `05 F945F3F7 OK`, `06 AE823112 OK`, `07 BA7384B6 OK` |
 | PC-1360 with ROM version 2 (expected from the dump, not yet seen) | `IN 8FC9BF75 OK`, `00 EE33C089 DIFF`, `01 ABB092DB DIFF`, `02 6010485B DIFF`, `03 F3973D34 DIFF`, `04 516DC804 DIFF`, `05 2915476C DIFF`, `06 AE823112 OK`, `07 FC5CECC9 DIFF` |
 
@@ -111,6 +120,10 @@ IN 44BEE438 OK
 
 A `DIFF` on a PC-1401 is especially welcome: an early version of the PC-1401 had a different ROM, of which no copy is
 known.
+
+A PC-1261 or PC-1262 is welcome with any result: only one has been checked so far, and it does not have the ROM of MAME and PockEmul. Books
+also describe an older BASIC ROM, of which no copy is known. How to read out blocks that differ:
+[`../dumper/pc1261/`](../dumper/pc1261/README.md).
 
 ## How it works
 
@@ -147,6 +160,7 @@ part.
 | PC-1460 (8 KB card) | E030 | F471 | F601–FA03 | FA04–FAA7 | FAA8 |
 | PC-1401 (PC-1402) | 3800 (2000) | 3F71 | 4101–4503 | 4504–455B | 455C |
 | PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B | 40DF |
+| PC-1261, PC-1262 | 4081 | 5E71 | 6001–6403 | 6404–645B | 645C |
 | PC-1360 (8 KB card) | E031 | F26C | F401–F803 | F804–F937 | F938 |
 
 ### Assembling
@@ -179,3 +193,6 @@ there). The programs as published, which restore the bank they found, have not r
 The PC-1360 version ran on a real PC-1360 with ROM version 5 (2026-12-16), every part `OK`. Its tape is in the
 PC-1403 format; the PC-1360 loads it as a file of the PC-1350 and converts its keyword codes, which are the same,
 while loading. If `CLOAD` fails, please send the message it shows.
+
+The PC-1261 version was loaded and run on a real PC-1261 (serial 47049109, 2026-12-22), when it still compared with the ROM of MAME and
+PockEmul. The published one differs only in the reference value of part `80`; it ran in MAME with the ROM of that machine, both parts `OK`.

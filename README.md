@@ -52,6 +52,9 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | PC-1360 version 2 | PC-1360 of Christian Becker, with CE-140F | 67048577 | dumped: all nine parts (`dumps/pc1360v2/`) | 2026-12-15 |
 | PC-1360 (version 5) | PC-1360 of Christian Becker | 17000362 | `romsum`: identical (all nine `OK`) | 2026-12-16 |
 
+A PC-1261 (serial 47049109) was checked with `romsum` on 2026-12-22: its internal ROM is that of MAME and PockEmul (`F46D23D3`), its BASIC ROM
+(`709E4CE8`) is not theirs (`6C7E017D`); one routine differs. The tools are in [`dumper/pc1261/`](dumper/pc1261/README.md).
+
 ## Contents
 
 | File | What it is |
@@ -78,7 +81,8 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | `dumper/make_loader.py` | makes both programs from `romcopy.bin` |
 | `dumper/sharpdec.py`, `decode.sh` | tape decoder: recording → binary, with every block checksum checked |
 | `dumper/pc1360/` | the PC-1360 dumper: copies the CPU ROM, each bank and the PC-1360K's kanji ROM into RAM and saves them to the CE-140F's disks with `SAVE M`; the code (`dump1360.asm`, `.bin`, `.tap`, the BASIC program (`dump1360.bas`), and both as files for the disk (`disk/DUMP1360.BIN`, `disk/DUMP1360.BAS`, tokenized); see [`dumper/pc1360/README.md`](dumper/pc1360/README.md) |
-| `romsum/` | the ROM check: programs for the PC-1403, PC-1403H, PC-1460, PC-1401/1402, PC-1421 and PC-1360 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
+| `dumper/pc1261/` | prints blocks of a PC-1261's BASIC ROM as a hex dump and puts them into a known image, checked by CRC-32; see [`dumper/pc1261/README.md`](dumper/pc1261/README.md) |
+| `romsum/` | the ROM check: programs for the PC-1403, PC-1403H, PC-1460, PC-1401/1402, PC-1421, PC-1261/1262 and PC-1360 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
 
 The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h`, `pc1401` and `pc1360` drivers
 (`dumps/pc1360v2/` as the `pc1360` set of a separate rompath).
@@ -87,7 +91,7 @@ MAME has no PC-1421 set; its CPU ROM is named after its mask, its BASIC ROM keep
 Want to dump the ROM of your own PC-1403H, or of a PC-1460 with a 32 KB card? Follow [`DUMPING.md`](DUMPING.md). A
 PC-1360 with a 32 KB card and a CE-140F: [`dumper/pc1360/`](dumper/pc1360/README.md).
 
-Only want to know whether your PC-1403, PC-1403H, PC-1401, PC-1402, PC-1421 or PC-1360 has the known ROM, or what is in your PC-1460? [`romsum/`](romsum/README.md)
+Only want to know whether your PC-1403, PC-1403H, PC-1401, PC-1402, PC-1421, PC-1261, PC-1262 or PC-1360 has the known ROM, or what is in your PC-1460? [`romsum/`](romsum/README.md)
 checks it on the machine in a few minutes, with one program loaded from the computer.
 
 ## Verification
