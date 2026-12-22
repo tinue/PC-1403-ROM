@@ -1,4 +1,4 @@
-# Sharp PC-1403H, PC-1401/1402 and PC-1421 ROM dumps
+# Sharp PC-1403H, PC-1401/1402, PC-1421, PC-1261, PC-1360 and PC-1460 ROM dumps
 
 This repository contains a dump of the complete ROM of the Sharp PC-1403H — the SC61860A31 CPU's internal ROM
 (0000–1FFF, 8 KB) and the four 16 KB banks of the BASIC ROM (4000–7FFF) — plus the tools used to produce it. Everything
@@ -19,7 +19,12 @@ Version 2 of the PC-1360 ROM is our own dump of a real machine (Christian Becker
 and a CE-140F: the internal ROM and bank 6 are identical to version 5, the other banks differ. What changed from
 version 2 to 5, among it a dozen bugs that version 5 fixes: [`PC1360-V2-V5.md`](PC1360-V2-V5.md).
 
-The ROM was dumped with the dumper in this project. The dump is byte-identical to the PC-1403 ROM set that circulates
+The PC-1261 images are the ROM of our own PC-1261 (serial 47049109). They were not read out as a whole: `romsum` showed that the internal ROM and
+31 of the 32 KB of the BASIC ROM are those of PockEmul, and only the block D400–D7FF was read from the machine
+([`dumper/pc1261/`](dumper/pc1261/README.md)). The CRC-32s of both files are those the machine showed. The BASIC ROM differs from the one in
+MAME and PockEmul (`6C7E017D`) in one routine, D4AA–D5A0. The PC-1260 and PC-1262 have the same ROM according to PockEmul; none was checked.
+
+The PC-1403H's ROM was dumped with the dumper in this project. The dump is byte-identical to the PC-1403 ROM set that circulates
 in MAME and PockEmul (MAME runs the PC-1403H on the PC-1403 set). That settles that the PC-1403H has the PC-1403 ROM;
 it differs only in RAM (32 KB at 8000–FFFF against 8 KB at E000–FFFF). No other ROM revision of the PC-1403/1403H is
 known.
@@ -34,6 +39,7 @@ disassembly of every dump.
 | **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Complete (all 5 files), dumped here |
 | **PC-1401, PC-1402** | SC61860A08 | [`dumps/pc1401/`](dumps/pc1401) | Complete (2 files), identical in PockEmul and MAME (`pc1401`), original source unknown; checksums validated with `romsum` on a PC-1401 and a PC-1402 |
 | **PC-1421** | SC61860A12 | [`dumps/pc1421/`](dumps/pc1421) | Complete (2 files), from PockEmul (not in MAME), original source unknown; not yet validated on a real PC-1421 |
+| **PC-1261** (PC-1260, PC-1262) | SC61860 (mask not read) | [`dumps/pc1261/`](dumps/pc1261) | Complete (2 files): PockEmul's images with the block D400–D7FF read from our machine; checksums validated with `romsum` on that PC-1261. The BASIC ROM is not the one in MAME and PockEmul |
 | **PC-1360** | SC61860A23 | [`dumps/pc1360/`](dumps/pc1360) | Complete (9 files), identical in PockEmul and MAME (`pc1360`), original source unknown; ROM version 5 (`PEEK &7FFF` in bank 0); checksums validated with `romsum` on a PC-1360 |
 | **PC-1360** (version 2) | SC61860A23 | [`dumps/pc1360v2/`](dumps/pc1360v2) | Complete (9 files), dumped here; ROM version 2. The internal ROM and bank 6 equal version 5's; differences: [`PC1360-V2-V5.md`](PC1360-V2-V5.md) |
 | **PC-1460** | SC61860 (mask not read) | [`dumps/pc1460/`](dumps/pc1460) | Complete (all 5 files), dumped here from Christian Becker's machine. No other copy is known |
@@ -51,9 +57,7 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | PC-1460 | PC-1460 of Christian Becker | 67009775 | `romsum`: checksums of all five parts, none known before; dumped: all five parts (`dumps/pc1460/`), each CRC-32 as romsum's | 2026-12-05 |
 | PC-1360 version 2 | PC-1360 of Christian Becker, with CE-140F | 67048577 | dumped: all nine parts (`dumps/pc1360v2/`) | 2026-12-15 |
 | PC-1360 (version 5) | PC-1360 of Christian Becker | 17000362 | `romsum`: identical (all nine `OK`) | 2026-12-16 |
-
-A PC-1261 (serial 47049109) was checked with `romsum` on 2026-12-22: its internal ROM is that of MAME and PockEmul (`F46D23D3`), its BASIC ROM
-(`709E4CE8`) is not theirs (`6C7E017D`); one routine differs. The tools are in [`dumper/pc1261/`](dumper/pc1261/README.md).
+| PC-1261 | PC-1261 | 47049109 | `romsum`: internal ROM identical, BASIC ROM different in block D4; that block dumped (`dumper/pc1261/`), the CRC-32 of the result as romsum's | 2026-12-22 |
 
 ## Contents
 
@@ -68,12 +72,14 @@ A PC-1261 (serial 47049109) was checked with `romsum` on 2026-12-22: its interna
 | `dumps/pc1401/sc613256.d30` | their BASIC ROM (SC613256), 8000–FFFF (32 KB) |
 | `dumps/pc1421/sc61860.a12` | SC61860A12 internal ROM of the PC-1421, 0000–1FFF (8 KB) |
 | `dumps/pc1421/bas-1421.rom` | its BASIC ROM with the financial functions, 8000–FFFF (32 KB) |
+| `dumps/pc1261/cpu-1261.rom` | internal ROM of the PC-1261, 0000–1FFF (8 KB) |
+| `dumps/pc1261/bas-1261.rom` | its BASIC ROM, 8000–FFFF (32 KB) |
 | `dumps/pc1360/cpu-1360.rom` | SC61860A23 internal ROM of the PC-1360, 0000–1FFF (8 KB) |
 | `dumps/pc1360/b0-1360.rom` … `b7-1360.rom` | its system ROM banks 0–7 (register 3400 := 0 … 7), 4000–7FFF (16 KB each), one 128 KB chip |
 | `dumps/pc1360v2/cpu-1360.rom`, `b0-1360.rom` … `b7-1360.rom` | the same parts of a PC-1360 with ROM version 2 |
 | `dumps/pc1460/introm.bin` | internal ROM of the PC-1460, 0000–1FFF (8 KB) |
 | `dumps/pc1460/extrom00.bin` … `extrom03.bin` | its BASIC ROM banks 00–03 (latch 3C00 := 00 … 03), 4000–7FFF (16 KB each); BASIC's `CALL` handler runs in 03 |
-| `disasm/<dump folder>/*.asm` | annotated, reassemblable disassemblies of the dumps of the PC-1403H, PC-1401/1402, PC-1421, PC-1460 and PC-1360 (cuasm), each with its debug info `.dbg.json`; see [`disasm/README.md`](disasm/README.md) for the list and how to reassemble |
+| `disasm/<dump folder>/*.asm` | annotated, reassemblable disassemblies of the dumps of the PC-1403H, PC-1401/1402, PC-1421, PC-1261, PC-1460 and PC-1360 (cuasm), each with its debug info `.dbg.json`; see [`disasm/README.md`](disasm/README.md) for the list and how to reassemble |
 | `dumper/romcopy.asm` | SC61860 assembly source of the copier (cuasm, `.machine pc1403`; load address 8400, entry 8406): `cuasm --raw romcopy.asm` writes `romcopy.bin`, `cuasm romcopy.asm` the tape image `romcopy.tap` for `CLOAD M`, which `sde put romcopy.asm` sends in one go |
 | `dumper/romcopy.bin`, `.lst` | the assembled copier (76 bytes) and its listing |
 | `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the PC-1403H |
@@ -86,7 +92,8 @@ A PC-1261 (serial 47049109) was checked with `romsum` on 2026-12-22: its interna
 
 The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h`, `pc1401` and `pc1360` drivers
 (`dumps/pc1360v2/` as the `pc1360` set of a separate rompath).
-MAME has no PC-1421 set; its CPU ROM is named after its mask, its BASIC ROM keeps PockEmul's name.
+MAME has no PC-1421 set; its CPU ROM is named after its mask, its BASIC ROM keeps PockEmul's name. The PC-1261 files
+have names of our own, because the BASIC ROM is not the one in MAME's `pc1261` set.
 
 Want to dump the ROM of your own PC-1403H, or of a PC-1460 with a 32 KB card? Follow [`DUMPING.md`](DUMPING.md). A
 PC-1360 with a 32 KB card and a CE-140F: [`dumper/pc1360/`](dumper/pc1360/README.md).
@@ -109,6 +116,8 @@ Hashes of the dumps:
 | `pc1401/sc613256.d30` | 32768 | `69b9d587` | `2ab81b0c528eac2edcb74ae1265b06e2` | `fa0602e7dfee548546f801fb4cca7d73da2d8f18` |
 | `pc1421/sc61860.a12` | 8192 | `1dd08b74` | `7e64deec6ce068a516cb88b6d883b19a` | `2a39e940129a24833c47e9729906222bccb7fda4` |
 | `pc1421/bas-1421.rom` | 32768 | `07db697e` | `bc32962825e4fce882eeeefdf3d5bced` | `60189cec0fafff032b3dc34dce33c435bdce2992` |
+| `pc1261/cpu-1261.rom` | 8192 | `f46d23d3` | `52d34db633c222fc5cd692c816f0b1c8` | `e00c9194570048185ec8358732adeba151c56b33` |
+| `pc1261/bas-1261.rom` | 32768 | `709e4ce8` | `b540f44a543f2f37b1cec909b6ba8f4d` | `fde9b200660b922d06482809bac5c3eda1b6e10e` |
 | `pc1360/cpu-1360.rom` | 8192 | `8fc9bf75` | `8caabbf24b0a8c0e12eb3349c8193665` | `f803cfecb8179f47031901c4d5bd546ac93118b1` |
 | `pc1360/b0-1360.rom` | 16384 | `afe1d3d6` | `4c7099e6aec584d3be6b147fd287e0e7` | `7178fd30dcc7f2777f0539897ef7245832f26152` |
 | `pc1360/b1-1360.rom` | 16384 | `83f7e4dd` | `8b6a1ec56520dda67fede66e00356540` | `ae6d133fdb586df8660dd9315c1fdf80b7b8dd57` |
@@ -128,8 +137,8 @@ Hashes of the dumps:
 | `pc1360v2/b6-1360.rom` | 16384 | `ae823112` | `c6e7a88e8f9851e43ddbff86fcd37f4c` | `9ab458e70752cacfd5d3ed36a8e89f96c63a6f50` |
 | `pc1360v2/b7-1360.rom` | 16384 | `fc5cecc9` | `31c9dd3b5f2bebd75aab95659f2f329f` | `b644aac943c15cce6d3f7bf104c27fa253a8c019` |
 
-The PC-1401, PC-1421 and PC-1360 images come from the PockEmul resources (GitHub mirror `matsumo/PockEmul`, `resources/pc1401/`,
-`resources/pc1421/` and `resources/pc1360/`); PockEmul's author reported dumping the PC-1421 himself.
+The PC-1401, PC-1421 and PC-1360 images, and those of the PC-1261 except the block D400–D7FF, come from the PockEmul resources (GitHub mirror `matsumo/PockEmul`, `resources/pc1401/`,
+`resources/pc1421/`, `resources/pc1360/` and `resources/pc1260/`); PockEmul's author reported dumping the PC-1421 himself.
 
 The checks made during the PC-1403H dump:
 
