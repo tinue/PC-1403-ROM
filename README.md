@@ -25,7 +25,7 @@ it differs only in RAM (32 KB at 8000–FFFF against 8 KB at E000–FFFF). No ot
 known.
 
 The Calc-U-1403 emulator reads its ROMs from here. [`disasm/`](disasm/README.md) holds an annotated, byte-identical
-disassembly of every dump but the PC-1460's.
+disassembly of every dump.
 
 ## ROM version
 
@@ -70,7 +70,7 @@ The PC-1401 image is the second PC-1401 ROM version (the factorial keyword is `F
 | `dumps/pc1360v2/cpu-1360.rom`, `b0-1360.rom` … `b7-1360.rom` | the same parts of a PC-1360 with ROM version 2 |
 | `dumps/pc1460/introm.bin` | internal ROM of the PC-1460, 0000–1FFF (8 KB) |
 | `dumps/pc1460/extrom00.bin` … `extrom03.bin` | its BASIC ROM banks 00–03 (latch 3C00 := 00 … 03), 4000–7FFF (16 KB each); BASIC's `CALL` handler runs in 03 |
-| `disasm/<dump folder>/*.asm` | annotated, reassemblable disassemblies of the dumps of the PC-1403H, PC-1401/1402, PC-1421 and PC-1360 (cuasm), each with its debug info `.dbg.json`; see [`disasm/README.md`](disasm/README.md) for the list and how to reassemble |
+| `disasm/<dump folder>/*.asm` | annotated, reassemblable disassemblies of the dumps of the PC-1403H, PC-1401/1402, PC-1421, PC-1460 and PC-1360 (cuasm), each with its debug info `.dbg.json`; see [`disasm/README.md`](disasm/README.md) for the list and how to reassemble |
 | `dumper/romcopy.asm` | SC61860 assembly source of the copier (cuasm, `.machine pc1403`; load address 8400, entry 8406): `cuasm --raw romcopy.asm` writes `romcopy.bin`, `cuasm romcopy.asm` the tape image `romcopy.tap` for `CLOAD M`, which `sde put romcopy.asm` sends in one go |
 | `dumper/romcopy.bin`, `.lst` | the assembled copier (76 bytes) and its listing |
 | `dumper/dumper.bas` | BASIC program that POKEs the copier, checks it and runs it; this is what goes onto the PC-1403H |

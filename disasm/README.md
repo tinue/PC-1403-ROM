@@ -13,6 +13,11 @@ The dumps in [`../dumps/`](../dumps) have annotated disassemblies here, each in 
 | `dumps/pc1401/sc613256.d30` | [`pc1401/PC1401-BAS.asm`](pc1401/PC1401-BAS.asm) | 8000–FFFF, BASIC ROM |
 | `dumps/pc1421/sc61860.a12` | [`pc1421/PC1421-CPU.asm`](pc1421/PC1421-CPU.asm) | 0000–1FFF, SC61860A12 internal ROM |
 | `dumps/pc1421/bas-1421.rom` | [`pc1421/PC1421-BAS.asm`](pc1421/PC1421-BAS.asm) | 8000–FFFF, BASIC ROM |
+| `dumps/pc1460/introm.bin` | [`pc1460/PC1460-INTROM.asm`](pc1460/PC1460-INTROM.asm) | 0000–1FFF, internal ROM |
+| `dumps/pc1460/extrom00.bin` | [`pc1460/PC1460-BANK00.asm`](pc1460/PC1460-BANK00.asm) | 4000–7FFF, bank 00 (3C00 := 00) |
+| `dumps/pc1460/extrom01.bin` | [`pc1460/PC1460-BANK01.asm`](pc1460/PC1460-BANK01.asm) | 4000–7FFF, bank 01 |
+| `dumps/pc1460/extrom02.bin` | [`pc1460/PC1460-BANK02.asm`](pc1460/PC1460-BANK02.asm) | 4000–7FFF, bank 02 |
+| `dumps/pc1460/extrom03.bin` | [`pc1460/PC1460-BANK03.asm`](pc1460/PC1460-BANK03.asm) | 4000–7FFF, bank 03 |
 | `dumps/pc1360/cpu-1360.rom` | [`pc1360/PC1360-CPU.asm`](pc1360/PC1360-CPU.asm) | 0000–1FFF, SC61860A23 internal ROM (ROM versions 5 and 2) |
 | `dumps/pc1360/b0-1360.rom` | [`pc1360/PC1360-B0.asm`](pc1360/PC1360-B0.asm) | 4000–7FFF, bank 0 (3400 := 0) |
 | `dumps/pc1360/b1-1360.rom` | [`pc1360/PC1360-B1.asm`](pc1360/PC1360-B1.asm) | 4000–7FFF, bank 1 |
@@ -31,8 +36,9 @@ The dumps in [`../dumps/`](../dumps) have annotated disassemblies here, each in 
 | `dumps/pc1360v2/b7-1360.rom` | [`pc1360v2/PC1360V2-B7.asm`](pc1360v2/PC1360V2-B7.asm) | 4000–7FFF, bank 7, ROM version 2 |
 
 The PC-1360's version 2 shares its internal ROM and bank 6 with version 5 (`dumps/pc1360v2/cpu-1360.rom` and
-`b6-1360.rom` are the same images as those of `dumps/pc1360/`), so their listings are those of `pc1360/`. The
-PC-1460 has no listing yet.
+`b6-1360.rom` are the same images as those of `dumps/pc1360/`), so their listings are those of `pc1360/`.
+The PC-1460's ROM is mostly the PC-1403's, with banks 00–03 for 08–0B; bank 01 also holds the plotter statements, taken
+over from the PC-1360. What differs, and its bugs: [`PC-1460-ROM.md`](https://github.com/tinue/PC-1403-Ref/blob/main/PC-14x5-1475/PC-1460-ROM.md) in PC-1403-Ref.
 
 All sources reassemble **byte-identical** to their dumps (see [Assembling](#assembling-back-into-bin)). Each
 file names its dump and that dump's MD5 in its first lines. Beside each source is its debug info `<name>.dbg.json`
