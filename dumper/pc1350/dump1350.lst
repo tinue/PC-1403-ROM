@@ -1,0 +1,53 @@
+cuasm 1.2.0   dump1350.asm   cpu sc61860
+
+  Line  Addr  Bytes        Source
+     1                     ; dump1350.asm -- copy the CPU ROM of the PC-1350 (0000-1FFF) to 3000-4FFF on a 16 KB card, so that CSAVE M can save it.
+     2                     ;
+     3                     ; Assemble: cuasm --raw dump1350.asm   (make_dump1350.py does it and puts the bytes into the POKE lines of dump1350.bas)
+     4                     ;
+     5                     ; Only DATA (opcode 35, also called MVWP) reads the CPU ROM; PEEK and CSAVE M do not. The BASIC ROM 8000-FFFF needs no
+     6                     ; copy: CSAVE M reads it where it is.
+     7                     ; Calls no ROM routine, so it does not depend on the ROM version. Returns with J = 01, as BASIC's CALL wants it.
+     8                     ; Changes I, A, B, X, Y and internal RAM 10; CALL restores X itself.
+     9                             .cpu    sc61860
+    10                             .machine pc1403
+    11  2F00                       .org    0x2F00
+    12
+    13  2F00  02 00        START:  lia     0x00            ; X := 0000, the source
+    14  2F02  85                   lp      0x05
+    15  2F03  DB                   exam
+    16  2F04  84                   lp      0x04
+    17  2F05  60 00                anim    0x00
+    18  2F07  02 2F                lia     0x2F            ; Y := 2FFF, destination - 1
+    19  2F09  87                   lp      0x07
+    20  2F0A  DB                   exam
+    21  2F0B  02 FF                lia     0xFF
+    22  2F0D  86                   lp      0x06
+    23  2F0E  DB                   exam
+    24
+    25  2F0F  13 04        BYTE:   liq     0x04            ; BA := X
+    26  2F11  82                   lp      0x02
+    27  2F12  01 01                lij     0x01
+    28  2F14  0A                   mvb
+    29  2F15  90                   lp      0x10            ; (10) := (BA), one byte
+    30  2F16  00 00                lii     0x00
+    31  2F18  35                   data
+    32  2F19  90                   lp      0x10            ; A := (10)
+    33  2F1A  59                   ldm
+    34  2F1B  26                   iys                     ; Y := Y + 1, (Y) := A
+    35  2F1C  04                   ix                      ; X := X + 1
+    36  2F1D  86                   lp      0x06            ; until Y = 4FFF
+    37  2F1E  63 FF                cpim    0xFF
+    38  2F20  29 12                jrnzm   BYTE
+    39  2F22  87                   lp      0x07
+    40  2F23  63 4F                cpim    0x4F
+    41  2F25  29 17                jrnzm   BYTE
+    42  2F27  37                   rtn
+
+Symbols by name
+  BYTE   2F0F  label  dump1350.asm:25
+  START  2F00  label  dump1350.asm:13
+
+Symbols by value
+  START  2F00  label  dump1350.asm:13
+  BYTE   2F0F  label  dump1350.asm:25
