@@ -13,6 +13,8 @@ The dumper has read two real PC-1350s, both with ROM version 0; the two dumps ar
 Sharp's service manual. It has not been used on a real machine with version 1 yet, only in MAME, which has no tape. Record
 and decode one part before you do the rest.
 
+To find out only which of the two known versions a machine has, use [`romsum`](../../romsum/README.md).
+
 ## What you need
 
 - A PC-1350 with a **16 KB RAM card** (CE-202M).

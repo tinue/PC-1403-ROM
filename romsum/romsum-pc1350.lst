@@ -1,0 +1,452 @@
+cuasm 1.2.0   romsum-pc1350.asm   cpu sc61860
+
+  Line  Addr  Bytes        Source
+     1                     ; romsum.asm -- checksums of one ROM part of a PC-1403/1403H, PC-1460, PC-1401/1402, PC-1421, PC-1261/1262, PC-1350 or
+     2                     ; PC-1360, so that a machine can be compared with known ROM images without dumping it.
+     3                     ;
+     4                     ; Assemble with cuasm: cuasm --raw romsum.asm   (as it stands: the PC-1403H build, load address 9000; romsum.bin).
+     5                     ; cuasm romsum.asm writes romsum.tap instead, the code alone as a CSAVE M tape image (CLOAD M, `sde put`); the
+     6                     ; programs that use it are the BASIC ones, romsum-<model>.tap, which POKE the code themselves.
+     7                     ; Each machine's build sets ORIGIN, SAVE, TPAGE, BANKREG, BANKRD and PC1360 below with -D (make_romsum.py);
+     8                     ; romsum-<model>.lst is its listing.
+     9                     ;
+    10                     ; For one part it computes
+    11                     ;   - the CRC-32 of the whole part (the zlib/PKZIP CRC: reflected polynomial EDB88320, start and final XOR
+    12                     ;     FFFFFFFF), the value MAME lists for the ROM file, and
+    13                     ;   - per 1 KB block a 16-bit sum: s1 := s1 + byte, s2 := s2 + s1, both mod 256, value s2*256 + s1. It only
+    14                     ;     shows where two parts differ; position-weighted, so moved bytes count too.
+    15                     ;
+    16                     ; The SC61860 has no XOR: x XOR y = (x OR y) - (x AND y). The CRC is table-driven, one table per byte of the
+    17                     ; 32-bit entries, built on the first call. Bytes are read 16 at a time with MVWP (DATA, opcode 35), the only
+    18                     ; instruction that reaches the internal ROM 0000-1FFF; for a bank the bank number goes to the bank register
+    19                     ; BANKREG first: the latch 3C00 on the PC-1403 and PC-1460, "BANK R" 3400 on the PC-1360.
+    20                     ;
+    21                     ; Parameter block at ORIGIN (POKE it before CALL ORIGIN+7):
+    22                     ;   +0,1  start address of the part, low / high
+    23                     ;   +2    number of 1 KB blocks (1-255)
+    24                     ;   +3    bank to write to BANKREG (PC-1403: 08-0B, PC-1460: 00-03, PC-1360: 00-07), or FF for no bank switch
+    25                     ;   +4,5  result address - 1, low / high; the results are
+    26                     ;           +0..3   the CRC-32, high byte first
+    27                     ;           +4..    per block s2, s1
+    28                     ;   +6    A5 once the tables are built (00 in the program, so the first call builds them)
+    29                     ;
+    30                     ; Tables: Tk (k = 0..3) holds byte k of the table value of i at (TPAGE+k)*256 + i + k + 1, so T0 at TP:01-TP+1:00
+    31                     ; up to T3 at TP+3:04-TP+4:03, 1027 bytes in all. From X = TP:i, IXL reads T0[i]; each further "XH := XH + 1, IXL"
+    32                     ; reads the next table (see LOOKUP). SAVE takes internal RAM 08-29 (34 bytes), all the code uses; in the PC-1360
+    33                     ; build 04-29 (38 bytes), X and Y too.
+    34                     ;
+    35                     ; Returns with internal RAM 08-29 as it was and, if it switched a bank, with the bank as it was before: BASIC's CALL
+    36                     ; handler runs in a bank and expects it back. BANKRD tells which: on the PC-1403 and PC-1460 the latch 3C00 itself
+    37                     ; (AND 0F, without the ACK bit), 0B on the PC-1403 and 03 on the PC-1460, where writing 0B instead hangs the machine
+    38                     ; [HW:2026-12-05 PC-1460]. The PC-1360's 3400 is write-only; every bank holds its own number at 4000, so BANKRD =
+    39                     ; 4000 reads it (0 in a CALL). Clobbers I, J, A, B, X, Y.
+    40                     ; The PC-1360 build (PC1360 = 1) also returns J = 01, which the PC-1360's CALL wants back, and keeps X and Y: its
+    41                     ; CALL with logical addresses does not reload X (ROM listing, B0:7B00). The other builds leave these out, so their
+    42                     ; code stays the one tried on the machines (and the PC-1421's still fits above its program).
+    43                     ;
+    44                     ; Internal RAM while running (saved and restored):
+    45                     ;   08 K    chunks of 16 bytes left in the block       0A M  buffer pointer (10-1F)
+    46                     ;   09 L    blocks left                                0B N  bit counter (table build)
+    47                     ;   10-1F   16 bytes read from the part
+    48                     ;   20-23   CRC, low byte first (table build: the value being built)
+    49                     ;   24, 25  s1, s2 (table build: 24 = i)
+    50                     ;   26      the bank read before the bank switch, written back at the end; FF: no switch
+    51                     ;   27      scratch of the XOR
+    52                     ;   28, 29  address of the next 16 bytes
+    53                             .cpu     sc61860
+    54                             .machine pc1403
+    55                             .entry   START          ; CALL ORIGIN+7: metadata for sde's CALL hint
+    56        =6571        ORIGIN  ?=    0x9000            ; PC-1403H build (make_romsum.py sets these per machine)
+    57        =6B5C        SAVE    ?=    0x97C0
+    58        =0067        TPAGE   ?=    0x98
+    59        =3C00        BANKREG ?=    0x3C00            ; bank register (PC-1360: 3400)
+    60        =3C00        BANKRD  ?=    0x3C00            ; where the current bank is read (PC-1360: 4000)
+    61        =0000        PC1360  ?=    0                 ; 1: J = 01 at the end, X and Y kept
+    62        =6571        PARAM   =     ORIGIN
+    63
+    64  6571                       .org    ORIGIN
+    65
+    66  6571  00 00                .db     0x00,0x00       ; start address
+    67  6573  08                   .db     0x08            ; blocks
+    68  6574  FF                   .db     0xFF            ; bank (FF: none)
+    69  6575  00 00                .db     0x00,0x00       ; result address - 1
+    70  6577  00           FLAG:   .db     0x00            ; A5: tables built
+    71
+    72  6578  10 6B 5C     START:  lidp    SAVE            ; save internal RAM 08-29, or 04-29 (exchanged back at the end)
+    73        =0                   .if     PC1360
+    74  skip                       lp      0x04
+    75  skip                       lii     0x25
+    76                             .else
+    77  657B  88                   lp      0x08
+    78  657C  00 21                lii     0x21
+    79                             .endif
+    80  657E  19                   exwd
+    81  657F  10 65 77             lidp    FLAG
+    82  6582  57                   ldd
+    83  6583  67 A5                cpia    0xA5
+    84  6585  38 0A                jrzp    HAVETAB
+    85  6587  78 66 81             call    MKTAB
+    86  658A  10 65 77             lidp    FLAG
+    87  658D  02 A5                lia     0xA5
+    88  658F  52                   std
+    89
+    90  6590  10 65 71     HAVETAB: lidp   PARAM           ; (28,29) := start address
+    91  6593  A8                   lp      0x28
+    92  6594  00 01                lii     0x01
+    93  6596  18                   mvwd
+    94  6597  10 65 73             lidp    PARAM+2         ; L := blocks
+    95  659A  57                   ldd
+    96  659B  89                   lp      0x09
+    97  659C  DB                   exam
+    98  659D  10 65 75             lidp    PARAM+4         ; Y := result address - 1 + 4: the block sums follow the CRC
+    99  65A0  86                   lp      0x06
+   100  65A1  00 01                lii     0x01
+   101  65A3  18                   mvwd
+   102  65A4  02 04                lia     0x04
+   103  65A6  03 00                lib     0x00
+   104  65A8  86                   lp      0x06
+   105  65A9  14                   adb
+   106  65AA  10 65 74             lidp    PARAM+3         ; bank switch if asked for
+   107  65AD  57                   ldd
+   108  65AE  67 FF                cpia    0xFF
+   109  65B0  38 0B                jrzp    NOBANK
+   110  65B2  DA                   exab                    ; B := the bank
+   111  65B3  10 3C 00             lidp    BANKRD
+   112  65B6  57                   ldd                     ; A := the bank as it is (3C00: b7 = ACK)
+   113  65B7  64 0F                ania    0x0F
+   114  65B9  DA                   exab                    ; A := the bank, B := the old value
+   115        =0                   .if     BANKREG != BANKRD
+   116  skip                       lidp    BANKREG
+   117                             .endif
+   118  65BA  52                   std                     ; switch
+   119  65BB  DA                   exab                    ; A := the old value
+   120  65BC  A6           NOBANK: lp      0x26            ; (26) := the old value, or FF
+   121  65BD  DB                   exam
+   122  65BE  A0                   lp      0x20            ; CRC := FFFFFFFF
+   123  65BF  00 03                lii     0x03
+   124  65C1  02 FF                lia     0xFF
+   125  65C3  1E                   film
+   126
+   127  65C4  A4           BLOCK:  lp      0x24            ; s1 := s2 := 0
+   128  65C5  00 01                lii     0x01
+   129  65C7  02 00                lia     0x00
+   130  65C9  1E                   film
+   131  65CA  88                   lp      0x08            ; K := 64 chunks of 16 bytes
+   132  65CB  02 40                lia     0x40
+   133  65CD  DB                   exam
+   134
+   135  65CE  13 28        CHUNK:  liq     0x28            ; BA := address
+   136  65D0  82                   lp      0x02
+   137  65D1  01 01                lij     0x01
+   138  65D3  0A                   mvb
+   139  65D4  90                   lp      0x10            ; (10..1F) := 16 bytes from (BA)
+   140  65D5  00 0F                lii     0x0F
+   141  65D7  35                   .db     0x35            ; MVWP / DATA
+   142  65D8  02 10                lia     0x10            ; address := address + 16
+   143  65DA  03 00                lib     0x00
+   144  65DC  A8                   lp      0x28
+   145  65DD  14                   adb
+   146  65DE  8A                   lp      0x0A            ; M := 10, the first byte
+   147  65DF  02 10                lia     0x10
+   148  65E1  DB                   exam
+   149
+   150  65E2  8A           BYTE:   lp      0x0A            ; A := the byte at M
+   151  65E3  59                   ldm
+   152  65E4  30                   stp
+   153  65E5  59                   ldm
+   154  65E6  A4                   lp      0x24            ; s1 := s1 + byte
+   155  65E7  44                   adm
+   156                                                     ; (20) := (20) XOR byte: CRC byte 0 becomes the table index
+   157  65E8  DA                   exab                    ; B := byte
+   158  65E9  A0                   lp      0x20
+   159  65EA  59                   ldm
+   160  65EB  A7                   lp      0x27            ; (27) := c0
+   161  65EC  DB                   exam
+   162  65ED  DA                   exab                    ; A := byte
+   163  65EE  A0                   lp      0x20
+   164  65EF  47                   orma                    ; c0 OR byte
+   165  65F0  A7                   lp      0x27
+   166  65F1  46                   anma                    ; c0 AND byte
+   167  65F2  59                   ldm
+   168  65F3  A0                   lp      0x20
+   169  65F4  45                   sbm                     ; (OR) - (AND) = XOR
+   170  65F5  A4                   lp      0x24            ; s2 := s2 + s1
+   171  65F6  59                   ldm
+   172  65F7  A5                   lp      0x25
+   173  65F8  44                   adm
+   174                                                     ; X := TP:i, i = (20)
+   175  65F9  A0                   lp      0x20
+   176  65FA  59                   ldm
+   177  65FB  84                   lp      0x04
+   178  65FC  DB                   exam
+   179  65FD  85                   lp      0x05
+   180  65FE  02 67                lia     TPAGE
+   181  6600  DB                   exam
+   182                                                     ; CRC := (CRC >> 8) XOR T[i]; each new byte k is old byte k+1 XOR Tk[i]
+   183                                                     ; LOOKUP: IXL reads TP:i+1 (T0); XH+1 and IXL read TP+1:i+2 (T1), and so on.
+   184                                                     ; X is 16 bits, so the carry of i+1 = 100 is no special case.
+   185  6601  24                   ixl                     ; A := T0[i]
+   186  6602  DA                   exab                    ; (20) := (21) XOR A, (21) destroyed
+   187  6603  A1                   lp      0x21
+   188  6604  59                   ldm
+   189  6605  A0                   lp      0x20
+   190  6606  DB                   exam
+   191  6607  DA                   exab
+   192  6608  47                   orma
+   193  6609  A1                   lp      0x21
+   194  660A  46                   anma
+   195  660B  59                   ldm
+   196  660C  A0                   lp      0x20
+   197  660D  45                   sbm
+   198  660E  85                   lp      0x05
+   199  660F  70 01                adim    0x01
+   200  6611  24                   ixl                     ; A := T1[i]
+   201  6612  DA                   exab                    ; (21) := (22) XOR A
+   202  6613  A2                   lp      0x22
+   203  6614  59                   ldm
+   204  6615  A1                   lp      0x21
+   205  6616  DB                   exam
+   206  6617  DA                   exab
+   207  6618  47                   orma
+   208  6619  A2                   lp      0x22
+   209  661A  46                   anma
+   210  661B  59                   ldm
+   211  661C  A1                   lp      0x21
+   212  661D  45                   sbm
+   213  661E  85                   lp      0x05
+   214  661F  70 01                adim    0x01
+   215  6621  24                   ixl                     ; A := T2[i]
+   216  6622  DA                   exab                    ; (22) := (23) XOR A
+   217  6623  A3                   lp      0x23
+   218  6624  59                   ldm
+   219  6625  A2                   lp      0x22
+   220  6626  DB                   exam
+   221  6627  DA                   exab
+   222  6628  47                   orma
+   223  6629  A3                   lp      0x23
+   224  662A  46                   anma
+   225  662B  59                   ldm
+   226  662C  A2                   lp      0x22
+   227  662D  45                   sbm
+   228  662E  85                   lp      0x05
+   229  662F  70 01                adim    0x01
+   230  6631  24                   ixl                     ; (23) := T3[i]
+   231  6632  A3                   lp      0x23
+   232  6633  DB                   exam
+   233
+   234  6634  8A                   lp      0x0A            ; next byte of the 16
+   235  6635  70 01                adim    0x01
+   236  6637  63 20                cpim    0x20
+   237  6639  7C 65 E2             jpnz    BYTE
+   238  663C  49                   deck                    ; next chunk
+   239  663D  7C 65 CE             jpnz    CHUNK
+   240  6640  A5                   lp      0x25            ; store s2, s1 of the block
+   241  6641  59                   ldm
+   242  6642  26                   iys
+   243  6643  A4                   lp      0x24
+   244  6644  59                   ldm
+   245  6645  26                   iys
+   246  6646  C9                   decl                    ; next block
+   247  6647  7C 65 C4             jpnz    BLOCK
+   248
+   249  664A  10 65 75             lidp    PARAM+4         ; Y := result address - 1
+   250  664D  86                   lp      0x06
+   251  664E  00 01                lii     0x01
+   252  6650  18                   mvwd
+   253  6651  A3                   lp      0x23            ; store NOT CRC, high byte first
+   254  6652  78 66 73             call    NOTOUT
+   255  6655  A2                   lp      0x22
+   256  6656  78 66 73             call    NOTOUT
+   257  6659  A1                   lp      0x21
+   258  665A  78 66 73             call    NOTOUT
+   259  665D  A0                   lp      0x20
+   260  665E  78 66 73             call    NOTOUT
+   261
+   262  6661  A6                   lp      0x26            ; a bank was switched: the old bank back for BASIC
+   263  6662  59                   ldm
+   264  6663  67 FF                cpia    0xFF
+   265  6665  38 05                jrzp    RESTORE
+   266  6667  10 3C 00             lidp    BANKREG
+   267  666A  52                   std
+   268  666B  10 6B 5C     RESTORE: lidp   SAVE            ; internal RAM 08-29, or 04-29, back
+   269        =0                   .if     PC1360
+   270  skip                       lp      0x04
+   271  skip                       lii     0x25
+   272  skip                       exwd
+   273  skip                       lij     0x01            ; J = 01 for the PC-1360's CALL
+   274                             .else
+   275  666E  88                   lp      0x08
+   276  666F  00 21                lii     0x21
+   277  6671  19                   exwd
+   278                             .endif
+   279  6672  37                   rtn
+   280
+   281                     ; NOTOUT: store FF - (P), which is (P) XOR FF, through Y. Clobbers A, B, (27).
+   282  6673  20           NOTOUT: ldp                     ; B := P
+   283  6674  DA                   exab
+   284  6675  02 FF                lia     0xFF
+   285  6677  A7                   lp      0x27
+   286  6678  DB                   exam                    ; (27) := FF
+   287  6679  DA                   exab                    ; P := the byte's address again
+   288  667A  30                   stp
+   289  667B  59                   ldm
+   290  667C  A7                   lp      0x27
+   291  667D  45                   sbm                     ; (27) := FF - byte
+   292  667E  59                   ldm
+   293  667F  26                   iys
+   294  6680  37                   rtn
+   295
+   296                     ; MKTAB: the CRC-32 table, bitwise. For i = 0..255: v := i; 8 times: v := v >> 1, XOR EDB88320 if the bit shifted
+   297                     ; out was 1. Byte k of v goes to Tk[i], at the addresses LOOKUP reads. v in (20-23), i in (24), N counts bits.
+   298  6681  A4           MKTAB:  lp      0x24
+   299  6682  02 00                lia     0x00
+   300  6684  DB                   exam
+   301  6685  A0           NEXTI:  lp      0x20            ; v := i
+   302  6686  00 03                lii     0x03
+   303  6688  02 00                lia     0x00
+   304  668A  1E                   film
+   305  668B  A4                   lp      0x24
+   306  668C  59                   ldm
+   307  668D  A0                   lp      0x20
+   308  668E  DB                   exam
+   309  668F  8B                   lp      0x0B            ; N := 8
+   310  6690  02 08                lia     0x08
+   311  6692  DB                   exam
+   312  6693  D1           BIT:    rc                      ; v := v >> 1, the low bit into C
+   313  6694  A3                   lp      0x23
+   314  6695  59                   ldm
+   315  6696  D2                   sr
+   316  6697  DB                   exam
+   317  6698  A2                   lp      0x22
+   318  6699  59                   ldm
+   319  669A  D2                   sr
+   320  669B  DB                   exam
+   321  669C  A1                   lp      0x21
+   322  669D  59                   ldm
+   323  669E  D2                   sr
+   324  669F  DB                   exam
+   325  66A0  A0                   lp      0x20
+   326  66A1  59                   ldm
+   327  66A2  D2                   sr
+   328  66A3  DB                   exam
+   329  66A4  2A 35                jrncp   NOPOLY
+   330  66A6  A0                   lp      0x20            ; v := v XOR EDB88320, byte by byte: (v OR n) - (v AND n)
+   331  66A7  59                   ldm
+   332  66A8  A7                   lp      0x27
+   333  66A9  DB                   exam
+   334  66AA  A0                   lp      0x20
+   335  66AB  61 20                orim    0x20
+   336  66AD  A7                   lp      0x27
+   337  66AE  60 20                anim    0x20
+   338  66B0  59                   ldm
+   339  66B1  A0                   lp      0x20
+   340  66B2  45                   sbm
+   341  66B3  A1                   lp      0x21
+   342  66B4  59                   ldm
+   343  66B5  A7                   lp      0x27
+   344  66B6  DB                   exam
+   345  66B7  A1                   lp      0x21
+   346  66B8  61 83                orim    0x83
+   347  66BA  A7                   lp      0x27
+   348  66BB  60 83                anim    0x83
+   349  66BD  59                   ldm
+   350  66BE  A1                   lp      0x21
+   351  66BF  45                   sbm
+   352  66C0  A2                   lp      0x22
+   353  66C1  59                   ldm
+   354  66C2  A7                   lp      0x27
+   355  66C3  DB                   exam
+   356  66C4  A2                   lp      0x22
+   357  66C5  61 B8                orim    0xB8
+   358  66C7  A7                   lp      0x27
+   359  66C8  60 B8                anim    0xB8
+   360  66CA  59                   ldm
+   361  66CB  A2                   lp      0x22
+   362  66CC  45                   sbm
+   363  66CD  A3                   lp      0x23
+   364  66CE  59                   ldm
+   365  66CF  A7                   lp      0x27
+   366  66D0  DB                   exam
+   367  66D1  A3                   lp      0x23
+   368  66D2  61 ED                orim    0xED
+   369  66D4  A7                   lp      0x27
+   370  66D5  60 ED                anim    0xED
+   371  66D7  59                   ldm
+   372  66D8  A3                   lp      0x23
+   373  66D9  45                   sbm
+   374  66DA  CB           NOPOLY: decn
+   375  66DB  29 49                jrnzm   BIT
+   376                                                     ; Y := TP:i; IYS writes TP:i+1, then XH+1 and IYS TP+1:i+2 ... (as LOOKUP)
+   377  66DD  A4                   lp      0x24
+   378  66DE  59                   ldm
+   379  66DF  86                   lp      0x06
+   380  66E0  DB                   exam
+   381  66E1  87                   lp      0x07
+   382  66E2  02 67                lia     TPAGE
+   383  66E4  DB                   exam
+   384  66E5  A0                   lp      0x20
+   385  66E6  59                   ldm
+   386  66E7  26                   iys
+   387  66E8  87                   lp      0x07
+   388  66E9  70 01                adim    0x01
+   389  66EB  A1                   lp      0x21
+   390  66EC  59                   ldm
+   391  66ED  26                   iys
+   392  66EE  87                   lp      0x07
+   393  66EF  70 01                adim    0x01
+   394  66F1  A2                   lp      0x22
+   395  66F2  59                   ldm
+   396  66F3  26                   iys
+   397  66F4  87                   lp      0x07
+   398  66F5  70 01                adim    0x01
+   399  66F7  A3                   lp      0x23
+   400  66F8  59                   ldm
+   401  66F9  26                   iys
+   402  66FA  A4                   lp      0x24            ; next i, until it wraps to 00
+   403  66FB  70 01                adim    0x01
+   404  66FD  7C 66 85             jpnz    NEXTI
+   405  6700  37                   rtn
+
+Symbols by name
+  BANKRD   3C00  const  romsum-pc1350.asm:60
+  BANKREG  3C00  const  romsum-pc1350.asm:59
+  BIT      6693  label  romsum-pc1350.asm:312
+  BLOCK    65C4  label  romsum-pc1350.asm:127
+  BYTE     65E2  label  romsum-pc1350.asm:150
+  CHUNK    65CE  label  romsum-pc1350.asm:135
+  FLAG     6577  label  romsum-pc1350.asm:70
+  HAVETAB  6590  label  romsum-pc1350.asm:90
+  MKTAB    6681  label  romsum-pc1350.asm:298
+  NEXTI    6685  label  romsum-pc1350.asm:301
+  NOBANK   65BC  label  romsum-pc1350.asm:120
+  NOPOLY   66DA  label  romsum-pc1350.asm:374
+  NOTOUT   6673  label  romsum-pc1350.asm:282
+  ORIGIN   6571  const  romsum-pc1350.asm:56
+  PARAM    6571  const  romsum-pc1350.asm:62
+  PC1360   0000  const  romsum-pc1350.asm:61
+  RESTORE  666B  label  romsum-pc1350.asm:268
+  SAVE     6B5C  const  romsum-pc1350.asm:57
+  START    6578  label  romsum-pc1350.asm:72
+  TPAGE    0067  const  romsum-pc1350.asm:58
+
+Symbols by value
+  PC1360   0000  const  romsum-pc1350.asm:61
+  TPAGE    0067  const  romsum-pc1350.asm:58
+  BANKRD   3C00  const  romsum-pc1350.asm:60
+  BANKREG  3C00  const  romsum-pc1350.asm:59
+  ORIGIN   6571  const  romsum-pc1350.asm:56
+  PARAM    6571  const  romsum-pc1350.asm:62
+  FLAG     6577  label  romsum-pc1350.asm:70
+  START    6578  label  romsum-pc1350.asm:72
+  HAVETAB  6590  label  romsum-pc1350.asm:90
+  NOBANK   65BC  label  romsum-pc1350.asm:120
+  BLOCK    65C4  label  romsum-pc1350.asm:127
+  CHUNK    65CE  label  romsum-pc1350.asm:135
+  BYTE     65E2  label  romsum-pc1350.asm:150
+  RESTORE  666B  label  romsum-pc1350.asm:268
+  NOTOUT   6673  label  romsum-pc1350.asm:282
+  MKTAB    6681  label  romsum-pc1350.asm:298
+  NEXTI    6685  label  romsum-pc1350.asm:301
+  BIT      6693  label  romsum-pc1350.asm:312
+  NOPOLY   66DA  label  romsum-pc1350.asm:374
+  SAVE     6B5C  const  romsum-pc1350.asm:57

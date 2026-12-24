@@ -1,5 +1,5 @@
-; romsum.asm -- checksums of one ROM part of a PC-1403H, PC-1401/1402, PC-1421 or PC-1360, so that a machine can be
-; compared with known ROM images without dumping it.
+; romsum.asm -- checksums of one ROM part of a PC-1403/1403H, PC-1460, PC-1401/1402, PC-1421, PC-1261/1262, PC-1350 or
+; PC-1360, so that a machine can be compared with known ROM images without dumping it.
 ;
 ; Assemble with cuasm: cuasm --raw romsum.asm   (as it stands: the PC-1403H build, load address 9000; romsum.bin).
 ; cuasm romsum.asm writes romsum.tap instead, the code alone as a CSAVE M tape image (CLOAD M, `sde put`); the

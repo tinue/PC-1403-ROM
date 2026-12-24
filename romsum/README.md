@@ -19,9 +19,15 @@ The model name is printed on the front of the machine.
 | PC-1401 or PC-1402 | [`romsum-pc1401.tap`](romsum-pc1401.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
 | PC-1421 | [`romsum-pc1421.tap`](romsum-pc1421.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 3 minutes |
 | PC-1261 or PC-1262 | [`romsum-pc1261.tap`](romsum-pc1261.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 1½ minutes |
+| PC-1350 (with a RAM card, 8 KB CE-201M or 16 KB CE-202M) | [`romsum-pc1350.tap`](romsum-pc1350.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 2 minutes (estimate) |
 | PC-1360 (one RAM card of 8 KB or more in slot 1, slot 2 empty) | [`romsum-pc1360.tap`](romsum-pc1360.tap) | `IN`, `00` … `07` (its eight banks) | 3 minutes (estimate) |
 
-The PC-1260 has too little memory for the program.
+The PC-1260, and a PC-1350 without a RAM card, have too little memory for the program.
+
+Two ROM versions of the PC-1350, the PC-1360 and the PC-1261/1262 are known. There, a part that differs between the two shows its version
+after `OK`: `OK 1` or `OK 0` on the PC-1350, `OK 5` or `OK 2` on the PC-1360, `OK 0` or `OK 1` on
+the PC-1261 and PC-1262. A part that is the same in both shows just `OK`. (Sharp numbered the versions of the PC-1350 and PC-1360. The
+numbers of the PC-1261 are ours: 0 is the ROM of a real PC-1261, 1 the probably later one in MAME and PockEmul.)
 
 ## What you need
 
@@ -51,7 +57,7 @@ The PC-1260 has too little memory for the program.
    sde put romsum-pc1403h.tap
    ```
 
-   For the PC-1261 and PC-1262 add the tape format: `sde put romsum-pc1261.tap -d pc1403`.
+   For the PC-1261, PC-1262 and PC-1350 add the tape format, for example `sde put romsum-pc1261.tap -d pc1403`.
 
    The program plays as a tape for about a minute. When the pocket computer shows its prompt again, the program is
    loaded. If nothing happens or it shows an error, turn the computer's volume up (to about the maximum) and start
@@ -73,7 +79,7 @@ The PC-1260 has too little memory for the program.
 
    That is the part, its checksum and `OK` (same as the known ROM) or `DIFF` (different). Write the line down and
    press ENTER for the next part. Each part takes between 15 and 45 seconds.
-4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421/1261/1262: `BLOCKS 0,8?`; PC-1460: `BLOCKS 1-5?`;
+4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421/1261/1262/1350: `BLOCKS 0,8?`; PC-1460: `BLOCKS 1-5?`;
    PC-1360: `BLOCKS 0-7,IN=8?`).
    - **Every part said `OK`:** you are done. Press BRK (the ON key).
    - **A part said `DIFF`:** type the number of that part and press ENTER: `0` for `IN`, `8` for `08` or `80`, and
@@ -91,14 +97,16 @@ The results on our machines, as they appear with the known ROM:
 | PC-1403, PC-1403H | `IN 588C500B OK`, `08 1FA65140 OK`, `09 4A7DA6AB OK`, `0A 9925174F OK`, `0B FA5DF9EC OK` |
 | PC-1401, PC-1402 | `IN 44BEE438 OK`, `80 69B9D587 OK` |
 | PC-1421 | `IN 1DD08B74 OK`, `80 07DB697E OK` |
-| PC-1261 with the ROM of serial 47049109 | `IN F46D23D3 OK`, `80 709E4CE8 OK` |
-| PC-1261, PC-1262 with the ROM of MAME and PockEmul (expected, not yet seen) | `IN F46D23D3 OK`, `80 6C7E017D DIFF`, in the block lines only `D4 E4E0` instead of `D4 1966` |
-| PC-1360 (seen on a PC-1360, serial 17000362) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK`, `01 83F7E4DD OK`, `02 007CF5A6 OK`, `03 4170849F OK`, `04 0D311E21 OK`, `05 F945F3F7 OK`, `06 AE823112 OK`, `07 BA7384B6 OK` |
-| PC-1360 with ROM version 2 (expected from the dump, not yet seen) | `IN 8FC9BF75 OK`, `00 EE33C089 DIFF`, `01 ABB092DB DIFF`, `02 6010485B DIFF`, `03 F3973D34 DIFF`, `04 516DC804 DIFF`, `05 2915476C DIFF`, `06 AE823112 OK`, `07 FC5CECC9 DIFF` |
+| PC-1261 with the ROM of serial 47049109 | `IN F46D23D3 OK`, `80 709E4CE8 OK 0` |
+| PC-1261, PC-1262 with the ROM of MAME and PockEmul (expected, not yet seen) | `IN F46D23D3 OK`, `80 6C7E017D OK 1` |
+| PC-1350 with ROM version 1 (expected, not yet seen) | `IN 79A924BC OK`, `80 158B28E2 OK 1` |
+| PC-1350 with ROM version 0 (expected from the dumps, not yet seen) | `IN 79A924BC OK`, `80 D649D918 OK 0` |
+| PC-1360 with ROM version 5 (seen on a PC-1360, serial 17000362, with an earlier program that showed just `OK`) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK 5`, `01 83F7E4DD OK 5`, `02 007CF5A6 OK 5`, `03 4170849F OK 5`, `04 0D311E21 OK 5`, `05 F945F3F7 OK 5`, `06 AE823112 OK`, `07 BA7384B6 OK 5` |
+| PC-1360 with ROM version 2 (expected from the dump, not yet seen) | `IN 8FC9BF75 OK`, `00 EE33C089 OK 2`, `01 ABB092DB OK 2`, `02 6010485B OK 2`, `03 F3973D34 OK 2`, `04 516DC804 OK 2`, `05 2915476C OK 2`, `06 AE823112 OK`, `07 FC5CECC9 OK 2` |
+| PC-1460 (values seen on a PC-1460, serial 67009775) | `IN 01E2D18F OK`, `00 A14FF291 OK`, `01 5DD5597C OK`, `02 5349BABD OK`, `03 8A16197B OK` |
 
-The PC-1460 is different: its ROM was dumped from one machine (`../dumps/pc1460/`), not yet in MAME or PockEmul. Christian Becker's PC-1460 (serial
-67009775) showed `IN 01E2D18F OK`, `00 A14FF291`, `01 5DD5597C`, `02 5349BABD`, `03 8A16197B`; the program compares
-`IN` with that value and shows the banks without `OK` or `DIFF`. If your PC-1460 shows other values, please send them, with the block lines of the parts that differ.
+The PC-1460's ROM is known from one machine only, Christian Becker's (`../dumps/pc1460/`); it is not in MAME or PockEmul. An earlier
+version of the program compared only `IN` and showed the banks without `OK` or `DIFF`.
 
 ## What to send back
 
@@ -121,7 +129,7 @@ IN 44BEE438 OK
 A `DIFF` on a PC-1401 is especially welcome: an early version of the PC-1401 had a different ROM, of which no copy is
 known.
 
-A PC-1261 or PC-1262 is welcome with any result: only one has been checked so far, and it does not have the ROM of MAME and PockEmul. Books
+A PC-1261 or PC-1262 is welcome with any result: only one has been checked so far, and it showed `OK 0`; `OK 1`, the ROM of MAME and PockEmul, has not been seen on a real machine. Books
 also describe an older BASIC ROM, of which no copy is known. How to read out blocks that differ:
 [`../dumper/pc1261/`](../dumper/pc1261/README.md).
 
@@ -161,6 +169,7 @@ part.
 | PC-1401 (PC-1402) | 3800 (2000) | 3F71 | 4101–4503 | 4504–455B | 455C |
 | PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B | 40DF |
 | PC-1261, PC-1262 | 4081 | 5E71 | 6001–6403 | 6404–645B | 645C |
+| PC-1350 (8 KB card; 16 KB) | 4030 (2030) | 6571 | 6701–6B03 | 6B04–6B5B | 6B5C |
 | PC-1360 (8 KB card) | E031 | F26C | F401–F803 | F804–F937 | F938 |
 
 ### Assembling
@@ -184,15 +193,19 @@ as a `CSAVE M` tape image, for `CLOAD M` (`sde put romsum.tap`, or `sde put roms
 it in one go). The programs above do not need it: they POKE the code themselves.
 
 Before they were published, the programs were run on Calc-U-1403: the PC-1403H, PC-1403, PC-1401 and PC-1402 versions
-loaded, run, and every line on the display compared with the values computed on a computer; the PC-1460 version on
-an emulated PC-1403, for its flow (there is no PC-1460 emulator). The PC-1421 version is the PC-1401 one at other
-addresses; no emulator has a PC-1421. A variant that restored a fixed bank 0B ran on a real PC-1403H,
+loaded, run, and every line on the display compared with the values computed on a computer; the PC-1460 version the same
+way on an emulated PC-1460. The PC-1421 version ran in MAME's PC-1401 with the ROM of the PC-1421. A variant that restored a fixed bank 0B ran on a real PC-1403H,
 PC-1401 and PC-1402; its PC-1403 version ran the `IN` part on a real PC-1460 and then hung it (0B is the wrong bank
 there). The programs as published, which restore the bank they found, have not run on real machines yet.
 
-The PC-1360 version ran on a real PC-1360 with ROM version 5 (2026-12-16), every part `OK`. Its tape is in the
+The PC-1360 version ran on a real PC-1360 with ROM version 5 (2026-12-16), every part `OK`; that program knew only version 5.
+The one that tells versions 5 and 2 apart ran on Calc-U with both ROMs, not yet on a real machine. Its tape is in the
 PC-1403 format; the PC-1360 loads it as a file of the PC-1350 and converts its keyword codes, which are the same,
 while loading. If `CLOAD` fails, please send the message it shows.
 
-The PC-1261 version was loaded and run on a real PC-1261 (serial 47049109, 2026-12-22), when it still compared with the ROM of MAME and
-PockEmul. The published one differs only in the reference value of part `80`; it ran in MAME with the ROM of that machine, both parts `OK`.
+The PC-1350 version ran in MAME with both ROM versions, with an 8 KB and a 16 KB card, and with `MEM "B"` and `MEM "C"`; it has
+not run on a real machine yet. MAME has no tape, so its loading is untested. If `CLOAD` fails, please send the message it
+shows; the program can also be typed in.
+
+The PC-1261 version was loaded and run on a real PC-1261 (serial 47049109, 2026-12-22), when it still compared only with the ROM of MAME and
+PockEmul. The published one, which knows both ROMs, ran in MAME with each of them (`OK 0` and `OK 1`), not yet on a real machine.
