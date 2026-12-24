@@ -9,9 +9,9 @@ Reads the ROM of a PC-1350 and saves it to tape with `CSAVE M`, in five parts of
 
 The PC-1350 has no ROM banks, so this is all of it. Each part takes about 3¾ minutes.
 
-**Not used on a real PC-1350 yet.** In MAME's PC-1350 (ROM version 1) the program copies the CPU ROM byte for byte, and `CSAVE M`
-reads all five parts in order; MAME has no tape. The decoder was tested with tapes made by sde. So record and decode one
-part before you do the rest.
+The dumper has read two real PC-1350s, both with ROM version 0; the two dumps are identical, and their sums are those in
+Sharp's service manual. It has not been used on a real machine with version 1 yet, only in MAME, which has no tape. Record
+and decode one part before you do the rest.
 
 ## What you need
 
@@ -27,14 +27,13 @@ part before you do the rest.
 
 In RUN mode, type each line and write down what it shows:
 
-| Type | What it is | ROM version 1 shows |
-|---|---|---|
-| `PEEK &FFF0` | the ROM version | 3 (version 0: 206) |
-| `CALL 32810` | the sum of the BASIC ROM | 39380 |
-| `CALL 32813` | the sum of the CPU ROM | 31887 |
+| Type | What it is | ROM version 0 shows | ROM version 1 shows |
+|---|---|---|---|
+| `PEEK &FFF0` | the ROM version | 206 | 3 |
+| `CALL 32810` | the sum of the BASIC ROM | 21946 | 39380 |
+| `CALL 32813` | the sum of the CPU ROM | 31887 | 31887 |
 
-The two sums take a few seconds. The finished dump must have the same sums, whatever the version. No dump of version 0 is known, so if you see 206,
-yours would be the first.
+The two sums take a few seconds. The finished dump must have the same sums, whatever the version.
 
 The commands for the computer below are run in this folder, `dumper/pc1350/`.
 
@@ -57,7 +56,7 @@ sde put -d pc1403 dump1350.bas
 
 ## 4. Decode
 
-Give all recordings, in any order, and the two sums from step 1 (BASIC ROM first):
+Give all recordings, in any order, and the two sums from step 1 (BASIC ROM first; here those of version 1):
 
 ```sh
 python3 decode1350.py --sums 39380 31887 1.wav 2.wav 3.wav 4.wav 5.wav
@@ -73,8 +72,8 @@ It recognises each part by its address on the tape, checks every block, and writ
 | `WRONG: sum …` | the ROM file is not what is in the machine: record its parts again |
 | `the known ROM version 1` | the file is identical to the image in MAME and PockEmul |
 
-The tape's block checksums miss some double errors, and so can the sums. If your ROM is not the known version 1, record
-every part twice: the decoder compares the second recording with the first.
+The tape's block checksums miss some double errors, and so can the sums. The decoder knows only the image of version 1; with any
+other version record every part twice: the decoder compares the second recording with the first.
 
 ## Files
 
@@ -86,5 +85,5 @@ every part twice: the decoder compares the second recording with the first.
 | `make_dump1350.py` | writes the other three from `dump1350.asm`; `--check` changes nothing and fails if a file would change |
 | `decode1350.py` | recordings → ROM files, with [`sharpdec.py`](../sharpdec.py) |
 
-The program works with `MEM "B"` and `MEM "C"`. It calls no ROM routine by address, so it should run on ROM version 0, too.
+The program works with `MEM "B"` and `MEM "C"`. It calls no ROM routine by address, so it runs on both ROM versions.
 The tests are in the maintainer's ROM analysis repository.
