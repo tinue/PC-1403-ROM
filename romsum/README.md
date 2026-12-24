@@ -21,6 +21,7 @@ The model name is printed on the front of the machine.
 | PC-1261 or PC-1262 | [`romsum-pc1261.tap`](romsum-pc1261.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 1½ minutes |
 | PC-1350 (with a RAM card, 8 KB CE-201M or 16 KB CE-202M) | [`romsum-pc1350.tap`](romsum-pc1350.tap) | `IN` (inside the CPU), `80` (the BASIC ROM) | 2 minutes (estimate) |
 | PC-1360 (one RAM card of 8 KB or more in slot 1, slot 2 empty) | [`romsum-pc1360.tap`](romsum-pc1360.tap) | `IN`, `00` … `07` (its eight banks) | 3 minutes (estimate) |
+| PC-1475 (one RAM card of 8 KB or more in slot 1, slot 2 empty) | [`romsum-pc1475.tap`](romsum-pc1475.tap) | `IN`, `00` … `07` (its eight banks) | 3 minutes (estimate) |
 
 The PC-1260, and a PC-1350 without a RAM card, have too little memory for the program.
 
@@ -80,11 +81,11 @@ numbers of the PC-1261 are ours: 0 is the ROM of a real PC-1261, 1 the probably 
    That is the part, its checksum and `OK` (same as the known ROM) or `DIFF` (different). Write the line down and
    press ENTER for the next part. Each part takes between 15 and 45 seconds.
 4. After the last part it asks `BLOCKS 0,8,9,10,11?` (PC-1401/1402/1421/1261/1262/1350: `BLOCKS 0,8?`; PC-1460: `BLOCKS 1-5?`;
-   PC-1360: `BLOCKS 0-7,IN=8?`).
+   PC-1360 and PC-1475: `BLOCKS 0-7,IN=8?`).
    - **Every part said `OK`:** you are done. Press BRK (the ON key).
    - **A part said `DIFF`:** type the number of that part and press ENTER: `0` for `IN`, `8` for `08` or `80`, and
      on the PC-1403 and PC-1403H `9`, `10`, `11` for `09`, `0A`, `0B`; on the PC-1460 the part's place in the list,
-     `1` for `IN` up to `5` for `03`; on the PC-1360 the bank, `0` to `7`, and `8` for `IN`. It shows lines like
+     `1` for `IN` up to `5` for `03`; on the PC-1360 and PC-1475 the bank, `0` to `7`, and `8` for `IN`. It shows lines like
      `40 1A2B 44 3C4D 48 5E6F`. Write each line down and press ENTER for the next; it asks again when that part is
      finished. Do this for every `DIFF` part, then press BRK.
 
@@ -103,6 +104,7 @@ The results on our machines, as they appear with the known ROM:
 | PC-1350 with ROM version 0 (expected from the dumps, not yet seen) | `IN 79A924BC OK`, `80 D649D918 OK 0` |
 | PC-1360 with ROM version 5 (seen on a PC-1360, serial 17000362, with an earlier program that showed just `OK`) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK 5`, `01 83F7E4DD OK 5`, `02 007CF5A6 OK 5`, `03 4170849F OK 5`, `04 0D311E21 OK 5`, `05 F945F3F7 OK 5`, `06 AE823112 OK`, `07 BA7384B6 OK 5` |
 | PC-1360 with ROM version 2 (expected from the dump, not yet seen) | `IN 8FC9BF75 OK`, `00 EE33C089 OK 2`, `01 ABB092DB OK 2`, `02 6010485B OK 2`, `03 F3973D34 OK 2`, `04 516DC804 OK 2`, `05 2915476C OK 2`, `06 AE823112 OK`, `07 FC5CECC9 OK 2` |
+| PC-1475 (expected, not yet seen) | `IN 400986AE OK`, `00 27EEEC1A OK`, `01 91604948 OK`, `02 8C0473FC OK`, `03 BD59BC3F OK`, `04 B3B9F69D OK`, `05 46A33036 OK`, `06 7BA9048D OK`, `07 20C771FD OK` |
 | PC-1460 (values seen on a PC-1460, serial 67009775) | `IN 01E2D18F OK`, `00 A14FF291 OK`, `01 5DD5597C OK`, `02 5349BABD OK`, `03 8A16197B OK` |
 
 The PC-1460's ROM is known from one machine only, Christian Becker's (`../dumps/pc1460/`); it is not in MAME or PockEmul. An earlier
@@ -133,6 +135,8 @@ A PC-1261 or PC-1262 is welcome with any result: only one has been checked so fa
 also describe an older BASIC ROM, of which no copy is known. How to read out blocks that differ:
 [`../dumper/pc1261/`](../dumper/pc1261/README.md).
 
+A PC-1475 is just as welcome with any result: its ROM is known only from PockEmul's images and has not been checked on a real machine.
+
 ## How it works
 
 `romsum` reads each part of the ROM 16 bytes at a time with `MVWP`, the only instruction that reaches the ROM inside
@@ -148,7 +152,7 @@ part, and writes back the value it read from the latch before: BASIC expects its
 returns. That value is 0B on the PC-1403 and 03 on the PC-1460, where writing 0B instead hangs the machine. The
 PC-1360's bank register is at 3400 and cannot be read; every bank holds its own number at 4000, so the program reads
 the bank in use there. Its CALL also wants J = 01 back, and with logical addresses it does not restore X, so the
-PC-1360 version returns J = 01 and keeps X and Y.
+PC-1360 version returns J = 01 and keeps X and Y. The PC-1475 has the same bank register and uses the same machine code.
 
 The SC61860 has no XOR instruction; the CRC uses x XOR y = (x OR y) − (x AND y) and tables built when the program
 starts. The machine code is part of the BASIC program, which writes it into memory, checks it and calls it once per
@@ -158,7 +162,7 @@ part.
 |---|---|
 | `romsum-<model>.tap` | the program as a tape image for `sde put` |
 | `romsum-<model>.bas` | the same program as text. Without a CE-126P it can be typed in: PRO mode, `NEW`, then every line |
-| `romsum.asm` | the SC61860 assembly source of the machine code, the same for every machine but the PC-1360, which adds a few instructions (cuasm; see [Assembling](#assembling)) |
+| `romsum.asm` | the SC61860 assembly source of the machine code, the same for every machine but the PC-1360 and PC-1475, which add a few instructions (cuasm; see [Assembling](#assembling)) |
 | `romsum-<model>.lst` | the assembly listing of each machine's build: the source with that machine's addresses |
 
 | Machine | BASIC program from | Machine code | Tables | Results | Saved internal RAM |
@@ -170,7 +174,7 @@ part.
 | PC-1421 | 3800 | 3F4F | 4101–4503 | 4504–455B | 40DF |
 | PC-1261, PC-1262 | 4081 | 5E71 | 6001–6403 | 6404–645B | 645C |
 | PC-1350 (8 KB card; 16 KB) | 4030 (2030) | 6571 | 6701–6B03 | 6B04–6B5B | 6B5C |
-| PC-1360 (8 KB card) | E031 | F26C | F401–F803 | F804–F937 | F938 |
+| PC-1360, PC-1475 (8 KB card) | E031 | F26C | F401–F803 | F804–F937 | F938 |
 
 ### Assembling
 
@@ -182,7 +186,7 @@ RAM and the tables' first page from the table above, for example the PC-1401's:
 cuasm --raw --list -D ORIGIN=0x3F71 -D SAVE=0x455C -D TPAGE=0x41 romsum.asm
 ```
 
-The PC-1360 build also names its bank register, where it reads the bank in use, and its extra instructions:
+The PC-1360 and PC-1475 build also names its bank register, where it reads the bank in use, and its extra instructions:
 
 ```sh
 cuasm --raw --list -D ORIGIN=0xF26C -D SAVE=0xF938 -D TPAGE=0xF4 -D BANKREG=0x3400 -D BANKRD=0x4000 -D PC1360=1 romsum.asm
@@ -203,6 +207,10 @@ The PC-1360 version ran on a real PC-1360 with ROM version 5 (2026-12-16), every
 The one that tells versions 5 and 2 apart ran on Calc-U with both ROMs, not yet on a real machine. Its tape is in the
 PC-1403 format; the PC-1360 loads it as a file of the PC-1350 and converts its keyword codes, which are the same,
 while loading. If `CLOAD` fails, please send the message it shows.
+
+The PC-1475 version has not run on a real machine yet. It was loaded with `CLOAD` and run with the PC-1475's ROMs in Calc-U-1600's PC-1360, adapted
+for the test, with a card of 8, 16 and 32 KB: every part `OK`, every block sum right, and `DIFF` for a part with one changed byte. If `CLOAD` fails,
+please send the message it shows.
 
 The PC-1350 version ran in MAME with both ROM versions, with an 8 KB and a 16 KB card, and with `MEM "B"` and `MEM "C"`; it has
 not run on a real machine yet. MAME has no tape, so its loading is untested. If `CLOAD` fails, please send the message it

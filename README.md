@@ -86,7 +86,7 @@ out of the machine, "validated" that `romsum` ran on it and showed that its ROM 
 | `dumper/pc1360/` | the PC-1360 dumper: copies the CPU ROM, each bank and the PC-1360K's kanji ROM into RAM and saves them to the CE-140F's disks with `SAVE M`; the code (`dump1360.asm`, `.bin`, `.tap`, the BASIC program (`dump1360.bas`), and both as files for the disk (`disk/DUMP1360.BIN`, `disk/DUMP1360.BAS`, tokenized); see [`dumper/pc1360/README.md`](dumper/pc1360/README.md) |
 | `dumper/pc1350/` | the PC-1350 dumper (16 KB card): saves the CPU ROM and the BASIC ROM to tape in five parts of 8 KB, and decodes and joins the recordings; used on two real machines with ROM version 0; see [`dumper/pc1350/README.md`](dumper/pc1350/README.md) |
 | `dumper/pc1261/` | prints blocks of a PC-1261's BASIC ROM as a hex dump and puts them into a known image, checked by CRC-32; see [`dumper/pc1261/README.md`](dumper/pc1261/README.md) |
-| `romsum/` | the ROM check: programs for the PC-1403, PC-1403H, PC-1460, PC-1401/1402, PC-1421, PC-1261/1262, PC-1350 and PC-1360 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
+| `romsum/` | the ROM check: programs for the PC-1403, PC-1403H, PC-1460, PC-1401/1402, PC-1421, PC-1261/1262, PC-1350, PC-1360 and PC-1475 that compare the machine's ROM with the known images (CRC-32 per part, a sum per 1 KB block), their assembly source and listings; see [`romsum/README.md`](romsum/README.md) |
 
 The file names are MAME's, so `dumps/` works directly as a MAME `-rompath` for the `pc1403h`, `pc1401`, `pc1350` and `pc1360` drivers
 (`dumps/pc1350v0/` and `dumps/pc1360v2/` as the `pc1350` and `pc1360` sets of a separate rompath).
