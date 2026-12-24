@@ -104,7 +104,7 @@ The results on our machines, as they appear with the known ROM:
 | PC-1350 with ROM version 0 (expected from the dumps, not yet seen) | `IN 79A924BC OK`, `80 D649D918 OK 0` |
 | PC-1360 with ROM version 5 (seen on a PC-1360, serial 17000362, with an earlier program that showed just `OK`) | `IN 8FC9BF75 OK`, `00 AFE1D3D6 OK 5`, `01 83F7E4DD OK 5`, `02 007CF5A6 OK 5`, `03 4170849F OK 5`, `04 0D311E21 OK 5`, `05 F945F3F7 OK 5`, `06 AE823112 OK`, `07 BA7384B6 OK 5` |
 | PC-1360 with ROM version 2 (expected from the dump, not yet seen) | `IN 8FC9BF75 OK`, `00 EE33C089 OK 2`, `01 ABB092DB OK 2`, `02 6010485B OK 2`, `03 F3973D34 OK 2`, `04 516DC804 OK 2`, `05 2915476C OK 2`, `06 AE823112 OK`, `07 FC5CECC9 OK 2` |
-| PC-1475 (expected, not yet seen) | `IN 400986AE OK`, `00 27EEEC1A OK`, `01 91604948 OK`, `02 8C0473FC OK`, `03 BD59BC3F OK`, `04 B3B9F69D OK`, `05 46A33036 OK`, `06 7BA9048D OK`, `07 20C771FD OK` |
+| PC-1475 (seen on a PC-1475, serial 7701720Y) | `IN 400986AE OK`, `00 27EEEC1A OK`, `01 91604948 OK`, `02 8C0473FC OK`, `03 BD59BC3F OK`, `04 B3B9F69D OK`, `05 46A33036 OK`, `06 7BA9048D OK`, `07 20C771FD OK` |
 | PC-1460 (values seen on a PC-1460, serial 67009775) | `IN 01E2D18F OK`, `00 A14FF291 OK`, `01 5DD5597C OK`, `02 5349BABD OK`, `03 8A16197B OK` |
 
 The PC-1460's ROM is known from one machine only, Christian Becker's (`../dumps/pc1460/`); it is not in MAME or PockEmul. An earlier
@@ -135,7 +135,7 @@ A PC-1261 or PC-1262 is welcome with any result: only one has been checked so fa
 also describe an older BASIC ROM, of which no copy is known. How to read out blocks that differ:
 [`../dumper/pc1261/`](../dumper/pc1261/README.md).
 
-A PC-1475 is just as welcome with any result: its ROM is known only from PockEmul's images and has not been checked on a real machine.
+A PC-1475 is just as welcome with any result: only one has been checked so far, Patrick Zumstein's, and it showed every part `OK`, the ROM of PockEmul's images.
 
 ## How it works
 
@@ -208,7 +208,7 @@ The one that tells versions 5 and 2 apart ran on Calc-U with both ROMs, not yet 
 PC-1403 format; the PC-1360 loads it as a file of the PC-1350 and converts its keyword codes, which are the same,
 while loading. If `CLOAD` fails, please send the message it shows.
 
-The PC-1475 version has not run on a real machine yet. It was loaded with `CLOAD` and run with the PC-1475's ROMs in Calc-U-1600's PC-1360, adapted
+The PC-1475 version was loaded with `CLOAD` and run on a real PC-1475 (serial 7701720Y, Patrick Zumstein, 2026-12-24), every part `OK`. Before that it was tried the same way with the PC-1475's ROMs in Calc-U-1600's PC-1360, adapted
 for the test, with a card of 8, 16 and 32 KB: every part `OK`, every block sum right, and `DIFF` for a part with one changed byte. If `CLOAD` fails,
 please send the message it shows.
 
