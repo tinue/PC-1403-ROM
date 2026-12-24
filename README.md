@@ -13,13 +13,13 @@ The Calc-U-1403 emulator reads its ROMs from here.
 
 | Model | CPU | Directory | Status |
 |---|---|---|---|
-| **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Checksum validated on 1 machine. Dumped from the same machine; identical to the PC-1403 set in MAME and PockEmul |
+| **PC-1403H** | SC61860A31 | [`dumps/pc1403h/`](dumps/pc1403h) | Dumped from 1 machine. Identical to the PC-1403 set in MAME and PockEmul |
 | **PC-1401, PC-1402** | SC61860A08 | [`dumps/pc1401/`](dumps/pc1401) | Checksum validated on 2 machines (a PC-1401 and a PC-1402). Image from PockEmul, identical in MAME (`pc1401`) |
-| **PC-1421** | SC61860A12 | [`dumps/pc1421/`](dumps/pc1421) | Checksum not validated yet. Image from PockEmul; not in MAME |
-| **PC-1261** | SC61860 (mask not read) | [`dumps/pc1261/`](dumps/pc1261) | Checksum validated on 1 machine. Image from PockEmul, except block D400–D7FF, which was dumped from the same machine; the BASIC ROM differs from MAME and PockEmul |
+| **PC-1421** | SC61860A12 | [`dumps/pc1421/`](dumps/pc1421) | Not confirmed on a machine yet. Image from PockEmul; not in MAME |
+| **PC-1261** | SC61860 (mask not read) | [`dumps/pc1261/`](dumps/pc1261) | Dumped (block D400–D7FF) and checksum validated (the rest) on 1 machine. The rest of the image is from PockEmul; the BASIC ROM differs from MAME and PockEmul |
 | **PC-1360, version 5** | SC61860A23 | [`dumps/pc1360/`](dumps/pc1360) | Checksum validated on 1 machine. Image from PockEmul, identical in MAME (`pc1360`) |
-| **PC-1360, version 2** | SC61860A23 | [`dumps/pc1360v2/`](dumps/pc1360v2) | Dumped from 1 machine, checksum not validated separately. Not in MAME or PockEmul |
-| **PC-1460** | SC61860 (mask not read) | [`dumps/pc1460/`](dumps/pc1460) | Checksum validated on 1 machine. Dumped from the same machine; not in MAME or PockEmul |
+| **PC-1360, version 2** | SC61860A23 | [`dumps/pc1360v2/`](dumps/pc1360v2) | Dumped from 1 machine. Not in MAME or PockEmul |
+| **PC-1460** | SC61860 (mask not read) | [`dumps/pc1460/`](dumps/pc1460) | Dumped from 1 machine. Not in MAME or PockEmul |
 
 Notes on the versions:
 
@@ -34,20 +34,18 @@ Notes on the versions:
 
 ### Source machine
 
-"Validated" means that `romsum` ran on the machine and its CRC-32s equal those of the image here.
+Each row is one machine that confirms the ROM. A dump and a validation count the same: "dumped" means that the ROM was read
+out of the machine, "validated" that `romsum` ran on it and showed the CRC-32s of the image here.
 
 | ROM | Machine | Serial | How | Date |
 |---|---|---|---|---|
 | PC-1403H | PC-1403H | 87004083 | Dumped by the author: all 5 parts, to tape | 2026-11-28 |
-| PC-1403H | PC-1403H | 87004083 | Validated by the author: all 5 parts | 2026-12-05 |
 | PC-1401/1402 | PC-1401 | 47146648 | Validated by the author: both parts | 2026-12-05 |
 | PC-1401/1402 | PC-1402 | …05829X (sticker barely legible) | Validated by the author: both parts | 2026-12-05 |
 | PC-1460 | PC-1460 | 67009775 | Dumped by Christian Becker: all 5 parts, to tape | 2026-12-05 |
-| PC-1460 | PC-1460 | 67009775 | Validated by Christian Becker: all 5 parts | 2026-12-05 |
 | PC-1360, version 2 | PC-1360 | 67048577 | Dumped by Christian Becker: all 9 parts, to a CE-140F | 2026-12-15 |
 | PC-1360, version 5 | PC-1360 | 17000362 | Validated by Christian Becker: all 9 parts | 2026-12-16 |
-| PC-1261 | PC-1261 | 47049109 | Dumped by the author: block D400–D7FF of the BASIC ROM, as a printed hex dump | 2026-12-22 |
-| PC-1261 | PC-1261 | 47049109 | Validated by the author: both parts | 2026-12-22 |
+| PC-1261 | PC-1261 | 47049109 | Dumped by the author: block D400–D7FF of the BASIC ROM, as a printed hex dump; the rest validated | 2026-12-22 |
 
 ## Contents
 
