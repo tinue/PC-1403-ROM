@@ -7,7 +7,7 @@
 #
 # Writes dumper/out/<file> (introm.bin, extrom08.bin, ..., pc1460/extrom00.bin, ...; not in git) and prints its SHA1.
 # A PC-1403H part is compared with the reference dump in dumps/pc1403h/ (PC-1403H serial 87004083, 2026-11-28; the
-# PC-1403 has the same ROM); a PC-1460 part, of which no dump exists yet, with the CRC-32 romsum showed on a PC-1460.
+# PC-1403 has the same ROM); a PC-1460 part by its CRC-32 with dumps/pc1460/ (serial 67009775), as romsum showed it there.
 # Needs ffmpeg and uv. The recording is high-pass filtered (2 x 1.5 kHz, against clicks and low-frequency jumps) and
 # decoded by sharpdec.py, which checks every 120-byte block's checksum. (pcwav found no header in the first real
 # recording, so it is not used.) Record each part twice and compare: the tape checksum misses some double errors.

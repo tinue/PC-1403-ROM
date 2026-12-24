@@ -7,7 +7,7 @@ This repository contains:
 - **Dumpers**, which read the ROM out of a real machine ([`dumper/`](dumper), instructions in [`DUMPING.md`](DUMPING.md)).
 - **`romsum`**, which compares the ROM of a real machine with the images here ([`romsum/`](romsum/README.md)).
 
-The Calc-U-1403 emulator reads its ROMs from here.
+The Calc-U-1600 emulator reads its ROMs from here.
 
 ## ROM version
 
@@ -184,8 +184,9 @@ The dumper was tested in MAME's `pc1403h` before it ran on the real machine: `du
 the same bytes in RAM as `bas2img`'s image of it (so a `CLOAD` gives the same program), and `RUN` copies all five parts
 byte for byte. The test is part of the author's ROM analysis work and is not in this repository. The tape step
 cannot be tested in MAME (no cassette device). The current version (latch written back as read, and the PC-1460
-program) was tested the same way on Calc-U-1403's PC-1403H: both programs copy all five parts byte for byte and leave
-the latch as BASIC had it; `decode.sh` was checked on a tape WAV made by sde. It has not run on a real machine yet.
+program) was tested the same way on Calc-U-1600's PC-1403H: both programs copy all five parts byte for byte and leave
+the latch as BASIC had it; `decode.sh` was checked on a tape WAV made by sde. The PC-1460 program then dumped a
+real PC-1460 (2026-12-05); the current PC-1403H program has not run on a real machine yet.
 
 ### Hardware notes
 
@@ -195,8 +196,8 @@ the latch as BASIC had it; `decode.sh` was checked on a tape WAV made by sde. It
   11 clicks per second at up to ±0.8, which corrupt bits. Likely causes are a TS/TRS plug in a 4-pole headset jack, the
   jack's microphone bias voltage, a loose plug or a ground loop through a charger.
 - **Other models:** the dumper needs 32 KB of RAM (buffer 8500–C4FF): the PC-1403H, or the PC-1460 with a 32 KB card.
-  The PC-1403 has 8 KB at E000–FFFF and other members of the family less still, so they would need a version that copies and saves in smaller pieces;
-  not written yet.
+  The PC-1360 and the PC-1350 have their own dumpers (`dumper/pc1360/`, `dumper/pc1350/`). The PC-1403 has only 8 KB at
+  E000–FFFF and would need a version that copies and saves in smaller pieces; there is none.
 
 ## Copyright
 

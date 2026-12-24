@@ -13,7 +13,7 @@ images in [`dumps/pc1360/`](../../dumps/pc1360) (`cpu-1360.rom`, `b0-1360.rom` �
 
 **Used on a real PC-1360** (2026-12-15): parts 1–9 gave a complete dump of a machine with ROM version 2 (Christian Becker's, serial 67048577),
 [`dumps/pc1360v2/`](../../dumps/pc1360v2) (so on such a machine they differ from `dumps/pc1360/`, which is version 5).
-In Calc-U-1403's PC-1360, parts 1–9 come out byte-identical to `dumps/pc1360/`.
+In Calc-U-1600's PC-1360, parts 1–9 come out byte-identical to `dumps/pc1360/`.
 
 ## What you need
 
@@ -36,7 +36,7 @@ On the PC-1360, in RUN mode with a formatted disk in the drive:
 
 With a floppy emulator, or any other way to copy files to a CE-140F disk, skip these steps: copy
 [`disk/DUMP1360.BIN`](disk/DUMP1360.BIN) and [`disk/DUMP1360.BAS`](disk/DUMP1360.BAS) to the disk. They are the
-two files exactly as these steps leave them there, written by Calc-U-1403's PC-1360.
+two files exactly as these steps leave them there, written by Calc-U-1600's PC-1360.
 
 ## 2. Dump
 
@@ -60,7 +60,7 @@ source, more according to another. All four pages are dumped, so mirrored pages 
 Before you dump all sixteen parts, dump part 10 alone (`FIRST` 10, `LAST` 10) and look at it:
 
 - **Every byte is 26:** `LDPC` returned the byte after itself in the dumper (opcode 26, `IYS`), not the ROM. This is
-  also how Calc-U-1403 models the instruction, so the emulator's parts 10–25 are all 26.
+  also how Calc-U-1600 models the instruction, so the emulator's parts 10–25 are all 26.
 - **Every byte is FF or the same value:** nothing answers on this machine.
 - **Anything else:** please dump all sixteen parts and report it.
 
@@ -77,7 +77,7 @@ Before you dump all sixteen parts, dump part 10 alone (`FIRST` 10, `LAST` 10) an
 | `make_dump1360.py` | writes `dump1360.bin`, `.lst`, `.tap` and `.bas` (cuasm, sde); `--check` changes nothing and fails if a file would change |
 
 `disk/` is written by the test in PC-1403-ROM-Dev (`dumper/test/test_dump1360_calcu.py`, with
-`DUMP1360_UPDATE=1`). It loads both tapes into Calc-U-1403's PC-1360 and writes both files to a disk. Then it runs all 25
+`DUMP1360_UPDATE=1`). It loads both tapes into Calc-U-1600's PC-1360 and writes both files to a disk. Then it runs all 25
 parts from that disk, swapping disks when they are full, and compares parts 1–9 with `dumps/pc1360/`.
 
 `dump1360.bas` uses only keywords the PC-1403 also has. `sde` tokenizes the tape the PC-1403's way, and the PC-1360

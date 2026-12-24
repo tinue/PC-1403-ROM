@@ -7,8 +7,9 @@ record and play audio. The recordings take about 35 minutes in total.
 You will end up with five files: the internal ROM (8 KB) and four ROM banks (16 KB each). The dumps in
 [`dumps/pc1403h/`](dumps/pc1403h) are what you should get.
 
-**The PC-1403H, and the PC-1460 with a 32 KB RAM card.** The dumper needs 32 KB of RAM; the PC-1403 (8 KB) and the
-other models of the family have too little. On the PC-1460 a few steps differ: see [PC-1460](#pc-1460) at the end.
+**The PC-1403H, and the PC-1460 with a 32 KB RAM card.** The dumper needs 32 KB of RAM; the PC-1403 (8 KB) has
+too little. On the PC-1460 a few steps differ: see [PC-1460](#pc-1460) at the end. The PC-1360 and the
+PC-1350 have their own dumpers: [`dumper/pc1360/`](dumper/pc1360/README.md), [`dumper/pc1350/`](dumper/pc1350/README.md).
 
 **This replaces the program in the PC-1403H's memory.** Save anything you want to keep first.
 
@@ -93,7 +94,7 @@ identical to dumps/pc1403h/introm.bin (the reference PC-1403H dump)
 
 ## PC-1460
 
-No dump of the PC-1460 exists yet; `romsum` showed that its internal ROM and all four banks differ from the PC-1403's.
+One PC-1460 has been dumped this way (serial 67009775, 2026-12-05): [`dumps/pc1460/`](dumps/pc1460).
 The dumper is the same copier, run by its own program [`dumper/dumper-pc1460.bas`](dumper/dumper-pc1460.bas). The
 steps above apply, with these differences:
 
@@ -113,6 +114,8 @@ steps above apply, with these differences:
   dumper/decode.sh 5.wav pc1460-bank03
   ```
 
-  The files go to `dumper/out/pc1460/`. There is no reference dump to compare with; instead each part's CRC-32 is
-  compared with the value `romsum` showed on a PC-1460 (`IN 01E2D18F`, `00 A14FF291`, `01 5DD5597C`,
+  The files go to `dumper/out/pc1460/`. Each part's CRC-32 is compared with that of the known dump, which
+  is also what `romsum` showed on that PC-1460 (`IN 01E2D18F`, `00 A14FF291`, `01 5DD5597C`,
   `02 5349BABD`, `03 8A16197B`). All blocks passing and the same CRC-32 means the part is read correctly.
+  Another CRC-32 with all blocks passing may be another ROM version: record that part again, and if both recordings give
+  the same bytes, please report it.

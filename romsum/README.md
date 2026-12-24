@@ -192,11 +192,12 @@ The source declares `.machine pc1403`, so without `--raw` cuasm writes `romsum.t
 as a `CSAVE M` tape image, for `CLOAD M` (`sde put romsum.tap`, or `sde put romsum.asm`, which assembles and sends
 it in one go). The programs above do not need it: they POKE the code themselves.
 
-Before they were published, the programs were run on Calc-U-1403: the PC-1403H, PC-1403, PC-1401 and PC-1402 versions
+Before they were published, the programs were run on Calc-U-1600: the PC-1403H, PC-1403, PC-1401 and PC-1402 versions
 loaded, run, and every line on the display compared with the values computed on a computer; the PC-1460 version the same
 way on an emulated PC-1460. The PC-1421 version ran in MAME's PC-1401 with the ROM of the PC-1421. A variant that restored a fixed bank 0B ran on a real PC-1403H,
 PC-1401 and PC-1402; its PC-1403 version ran the `IN` part on a real PC-1460 and then hung it (0B is the wrong bank
-there). The programs as published, which restore the bank they found, have not run on real machines yet.
+there). The PC-1460 version, which restores the bank it found, then ran on that machine (2026-12-05); it compared only `IN`. The published
+PC-1403H, PC-1403, PC-1401 and PC-1421 versions, which also restore the bank, have not run on real machines yet.
 
 The PC-1360 version ran on a real PC-1360 with ROM version 5 (2026-12-16), every part `OK`; that program knew only version 5.
 The one that tells versions 5 and 2 apart ran on Calc-U with both ROMs, not yet on a real machine. Its tape is in the
