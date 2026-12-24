@@ -20,6 +20,9 @@ The dumps in [`../dumps/`](../dumps) have annotated disassemblies here, each in 
 | `dumps/pc1460/extrom03.bin` | [`pc1460/PC1460-BANK03.asm`](pc1460/PC1460-BANK03.asm) | 4000–7FFF, bank 03 |
 | `dumps/pc1261/cpu-1261.rom` | [`pc1261/PC1260-CPU.asm`](pc1261/PC1260-CPU.asm) | 0000–1FFF, internal ROM (PC-1260, PC-1261, PC-1262) |
 | `dumps/pc1261/bas-1261.rom` | [`pc1261/PC1260-BAS.asm`](pc1261/PC1260-BAS.asm) | 8000–FFFF, BASIC ROM |
+| `dumps/pc1350/cpu-1350.rom` | [`pc1350/PC1350-CPU.asm`](pc1350/PC1350-CPU.asm) | 0000–1FFF, SC61860A13 internal ROM (ROM versions 1 and 0) |
+| `dumps/pc1350/bas-1350.rom` | [`pc1350/PC1350-BAS.asm`](pc1350/PC1350-BAS.asm) | 8000–FFFF, BASIC ROM, version 1 |
+| `dumps/pc1350v0/bas-1350.rom` | [`pc1350v0/PC1350V0-BAS.asm`](pc1350v0/PC1350V0-BAS.asm) | 8000–FFFF, BASIC ROM, version 0 |
 | `dumps/pc1360/cpu-1360.rom` | [`pc1360/PC1360-CPU.asm`](pc1360/PC1360-CPU.asm) | 0000–1FFF, SC61860A23 internal ROM (ROM versions 5 and 2) |
 | `dumps/pc1360/b0-1360.rom` | [`pc1360/PC1360-B0.asm`](pc1360/PC1360-B0.asm) | 4000–7FFF, bank 0 (3400 := 0) |
 | `dumps/pc1360/b1-1360.rom` | [`pc1360/PC1360-B1.asm`](pc1360/PC1360-B1.asm) | 4000–7FFF, bank 1 |
@@ -39,6 +42,7 @@ The dumps in [`../dumps/`](../dumps) have annotated disassemblies here, each in 
 
 The PC-1360's version 2 shares its internal ROM and bank 6 with version 5 (`dumps/pc1360v2/cpu-1360.rom` and
 `b6-1360.rom` are the same images as those of `dumps/pc1360/`), so their listings are those of `pc1360/`.
+The PC-1350's version 0 shares its internal ROM with version 1 in the same way.
 The PC-1460's ROM is mostly the PC-1403's, with banks 00–03 for 08–0B; bank 01 also holds the plotter statements, taken
 over from the PC-1360. What differs, and its bugs: [`PC-1460-ROM.md`](https://github.com/tinue/PC-1403-Ref/blob/main/PC-14x5-1475/PC-1460-ROM.md) in PC-1403-Ref.
 
