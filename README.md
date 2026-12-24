@@ -50,8 +50,8 @@ out of the machine, "validated" that `romsum` ran on it and showed that its ROM 
 | PC-1360, version 2 | PC-1360 | 67048577 | Dumped by Christian Becker: all 9 parts, to a CE-140F | 2026-12-15 |
 | PC-1360, version 5 | PC-1360 | 17000362 | Validated by Christian Becker: all 9 parts | 2026-12-16 |
 | PC-1261 | PC-1261 | 47049109 | Dumped by the author: block D400–D7FF of the BASIC ROM, as a printed hex dump; the rest validated | 2026-12-22 |
-| PC-1350, version 0 | PC-1350 | to follow | Dumped by Patrick Zumstein: all 5 parts, to tape | received 2026-12-23 |
-| PC-1350, version 0 | PC-1350 with kanji markings | to follow | Dumped by Patrick Zumstein: all 5 parts, to tape | received 2026-12-23 |
+| PC-1350, version 0 | PC-1350 | 67021649 | Dumped by Patrick Zumstein: all 5 parts, to tape | received 2026-12-23 |
+| PC-1350, version 0 | PC-1350, Japanese, with kanji markings | 47010777 | Dumped by Patrick Zumstein: all 5 parts, to tape | received 2026-12-23 |
 
 ## Contents
 
