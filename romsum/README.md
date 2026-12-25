@@ -107,7 +107,7 @@ The results on our machines, as they appear with the known ROM:
 | PC-1475 (seen on a PC-1475, serial 7701720Y) | `IN 400986AE OK`, `00 27EEEC1A OK`, `01 91604948 OK`, `02 8C0473FC OK`, `03 BD59BC3F OK`, `04 B3B9F69D OK`, `05 46A33036 OK`, `06 7BA9048D OK`, `07 20C771FD OK` |
 | PC-1460 (values seen on a PC-1460, serial 67009775) | `IN 01E2D18F OK`, `00 A14FF291 OK`, `01 5DD5597C OK`, `02 5349BABD OK`, `03 8A16197B OK` |
 
-The PC-1460's ROM is known from one machine only, Christian Becker's (`../dumps/pc1460/`); it is not in MAME or PockEmul. An earlier
+The PC-1460's ROM is known from one machine only, a user's (`../dumps/pc1460/`); it is not in MAME or PockEmul. An earlier
 version of the program compared only `IN` and showed the banks without `OK` or `DIFF`.
 
 ## What to send back
